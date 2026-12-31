@@ -59,9 +59,11 @@ struct OuvertureVue: View {
     @State private var entrainement: LigneRepertoire?
     var body: some View {
         let l = o.lignes[ligne], g = l.partie
+        // Au changement de ligne, le rang mémorisé peut dépasser la nouvelle.
+        let rang = min(self.rang, g.coups.count)
         VStack(spacing: 8) {
             EchiquierVue(position: g.positions[rang], orientation: o.couleur, dernierCoup: rang > 0 ? g.coups[rang - 1] : nil).padding(.horizontal, 4)
-            RubanCoups(partie: g, indice: rang, teinte: { l.note($0 + 1) == nil ? nil : Palette.curcuma }) { rang = $0 }
+            RubanCoups(partie: g, indice: rang, teinte: { l.note($0 + 1) == nil ? nil : Palette.curcuma }) { self.rang = $0 }
             Navigation(indice: $rang, total: g.coups.count)
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
@@ -82,7 +84,7 @@ struct OuvertureVue: View {
             }
         }
         .fondIle().navigationTitle(o.nom).navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
-        .onChange(of: ligne) { rang = 0 }
+        .onChange(of: ligne) { self.rang = 0 }
         .navigationDestination(item: $entrainement) { r in EntrainementLigneVue(ligne: r) { _ in entrainement = nil } }
     }
     private func plan(_ t: LocalizedStringKey, _ l: [String]) -> some View {
