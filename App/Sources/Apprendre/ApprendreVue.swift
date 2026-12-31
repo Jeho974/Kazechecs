@@ -129,7 +129,7 @@ struct ApprendreVue: View {
     case .finale(let id): if let f = Contenus.finales.first(where: { $0.id == id }) { FinaleVue(finale: f) }
     case .ouvertures: OuverturesVue()
     case .ouverture(let id): if let o = Contenus.ouvertures.first(where: { $0.id == id }) { OuvertureVue(o: o) }
-    case .arbre(let id): if let o = Contenus.ouvertures.first(where: { $0.id == id }) { ArbreVue(o: o) }
+    case .arbre(let id): if let o = Contenus.ouvertures.first(where: { $0.id == id }) { ArbreOuvertureVue(o: o) }
     case .repertoire: RepertoireVue()
     case .revisionOuvertures: RevisionOuverturesVue()
     case .celebres: CelebresVue()

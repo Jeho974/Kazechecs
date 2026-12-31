@@ -3,7 +3,7 @@ import ReglesEchecs
 import SwiftUI
 
 /// Toutes les lignes d'une ouverture réunies : on choisit la suite, ou on revient en arrière.
-struct ArbreVue: View {
+struct ArbreOuvertureVue: View {
     let o: Ouverture
     @State private var joues: [Coup] = []
     var body: some View {
