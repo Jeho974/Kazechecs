@@ -33,7 +33,7 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 ## 31 décembre 2026 — Version 1.0.1 (5), fiabilité
 
 - Audit du code : tous les problèmes signalés confirmés, plus deux découverts (voir AUDIT.md).
-- Commit `fd3afd6` : 72 tests du cœur, 27 tests de l'app et 10 parcours d'interface réussis (**CI**, **simulateur**).
+- Commit `fd3afd6` : 74 tests du cœur, 27 tests de l'app et 10 parcours d'interface réussis (**CI**, **simulateur**).
 - Règles identiques à python-chess sur 900 positions (coups, notation, échec, mat, pat, matériel, perft) et 60 parties (**CI**).
 - Captures relues une à une : rien de coupé. Défaut ancien relevé : une gaffe porte le signe « !! ». Prévu en 1.1.0.
 - Reste à faire sur l'**iPhone** : mise à jour par-dessus la 1.0.0, restauration, fin de temps, import réel.
