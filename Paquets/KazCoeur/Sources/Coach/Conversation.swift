@@ -71,6 +71,9 @@ public struct ReponseConversation: Sendable, Hashable {
     public var actions: [Action] = []
     /// Questions qui prolongent naturellement la réponse.
     public var suites: [String] = []
+    public init(texte: String, detail: String? = nil, source: Source, depart: Position, variante: [Coup] = [], fleches: [Coup] = [], cases: [Case] = [], actions: [Action] = [], suites: [String] = []) {
+        self.texte = texte; self.detail = detail; self.source = source; self.depart = depart; self.variante = variante; self.fleches = fleches; self.cases = cases; self.actions = actions; self.suites = suites
+    }
 }
 
 /// Coach conversationnel : chaque réponse est composée de faits établis par les règles, par Stockfish ou par la progression du joueur.

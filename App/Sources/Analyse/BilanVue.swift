@@ -173,6 +173,12 @@ struct BilanVue: View {
                 if let a = faute(g, b) {
                     let t = p.rythme.map { (reste: $0.restants[c.indice], depart: $0.depart) }
                     CoachVue(analyse: a, reconnues: DetecteurErreurs.reconnaitre(a, temps: t), choix: $coach)
+                    if pos.trait == p.camp {
+                        Button("En parler avec Mon Coach", systemImage: "bubble.left.and.text.bubble.right") {
+                            let r = RouteAnalyse.coach(.init(fen: pos.fen, camp: p.camp, partie: p.id, indice: c.indice))
+                            nav.onglet == .analyse ? nav.analyse.append(r) : nav.ouvrir(r)
+                        }.buttonStyle(.secondaire).accessibilityIdentifier("parler-coach")
+                    }
                 }
                 if let h = humain(c) { point("À ton niveau", h) }
             } else if let m = l.meilleure.first, m != coup {

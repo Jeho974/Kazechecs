@@ -13,7 +13,7 @@ nonisolated enum RouteApprendre: Hashable {
     case profil, competence(Competence), habitudes, faiblesse(Faiblesse)
 }
 nonisolated enum RoutePuzzles: Hashable { case session(ModePuzzles), themes, mesErreurs, erreurs(FiltreErreurs) }
-nonisolated enum RouteAnalyse: Hashable { case bilan(String), libre(String?), pgn(String), editeur, importer, bibliotheque }
+nonisolated enum RouteAnalyse: Hashable { case bilan(String), libre(String?), pgn(String), editeur, importer, bibliotheque, coach(CibleCoach) }
 
 /// Onglet affiché et pile de chaque onglet : permet à l'accueil d'ouvrir n'importe quel écran.
 @Observable

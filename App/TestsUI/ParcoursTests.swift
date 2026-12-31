@@ -227,6 +227,30 @@ final class ParcoursTests: XCTestCase {
         XCTAssertEqual(e.midX, f.midX, accuracy: 30); XCTAssertGreaterThan(e.width, f.width * 0.6)
     }
 
+    @MainActor func testMonCoach() {
+        let app = lancer(["-exemple"])
+        app.tabBars.buttons["Analyse"].tap()
+        toucher(app.buttons["mon-coach"], app)
+        XCTAssertTrue(app.textFields["champ-coach"].waitForExistence(timeout: 10))
+        capturer("110-coach")
+        app.buttons["question"].firstMatch.tap()
+        let r = app.staticTexts.matching(identifier: "reponse-coach")
+        XCTAssertTrue(r.firstMatch.waitForExistence(timeout: 60))
+        capturer("111-coach-reponse")
+        // Une question écrite : le coach reconnaît le coup et le vérifie avec Stockfish.
+        app.textFields["champ-coach"].tap()
+        app.textFields["champ-coach"].typeText("Que vaut e4 ?")
+        capturer("112-coach-clavier")
+        app.buttons["envoyer-coach"].tap()
+        expectation(for: NSPredicate(format: "count == 2"), evaluatedWith: r); waitForExpectations(timeout: 60)
+        XCTAssertTrue(r.element(boundBy: 1).label.hasPrefix("e4 est"), r.element(boundBy: 1).label)
+        app.buttons.matching(identifier: "detail-coach").element(boundBy: app.buttons.matching(identifier: "detail-coach").count - 1).tap()
+        app.buttons.matching(identifier: "montre-coach").element(boundBy: app.buttons.matching(identifier: "montre-coach").count - 1).tap()
+        XCTAssertTrue(app.buttons["revenir-coach"].waitForExistence(timeout: 5))
+        capturer("113-coach-montre")
+        app.buttons["revenir-coach"].tap()
+    }
+
     @MainActor func testRappels() {
         let app = lancer(["-exemple"])
         app.buttons["reglages"].tap()

@@ -13,6 +13,8 @@ struct AnalyseVue: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     Carte {
+                        acces("bubble.left.and.text.bubble.right", "Mon Coach", "Pose tes questions sur une position", .coach(.init()), "mon-coach")
+                        Divider()
                         acces("arrow.triangle.branch", "Échiquier d'analyse", "Explore librement, avec Stockfish", .libre(nil), "analyse-libre")
                         Divider()
                         acces("square.grid.3x3.square", "Composer une position", "Pour l'analyser", .editeur)
@@ -46,6 +48,7 @@ struct AnalyseVue: View {
                 case .editeur: EditeurVue(titreAction: "Analyser cette position") { nav.analyse.append(.libre($0.fen)) }
                 case .importer: ImportVue()
                 case .bibliotheque: BibliothequeVue()
+                case .coach(let c): MonCoachVue(c)
                 }
             }
         }
@@ -142,6 +145,7 @@ struct AnalyseLibreVue: View {
     @State private var ouverture: NomOuverture?
     @State private var commentaire: String?
     @State private var enregistree = false
+    @Environment(Navigateur.self) private var nav
 
     private var flechesAffichees: [Fleche] {
         var l = fleches[noeud] ?? []
@@ -208,6 +212,7 @@ struct AnalyseLibreVue: View {
         Menu {
             Toggle("Stockfish", systemImage: "cpu", isOn: $moteurActif)
             Picker("Nombre de lignes", selection: $direct.nombreDeLignes) { ForEach(1...5, id: \.self) { Text("\($0) lignes").tag($0) } }
+            Button("Demander à Mon Coach", systemImage: "bubble.left.and.text.bubble.right") { nav.analyse.append(.coach(.init(fen: arbre[noeud].position.fen, camp: orientation))) }
             Button("Retourner l'échiquier", systemImage: "arrow.up.arrow.down") { orientation = orientation.adverse }
             Button("Copier la FEN", systemImage: "doc.on.doc") { UIPasteboard.general.string = arbre[noeud].position.fen }
             Button("Copier le PGN", systemImage: "doc.on.clipboard") { UIPasteboard.general.string = arbre.pgn() }

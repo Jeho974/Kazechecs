@@ -39,6 +39,8 @@ struct AccueilVue: View {
                             Divider()
                         }
                         Button { nav.ouvrir(.session(.jour)) } label: { LigneAcces(symbole: "calendar", titre: Text("Puzzle du jour"), detail: Text(d.dernierPuzzleDuJour == Date.now.numeroDeJour ? "Fait aujourd'hui" : "Une position par jour"), couleur: Palette.curcuma) }
+                        Divider()
+                        Button { nav.ouvrir(.coach(.init())) } label: { LigneAcces(symbole: "bubble.left.and.text.bubble.right", titre: Text("Mon Coach"), detail: Text("Pose tes questions sur les échecs ou tes progrès")) }.accessibilityIdentifier("coach-accueil")
                         if !experimente {
                             Divider()
                             Button { nav.onglet = .jouer } label: { LigneAcces(symbole: "checkerboard.rectangle", titre: Text("Jouer une partie"), detail: Text("Douze adversaires, Stockfish ou à deux")) }
