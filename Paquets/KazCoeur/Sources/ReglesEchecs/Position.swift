@@ -361,6 +361,28 @@ public struct Position: Sendable, Hashable {
         let claires: UInt64 = 0x55AA_55AA_55AA_55AA
         return types[2] & claires == 0 || types[2] & ~claires == 0
     }
+    /// Rois et pions seuls, chaque pion arrêté par un autre, et aucun roi ne peut atteindre un pion à prendre : plus aucun mat n'est possible.
+    /// Les autres positions mortes, bien plus rares, relèvent de la règle des 75 coups.
+    public var positionBloquee: Bool {
+        let pions = masque(.pion)
+        guard pions != 0, types[1] | types[2] | types[3] | types[4] == 0, enPassant == nil else { return false }
+        guard (masque(.pion, .blanc) << 8) & ~pions == 0, (masque(.pion, .noir) >> 8) & ~pions == 0 else { return false }
+        func gardees(_ c: Couleur) -> UInt64 { Cases64(masque(.pion, c)).reduce(0) { $0 | Attaques.pion($1, c) } }
+        for c in Couleur.allCases {
+            let defense = gardees(c.adverse)
+            // Un pion peut déjà prendre.
+            if defense & masque(.pion, c) != 0 { return false }
+            // Cases que le roi peut atteindre, même en ignorant le roi adverse.
+            var region = masque(.roi, c), bord = region
+            while bord != 0 {
+                let voisines = Cases64(bord).reduce(0) { $0 | Attaques.roi($1) } & ~defense
+                if voisines & masque(.pion, c.adverse) != 0 { return false }
+                bord = voisines & ~pions & ~region
+                region |= bord
+            }
+        }
+        return true
+    }
     /// Ce camp a-t-il encore de quoi mater par une suite de coups légaux quelconque (chute au temps) ?
     public func peutMater(_ c: Couleur) -> Bool {
         if masque(.pion, c) | masque(.tour, c) | masque(.dame, c) != 0 { return true }

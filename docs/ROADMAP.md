@@ -1,0 +1,48 @@
+# Feuille de route
+
+Liste de travail du programme 2.0. États : **fait** (testé en CI ou sur simulateur), **en cours**, **à faire**, **reporté**, **bloqué**.
+Seul l'utilisateur peut valider sur un iPhone : voir `TEST_IPHONE.md`.
+
+## Phase 0 — Organisation
+- [x] Audit du dépôt et du code (`AUDIT.md`)
+- [x] Documentation de base
+- [ ] Pull Request vers `main`, fusion après une CI verte
+
+## 1.0.1 — Fiabilité (en cours)
+- [x] Restauration en une transaction, copie de secours, retour en arrière
+- [x] Pendule monotone, refus des coups tardifs, temps du coach neutralisé
+- [x] Reprises de coups et sauvegarde automatique exactes
+- [x] Import sans doublons, en arrière-plan, annulable, avec résumé
+- [x] Règle unique de classement, annoncée avant la partie
+- [x] Règles comparées à python-chess, positions bloquées
+- [ ] CI verte, captures relues, IPA livrée
+- [ ] Import depuis les vrais serveurs Lichess et Chess.com (bloqué ici : à essayer sur l'iPhone)
+
+## 1.1.0 — Performance et design
+- [ ] Mesurer puis réduire le lancement
+- [ ] Trois profils de calcul, réglages avancés des moteurs
+- [ ] Audit visuel sur captures, petit et grand écran, clair, sombre, grand texte
+- [ ] Accueil adapté au niveau
+- [ ] Échiquier : menaces, flèches dessinées, couleurs, vitesse, mode concentration, mode gaucher
+- [ ] Rubrique « Confidentialité »
+
+## 1.2.0 — Coach personnalisé
+- [ ] Test de niveau adaptatif (10 à 25 exercices) avec indice de confiance
+- [ ] Profil de 17 compétences, tiré de données réelles
+- [ ] Erreurs récurrentes et rubrique « Mes erreurs »
+- [ ] Explications à trois niveaux
+- [ ] Séances de 5 à 60 minutes selon les faiblesses
+
+## 1.3.0 — Université des échecs
+- [ ] Parcours en 6 niveaux ; contenus ajoutés par lots vérifiés par Stockfish
+- [ ] Répertoire, finales, parties célèbres enrichis
+- [ ] Statistiques avancées, rapport hebdomadaire et export PDF
+
+## 1.4.0 — Écosystème Apple
+- [ ] Notifications locales, widgets, activités en direct : seulement si l'IPA non signée reste installable
+- [ ] iPad ; iCloud et Apple Watch à étudier (droits de signature nécessaires)
+
+## 2.0.0 — Mon Coach
+- [ ] Coach conversationnel local, chaque coup validé par les règles
+- [ ] Reformulation par le modèle d'Apple, facultative, avec repli
+- [ ] Services Lichess officiels, facultatifs

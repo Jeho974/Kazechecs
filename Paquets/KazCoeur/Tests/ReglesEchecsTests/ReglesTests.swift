@@ -34,6 +34,16 @@ struct ReglesTests {
         #expect(try Position(fen: "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3").estMat)
         #expect(try Position(fen: "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1").estPat)
     }
+    @Test func positionsMortes() throws {
+        for (f, v) in [("4k3/8/8/p1p1p1p1/P1P1P1P1/8/8/4K3 w - - 0 1", true), ("8/8/4k3/1p1p1p1p/1P1P1P1P/4K3/8/8 b - - 0 1", true),
+                       // Un pion libre, un pion à prendre, une prise possible, une pièce de plus : la partie continue.
+                       ("4k3/8/8/p1p1p1p1/P1P1P3/6P1/8/4K3 w - - 0 1", false), ("4k3/8/8/p1p5/P1P5/8/8/4K3 w - - 0 1", false), ("4k3/8/8/p1p1p1p1/P1P1PPP1/8/8/4K3 w - - 0 1", false),
+                       ("4k3/8/8/p1p1p1p1/P1P1P1P1/8/8/3NK3 w - - 0 1", false), ("4k3/8/8/8/8/8/8/4K3 w - - 0 1", false)] as [(String, Bool)] {
+            let p = try Position(fen: f)
+            #expect(p.positionBloquee == v && p.miroir.positionBloquee == v, "\(f)")
+        }
+        #expect(Partie(depart: try Position(fen: "4k3/8/8/p1p1p1p1/P1P1P1P1/8/8/4K3 w - - 0 1")).finAutomatique?.raison == .positionMorte)
+    }
     @Test func materielInsuffisant() throws {
         for (f, v) in [("8/8/4k3/8/8/3K4/8/8 w - - 0 1", true), ("8/8/4k3/8/8/3KN3/8/8 w - - 0 1", true),
                        ("8/8/4k3/8/8/3KNN2/8/8 w - - 0 1", false), ("8/2b5/4k3/8/8/3KB3/8/8 w - - 0 1", true),

@@ -23,8 +23,12 @@ Tout le reste est testé en CI ou sur simulateur ; ces points ne peuvent l'être
 - [ ] Note les nœuds par seconde de Stockfish et le temps par prédiction de Maia.
 - [ ] Dix minutes d'analyse : l'iPhone reste tiède, l'app ne se ferme pas.
 
-## Sauvegarde
-- [ ] Exporte ta progression, puis restaure le fichier.
+## Nouveautés de la 1.0.1
+- [ ] Installée par-dessus la 1.0.0, l'app garde ta progression.
+- [ ] Exporte ta progression, restaure le fichier, puis « Annuler la dernière restauration ».
+- [ ] Partie en 1 + 0 : à la fin du temps, plus aucun coup n'est accepté.
+- [ ] Avec le coach, reprends tous tes coups et quitte : aucune partie n'est proposée à la reprise.
+- [ ] Importe tes parties Lichess ou Chess.com deux fois : la seconde n'ajoute rien.
 
 ## Limites
 - Les niveaux affichés sont internes à l'app : ce ne sont pas des Elo officiels.

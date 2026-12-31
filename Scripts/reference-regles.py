@@ -21,6 +21,13 @@ def genre(b, l):
     if b.is_insufficient_material(): return "materiel"
     return "echec" if b.is_check() else "autre"
 
+def perft(b, d):
+    if d == 1: return b.legal_moves.count()
+    n = 0
+    for m in b.legal_moves:
+        b.push(m); n += perft(b, d - 1); b.pop()
+    return n
+
 positions, vues, reste = [], set(), dict(QUOTAS)
 while any(reste.values()):
     b = chess.Board(random.choice(DEPARTS))
@@ -30,7 +37,7 @@ while any(reste.values()):
         if reste[g] and f not in vues and (g in ("mat", "pat", "ep") or random.random() < .15):
             vues.add(f); reste[g] -= 1
             positions.append({"fen": f, "coups": " ".join(m.uci() for m in l), "san": " ".join(b.san(m) for m in l), "echec": b.is_check(), "mat": b.is_checkmate(),
-                              "pat": b.is_stalemate(), "materiel": b.is_insufficient_material()})
+                              "pat": b.is_stalemate(), "materiel": b.is_insufficient_material(), "perft": perft(b, 3 if len(l) < 20 else 2)})
         if not l: break
         # Les coups rares sont favorisés : prises, roques, promotions, prises en passant.
         rares = [m for m in l if m.promotion or b.is_castling(m) or b.is_en_passant(m) or b.is_capture(m)]

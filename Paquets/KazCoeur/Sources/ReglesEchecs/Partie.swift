@@ -7,7 +7,7 @@ public enum Resultat: String, Sendable, Codable, CaseIterable {
 }
 
 public enum RaisonFin: String, Sendable, Codable {
-    case mat, pat, materielInsuffisant, tripleRepetition, quintupleRepetition, cinquanteCoups, soixanteQuinzeCoups
+    case mat, pat, materielInsuffisant, positionMorte, tripleRepetition, quintupleRepetition, cinquanteCoups, soixanteQuinzeCoups
     case abandon, temps, tempsSansMateriel, accord
 
     public var texte: String {
@@ -15,6 +15,7 @@ public enum RaisonFin: String, Sendable, Codable {
         case .mat: "échec et mat"
         case .pat: "pat"
         case .materielInsuffisant: "matériel insuffisant"
+        case .positionMorte: "position bloquée, plus aucun mat possible"
         case .tripleRepetition: "triple répétition"
         case .quintupleRepetition: "quintuple répétition"
         case .cinquanteCoups: "règle des 50 coups"
@@ -74,6 +75,7 @@ public struct Partie: Sendable, Codable, Equatable {
             return p.echec ? FinDePartie(.victoire(p.trait.adverse), .mat) : FinDePartie(.nulle, .pat)
         }
         if p.materielInsuffisant { return FinDePartie(.nulle, .materielInsuffisant) }
+        if p.positionBloquee { return FinDePartie(.nulle, .positionMorte) }
         if p.demiCoups >= 150 { return FinDePartie(.nulle, .soixanteQuinzeCoups) }
         if repetitions >= 5 { return FinDePartie(.nulle, .quintupleRepetition) }
         return nil

@@ -9,7 +9,6 @@ App iPhone native, en français, pour apprendre et jouer aux échecs hors ligne,
 
 Fiche technique :
 
-
 - iOS 26 minimum, iPhone uniquement, arm64.
 - Livrée sous forme d'IPA **non signée** (Releases), à signer soi-même.
 - Licence : **AGPL-3.0** ([LICENSE](LICENSE)). Éléments tiers : [THIRD_PARTY.md](THIRD_PARTY.md).
@@ -28,4 +27,9 @@ Tests du cœur (macOS, ou Linux avec Swift 6.2+) :
 KAZECHECS_RESEAUX="$PWD/Reseaux" swift test -c release --package-path Paquets/KazCoeur -Xswiftc -enable-testing
 ```
 
-Plan : [docs/PLAN.md](docs/PLAN.md). Avancement : [docs/JOURNAL.md](docs/JOURNAL.md).
+## Documentation
+
+- Suivi : [feuille de route](docs/ROADMAP.md), [journal](docs/JOURNAL.md), [changements](CHANGELOG.md), [audit](docs/AUDIT.md)
+- Technique : [architecture](docs/ARCHITECTURE.md), [moteurs](docs/MOTEURS.md), [performances](docs/PERFORMANCES.md), [plan d'origine](docs/PLAN.md)
+- Contenus et droits : [contenus](docs/CONTENUS.md), [licences](docs/LICENCES.md), [confidentialité](docs/CONFIDENTIALITE.md)
+- Essais : [à vérifier sur l'iPhone](docs/TEST_IPHONE.md)
