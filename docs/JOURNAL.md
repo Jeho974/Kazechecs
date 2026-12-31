@@ -37,3 +37,10 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 - Règles identiques à python-chess sur 900 positions (coups, notation, échec, mat, pat, matériel, perft) et 60 parties (**CI**).
 - Captures relues une à une : rien de coupé. Défaut ancien relevé : une gaffe porte le signe « !! ». Prévu en 1.1.0.
 - Reste à faire sur l'**iPhone** : mise à jour par-dessus la 1.0.0, restauration, fin de temps, import réel.
+
+## 31 décembre 2026 — Version 1.1.0 (6), performances et présentation
+
+- Commit `4095af1` : 28 tests de l'app et 12 parcours d'interface réussis (**simulateur**), règles, moteurs, contenus et IPA validés (**CI**).
+- Captures relues : les dix défauts de `docs/AUDIT_VISUEL.md` ont disparu.
+- L'étape « Petit iPhone » échouait avant de lancer l'app : Xcode ne voyait pas le simulateur tout juste créé. Elle précise maintenant la version d'iOS et ne réessaie que dans ce cas.
+- Mesures dans `docs/PERFORMANCES.md`. Rien n'est encore mesuré sur l'**iPhone**.

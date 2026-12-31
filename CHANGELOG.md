@@ -1,6 +1,6 @@
 # Changements
 
-## 1.1.0 (6), en préparation
+## 1.1.0 (6) — 31 décembre 2026
 
 ### Ajouté
 - Accueil adapté : premiers pas pour un débutant, outils directs pour un joueur confirmé, point faible et dernier bilan quand il y a des données.

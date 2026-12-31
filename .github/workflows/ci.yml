@@ -144,13 +144,20 @@ jobs:
       - name: Petit iPhone
         if: ${{ !cancelled() && env.SIMULATEUR != '' }}
         run: |
+          # Même version d'iOS que le grand iPhone.
+          systeme=$(xcrun simctl list devices -j | jq -r --arg s "$SIMULATEUR" '.devices | to_entries[] | select(any(.value[]; .udid == $s)) | .key')
           # Le plus petit écran compatible avec iOS 26 ; à défaut, le plus petit modèle proposé.
-          for m in "iPhone SE (3rd generation)" "iPhone 13 mini" "iPhone 17e" "iPhone 16e"; do id=$(xcrun simctl create Petit "$m" 2>/dev/null) && break; done
-          echo "Petit iPhone : $m ($id)"
+          for m in "iPhone SE (3rd generation)" "iPhone 13 mini" "iPhone 17e" "iPhone 16e"; do id=$(xcrun simctl create Petit "$m" "$systeme" 2>/dev/null) && break; done
+          echo "Petit iPhone : $m ($id), $systeme"
           xcrun simctl bootstatus "$id" -b > /dev/null
-          TEST_RUNNER_PREFIXE_CAPTURES=50 xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
-            -destination "id=$id" -only-testing:KazEchecsTestsUI/ParcoursTests/testEcransCharges \
-            -resultBundlePath build/petit.xcresult CODE_SIGNING_ALLOWED=NO > petit.log 2>&1 || { grep -E 'error:' petit.log | sort -u | head; tail -20 petit.log; exit 1; }
+          essai() {
+            rm -rf build/petit.xcresult
+            TEST_RUNNER_PREFIXE_CAPTURES=50 xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
+              -destination "id=$id" -destination-timeout 180 -only-testing:KazEchecsTestsUI/ParcoursTests/testEcransCharges \
+              -resultBundlePath build/petit.xcresult CODE_SIGNING_ALLOWED=NO > petit.log 2>&1
+          }
+          # Xcode met parfois du temps à voir un simulateur qui vient d'être créé : on ne réessaie que dans ce cas.
+          essai || { grep -q 'Unable to find a device' petit.log && sleep 30 && xcrun simctl list devices | grep Petit && essai; } || { grep -E 'error:' petit.log | sort -u | head; tail -20 petit.log; exit 1; }
           grep -E 'Test Case.*passed' petit.log
       - name: Captures et catalogue de chaînes
         if: always()
