@@ -1,5 +1,21 @@
 # Changements
 
+## 1.1.0 (6), en préparation
+
+### Ajouté
+- Accueil adapté : premiers pas pour un débutant, outils directs pour un joueur confirmé, point faible et dernier bilan quand il y a des données.
+- Menaces adverses à la demande et mode concentration pendant une partie.
+- Profils de calcul Économique, Équilibré et Performance ; état réel des moteurs et de l'iPhone.
+- Couleurs « Volcan » et « Mes couleurs », vitesse des déplacements, commandes pour gaucher.
+- Page « Confidentialité ».
+
+### Amélioré
+- Ouverture d'un gros historique répartie sur tous les cœurs.
+
+### Corrigé
+- Une gaffe portait « !! », le signe d'un coup brillant : elle porte « ?? ».
+- L'erreur de lecture d'un PGN donne le numéro du coup.
+
 ## 1.0.1 (5)
 
 ### Corrigé

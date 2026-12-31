@@ -136,7 +136,7 @@ public enum ErreurPGN: Error, LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .vide: "Aucune partie trouvée dans ce texte."
-        case .coupIllegal(let c, let n): "Coup illisible ou illégal : « \(c) » (demi-coup \(n))."
+        case .coupIllegal(let c, let n): "Coup illisible ou illégal : « \(c) », au coup \((n + 1) / 2)."
         case .fenInvalide: "La position de départ (FEN) du PGN est invalide."
         case .variantesMalFermees: "Les parenthèses des variantes ne sont pas équilibrées."
         }

@@ -15,17 +15,18 @@ extension QualiteCoup {
         case .gaffe: Palette.letchi
         }
     }
-    var symbole: String {
+    /// Annotation des échecs ; les symboles d'iOS n'existent pas pour « ?? » et « !! ».
+    private var annotation: String? { switch self { case .brillant: "!!"; case .imprecision: "?!"; case .erreur: "?"; case .gaffe: "??"; default: nil } }
+    @ViewBuilder var marque: some View {
+        if let annotation { Text(verbatim: annotation).fontWeight(.heavy).fontDesign(.rounded) } else { Image(systemName: symbole) }
+    }
+    private var symbole: String {
         switch self {
         case .theorie: "book.closed"
-        case .brillant: "sparkles"
         case .meilleur: "star.fill"
         case .excellent: "hand.thumbsup.fill"
-        case .bon: "checkmark"
-        case .imprecision: "questionmark"
-        case .erreur: "exclamationmark"
-        case .gaffe: "exclamationmark.2"
         case .force: "arrow.right"
+        default: "checkmark"
         }
     }
 }
@@ -142,7 +143,7 @@ struct BilanVue: View {
         let pos = g.positions[c.indice], coup = g.coups[c.indice], l = c.lignes
         return Carte {
             HStack(spacing: 8) {
-                Image(systemName: c.qualite.symbole).foregroundStyle(c.qualite.couleur).accessibilityHidden(true)
+                c.qualite.marque.foregroundStyle(c.qualite.couleur).accessibilityHidden(true)
                 Text(verbatim: noter(coup, dans: pos)).font(.title3.bold())
                 Text(verbatim: c.qualite.nom).foregroundStyle(c.qualite.couleur).font(.headline)
                 Spacer()
@@ -227,7 +228,7 @@ struct BilanVue: View {
                 }
                 ForEach(QualiteCoup.allCases.filter { q in Couleur.allCases.contains { b.nombre(q, $0) > 0 } }, id: \.self) { q in
                     GridRow {
-                        Label { Text(verbatim: q.nom) } icon: { Image(systemName: q.symbole).foregroundStyle(q.couleur) }.frame(maxWidth: .infinity, alignment: .leading)
+                        Label { Text(verbatim: q.nom) } icon: { q.marque.foregroundStyle(q.couleur) }.frame(maxWidth: .infinity, alignment: .leading)
                         ForEach(Couleur.allCases, id: \.self) { Text(verbatim: "\(b.nombre(q, $0))").monospacedDigit() }
                     }.font(.subheadline)
                 }
@@ -258,7 +259,7 @@ struct BilanVue: View {
             ForEach(l) { c in
                 Button { variante = nil; indice = c.indice + 1 } label: {
                     HStack {
-                        Image(systemName: c.qualite.symbole).foregroundStyle(c.qualite.couleur).frame(width: 24).accessibilityHidden(true)
+                        c.qualite.marque.foregroundStyle(c.qualite.couleur).frame(width: 24).accessibilityHidden(true)
                         Text(verbatim: "\(g.positions[c.indice].numeroCoup)\(g.positions[c.indice].trait == .blanc ? "." : "…") \(noter(g.coups[c.indice], dans: g.positions[c.indice]))").bold()
                         Text(verbatim: c.qualite.nom).foregroundStyle(c.qualite.couleur)
                         Spacer()
@@ -385,7 +386,7 @@ struct MethodeVue: View {
     }
     private func ligne(_ q: QualiteCoup, _ t: LocalizedStringKey) -> some View {
         HStack {
-            Image(systemName: q.symbole).foregroundStyle(q.couleur).frame(width: 26).accessibilityHidden(true)
+            q.marque.foregroundStyle(q.couleur).frame(width: 26).accessibilityHidden(true)
             Text(verbatim: q.nom).bold()
             Spacer()
             Text(t).font(.subheadline).foregroundStyle(Palette.encreDouce).multilineTextAlignment(.trailing)
