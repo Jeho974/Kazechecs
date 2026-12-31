@@ -1,0 +1,174 @@
+name: CI
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+jobs:
+  maia:
+    name: Conversion de Maia-3
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache
+        uses: actions/cache@v4
+        with: { path: Maia, key: "maia-${{ hashFiles('Scripts/convertir-maia.py', 'Scripts/telecharger-reseaux.sh') }}" }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          python3 -m venv venv
+          venv/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu coremltools==9.0 numpy==2.5.5 chess==1.11.2
+          Scripts/telecharger-reseaux.sh points maia
+          mkdir -p Maia
+          venv/bin/python Scripts/convertir-maia.py points/maia3-5m.pt Maia/Maia3-5M.mlpackage
+          venv/bin/python Scripts/convertir-maia.py points/maia3-23m.pt Maia/Maia3-23M.mlpackage
+      - uses: actions/upload-artifact@v4
+        with: { name: maia, path: Maia, retention-days: 5, compression-level: 0 }
+  contenus:
+    name: Contenus vérifiés par Stockfish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q chess==1.11.2
+      - name: Les JSON embarqués correspondent aux textes sources
+        run: |
+          python3 Scripts/contenus/compiler.py
+          git diff --exit-code --stat -- Paquets/KazCoeur/Sources/Contenus/Ressources
+      - id: sf
+        uses: actions/cache@v4
+        with: { path: sf, key: stockfish-sf_19-avx2 }
+      - name: Stockfish 19 officiel
+        if: steps.sf.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 --branch sf_19 https://github.com/official-stockfish/Stockfish src-sf
+          make -C src-sf/src -j4 build ARCH=x86-64-avx2 > make.log 2>&1 || { tail -30 make.log; exit 1; }
+          mkdir -p sf && cp src-sf/src/stockfish sf/
+      - name: Leçons, finales, ouvertures et parties célèbres
+        run: python3 Scripts/contenus/verifier.py sf/stockfish
+      - name: Échantillon de 1 200 puzzles
+        run: python3 Scripts/verifier-puzzles.py sf/stockfish 1200
+  coeur:
+    name: Règles et moteurs
+    needs: maia
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: Reseaux, key: "reseaux-${{ hashFiles('Scripts/telecharger-reseaux.sh') }}" }
+      - run: Scripts/telecharger-reseaux.sh Reseaux
+      - uses: actions/download-artifact@v4
+        with: { name: maia, path: Maia }
+      - name: Tests (perft, règles, moteurs, coach, contenus)
+        run: |
+          # Dossier à part : Reseaux est mis en cache et embarqué tel quel dans l'app.
+          mkdir -p ReseauxTests && cp -R Reseaux/*.nnue Maia/*.mlpackage ReseauxTests/
+          KAZECHECS_RESEAUX="$PWD/ReseauxTests" swift test -c release --package-path Paquets/KazCoeur -Xswiftc -enable-testing
+  ipa:
+    name: IPA non signée
+    needs: maia
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: Reseaux, key: "reseaux-${{ hashFiles('Scripts/telecharger-reseaux.sh') }}" }
+      - run: Scripts/telecharger-reseaux.sh Reseaux
+      - uses: actions/download-artifact@v4
+        with: { name: maia, path: Maia }
+      - run: Scripts/compiler-maia.sh Maia Reseaux
+      - run: brew install xcodegen && xcodegen generate
+      - run: Scripts/construire-ipa.sh
+      - name: Contrôle de l'IPA
+        run: |
+          v=""; if [[ "$GITHUB_REF" == refs/tags/v* ]]; then v="${GITHUB_REF_NAME#v}"; fi
+          Scripts/controler-ipa.sh build/KazEchecs-unsigned.ipa "$v"
+          cd build && shasum -a 256 KazEchecs-unsigned.ipa | tee KazEchecs-unsigned.ipa.sha256
+          { echo "### IPA non signée"; echo "- Taille : $(du -h KazEchecs-unsigned.ipa | cut -f1)"; echo "- SHA-256 : \`$(cut -d' ' -f1 KazEchecs-unsigned.ipa.sha256)\`"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KazEchecs-unsigned
+          path: |
+            build/KazEchecs-unsigned.ipa
+            build/KazEchecs-unsigned.ipa.sha256
+          compression-level: 0
+  simulateur:
+    name: Tests sur simulateur
+    needs: maia
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: Reseaux, key: "reseaux-${{ hashFiles('Scripts/telecharger-reseaux.sh') }}" }
+      - run: Scripts/telecharger-reseaux.sh Reseaux
+      - uses: actions/download-artifact@v4
+        with: { name: maia, path: Maia }
+      - run: Scripts/compiler-maia.sh Maia Reseaux
+      - run: brew install xcodegen && xcodegen generate
+      - name: Tests unitaires et d'interface
+        run: |
+          set -o pipefail
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | test("iOS-")) | .key as $k | .value[] | select(.name == "iPhone 17 Pro Max") | {id: .udid, v: ($k | [scan("[0-9]+") | tonumber])}] | sort_by(.v) | last | .id')
+          echo "SIMULATEUR=$id" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$id" -b > /dev/null
+          xcrun simctl ui "$id" appearance light
+          xcodebuild test -project KazEchecs.xcodeproj -scheme KazEchecs \
+            -destination "id=$id" \
+            -resultBundlePath build/tests.xcresult CODE_SIGNING_ALLOWED=NO > build-tests.log 2>&1 \
+            || { grep -E '(error|failed): |error:|✘' build-tests.log | grep -v CoreData | sort -u | head -80; tail -40 build-tests.log; exit 1; }
+          grep -E 'Test (Case|run|Suite)|passed|Executed' build-tests.log | tail -60
+          grep -E 'measured.*average' build-tests.log | cut -c1-400 || true
+      - name: Thème sombre de l'iPhone
+        if: ${{ !cancelled() && env.SIMULATEUR != '' }}
+        run: |
+          xcrun simctl bootstatus "$SIMULATEUR" -b > /dev/null
+          xcrun simctl ui "$SIMULATEUR" appearance dark
+          TEST_RUNNER_THEME_SYSTEME=sombre xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
+            -destination "id=$SIMULATEUR" -only-testing:KazEchecsTestsUI/ParcoursTests/testSuitLeThemeDuSysteme \
+            -resultBundlePath build/theme.xcresult CODE_SIGNING_ALLOWED=NO > theme.log 2>&1 || { grep -E 'error:' theme.log | sort -u | head; tail -20 theme.log; exit 1; }
+          grep -E 'Test Case.*passed' theme.log
+      - name: Captures et catalogue de chaînes
+        if: always()
+        run: |
+          mkdir -p build/captures
+          xcrun xcresulttool export attachments --path build/tests.xcresult --output-path build/captures || true
+          xcrun xcresulttool export attachments --path build/theme.xcresult --output-path build/captures/theme || true
+          cp App/Ressources/Localizable.xcstrings build/captures/ || true
+          find ~/Library/Developer/Xcode/DerivedData -path '*KazEchecs.build*' -name '*.stringsdata' -print0 | xargs -0 -n 500 xcrun xcstringstool sync build/captures/Localizable.xcstrings --stringsdata || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: captures, path: build/captures, if-no-files-found: ignore }
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [contenus, coeur, ipa, simulateur]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: KazEchecs-unsigned }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          notes="docs/versions/$GITHUB_REF_NAME.md"
+          { [ -f "$notes" ] && cat "$notes"; echo; echo "**Taille :** $(du -h KazEchecs-unsigned.ipa | cut -f1) · **SHA-256 :** \`$(cut -d' ' -f1 KazEchecs-unsigned.ipa.sha256)\`"; } > notes.md
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --title "KazÉchecs ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" --title "KazÉchecs ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          fi
+          gh release upload "$GITHUB_REF_NAME" --clobber KazEchecs-unsigned.ipa KazEchecs-unsigned.ipa.sha256

@@ -1,0 +1,39 @@
+# Journal
+
+Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur** et **iPhone** (à confirmer sur l’appareil).
+
+## 31 décembre 2026 — Phase 0
+
+- Sources officielles vérifiées (voir PLAN.md).
+- `ReglesEchecs` écrit pour le projet : 14 séries perft exactes, dont la position initiale à la profondeur 5 et Kiwipete.
+- Pont Stockfish 19 : mat, MultiPV, arrêts répétés, annulation, libération et redémarrage testés sous Linux.
+- App minimale : échiquier complet et partie contre Stockfish.
+
+## 31 décembre 2026 — Moteurs, contenus et interface (phases 1 à 6)
+
+- Maia-3 5M et 23M convertis en Core ML 16 bits. Écart maximal avec PyTorch : 1,01 point de pourcentage (**CI**).
+- Lc0 mesuré puis écarté, voir ESSAI_LC0.md.
+- 67 leçons, 14 finales, 16 ouvertures, 21 parties célèbres, 197 termes. Chaque position et chaque solution contrôlées par Stockfish 19 (**CI**).
+- 100 000 puzzles Lichess ; échantillon fixe de 1 200 puzzles rejoué par Stockfish, aucun désaccord (**CI**).
+- 3 865 positions d'ouverture nommées en français.
+- Interface : jouer, apprendre, puzzles, analyse, séance, progrès, réglages, sauvegarde, import.
+- Parcours complets sur simulateur : partie contre Maia, bilan, leçon, puzzles, analyse, réglages, séance (**simulateur**). Ils ont révélé un plantage des couleurs dynamiques, corrigé et couvert par un test.
+- Cent parties automatiques entre les adversaires, sans coup illégal ni blocage (**CI**).
+- Écarts assumés : voir la section « Limites » de `docs/TEST_IPHONE.md`.
+
+## 31 décembre 2026 — Audit et version 1.0.0 (phase 7)
+
+- Captures relues écran par écran : échiquier trop petit, avantage matériel faux, modèle Maia mal affiché, bouton « Commencer » masqué, compteur coupé en très grand texte. Tous corrigés.
+- Version 1.0.0 (4), commit `c2be30f` : 9 parcours sur 9 (**simulateur**), 60 tests des règles et moteurs, 9 tests des données, contenus et contrôles de l'IPA (**CI**).
+- Thème de l'iPhone suivi en clair et en sombre, simulateur basculé par `simctl` : `XCUIDevice.appearance` est sans effet sous `xcodebuild` avec iOS 26.
+- Lancement : 4,3 s en moyenne (2,9 à 7,1 s) sur le simulateur de la CI, version de débogage sur un Mac partagé. Objectif de 2 s **non atteint sur simulateur**, à mesurer sur l'**iPhone**. Aucun moteur n'est chargé au démarrage.
+- Release `v1.0.0` publiée, IPA téléchargeable sans connexion. Elle pèse 192 Mo au lieu de 141 : la CI y a laissé une copie des modèles Maia sources, jamais lue par l'app. Corrigé pour les versions suivantes, et contrôlé sur chaque IPA.
+- Premier essai réel : l'app s'ouvre et Maéva répond (**iPhone**, confirmé par l'utilisateur). Le reste de `docs/TEST_IPHONE.md` est à cocher.
+
+## 31 décembre 2026 — Version 1.0.1 (5), fiabilité
+
+- Audit du code : tous les problèmes signalés confirmés, plus deux découverts (voir AUDIT.md).
+- Commit `fd3afd6` : 74 tests du cœur, 27 tests de l'app et 10 parcours d'interface réussis (**CI**, **simulateur**).
+- Règles identiques à python-chess sur 900 positions (coups, notation, échec, mat, pat, matériel, perft) et 60 parties (**CI**).
+- Captures relues une à une : rien de coupé. Défaut ancien relevé : une gaffe porte le signe « !! ». Prévu en 1.1.0.
+- Reste à faire sur l'**iPhone** : mise à jour par-dessus la 1.0.0, restauration, fin de temps, import réel.

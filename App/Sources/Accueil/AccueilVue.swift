@@ -1,0 +1,195 @@
+import Contenus
+import Moteurs
+import Progression
+import ReglesEchecs
+import SwiftUI
+
+/// Accueil : séance du jour, reprises et progression.
+struct AccueilVue: View {
+    @Environment(\.dynamicTypeSize) private var taille
+    @ScaledMetric(relativeTo: .subheadline) private var largeurSymbole = 24.0
+    @Environment(Navigateur.self) private var nav
+    @State private var seance: [EtapeSeance]?
+    @State private var sauvegardee: SessionPartie.Sauvegarde?
+    @State private var feuille: Feuille?
+    private enum Feuille: String, Identifiable { case progres, reglages; var id: String { rawValue } }
+
+    var body: some View {
+        let m = Magasin.commun, d = Profil.commun.d, jour = m.jours[Date.now.numeroDeJour]
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("KazÉchecs").font(.largeTitle.bold()).fontDesign(.serif).foregroundStyle(Palette.encre).accessibilityAddTraits(.isHeader)
+                        Frise()
+                    }
+                    if let s = sauvegardee {
+                        Button { nav.ouvrir(.reprise) } label: {
+                            Carte { LigneAcces(symbole: "play.fill", titre: Text("Reprendre la partie"), detail: Text("\(SessionPartie.adversaire(s.config)?.nom ?? String(localized: "Deux joueurs")) · coup \(s.partie.position.numeroCoup)"), couleur: Palette.letchi) }
+                        }.buttonStyle(.plain)
+                    }
+                    carteSeance
+                    Carte {
+                        // Très grand texte : une ligne par chiffre, sans rien réduire ni couper.
+                        let pile = taille.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout())
+                        pile {
+                            chiffre("\(m.serie)", m.serie > 1 ? "jours d'affilée" : "jour d'affilée", "flame")
+                            Divider()
+                            chiffre("\(jour?.puzzles ?? 0)/\(d.objectifPuzzles)", "puzzles aujourd'hui", "puzzlepiece")
+                            Divider()
+                            chiffre("\(m.cartesDues().count)", "à réviser", "arrow.counterclockwise")
+                        }
+                        BarreProgression(valeur: Double(jour?.puzzles ?? 0) / Double(max(1, d.objectifPuzzles)), couleur: Palette.fougere)
+                    }
+                    Carte {
+                        if let l = Parcours.prochaine {
+                            Button { nav.ouvrir(.lecon(l.id)) } label: { LigneAcces(symbole: "graduationcap", titre: Text(verbatim: l.titre), detail: Text("Leçon suivante · \(l.niveau.nom)")) }
+                            Divider()
+                        }
+                        Button { nav.ouvrir(.session(.jour)) } label: { LigneAcces(symbole: "calendar", titre: Text("Puzzle du jour"), detail: Text(d.dernierPuzzleDuJour == Date.now.numeroDeJour ? "Fait aujourd'hui" : "Une position par jour"), couleur: Palette.curcuma) }
+                        Divider()
+                        Button { nav.onglet = .jouer } label: { LigneAcces(symbole: "checkerboard.rectangle", titre: Text("Jouer une partie"), detail: Text("Douze adversaires, Stockfish ou à deux")) }
+                    }.buttonStyle(.plain)
+                    if let p = m.parties.first(where: { $0.bilan == nil && $0.nombreDeCoups >= 8 && $0.camp != nil }) {
+                        Button { nav.ouvrir(.bilan(p.id)) } label: { Carte { LigneAcces(symbole: "chart.xyaxis.line", titre: Text("Analyser ta dernière partie"), detail: Text(verbatim: p.titre)) } }.buttonStyle(.plain)
+                    }
+                }
+                .padding(16)
+            }
+            .fondIle()
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) { Button("Progrès", systemImage: "chart.bar") { feuille = .progres }.accessibilityIdentifier("progres") }
+                ToolbarItem(placement: .topBarTrailing) { Button("Réglages", systemImage: "gearshape") { feuille = .reglages }.accessibilityIdentifier("reglages") }
+            }
+            .onAppear { sauvegardee = SessionPartie.sauvegardee() }
+            .sheet(item: $feuille) { f in
+                switch f {
+                case .progres: ProgresVue()
+                case .reglages: ReglagesVue()
+                }
+            }
+            .fullScreenCover(isPresented: .init(get: { seance != nil }, set: { if !$0 { seance = nil } })) { SeanceVue(etapes: seance ?? []) }
+        }
+    }
+    private func chiffre(_ v: String, _ t: LocalizedStringKey, _ s: String) -> some View {
+        let grand = taille.isAccessibilitySize
+        let pile = grand ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 3))
+        return pile {
+            Label { Text(verbatim: v).font(.title2.bold().monospacedDigit()) } icon: { Image(systemName: s).foregroundStyle(Palette.curcuma).imageScale(.small) }.labelStyle(.titleAndIcon)
+            Text(t).font(.caption).foregroundStyle(Palette.encreDouce).multilineTextAlignment(grand ? .leading : .center)
+        }.frame(maxWidth: .infinity, alignment: grand ? .leading : .center).accessibilityElement(children: .combine)
+    }
+    private var carteSeance: some View {
+        let minutes = Profil.commun.d.dureeSeance, l = Planificateur.composer(minutes: minutes, etat: .actuel)
+        return Carte {
+            HStack { TitreSection("Ta séance"); Spacer()
+                Picker("Durée", selection: .init(get: { minutes }, set: { Profil.commun.d.dureeSeance = $0 })) { ForEach([10, 20, 30], id: \.self) { Text("\($0) min").tag($0) } }.pickerStyle(.segmented).frame(maxWidth: 200)
+            }
+            ForEach(l) { e in
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Image(systemName: e.symbole).foregroundStyle(Palette.lagon).frame(width: largeurSymbole).accessibilityHidden(true)
+                    Text(verbatim: e.titre)
+                }.font(.subheadline)
+            }
+            Button("Commencer la séance") { seance = l }.buttonStyle(.principal).accessibilityIdentifier("seance")
+        }
+    }
+}
+
+extension EtatJoueur {
+    /// Photographie de la progression au moment de composer la séance.
+    static var actuel: EtatJoueur {
+        let m = Magasin.commun
+        var e = EtatJoueur()
+        e.themes = m.bilansThemes.filter { ThemesPuzzles.noms[$0.theme] != nil && !["opening", "middlegame", "endgame"].contains($0.theme) }
+        for c in m.cartesDues() {
+            switch c.sujet { case .puzzle: e.puzzlesDus += 1; case .erreur: e.erreursDues += 1; case .ouverture: e.ouverturesDues += 1 }
+        }
+        e.prochaineLecon = Parcours.prochaine?.id
+        e.leconsDesThemes = ThemesPuzzles.lecons.filter { m.lecons[$0.value] == nil && Contenus.lecon($0.value).map { Parcours.ouvert($0.niveau) } == true }
+        e.finale = Contenus.finales.min { a, b in
+            let x = m.finales[a.id], y = m.finales[b.id]
+            return (x?.reussites ?? 0, x?.essais ?? 0) < (y?.reussites ?? 0, y?.essais ?? 0)
+        }?.id
+        let b = m.parties.prefix(20).compactMap { p in p.camp.flatMap { c in p.bilan.map { ($0.perteMoyenne(.finale, c), $0.perteMoyenne(.milieu, c)) } } }
+        let f = b.compactMap(\.0), mi = b.compactMap(\.1)
+        if f.count >= 3, !mi.isEmpty { e.finaleFaible = f.reduce(0, +) / Double(f.count) > 1.3 * mi.reduce(0, +) / Double(mi.count) }
+        return e
+    }
+}
+
+extension EtapeSeance {
+    var titre: String {
+        switch self {
+        case .revision(let n): String(localized: "Revoir \(n) puzzles")
+        case .erreurs(let n): String(localized: "Rejouer \(n) erreurs de tes parties")
+        case .ouvertures(let n): String(localized: "Réviser \(n) lignes d'ouverture")
+        case .lecon(let id): String(localized: "Leçon : \(Contenus.lecon(id)?.titre ?? "")")
+        case .puzzles(let n, let t): t.flatMap { ThemesPuzzles.noms[$0] }.map { String(localized: "\(n) puzzles : \($0.lowercased())") } ?? String(localized: "\(n) puzzles à ton niveau")
+        case .finale(let id): String(localized: "Finale : \(Contenus.finales.first { $0.id == id }?.nom ?? "")")
+        case .partie(let m): String(localized: "Une partie rapide (\(m) min)")
+        }
+    }
+    var symbole: String {
+        switch self { case .revision, .erreurs: "arrow.counterclockwise"; case .ouvertures: "book"; case .lecon: "graduationcap"; case .puzzles: "puzzlepiece"; case .finale: "flag.checkered"; case .partie: "checkerboard.rectangle" }
+    }
+}
+
+/// Enchaîne les étapes de la séance.
+struct SeanceVue: View {
+    let etapes: [EtapeSeance]
+    @Environment(\.dismiss) private var fermer
+    @Environment(Navigateur.self) private var nav
+    @State private var rang = 0
+    @State private var debut = Date.now
+    var body: some View {
+        NavigationStack {
+            Group {
+                if rang < etapes.count { etape(etapes[rang]).id(rang) } else { fin }
+            }
+            .fondIle()
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Quitter") { fermer() }.accessibilityIdentifier("quitter-seance") }
+                if rang < etapes.count { ToolbarItem(placement: .primaryAction) { Button("Passer") { suivante() } } }
+            }
+            .safeAreaInset(edge: .bottom) {
+                if rang < etapes.count {
+                    VStack(spacing: 4) { BarreProgression(valeur: Double(rang) / Double(etapes.count)); Text("Étape \(rang + 1) sur \(etapes.count) · \(etapes[rang].titre)").font(.caption).foregroundStyle(Palette.encreDouce).lineLimit(1) }
+                        .padding(.horizontal, 16).padding(.vertical, 6).background(Palette.fond)
+                }
+            }
+        }
+        .onDisappear { let m = min(120, Date.now.timeIntervalSince(debut) / 60); Magasin.commun.noter { $0.minutes += m } }
+    }
+    private func suivante() { rang += 1 }
+    @ViewBuilder private func etape(_ e: EtapeSeance) -> some View {
+        switch e {
+        case .revision(let n), .erreurs(let n): HotePuzzles(mode: .revision, objectif: n, surFin: suivante)
+        case .ouvertures(let n): RevisionOuverturesVue(maximum: n, surFin: suivante)
+        case .lecon(let id): if let l = Contenus.lecon(id) { LeconVue(lecon: l, surFin: suivante) }
+        case .puzzles(let n, let t): HotePuzzles(mode: t.map { .theme($0) } ?? .adaptatif, objectif: n, surFin: suivante)
+        case .finale(let id): if let f = Contenus.finales.first(where: { $0.id == id }) { FinaleVue(finale: f, surFin: suivante) }
+        case .partie: partie
+        }
+    }
+    private var partie: some View {
+        let cible = Double(Profil.commun.elo), a = Adversaire.tous.min { abs(Double($0.niveau) - cible) < abs(Double($1.niveau) - cible) }!
+        return ScrollView {
+            Carte {
+                HStack(spacing: 14) { Portrait(symbole: a.symbole, niveau: a.niveau, taille: 60); VStack(alignment: .leading) { Text(verbatim: a.nom).font(.title2.bold()).fontDesign(.serif); Text(verbatim: a.accroche).foregroundStyle(Palette.encreDouce) } }
+                Text("Pour finir, une partie à ton niveau : elle clôt la séance.")
+                Button("Affronter \(a.nom)") { fermer(); nav.ouvrir(.config(a.id)) }.buttonStyle(.principal)
+            }.padding(16)
+        }
+    }
+    private var fin: some View {
+        VStack(spacing: 20) {
+            Spacer()
+            Image(systemName: "sun.horizon.fill").font(.system(size: 64)).foregroundStyle(Palette.curcuma).accessibilityHidden(true)
+            Text("Séance terminée").font(.largeTitle.bold()).fontDesign(.serif)
+            Text(Magasin.commun.serie > 1 ? "\(Magasin.commun.serie) jours d'affilée. À demain !" : "Beau travail. À demain !").foregroundStyle(Palette.encreDouce)
+            Spacer()
+            Button("Terminer") { fermer() }.buttonStyle(.principal).padding(16)
+        }.frame(maxWidth: .infinity)
+    }
+}

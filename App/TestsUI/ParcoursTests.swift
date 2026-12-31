@@ -1,0 +1,232 @@
+import XCTest
+
+/// Parcours complets, moteurs réels compris. Progression vierge à chaque lancement.
+final class ParcoursTests: XCTestCase {
+    @MainActor private func lancer() -> XCUIApplication {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-essais"]
+        app.launch()
+        XCTAssertTrue(app.tabBars.buttons["Jouer"].waitForExistence(timeout: 30))
+        return app
+    }
+    @MainActor private func capturer(_ nom: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = nom; a.lifetime = .keepAlways
+        add(a)
+    }
+    /// Fait défiler jusqu'à l'élément puis le touche.
+    @MainActor private func toucher(_ e: XCUIElement, _ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        for _ in 0..<8 where !(e.exists && e.isHittable) { if e.waitForExistence(timeout: 1), e.isHittable { break }; app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(e.waitForExistence(timeout: 5), "\(e)", file: file, line: line)
+        e.tap()
+    }
+    @MainActor private func jouer(_ d: String, _ a: String, _ app: XCUIApplication) {
+        for c in [d, a] { app.descendants(matching: .any)["case-\(c)"].firstMatch.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.5)).tap() }
+    }
+    @MainActor private func attendre(_ e: XCUIElement, _ texte: String, _ t: TimeInterval = 40) {
+        expectation(for: NSPredicate(format: "label CONTAINS %@", texte), evaluatedWith: e)
+        waitForExpectations(timeout: t)
+    }
+
+    /// L'échiquier occupe presque toute la largeur de l'écran.
+    @MainActor private func verifierLargeur(_ app: XCUIApplication, line: UInt = #line) {
+        let c = app.descendants(matching: .any)["case-a1"].firstMatch.frame.width
+        XCTAssertGreaterThan(c * 8, app.frame.width * 0.95, "échiquier trop petit", line: line)
+    }
+    /// Luminosité moyenne de l'écran, de 0 (noir) à 1 (blanc).
+    @MainActor private func luminosite() -> CGFloat {
+        guard let i = XCUIScreen.main.screenshot().image.cgImage else { return .nan }
+        var p = [UInt8](repeating: 0, count: 4)
+        let c = CGContext(data: &p, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        c?.interpolationQuality = .medium
+        c?.draw(i, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        return (CGFloat(p[0]) + CGFloat(p[1]) + CGFloat(p[2])) / 765
+    }
+
+    @MainActor func testPartieContreMaia() {
+        let app = lancer()
+        capturer("01-accueil")
+        app.tabBars.buttons["Jouer"].tap()
+        capturer("02-jouer")
+        toucher(app.buttons["adversaire-maeva"], app)
+        let blancs = app.buttons["Blancs"]
+        toucher(blancs, app)
+        sleep(1)
+        capturer("03-configuration")
+        toucher(app.buttons["commencer"], app)
+        attendre(app.staticTexts["statut"], "À toi")
+        jouer("e2", "e4", app)
+        // Le coach contrôle le coup, puis Maia répond.
+        attendre(app.staticTexts["statut"], "À toi", 60)
+        XCTAssertGreaterThanOrEqual(app.scrollViews["ruban"].buttons.count, 2)
+        app.buttons["Indice"].tap()
+        sleep(3)
+        verifierLargeur(app)
+        capturer("04-partie-coach")
+        // Interruption puis reprise.
+        app.navigationBars.buttons.firstMatch.tap()
+        toucher(app.buttons["Reprendre la partie"], app)
+        attendre(app.staticTexts["statut"], "À toi")
+        XCTAssertGreaterThanOrEqual(app.scrollViews["ruban"].buttons.count, 2)
+    }
+
+    @MainActor func testMatADeuxPuisBilan() {
+        let app = lancer()
+        app.tabBars.buttons["Jouer"].tap()
+        toucher(app.buttons["jouer-deux"], app)
+        toucher(app.buttons["commencer"], app)
+        for (d, a) in [("e2", "e4"), ("e7", "e5"), ("d1", "h5"), ("b8", "c6"), ("f1", "c4"), ("g8", "f6"), ("h5", "f7")] { jouer(d, a, app); usleep(400_000) }
+        XCTAssertTrue(app.staticTexts["resultat"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["resultat"].label, "Les Blancs gagnent")
+        sleep(4)
+        verifierLargeur(app)
+        capturer("05-fin")
+        app.buttons["Analyser la partie"].tap()
+        toucher(app.buttons["analyser"], app)
+        XCTAssertTrue(app.staticTexts["Le fil de la partie"].waitForExistence(timeout: 120))
+        capturer("06-bilan")
+        app.scrollViews["ruban"].buttons.element(boundBy: 5).tap()
+        XCTAssertTrue(app.buttons["Rejoue ce moment"].waitForExistence(timeout: 10))
+        capturer("07-gaffe")
+    }
+
+    @MainActor func testLecon() {
+        let app = lancer()
+        app.tabBars.buttons["Apprendre"].tap()
+        capturer("08-apprendre")
+        app.buttons["lecon-suivante"].tap()
+        sleep(1)
+        capturer("09-lecon")
+        toucher(app.buttons["continuer"], app)
+        capturer("10-demonstration")
+        toucher(app.buttons["continuer"], app)
+        for i in 0..<12 {
+            guard app.staticTexts["consigne"].waitForExistence(timeout: 5) else { break }
+            if i == 0 { capturer("11-exercice") }
+            toucher(app.buttons["reponse"], app)
+            let s = app.buttons["suivant"]
+            XCTAssertTrue(s.waitForExistence(timeout: 20))
+            toucher(s, app)
+        }
+        XCTAssertTrue(app.staticTexts["Leçon terminée"].waitForExistence(timeout: 10))
+        capturer("12-lecon-finie")
+    }
+
+    @MainActor func testPuzzles() {
+        let app = lancer()
+        app.tabBars.buttons["Puzzles"].tap()
+        capturer("13-puzzles")
+        app.buttons["puzzles-adaptatif"].tap()
+        XCTAssertTrue(app.buttons["solution"].waitForExistence(timeout: 20))
+        sleep(1)
+        verifierLargeur(app)
+        capturer("14-puzzle")
+        app.buttons["solution"].tap()
+        XCTAssertTrue(app.buttons["suivant"].waitForExistence(timeout: 30))
+        capturer("15-puzzle-solution")
+        toucher(app.buttons["suivant"], app)
+        XCTAssertTrue(app.buttons["solution"].waitForExistence(timeout: 20))
+    }
+
+    @MainActor func testAnalyseEtImport() {
+        let app = lancer()
+        app.tabBars.buttons["Analyse"].tap()
+        capturer("16-analyse")
+        app.buttons["analyse-libre"].tap()
+        XCTAssertTrue(app.staticTexts["Stockfish 19"].waitForExistence(timeout: 30))
+        jouer("e2", "e4", app)
+        sleep(4)
+        verifierLargeur(app)
+        capturer("17-analyse-libre")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Profondeur'")).firstMatch.exists)
+    }
+
+    @MainActor func testImportEtSauvegarde() {
+        let app = lancer()
+        app.tabBars.buttons["Analyse"].tap()
+        toucher(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Importer'")).firstMatch, app)
+        let t = app.textViews["texte-import"]
+        XCTAssertTrue(t.waitForExistence(timeout: 10))
+        t.tap(); t.typeText("1. e4 e5 2. Ke8")
+        app.buttons["ouvrir-import"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["message-import"].firstMatch.waitForExistence(timeout: 10))
+        capturer("23-import")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.tabBars.buttons["Accueil"].tap()
+        toucher(app.buttons["reglages"], app)
+        toucher(app.buttons["Sauvegarde"], app)
+        XCTAssertTrue(app.buttons["Exporter ma progression"].waitForExistence(timeout: 10))
+        capturer("24-sauvegarde")
+    }
+
+    @MainActor func testReglagesMoteursSeance() {
+        let app = lancer()
+        app.buttons["progres"].tap()
+        XCTAssertTrue(app.staticTexts["Badges"].waitForExistence(timeout: 10))
+        capturer("18-progres")
+        app.buttons["Fermer"].tap()
+        app.buttons["reglages"].tap()
+        sleep(1)
+        capturer("19-reglages")
+        toucher(app.descendants(matching: .any)["moteurs"].firstMatch, app)
+        app.buttons["vitesse"].tap()
+        XCTAssertTrue(app.staticTexts["mesure"].waitForExistence(timeout: 30))
+        attendre(app.staticTexts["mesure"], "nœuds par seconde")
+        capturer("20-moteurs")
+        app.navigationBars.buttons.firstMatch.tap()
+        toucher(app.descendants(matching: .any)["licences"].firstMatch, app)
+        XCTAssertTrue(app.staticTexts["Stockfish 19"].waitForExistence(timeout: 10))
+        capturer("21-licences")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["Fermer"].tap()
+        toucher(app.buttons["seance"], app)
+        XCTAssertTrue(app.buttons["quitter-seance"].waitForExistence(timeout: 10))
+        capturer("22-seance")
+    }
+
+    /// Thème sombre et très grand texte : captures de contrôle, et audit d'accessibilité d'Apple bloquant sur chaque onglet.
+    @MainActor func testSombreGrandTexteEtAudit() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-essais", "-apparence", "sombre", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
+        app.launch()
+        continueAfterFailure = true
+        for (i, o) in ["Accueil", "Jouer", "Apprendre", "Puzzles", "Analyse"].enumerated() {
+            XCTAssertTrue(app.tabBars.buttons[o].waitForExistence(timeout: 30))
+            app.tabBars.buttons[o].tap()
+            sleep(1)
+            XCTAssertLessThan(luminosite(), 0.4, "\(o) n'est pas en thème sombre")
+            capturer("3\(i)-sombre-\(o.lowercased())")
+            try app.performAccessibilityAudit(for: [.sufficientElementDescription, .contrast, .textClipped, .hitRegion]) { p in
+                // Contenu qui passe sous la barre d'onglets translucide : le contraste mesuré est celui du mélange.
+                if p.auditType == .contrast, let e = p.element, e.frame.maxY > app.tabBars.firstMatch.frame.minY - 60 { return true }
+                XCTFail("\(o) : \(p.compactDescription) — \(p.element?.label ?? "élément inconnu") \(p.element.map { "\($0.frame)" } ?? "")")
+                return true
+            }
+        }
+        // Écran de jeu : échiquier entier et commandes visibles malgré le très grand texte.
+        app.tabBars.buttons["Jouer"].tap()
+        toucher(app.buttons["jouer-deux"], app)
+        toucher(app.buttons["commencer"], app)
+        jouer("e2", "e4", app)
+        for c in ["case-a1", "case-h8"] { XCTAssertTrue(app.frame.contains(app.descendants(matching: .any)[c].firstMatch.frame), c) }
+        XCTAssertTrue(app.buttons["Retourner"].isHittable)
+        capturer("35-sombre-partie")
+    }
+
+    /// Par défaut, l'app suit le thème de l'iPhone. La CI joue ce test deux fois, simulateur clair puis sombre :
+    /// `XCUIDevice.appearance` est sans effet sous `xcodebuild` avec iOS 26.
+    @MainActor func testSuitLeThemeDuSysteme() {
+        let sombre = ProcessInfo.processInfo.environment["THEME_SYSTEME"] == "sombre"
+        _ = lancer()
+        sleep(1)
+        capturer(sombre ? "36-systeme-sombre" : "36-systeme-clair")
+        if sombre { XCTAssertLessThan(luminosite(), 0.4) } else { XCTAssertGreaterThan(luminosite(), 0.6) }
+    }
+
+    @MainActor func testLancement() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-essais"]
+        measure(metrics: [XCTApplicationLaunchMetric()]) { app.launch() }
+    }
+}

@@ -1,0 +1,1279 @@
+[
+ {
+  "terme": "Abandon",
+  "definition": "Reconnaître sa défaite avant le mat. Au début, joue jusqu'au bout : l'adversaire peut encore se tromper.",
+  "lecons": []
+ },
+ {
+  "terme": "Ailes",
+  "definition": "Les deux moitiés de l'échiquier : aile dame, colonnes a à d ; aile roi, colonnes e à h.",
+  "lecons": []
+ },
+ {
+  "terme": "Analyse",
+  "definition": "Étude d'une position ou d'une partie pour comprendre les bons coups et les erreurs.",
+  "lecons": []
+ },
+ {
+  "terme": "Attaque",
+  "definition": "Suite de menaces dirigée contre une cible, le plus souvent le roi.",
+  "lecons": [
+   "roi-centre"
+  ]
+ },
+ {
+  "terme": "Attaque de minorité",
+  "definition": "Avancer moins de pions que l'adversaire sur une aile, pour lui créer un pion faible.",
+  "lecons": [
+   "majorite"
+  ]
+ },
+ {
+  "terme": "Attaque double",
+  "definition": "Un coup qui crée deux menaces à la fois. La fourchette en est la forme la plus connue.",
+  "lecons": [
+   "fourchette"
+  ]
+ },
+ {
+  "terme": "Attraction",
+  "definition": "Forcer une pièce adverse à venir sur une case où elle sera vulnérable.",
+  "lecons": [
+   "attraction"
+  ]
+ },
+ {
+  "terme": "Avant-poste",
+  "definition": "Case avancée, soutenue par un pion, d'où aucun pion adverse ne peut chasser ta pièce.",
+  "lecons": [
+   "pion-arriere",
+   "avant-poste"
+  ]
+ },
+ {
+  "terme": "Avantage",
+  "definition": "Supériorité matérielle ou positionnelle d'un camp.",
+  "lecons": []
+ },
+ {
+  "terme": "Aveugle (partie à l')",
+  "definition": "Partie jouée sans voir l'échiquier, en annonçant les coups.",
+  "lecons": []
+ },
+ {
+  "terme": "Batterie",
+  "definition": "Deux pièces alignées sur la même ligne et visant la même cible, comme une dame devant un fou.",
+  "lecons": [
+   "compter",
+   "exploiter-clouage",
+   "decouverte",
+   "affaiblir-roque"
+  ]
+ },
+ {
+  "terme": "Blitz",
+  "definition": "Partie rapide, de 3 à 10 minutes par joueur environ.",
+  "lecons": []
+ },
+ {
+  "terme": "Blocage",
+  "definition": "Placer une pièce devant un pion pour l'empêcher d'avancer.",
+  "lecons": [
+   "pion-isole",
+   "pion-passe",
+   "fous-opposes"
+  ]
+ },
+ {
+  "terme": "Boîte",
+  "definition": "Zone dans laquelle on enferme le roi adverse avant de le mater.",
+  "lecons": [
+   "mat-dame"
+  ]
+ },
+ {
+  "terme": "Bon fou",
+  "definition": "Fou dont les propres pions occupent les cases de l'autre couleur : il circule librement.",
+  "lecons": [
+   "bon-mauvais-fou"
+  ]
+ },
+ {
+  "terme": "Bullet",
+  "definition": "Partie très rapide, de moins de 3 minutes par joueur.",
+  "lecons": []
+ },
+ {
+  "terme": "Cadeau grec",
+  "definition": "Sacrifice du fou en h7 ou h2, suivi de Cg5 ou Cg4 et de l'arrivée de la dame.",
+  "lecons": [
+   "sacrifice-h7"
+  ]
+ },
+ {
+  "terme": "Cadence",
+  "definition": "Temps de réflexion accordé à chaque joueur, avec ou sans incrément.",
+  "lecons": []
+ },
+ {
+  "terme": "Calcul",
+  "definition": "Imaginer une suite de coups et ses réponses sans toucher aux pièces.",
+  "lecons": [
+   "calcul",
+   "calcul-long",
+   "candidats"
+  ]
+ },
+ {
+  "terme": "Camp",
+  "definition": "L'un des deux joueurs, ou sa moitié d'échiquier.",
+  "lecons": []
+ },
+ {
+  "terme": "Case faible",
+  "definition": "Case qu'aucun pion de son camp ne peut plus contrôler.",
+  "lecons": [
+   "pion-arriere",
+   "avant-poste"
+  ]
+ },
+ {
+  "terme": "Cases clés",
+  "definition": "Cases dont l'occupation par le roi garantit le gain ou la nulle, surtout en finale de pions.",
+  "lecons": [
+   "opposition"
+  ]
+ },
+ {
+  "terme": "Cavalier",
+  "definition": "Pièce qui se déplace en L et saute par-dessus les autres. Il vaut environ 3 points.",
+  "lecons": [
+   "cavalier",
+   "fourchette-cavalier"
+  ]
+ },
+ {
+  "terme": "Centre",
+  "definition": "Les cases d4, e4, d5 et e5. Le contrôler donne de l'espace et de l'activité.",
+  "lecons": [
+   "echiquier",
+   "centre"
+  ]
+ },
+ {
+  "terme": "Chaîne de pions",
+  "definition": "Pions qui se protègent l'un l'autre en diagonale. On l'attaque à sa base.",
+  "lecons": [
+   "bon-mauvais-fou"
+  ]
+ },
+ {
+  "terme": "Classement Elo",
+  "definition": "Nombre qui estime la force d'un joueur d'après ses résultats.",
+  "lecons": []
+ },
+ {
+  "terme": "Clouage",
+  "definition": "Une pièce ne peut bouger sans découvrir une pièce plus précieuse placée derrière elle.",
+  "lecons": [
+   "clouage",
+   "exploiter-clouage"
+  ]
+ },
+ {
+  "terme": "Clouage absolu",
+  "definition": "Clouage sur le roi : la pièce n'a pas le droit de quitter la ligne.",
+  "lecons": [
+   "clouage"
+  ]
+ },
+ {
+  "terme": "Clouage relatif",
+  "definition": "Clouage sur une autre pièce que le roi : partir est permis, mais coûteux.",
+  "lecons": [
+   "clouage"
+  ]
+ },
+ {
+  "terme": "Colonne",
+  "definition": "Ligne verticale de huit cases, désignée par une lettre de a à h.",
+  "lecons": [
+   "echiquier"
+  ]
+ },
+ {
+  "terme": "Colonne ouverte",
+  "definition": "Colonne sans aucun pion, idéale pour les tours.",
+  "lecons": [
+   "colonne-ouverte"
+  ]
+ },
+ {
+  "terme": "Colonne semi-ouverte",
+  "definition": "Colonne où il ne reste que des pions adverses.",
+  "lecons": [
+   "colonne-ouverte"
+  ]
+ },
+ {
+  "terme": "Combinaison",
+  "definition": "Suite forcée, souvent avec sacrifice, qui mène à un gain précis.",
+  "lecons": []
+ },
+ {
+  "terme": "Compensation",
+  "definition": "Avantage reçu en échange de matériel : initiative, espace, attaque.",
+  "lecons": []
+ },
+ {
+  "terme": "Contre-gambit",
+  "definition": "Répondre à un gambit en offrant à son tour un pion.",
+  "lecons": []
+ },
+ {
+  "terme": "Contre-jeu",
+  "definition": "Menaces créées par le défenseur pour détourner l'attaquant.",
+  "lecons": [
+   "defense",
+   "transformer"
+  ]
+ },
+ {
+  "terme": "Conversion",
+  "definition": "Transformer un avantage en victoire.",
+  "lecons": [
+   "transformer"
+  ]
+ },
+ {
+  "terme": "Coordination",
+  "definition": "Coopération des pièces vers un même but.",
+  "lecons": []
+ },
+ {
+  "terme": "Coup calme",
+  "definition": "Coup sans échec ni prise, dont la force apparaît plus tard.",
+  "lecons": [
+   "plan",
+   "prophylaxie"
+  ]
+ },
+ {
+  "terme": "Coup candidat",
+  "definition": "Coup jugé digne d'être calculé avant de choisir.",
+  "lecons": [
+   "calcul",
+   "candidats"
+  ]
+ },
+ {
+  "terme": "Coup d'attente",
+  "definition": "Coup qui ne change rien à la position, mais oblige l'adversaire à jouer.",
+  "lecons": [
+   "mat-tour"
+  ]
+ },
+ {
+  "terme": "Coup de repos",
+  "definition": "Autre nom du coup d'attente, fréquent en finale.",
+  "lecons": []
+ },
+ {
+  "terme": "Coup intermédiaire",
+  "definition": "Coup inséré au milieu d'une suite attendue, comme un échec avant de reprendre.",
+  "lecons": [
+   "intermediaire"
+  ]
+ },
+ {
+  "terme": "Coup légal",
+  "definition": "Coup autorisé par les règles : il ne laisse pas son propre roi en échec.",
+  "lecons": []
+ },
+ {
+  "terme": "Dame",
+  "definition": "La pièce la plus puissante : elle se déplace comme la tour et le fou. Elle vaut environ 9 points.",
+  "lecons": [
+   "dame-roi"
+  ]
+ },
+ {
+  "terme": "Damer",
+  "definition": "Transformer un pion en dame.",
+  "lecons": []
+ },
+ {
+  "terme": "Découverte",
+  "definition": "Attaque libérée par le départ d'une pièce placée devant.",
+  "lecons": [
+   "decouverte"
+  ]
+ },
+ {
+  "terme": "Défense",
+  "definition": "Ouverture choisie par les Noirs, ou action de parer une menace.",
+  "lecons": []
+ },
+ {
+  "terme": "Défense de Philidor",
+  "definition": "Méthode de nulle en finale de tours : barrière sur la sixième rangée, puis échecs par derrière.",
+  "lecons": [
+   "philidor"
+  ]
+ },
+ {
+  "terme": "Défense de Vancura",
+  "definition": "Méthode de nulle contre un pion a ou h : la tour attaque le pion par le côté.",
+  "lecons": [
+   "vancura"
+  ]
+ },
+ {
+  "terme": "Défenseur",
+  "definition": "Pièce qui protège une case ou une autre pièce.",
+  "lecons": [
+   "non-defendues",
+   "compter",
+   "deviation",
+   "surcharge"
+  ]
+ },
+ {
+  "terme": "Demi-coup",
+  "definition": "Coup d'un seul camp. Un coup complet en compte deux.",
+  "lecons": []
+ },
+ {
+  "terme": "Déséquilibre",
+  "definition": "Différence entre les deux camps qui oriente le plan : structure, pièces, espace.",
+  "lecons": [
+   "desequilibres"
+  ]
+ },
+ {
+  "terme": "Développement",
+  "definition": "Sortir ses pièces de leur case de départ vers des cases actives.",
+  "lecons": [
+   "centre",
+   "developpement",
+   "roi-centre"
+  ]
+ },
+ {
+  "terme": "Déviation",
+  "definition": "Forcer un défenseur à quitter son poste.",
+  "lecons": [
+   "deviation"
+  ]
+ },
+ {
+  "terme": "Diagonale",
+  "definition": "Ligne oblique de cases de même couleur, domaine du fou et de la dame.",
+  "lecons": [
+   "echiquier"
+  ]
+ },
+ {
+  "terme": "Domination",
+  "definition": "Contrôler toutes les cases de fuite d'une pièce adverse.",
+  "lecons": []
+ },
+ {
+  "terme": "Donner de l'air",
+  "definition": "Avancer un pion du roque pour offrir une case de fuite au roi.",
+  "lecons": [
+   "couloir"
+  ]
+ },
+ {
+  "terme": "Doubler les tours",
+  "definition": "Placer deux tours sur la même colonne ou la même rangée.",
+  "lecons": [
+   "colonne-ouverte"
+  ]
+ },
+ {
+  "terme": "Drapeau",
+  "definition": "Fin du temps d'un joueur. « Tomber » signifie perdre au temps.",
+  "lecons": []
+ },
+ {
+  "terme": "Échange",
+  "definition": "Prise suivie d'une reprise de valeur comparable.",
+  "lecons": []
+ },
+ {
+  "terme": "Échec",
+  "definition": "Attaque directe du roi. Il faut y répondre immédiatement.",
+  "lecons": [
+   "echec",
+   "escalier"
+  ]
+ },
+ {
+  "terme": "Échec à la découverte",
+  "definition": "Échec donné par une pièce quand celle qui la masquait s'écarte.",
+  "lecons": [
+   "decouverte"
+  ]
+ },
+ {
+  "terme": "Échec double",
+  "definition": "Échec donné par deux pièces en même temps : le roi doit bouger.",
+  "lecons": [
+   "echec",
+   "echec-double",
+   "etouffe"
+  ]
+ },
+ {
+  "terme": "Échec perpétuel",
+  "definition": "Série d'échecs sans fin qui mène à la nulle par répétition.",
+  "lecons": [
+   "defense"
+  ]
+ },
+ {
+  "terme": "En prise",
+  "definition": "Se dit d'une pièce que l'adversaire peut capturer avec profit.",
+  "lecons": []
+ },
+ {
+  "terme": "Enfilade",
+  "definition": "Attaque de deux pièces alignées, la plus précieuse devant.",
+  "lecons": [
+   "enfilade"
+  ]
+ },
+ {
+  "terme": "Espace",
+  "definition": "Nombre de cases contrôlées dans le camp adverse. Il facilite les manœuvres.",
+  "lecons": [
+   "desequilibres"
+  ]
+ },
+ {
+  "terme": "Étude",
+  "definition": "Position composée où il faut trouver un gain ou une nulle remarquable.",
+  "lecons": []
+ },
+ {
+  "terme": "Évaluation",
+  "definition": "Jugement sur une position, exprimé en mots ou en points.",
+  "lecons": []
+ },
+ {
+  "terme": "FEN",
+  "definition": "Code d'une ligne qui décrit entièrement une position.",
+  "lecons": []
+ },
+ {
+  "terme": "Fianchetto",
+  "definition": "Développement d'un fou en g2, b2, g7 ou b7, sur une grande diagonale.",
+  "lecons": [
+   "affaiblir-roque"
+  ]
+ },
+ {
+  "terme": "Finale",
+  "definition": "Dernière phase de la partie, quand il reste peu de pièces et que le roi devient actif.",
+  "lecons": []
+ },
+ {
+  "terme": "Finale de dames",
+  "definition": "Finale où chaque camp a encore sa dame. Les échecs perpétuels y sont fréquents.",
+  "lecons": [
+   "dame-contre-pion"
+  ]
+ },
+ {
+  "terme": "Finale de pions",
+  "definition": "Finale où il ne reste que les rois et les pions. Le calcul y est exact.",
+  "lecons": [
+   "opposition",
+   "carre"
+  ]
+ },
+ {
+  "terme": "Finale de tours",
+  "definition": "La finale la plus fréquente. L'activité de la tour y prime sur un pion.",
+  "lecons": [
+   "philidor",
+   "vancura"
+  ]
+ },
+ {
+  "terme": "Flanc",
+  "definition": "Synonyme d'aile.",
+  "lecons": []
+ },
+ {
+  "terme": "Forteresse",
+  "definition": "Position défensive que l'adversaire ne peut pas percer malgré son avantage.",
+  "lecons": [
+   "defense",
+   "fous-opposes"
+  ]
+ },
+ {
+  "terme": "Fou",
+  "definition": "Pièce qui se déplace en diagonale. Il vaut environ 3 points et garde toujours sa couleur de cases.",
+  "lecons": [
+   "tour-fou"
+  ]
+ },
+ {
+  "terme": "Fourchette",
+  "definition": "Attaque de deux cibles ou plus par une seule pièce.",
+  "lecons": [
+   "cavalier",
+   "fourchette",
+   "fourchette-cavalier"
+  ]
+ },
+ {
+  "terme": "Fous de couleurs opposées",
+  "definition": "Chaque camp a un fou, l'un sur cases claires, l'autre sur cases foncées.",
+  "lecons": [
+   "fous-opposes"
+  ]
+ },
+ {
+  "terme": "Gaffe",
+  "definition": "Erreur grave qui perd du matériel ou la partie.",
+  "lecons": [
+   "menaces"
+  ]
+ },
+ {
+  "terme": "Gambit",
+  "definition": "Offre d'un pion dans l'ouverture pour gagner du temps ou de l'espace.",
+  "lecons": []
+ },
+ {
+  "terme": "Glicko-2",
+  "definition": "Système de classement qui mesure aussi l'incertitude. L'app l'utilise pour tes puzzles.",
+  "lecons": []
+ },
+ {
+  "terme": "Grand maître",
+  "definition": "Titre le plus élevé accordé par la Fédération internationale, hors champion du monde.",
+  "lecons": []
+ },
+ {
+  "terme": "Grand roque",
+  "definition": "Roque côté dame : le roi va en c1 ou c8.",
+  "lecons": []
+ },
+ {
+  "terme": "Hypermoderne",
+  "definition": "École qui contrôle le centre à distance, avec les pièces plutôt qu'avec les pions.",
+  "lecons": []
+ },
+ {
+  "terme": "Imprécision",
+  "definition": "Petite erreur qui réduit un peu les chances de gain.",
+  "lecons": []
+ },
+ {
+  "terme": "Incrément",
+  "definition": "Temps ajouté à la pendule après chaque coup.",
+  "lecons": []
+ },
+ {
+  "terme": "Initiative",
+  "definition": "Avantage du joueur qui crée les menaces et oblige l'autre à répondre.",
+  "lecons": [
+   "roi-centre",
+   "roques-opposes"
+  ]
+ },
+ {
+  "terme": "Interférence",
+  "definition": "Placer une pièce entre deux pièces adverses pour couper leur liaison.",
+  "lecons": []
+ },
+ {
+  "terme": "Interposition",
+  "definition": "Placer une pièce entre l'attaquant et la cible. L'une des trois parades à un échec.",
+  "lecons": [
+   "echec"
+  ]
+ },
+ {
+  "terme": "J'adoube",
+  "definition": "Formule dite avant de recentrer une pièce sans intention de la jouer.",
+  "lecons": []
+ },
+ {
+  "terme": "Leela Chess Zero",
+  "definition": "Moteur libre fondé sur un réseau de neurones, au style très positionnel.",
+  "lecons": []
+ },
+ {
+  "terme": "Liquidation",
+  "definition": "Série d'échanges qui conduit à une position plus simple.",
+  "lecons": []
+ },
+ {
+  "terme": "Maia",
+  "definition": "Réseau de neurones entraîné à prédire les coups des joueurs humains, niveau par niveau.",
+  "lecons": []
+ },
+ {
+  "terme": "Majorité",
+  "definition": "Avoir plus de pions que l'adversaire sur une aile. Elle peut créer un pion passé.",
+  "lecons": [
+   "pions-doubles",
+   "majorite"
+  ]
+ },
+ {
+  "terme": "Manœuvre",
+  "definition": "Déplacement d'une pièce en plusieurs coups vers une meilleure case.",
+  "lecons": []
+ },
+ {
+  "terme": "Mat",
+  "definition": "Le roi est en échec et ne peut y échapper. La partie est terminée.",
+  "lecons": [
+   "mat"
+  ]
+ },
+ {
+  "terme": "Mat à l'étouffée",
+  "definition": "Mat d'un cavalier contre un roi bloqué par ses propres pièces.",
+  "lecons": [
+   "attraction",
+   "etouffe"
+  ]
+ },
+ {
+  "terme": "Mat arabe",
+  "definition": "Mat donné dans un coin par une tour protégée par un cavalier.",
+  "lecons": [
+   "mats-types"
+  ]
+ },
+ {
+  "terme": "Mat d'Anastasie",
+  "definition": "Mat d'une tour sur la colonne h, un cavalier en e7 fermant les cases de fuite.",
+  "lecons": [
+   "mats-types"
+  ]
+ },
+ {
+  "terme": "Mat de Boden",
+  "definition": "Mat donné par deux fous croisés contre un roi ayant fait le grand roque.",
+  "lecons": [
+   "mats-types"
+  ]
+ },
+ {
+  "terme": "Mat de l'escalier",
+  "definition": "Mat donné par deux pièces lourdes, qui repoussent le roi rangée après rangée.",
+  "lecons": [
+   "escalier"
+  ]
+ },
+ {
+  "terme": "Mat de Légal",
+  "definition": "Mat donné par trois pièces mineures après un sacrifice de dame.",
+  "lecons": []
+ },
+ {
+  "terme": "Mat de Morphy",
+  "definition": "Mat d'un fou et d'une tour contre un roi au coin.",
+  "lecons": [
+   "mats-types"
+  ]
+ },
+ {
+  "terme": "Mat du berger",
+  "definition": "Mat en quatre coups sur f7, avec la dame et le fou.",
+  "lecons": [
+   "mat",
+   "berger"
+  ]
+ },
+ {
+  "terme": "Mat du couloir",
+  "definition": "Mat sur la dernière rangée, le roi étant enfermé derrière ses pions.",
+  "lecons": [
+   "couloir"
+  ]
+ },
+ {
+  "terme": "Mat du sot",
+  "definition": "Le mat le plus rapide : 1. f3 e5 2. g4 Dh4 mat.",
+  "lecons": []
+ },
+ {
+  "terme": "Matériel",
+  "definition": "Ensemble des pièces et pions d'un camp, compté en points.",
+  "lecons": [
+   "valeur"
+  ]
+ },
+ {
+  "terme": "Mauvais fou",
+  "definition": "Fou gêné par ses propres pions, placés sur sa couleur de cases.",
+  "lecons": [
+   "bon-mauvais-fou"
+  ]
+ },
+ {
+  "terme": "Menace",
+  "definition": "Ce que l'adversaire jouerait si tu passais ton tour.",
+  "lecons": [
+   "menaces"
+  ]
+ },
+ {
+  "terme": "Milieu de jeu",
+  "definition": "Phase centrale de la partie, après le développement.",
+  "lecons": []
+ },
+ {
+  "terme": "Miniature",
+  "definition": "Partie courte, gagnée en moins de vingt-cinq coups environ.",
+  "lecons": []
+ },
+ {
+  "terme": "Moteur",
+  "definition": "Programme qui joue et analyse les positions, comme Stockfish.",
+  "lecons": []
+ },
+ {
+  "terme": "Moulin",
+  "definition": "Suite d'échecs à la découverte qui ramasse du matériel à chaque tour.",
+  "lecons": []
+ },
+ {
+  "terme": "MultiPV",
+  "definition": "Affichage de plusieurs variantes principales par un moteur.",
+  "lecons": []
+ },
+ {
+  "terme": "NNUE",
+  "definition": "Petit réseau de neurones qui évalue les positions dans Stockfish.",
+  "lecons": []
+ },
+ {
+  "terme": "Notation algébrique",
+  "definition": "Écriture des coups : initiale de la pièce, puis case d'arrivée.",
+  "lecons": [
+   "notation"
+  ]
+ },
+ {
+  "terme": "Nulle",
+  "definition": "Partie sans vainqueur : chaque joueur marque un demi-point.",
+  "lecons": [
+   "pat"
+  ]
+ },
+ {
+  "terme": "Occupation",
+  "definition": "Présence d'une pièce sur une case ou une ligne. À distinguer du contrôle.",
+  "lecons": []
+ },
+ {
+  "terme": "Opposition",
+  "definition": "Les deux rois se font face, une case entre eux. Celui qui n'est pas au trait en profite.",
+  "lecons": [
+   "mat-tour",
+   "opposition"
+  ]
+ },
+ {
+  "terme": "Ouverture",
+  "definition": "Les premiers coups de la partie, consacrés au centre, au développement et au roque.",
+  "lecons": [
+   "centre"
+  ]
+ },
+ {
+  "terme": "Paire de fous",
+  "definition": "Posséder ses deux fous quand l'adversaire n'a plus les siens.",
+  "lecons": [
+   "pions-doubles",
+   "paire-de-fous"
+  ]
+ },
+ {
+  "terme": "Parade",
+  "definition": "Réponse à un échec ou à une menace.",
+  "lecons": []
+ },
+ {
+  "terme": "Pat",
+  "definition": "Aucun coup légal sans être en échec : la partie est nulle.",
+  "lecons": [
+   "pat",
+   "mat-dame",
+   "dame-contre-pion"
+  ]
+ },
+ {
+  "terme": "Pendule",
+  "definition": "Double horloge qui mesure le temps de chaque joueur.",
+  "lecons": []
+ },
+ {
+  "terme": "Percée",
+  "definition": "Poussée ou sacrifice de pions pour créer un pion passé.",
+  "lecons": []
+ },
+ {
+  "terme": "Perte de temps",
+  "definition": "Coup qui n'améliore rien, ou pièce rejouée sans raison.",
+  "lecons": []
+ },
+ {
+  "terme": "Petit roque",
+  "definition": "Roque côté roi : le roi va en g1 ou g8.",
+  "lecons": []
+ },
+ {
+  "terme": "PGN",
+  "definition": "Format de fichier pour enregistrer une partie, ses variantes et ses commentaires.",
+  "lecons": [
+   "notation"
+  ]
+ },
+ {
+  "terme": "Pièce active",
+  "definition": "Pièce qui contrôle beaucoup de cases utiles.",
+  "lecons": []
+ },
+ {
+  "terme": "Pièce en prise",
+  "definition": "Pièce que l'adversaire peut capturer gratuitement ou à bon compte.",
+  "lecons": [
+   "non-defendues"
+  ]
+ },
+ {
+  "terme": "Pièce lourde",
+  "definition": "La dame ou la tour.",
+  "lecons": [
+   "valeur"
+  ]
+ },
+ {
+  "terme": "Pièce mineure",
+  "definition": "Le cavalier ou le fou.",
+  "lecons": [
+   "valeur"
+  ]
+ },
+ {
+  "terme": "Pion",
+  "definition": "L'unité de base. Il avance tout droit, prend en diagonale et peut se promouvoir.",
+  "lecons": [
+   "pion"
+  ]
+ },
+ {
+  "terme": "Pion arriéré",
+  "definition": "Pion resté derrière ses voisins, sur une case qu'il ne peut quitter sans perte.",
+  "lecons": [
+   "pion-arriere"
+  ]
+ },
+ {
+  "terme": "Pion candidat",
+  "definition": "Dans une majorité, le pion sans adversaire en face : il avance le premier.",
+  "lecons": [
+   "majorite"
+  ]
+ },
+ {
+  "terme": "Pion empoisonné",
+  "definition": "Pion que l'on peut prendre, mais à un prix trop élevé.",
+  "lecons": []
+ },
+ {
+  "terme": "Pion isolé",
+  "definition": "Pion sans pion ami sur les colonnes voisines.",
+  "lecons": [
+   "pion-isole"
+  ]
+ },
+ {
+  "terme": "Pion passé",
+  "definition": "Pion qu'aucun pion adverse ne peut plus arrêter.",
+  "lecons": [
+   "pion-passe"
+  ]
+ },
+ {
+  "terme": "Pion passé protégé",
+  "definition": "Pion passé défendu par un autre pion. C'est un atout durable.",
+  "lecons": []
+ },
+ {
+  "terme": "Pions doublés",
+  "definition": "Deux pions du même camp sur une même colonne.",
+  "lecons": [
+   "pions-doubles"
+  ]
+ },
+ {
+  "terme": "Pions liés",
+  "definition": "Pions situés sur des colonnes voisines, capables de se soutenir.",
+  "lecons": []
+ },
+ {
+  "terme": "Pions pendants",
+  "definition": "Deux pions liés, sans voisins, souvent en c4 et d4 : dynamiques mais exposés.",
+  "lecons": []
+ },
+ {
+  "terme": "Plan",
+  "definition": "But à moyen terme qui donne un sens à plusieurs coups.",
+  "lecons": [
+   "plan",
+   "desequilibres"
+  ]
+ },
+ {
+  "terme": "Pont",
+  "definition": "Interposition de la tour sur la quatrième rangée, dans la position de Lucena.",
+  "lecons": [
+   "lucena"
+  ]
+ },
+ {
+  "terme": "Position de Lucena",
+  "definition": "Finale gagnante de tour et pion contre tour, grâce à la technique du pont.",
+  "lecons": [
+   "lucena"
+  ]
+ },
+ {
+  "terme": "Position fermée",
+  "definition": "Position aux pions bloqués, favorable aux cavaliers et aux manœuvres.",
+  "lecons": []
+ },
+ {
+  "terme": "Position ouverte",
+  "definition": "Position aux lignes libres, favorable aux fous et aux tours.",
+  "lecons": [
+   "paire-de-fous"
+  ]
+ },
+ {
+  "terme": "Précision",
+  "definition": "Pourcentage qui résume la qualité de tes coups dans une partie.",
+  "lecons": []
+ },
+ {
+  "terme": "Précoup",
+  "definition": "Coup préparé pendant le tour adverse et joué aussitôt après.",
+  "lecons": []
+ },
+ {
+  "terme": "Prise",
+  "definition": "Capture d'une pièce adverse en occupant sa case.",
+  "lecons": [
+   "tour-fou"
+  ]
+ },
+ {
+  "terme": "Prise en passant",
+  "definition": "Capture d'un pion qui vient d'avancer de deux cases, comme s'il n'avait avancé que d'une.",
+  "lecons": [
+   "coups-speciaux"
+  ]
+ },
+ {
+  "terme": "Promotion",
+  "definition": "Transformation d'un pion arrivé sur la dernière rangée.",
+  "lecons": [
+   "pion"
+  ]
+ },
+ {
+  "terme": "Prophylaxie",
+  "definition": "Empêcher le plan adverse avant qu'il ne se réalise.",
+  "lecons": [
+   "plan",
+   "prophylaxie"
+  ]
+ },
+ {
+  "terme": "Qualité",
+  "definition": "Différence entre une tour et une pièce mineure, environ deux points.",
+  "lecons": [
+   "valeur",
+   "echanges",
+   "sacrifice-qualite"
+  ]
+ },
+ {
+  "terme": "Quintuple répétition",
+  "definition": "La même position pour la cinquième fois : la partie est nulle d'office.",
+  "lecons": []
+ },
+ {
+  "terme": "Rangée",
+  "definition": "Ligne horizontale de huit cases, numérotée de 1 à 8.",
+  "lecons": [
+   "echiquier"
+  ]
+ },
+ {
+  "terme": "Rapide",
+  "definition": "Partie de 10 à 60 minutes par joueur environ.",
+  "lecons": []
+ },
+ {
+  "terme": "Rayon X",
+  "definition": "Action d'une pièce à longue portée à travers une autre pièce.",
+  "lecons": [
+   "enfilade"
+  ]
+ },
+ {
+  "terme": "Règle des 50 coups",
+  "definition": "Nulle réclamable après cinquante coups sans prise ni poussée de pion.",
+  "lecons": [
+   "pat"
+  ]
+ },
+ {
+  "terme": "Règle des 75 coups",
+  "definition": "Nulle automatique après soixante-quinze coups sans prise ni poussée de pion.",
+  "lecons": []
+ },
+ {
+  "terme": "Règle des deux faiblesses",
+  "definition": "Créer une seconde cible pour déborder une défense qui tient sur la première.",
+  "lecons": [
+   "transformer"
+  ]
+ },
+ {
+  "terme": "Règle du carré",
+  "definition": "Moyen de savoir si un roi peut rattraper un pion passé.",
+  "lecons": [
+   "carre"
+  ]
+ },
+ {
+  "terme": "Répertoire",
+  "definition": "Ensemble des ouvertures qu'un joueur a choisi de jouer.",
+  "lecons": [
+   "repertoire"
+  ]
+ },
+ {
+  "terme": "Répétition",
+  "definition": "Nulle réclamable quand la même position apparaît trois fois.",
+  "lecons": [
+   "pat"
+  ]
+ },
+ {
+  "terme": "Répétition espacée",
+  "definition": "Méthode de révision qui revoit chaque élément juste avant de l'oublier.",
+  "lecons": []
+ },
+ {
+  "terme": "Roi",
+  "definition": "La pièce à protéger. Il se déplace d'une case dans toutes les directions.",
+  "lecons": [
+   "dame-roi"
+  ]
+ },
+ {
+  "terme": "Roque",
+  "definition": "Coup double du roi et d'une tour, qui met le roi à l'abri.",
+  "lecons": [
+   "coups-speciaux",
+   "affaiblir-roque"
+  ]
+ },
+ {
+  "terme": "Roques opposés",
+  "definition": "Les rois sont sur des ailes différentes : chacun attaque avec ses pions.",
+  "lecons": [
+   "roques-opposes"
+  ]
+ },
+ {
+  "terme": "Rupture",
+  "definition": "Poussée de pion qui ouvre une ligne ou attaque une chaîne.",
+  "lecons": [
+   "pion-isole",
+   "roques-opposes"
+  ]
+ },
+ {
+  "terme": "Sacrifice",
+  "definition": "Don volontaire de matériel pour obtenir autre chose.",
+  "lecons": [
+   "echec-double",
+   "attraction",
+   "sacrifice-h7"
+  ]
+ },
+ {
+  "terme": "Sacrifice positionnel",
+  "definition": "Sacrifice sans gain immédiat, pour un avantage durable.",
+  "lecons": [
+   "sacrifice-qualite"
+  ]
+ },
+ {
+  "terme": "Septième rangée",
+  "definition": "Rangée où sont les pions adverses au départ. Une tour y est très forte.",
+  "lecons": [
+   "septieme"
+  ]
+ },
+ {
+  "terme": "Simplification",
+  "definition": "Échanges qui rendent la position plus claire.",
+  "lecons": [
+   "echanges"
+  ]
+ },
+ {
+  "terme": "Sous-promotion",
+  "definition": "Promotion en tour, fou ou cavalier plutôt qu'en dame.",
+  "lecons": [
+   "pion"
+  ]
+ },
+ {
+  "terme": "Stockfish",
+  "definition": "Moteur libre parmi les plus forts du monde. Il sert de référence dans l'app.",
+  "lecons": []
+ },
+ {
+  "terme": "Stratégie",
+  "definition": "Ensemble des plans à long terme.",
+  "lecons": []
+ },
+ {
+  "terme": "Structure de pions",
+  "definition": "Disposition des pions, qui dicte souvent les plans.",
+  "lecons": []
+ },
+ {
+  "terme": "Surcharge",
+  "definition": "Une pièce a plus de tâches défensives qu'elle ne peut en remplir.",
+  "lecons": [
+   "surcharge"
+  ]
+ },
+ {
+  "terme": "Tactique",
+  "definition": "Suites courtes et concrètes : fourchettes, clouages, mats.",
+  "lecons": []
+ },
+ {
+  "terme": "Temps",
+  "definition": "Unité de développement : un coup. Gagner un temps, c'est développer en menaçant.",
+  "lecons": [
+   "developpement",
+   "berger"
+  ]
+ },
+ {
+  "terme": "Temps de réserve",
+  "definition": "Coup de pion gardé pour la fin, afin de laisser l'adversaire en zugzwang.",
+  "lecons": [
+   "zugzwang"
+  ]
+ },
+ {
+  "terme": "Tension",
+  "definition": "Situation où des pions peuvent se prendre, sans que personne ne le fasse encore.",
+  "lecons": []
+ },
+ {
+  "terme": "Théorie",
+  "definition": "Coups connus et étudiés, surtout dans l'ouverture et les finales.",
+  "lecons": [
+   "repertoire"
+  ]
+ },
+ {
+  "terme": "Tour",
+  "definition": "Pièce qui se déplace en ligne droite. Elle vaut environ 5 points.",
+  "lecons": [
+   "tour-fou"
+  ]
+ },
+ {
+  "terme": "Tour active",
+  "definition": "Tour placée sur une ligne ouverte ou derrière un pion passé.",
+  "lecons": [
+   "septieme"
+  ]
+ },
+ {
+  "terme": "Trait",
+  "definition": "Droit et obligation de jouer. « Trait aux Blancs » : c'est à eux.",
+  "lecons": []
+ },
+ {
+  "terme": "Transposition",
+  "definition": "Arriver à une position connue par un autre ordre de coups.",
+  "lecons": [
+   "repertoire"
+  ]
+ },
+ {
+  "terme": "Triangulation",
+  "definition": "Manœuvre du roi qui parcourt un triangle pour perdre un temps.",
+  "lecons": [
+   "zugzwang"
+  ]
+ },
+ {
+  "terme": "Trou",
+  "definition": "Autre nom d'une case faible dans une structure de pions.",
+  "lecons": [
+   "avant-poste"
+  ]
+ },
+ {
+  "terme": "Variante",
+  "definition": "Suite de coups possible à partir d'une position.",
+  "lecons": [
+   "calcul",
+   "calcul-long"
+  ]
+ },
+ {
+  "terme": "Visualisation",
+  "definition": "Capacité à voir la position future sans déplacer les pièces.",
+  "lecons": [
+   "calcul-long"
+  ]
+ },
+ {
+  "terme": "Zeitnot",
+  "definition": "Manque de temps à la pendule.",
+  "lecons": []
+ },
+ {
+  "terme": "Zugzwang",
+  "definition": "Obligation de jouer alors que tout coup détériore la position.",
+  "lecons": [
+   "zugzwang"
+  ]
+ },
+ {
+  "terme": "Zwischenzug",
+  "definition": "Mot allemand pour le coup intermédiaire.",
+  "lecons": [
+   "intermediaire"
+  ]
+ }
+]

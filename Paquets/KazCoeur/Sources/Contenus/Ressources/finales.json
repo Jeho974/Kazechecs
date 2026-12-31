@@ -1,0 +1,208 @@
+[
+ {
+  "id": "rd",
+  "nom": "Roi et dame",
+  "famille": "Mats élémentaires",
+  "fen": "8/8/8/3k4/8/8/8/Q3K3 w - - 0 1",
+  "objectif": "mat",
+  "but": "Mate le roi seul.",
+  "methode": [
+   "Place la dame à un saut de cavalier du roi adverse.",
+   "Suis ses déplacements : il recule seul jusqu'au bord.",
+   "Au bord, laisse-lui deux cases, amène ton roi, puis mate."
+  ],
+  "coupsMax": 30,
+  "lecon": "mat-dame"
+ },
+ {
+  "id": "rt",
+  "nom": "Roi et tour",
+  "famille": "Mats élémentaires",
+  "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+  "objectif": "mat",
+  "but": "Mate le roi seul.",
+  "methode": [
+   "Coupe le roi avec la tour.",
+   "Approche ton roi jusqu'au face-à-face.",
+   "Donne échec sur le côté quand les rois sont opposés, et recommence."
+  ],
+  "coupsMax": 40,
+  "lecon": "mat-tour"
+ },
+ {
+  "id": "deux-tours",
+  "nom": "Deux tours",
+  "famille": "Mats élémentaires",
+  "fen": "8/8/3k4/8/8/8/R7/1R4K1 w - - 0 1",
+  "objectif": "mat",
+  "but": "Mate en escalier.",
+  "methode": [
+   "Une tour garde une rangée, l'autre donne échec sur la suivante.",
+   "Si le roi s'approche, change la tour de côté."
+  ],
+  "coupsMax": 20,
+  "lecon": "escalier"
+ },
+ {
+  "id": "deux-fous",
+  "nom": "Deux fous",
+  "famille": "Mats élémentaires",
+  "fen": "8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1",
+  "objectif": "mat",
+  "but": "Mate en moins de cinquante coups.",
+  "methode": [
+   "Place les fous côte à côte : ils dressent un mur de deux diagonales.",
+   "Ton roi avance et réduit l'espace.",
+   "Le mat se donne dans un coin, n'importe lequel. Attention au pat."
+  ],
+  "coupsMax": 50
+ },
+ {
+  "id": "fou-cavalier",
+  "nom": "Fou et cavalier",
+  "famille": "Mats élémentaires",
+  "fen": "8/8/8/4k3/8/8/8/2B1K1N1 w - - 0 1",
+  "objectif": "mat",
+  "but": "Mate en moins de cinquante coups.",
+  "methode": [
+   "Le mat n'est possible que dans un coin de la couleur du fou.",
+   "Repousse d'abord le roi au bord, avec les trois pièces.",
+   "Il fuira vers le mauvais coin. Chasse-le vers le bon grâce à la manœuvre en W du cavalier : par exemple f7, e5, d7, c5, b7.",
+   "Garde ton roi à proximité, à un saut de cavalier du roi adverse."
+  ],
+  "coupsMax": 50,
+  "theorique": true
+ },
+ {
+  "id": "opposition-gain",
+  "nom": "L'opposition, côté gain",
+  "famille": "Finales de pions",
+  "fen": "8/3k4/8/3K4/8/3P4/8/8 w - - 0 1",
+  "objectif": "promotion",
+  "but": "Fais passer ton pion.",
+  "methode": [
+   "Avance le roi avant le pion.",
+   "Garde un coup de pion en réserve pour reprendre l'opposition.",
+   "Roi en sixième devant son pion : c'est gagné."
+  ],
+  "coupsMax": 30,
+  "lecon": "opposition"
+ },
+ {
+  "id": "opposition-nulle",
+  "nom": "L'opposition, côté défense",
+  "famille": "Finales de pions",
+  "fen": "8/8/4k3/8/3PK3/8/8/8 b - - 0 1",
+  "objectif": "nulle",
+  "but": "Tiens la nulle avec les Noirs.",
+  "methode": [
+   "Reste devant le pion.",
+   "Si tu dois reculer, recule tout droit.",
+   "Reprends l'opposition dès que le roi blanc avance."
+  ],
+  "coupsMax": 30,
+  "lecon": "opposition"
+ },
+ {
+  "id": "carre",
+  "nom": "La règle du carré",
+  "famille": "Finales de pions",
+  "fen": "8/8/8/5k2/P7/8/8/7K b - - 0 1",
+  "objectif": "nulle",
+  "but": "Rattrape le pion avec les Noirs.",
+  "methode": [
+   "Le carré va du pion à sa case de promotion.",
+   "Entre dedans tout de suite."
+  ],
+  "coupsMax": 15,
+  "lecon": "carre"
+ },
+ {
+  "id": "majorite",
+  "nom": "La majorité éloignée",
+  "famille": "Finales de pions",
+  "fen": "8/5kpp/8/8/8/8/P4KPP/8 w - - 0 1",
+  "objectif": "promotion",
+  "but": "Utilise ton pion éloigné.",
+  "methode": [
+   "Le pion a sert d'appât : il attire le roi noir.",
+   "Pendant ce temps, ton roi va manger les pions de l'autre aile."
+  ],
+  "coupsMax": 45,
+  "lecon": "majorite"
+ },
+ {
+  "id": "lucena",
+  "nom": "Lucena : le pont",
+  "famille": "Finales de tours",
+  "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+  "objectif": "promotion",
+  "but": "Fais passer ton pion.",
+  "methode": [
+   "Chasse le roi noir d'une colonne avec la tour.",
+   "Amène la tour sur la quatrième rangée.",
+   "Sors le roi, puis interpose la tour quand il atteint la cinquième."
+  ],
+  "coupsMax": 30,
+  "lecon": "lucena"
+ },
+ {
+  "id": "philidor",
+  "nom": "Philidor : la barrière",
+  "famille": "Finales de tours",
+  "fen": "4k3/8/r7/3KP3/8/8/8/7R b - - 0 1",
+  "objectif": "nulle",
+  "but": "Tiens la nulle avec les Noirs.",
+  "methode": [
+   "La tour reste sur la sixième rangée.",
+   "Quand le pion y arrive, elle passe derrière et donne des échecs."
+  ],
+  "coupsMax": 30,
+  "lecon": "philidor"
+ },
+ {
+  "id": "vancura",
+  "nom": "Vancura : l'attaque latérale",
+  "famille": "Finales de tours",
+  "fen": "R7/6k1/P4r2/8/8/8/4K3/8 b - - 0 1",
+  "objectif": "nulle",
+  "but": "Tiens la nulle avec les Noirs.",
+  "methode": [
+   "Attaque le pion par le côté, sur la sixième rangée.",
+   "Garde ton roi en g7 ou h7.",
+   "Donne des échecs latéraux quand le roi blanc approche."
+  ],
+  "coupsMax": 30,
+  "lecon": "vancura"
+ },
+ {
+  "id": "dame-pion",
+  "nom": "Dame contre pion en septième",
+  "famille": "Finales de dames",
+  "fen": "8/8/8/8/3Q4/8/3pk3/6K1 w - - 0 1",
+  "objectif": "mat",
+  "but": "Arrête le pion, puis mate.",
+  "methode": [
+   "Approche la dame par des échecs et des clouages.",
+   "Quand le roi se place devant son pion, avance ton roi d'un pas.",
+   "Recommence jusqu'à prendre le pion."
+  ],
+  "coupsMax": 50,
+  "lecon": "dame-contre-pion"
+ },
+ {
+  "id": "dame-tour",
+  "nom": "Dame contre tour",
+  "famille": "Finales de dames",
+  "fen": "8/8/8/3k4/3r4/8/8/3QK3 w - - 0 1",
+  "objectif": "gain",
+  "but": "Gagne la tour ou mate.",
+  "methode": [
+   "Cherche les échecs qui attaquent aussi la tour.",
+   "Repousse le roi vers le bord.",
+   "Quand roi et tour doivent se séparer, une fourchette apparaît."
+  ],
+  "coupsMax": 50,
+  "theorique": true
+ }
+]

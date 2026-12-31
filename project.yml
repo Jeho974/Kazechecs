@@ -1,0 +1,87 @@
+name: KazEchecs
+options:
+  bundleIdPrefix: fr.jeho974
+  developmentLanguage: fr
+  deploymentTarget: { iOS: "26.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    TARGETED_DEVICE_FAMILY: "1"
+    ARCHS: arm64
+    SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+    MARKETING_VERSION: "1.0.1"
+    CURRENT_PROJECT_VERSION: "5"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    CODE_SIGN_STYLE: Manual
+packages:
+  KazCoeur: { path: Paquets/KazCoeur }
+targets:
+  KazEchecs:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Sources
+      - path: App/Ressources
+      - path: LICENSE
+        buildPhase: resources
+      - path: Reseaux
+        buildPhase: resources
+        type: folder
+        optional: true
+    dependencies:
+      - { package: KazCoeur, product: ReglesEchecs }
+      - { package: KazCoeur, product: Moteurs }
+      - { package: KazCoeur, product: Coach }
+      - { package: KazCoeur, product: Contenus }
+      - { package: KazCoeur, product: Progression }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazechecs
+        PRODUCT_NAME: KazEchecs
+        # XcodeGen déclare « 1,2 » au niveau de la cible : il faut le redéfinir ici.
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: KazÉchecs
+        CFBundleDevelopmentRegion: fr
+        CFBundleLocalizations: [fr]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: { UIColorName: FondLancement }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiredDeviceCapabilities: [arm64]
+        CADisableMinimumFrameDurationOnPhone: true
+        ITSAppUsesNonExemptEncryption: false
+  KazEchecsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [App/Tests]
+    dependencies: [{ target: KazEchecs }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazechecs.tests, TARGETED_DEVICE_FAMILY: "1" } }
+  KazEchecsTestsUI:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [App/TestsUI]
+    dependencies: [{ target: KazEchecs }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazechecs.testsui, TARGETED_DEVICE_FAMILY: "1", SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated } }
+schemes:
+  KazEchecs:
+    build: { targets: { KazEchecs: all } }
+    test:
+      targets: [KazEchecsTests, KazEchecsTestsUI]
+      language: fr
+      region: FR
+    archive: { config: Release }
