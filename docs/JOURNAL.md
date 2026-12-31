@@ -20,3 +20,10 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 - Parcours complets sur simulateur : partie contre Maia, bilan, leçon, puzzles, analyse, réglages, séance (**simulateur**). Ils ont révélé un plantage des couleurs dynamiques, corrigé et couvert par un test.
 - Cent parties automatiques entre les adversaires, sans coup illégal ni blocage (**CI**).
 - Écarts assumés : voir la section « Limites » de `docs/TEST_IPHONE.md`.
+
+## 31 décembre 2026 — Audit et version 1.0.0 (phase 7)
+
+- Captures relues écran par écran : échiquier trop petit, avantage matériel faux, modèle Maia mal affiché, bouton « Commencer » masqué, compteur coupé en très grand texte. Tous corrigés.
+- Version 1.0.0 (4), commit `c2be30f` : 9 parcours sur 9 (**simulateur**), 60 tests des règles et moteurs, 9 tests des données, contenus et contrôles de l'IPA (**CI**).
+- Thème de l'iPhone suivi en clair et en sombre, simulateur basculé par `simctl` : `XCUIDevice.appearance` est sans effet sous `xcodebuild` avec iOS 26.
+- Lancement : 4,3 s en moyenne (2,9 à 7,1 s) sur le simulateur de la CI, version de débogage sur un Mac partagé. Objectif de 2 s **non atteint sur simulateur**, à mesurer sur l'**iPhone**. Aucun moteur n'est chargé au démarrage.
