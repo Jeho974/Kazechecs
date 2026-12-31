@@ -1,5 +1,19 @@
 # Changements
 
+## 1.3.0 (8), en préparation
+
+### Ajouté
+- Trente leçons, quatorze ouvertures, quatorze finales, quatre parties célèbres et quarante-six termes, contrôlés par Stockfish pour toutes les positions.
+- Test de validation des leçons, puis révision espacée.
+- Ouvertures : fiche complète, arbre des variantes, répertoire en quatre groupes, réponses variées de l'adversaire.
+- Finales : trois indices progressifs, positions voisines, changement de couleur, maîtrise après trois réussites sans aide.
+- « Trouve le coup » dans les parties célèbres : 91 positions.
+- Statistiques complètes, avec période au choix et taille des échantillons.
+- Rapport de la semaine et export en PDF.
+
+### Corrigé
+- Gambit du roi : une variante présentée comme une erreur était jouable. Elle est remplacée par une vraie faute, confirmée par Stockfish.
+
 ## 1.2.0 (7), en préparation
 
 ### Ajouté

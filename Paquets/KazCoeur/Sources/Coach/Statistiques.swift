@@ -136,8 +136,10 @@ public struct Statistiques: Sendable {
         /// Moyenne des cinq dernières parties.
         public var moyenne: Double
     }
-    public var courbePrecision: [Point] {
-        let l = parties.compactMap { p in p.precision.map { (p.id, p.date, $0) } }
+    public var courbePrecision: [Point] { Self.courbe(parties.compactMap { p in p.precision.map { (p.id, p.date, $0) } }) }
+    /// Erreurs et gaffes pour quarante coups : une longue partie n'est pas pénalisée.
+    public var courbeFautes: [Point] { Self.courbe(analysees.filter { ($0.coups?.count ?? 0) >= 10 }.map { ($0.id, $0.date, 40 * Double($0.fautes) / Double($0.coups!.count)) }) }
+    private static func courbe(_ l: [(String, Date, Double)]) -> [Point] {
         return l.enumerated().map { i, x in
             let f = l[max(0, i - 4)...i]
             return Point(id: x.0, date: x.1, valeur: x.2, moyenne: f.reduce(0) { $0 + $1.2 } / Double(f.count))

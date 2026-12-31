@@ -37,6 +37,11 @@ import Testing
         #expect(s.phases.map(\.phase) == [.milieu]); #expect(s.phases[0].coups == 3); #expect(s.phases[0].fautes == 2)
         #expect(s.cases(.coups) == [e4: 2, d5: 2]); #expect(s.cases(.fautes) == [e4: 1, d5: 1])
         #expect(s.courbePrecision.map(\.moyenne) == [70, 80])
+        // Moins de dix coups : trop peu pour une moyenne honnête.
+        #expect(s.courbeFautes.isEmpty)
+        let bon = CoupCompte(phase: .milieu, qualite: .bon, perte: 0, arrivee: e4), gaffe = CoupCompte(phase: .milieu, qualite: .gaffe, perte: 40, arrivee: e4)
+        let longues = (0..<2).map { i in PartieComptee(id: "l\(i)", date: Date(timeIntervalSinceReferenceDate: Double(i) * 1000), camp: .blanc, score: 1, adversaire: "", cadence: "", ouverture: nil, tempsParCoup: nil, precision: 80, coups: Array(repeating: bon, count: 18 + i) + Array(repeating: gaffe, count: 2 - i)) }
+        #expect(Statistiques(longues, periode: .tout).courbeFautes.map(\.valeur) == [4, 2])
         // Trop courtes pour être « la meilleure partie ».
         #expect(s.meilleure == nil)
     }

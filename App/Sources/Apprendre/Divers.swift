@@ -16,7 +16,7 @@ struct CelebresVue: View {
                             Text(verbatim: "\(p.blancs) – \(p.noirs)").font(.subheadline)
                             Pastille(texte: "\(p.theme)", couleur: Palette.curcuma)
                         }.multilineTextAlignment(.leading)
-                    }.buttonStyle(.plain)
+                    }.buttonStyle(.plain).accessibilityIdentifier("celebre-\(p.id)")
                 }
             }.padding(16)
         }
@@ -28,6 +28,7 @@ struct CelebreVue: View {
     let p: PartieCelebre
     @Environment(Navigateur.self) private var nav
     @State private var rang = 0
+    @State private var ouverture: String?
     var body: some View {
         let g = p.partie
         VStack(spacing: 8) {
@@ -38,6 +39,7 @@ struct CelebreVue: View {
                 VStack(alignment: .leading, spacing: 12) {
                     if rang == 0 {
                         Text(verbatim: "\(p.blancs) – \(p.noirs), \(p.lieu), \(p.annee)").font(.subheadline).foregroundStyle(Palette.encreDouce)
+                        if let ouverture { Text("Ouverture : \(ouverture)").font(.subheadline).foregroundStyle(Palette.encreDouce) }
                         Text(verbatim: p.presentation)
                         Button("Trouve le coup : \(p.trouver.count) positions") { nav.apprendre.append(.trouver(p.id)) }.buttonStyle(.principal).accessibilityIdentifier("trouve-le-coup")
                     }
@@ -51,7 +53,8 @@ struct CelebreVue: View {
                 }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 14).padding(.bottom, 16)
             }
         }
-        .fondIle().navigationTitle(p.titre).navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
+        .fondIle().compterLeTemps().navigationTitle(p.titre).navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
+        .task { ouverture = (try? await Bases.ouvertures?.reconnaitre(g))?.ouverture.nom }
     }
 }
 

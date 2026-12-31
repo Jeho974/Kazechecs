@@ -51,9 +51,12 @@ struct StatistiquesVue: View {
                 filtre
                 if let parties {
                     let s = Statistiques(parties, periode: periode)
+                    let i = periode.intervalle()
                     resume(s)
+                    NiveauPeriode(intervalle: i)
                     if s.parties.isEmpty { Carte { Text("Aucune partie sur cette période.").foregroundStyle(Palette.encreDouce) } }
-                    else { resultats(s); precision(s); fautes(s); phases(s); cases(s) }
+                    else { resultats(s); precision(s); fautes(s); evolution(s); phases(s); cases(s) }
+                    ActivitePeriode(intervalle: i)
                     CompetencesGraphique()
                 } else { ProgressView().frame(maxWidth: .infinity, minHeight: 200) }
             }.padding(16)
@@ -161,6 +164,22 @@ struct StatistiquesVue: View {
                     Text("Les plus coûteuses, sur tes dernières parties").font(.subheadline.weight(.semibold))
                     ForEach(h) { x in HStack { Text(verbatim: x.faiblesse.nom); Spacer(); Text("\(x.parties) parties sur \(x.surParties)").foregroundStyle(Palette.encreDouce) }.font(.subheadline) }
                 }
+            }
+        }
+    }
+    @ViewBuilder private func evolution(_ s: Statistiques) -> some View {
+        let l = s.courbeFautes
+        if l.count >= 2 {
+            Carte {
+                TitreSection("Évolution de tes fautes")
+                Chart {
+                    ForEach(l) { PointMark(x: .value("Jour", $0.date), y: .value("Partie", $0.valeur)).foregroundStyle(Palette.encreDouce.opacity(0.45)).symbolSize(26) }
+                    ForEach(l) { LineMark(x: .value("Jour", $0.date), y: .value("Moyenne", $0.moyenne)).foregroundStyle(Palette.letchi).lineStyle(.init(lineWidth: 2)) }
+                }
+                .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisGridLine(); AxisValueLabel(format: .dateTime.day().month(.twoDigits), collisionResolution: .greedy) } }
+                .frame(height: 140).accessibilityLabel("Évolution de tes fautes")
+                Text("Erreurs et gaffes pour 40 coups. Plus la ligne descend, mieux c'est.").font(.caption).foregroundStyle(Palette.encreDouce)
+                if l.count < Statistiques.minimumParties { Avertissement(texte: Text("Peu de parties : ces chiffres peuvent changer vite.")) }
             }
         }
     }

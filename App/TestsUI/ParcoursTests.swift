@@ -125,6 +125,83 @@ final class ParcoursTests: XCTestCase {
         }
         XCTAssertTrue(app.staticTexts["Leçon terminée"].waitForExistence(timeout: 10))
         capturer("12-lecon-finie")
+        // Test de validation : tout passer ne valide rien, et la leçon reviendra.
+        toucher(app.buttons["valider-lecon"], app)
+        for i in 0..<3 {
+            XCTAssertTrue(app.staticTexts["consigne"].waitForExistence(timeout: 5))
+            if i == 0 { capturer("80-test-lecon") }
+            toucher(app.buttons["reponse"], app)
+            XCTAssertTrue(app.buttons["suivant"].waitForExistence(timeout: 20))
+            toucher(app.buttons["suivant"], app)
+        }
+        attendre(app.staticTexts["resultat-test"], "Encore un effort", 10)
+        capturer("81-test-lecon-resultat")
+    }
+
+    @MainActor func testOuverturesFinalesCelebres() {
+        let app = lancer(["-exemple"])
+        app.tabBars.buttons["Apprendre"].tap()
+        toucher(app.buttons["acces-ouvertures"], app)
+        toucher(app.buttons["ouverture-italienne"], app)
+        toucher(app.buttons["arbre"], app)
+        for c in ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"] { toucher(app.buttons["suite-\(c)"], app) }
+        // Après 3. Fc4, l'Italienne propose plusieurs suites.
+        XCTAssertGreaterThan(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'suite-'")).count, 1)
+        verifierLargeur(app)
+        capturer("82-arbre")
+        app.buttons["arbre-retour"].tap()
+        XCTAssertTrue(app.buttons["suite-f1c4"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.firstMatch.tap()
+        capturer("83-ouverture")
+        app.swipeUp()
+        capturer("84-ouverture-fiche")
+        toucher(app.buttons["varie"], app)
+        sleep(1)
+        jouer("e2", "e4", app)
+        sleep(1)
+        capturer("85-entrainement-varie")
+        while !app.tabBars.buttons["Apprendre"].exists, app.navigationBars.buttons.firstMatch.exists { app.navigationBars.buttons.firstMatch.tap(); sleep(1) }
+        app.navigationBars.buttons.firstMatch.tap()
+        toucher(app.buttons["acces-finales"], app)
+        capturer("86-finales")
+        toucher(app.buttons["finale-lucena"], app)
+        app.buttons["indice-finale"].tap()
+        XCTAssertTrue(app.staticTexts["Regarde la pièce entourée."].waitForExistence(timeout: 20))
+        capturer("87-finale-indice")
+        toucher(app.buttons["autre-couleur"], app)
+        sleep(1)
+        capturer("88-finale-variee")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons.firstMatch.tap()
+        toucher(app.buttons["acces-celebres"], app)
+        toucher(app.buttons["celebre-opera"], app)
+        toucher(app.buttons["trouve-le-coup"], app)
+        XCTAssertTrue(app.buttons["Montrer le coup"].waitForExistence(timeout: 10))
+        sleep(2)
+        app.buttons["Montrer le coup"].tap()
+        sleep(1)
+        capturer("89-trouve-le-coup")
+        jouer("d1", "d8", app)
+        XCTAssertTrue(app.buttons["suivant"].waitForExistence(timeout: 5))
+        app.buttons["suivant"].tap()
+        attendre(app.staticTexts["bilan-trouver"], "0 sur 1", 10)
+    }
+
+    @MainActor func testStatistiquesEtRapport() {
+        let app = lancer(["-exemple"])
+        app.buttons["progres"].tap()
+        toucher(app.buttons["statistiques"], app)
+        XCTAssertTrue(app.staticTexts["Résultats"].waitForExistence(timeout: 20))
+        capturer("90-statistiques")
+        for i in 1...4 { app.swipeUp(); sleep(1); capturer("9\(i)-statistiques") }
+        app.navigationBars.buttons.firstMatch.tap()
+        toucher(app.buttons["rapport"], app)
+        XCTAssertTrue(app.staticTexts["Ta semaine"].waitForExistence(timeout: 20))
+        capturer("95-rapport")
+        app.swipeUp(); sleep(1)
+        capturer("96-rapport")
+        app.swipeUp(); sleep(1)
+        capturer("97-rapport")
     }
 
     @MainActor func testPuzzles() {

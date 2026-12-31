@@ -428,21 +428,25 @@
     }
    },
    {
-    "nom": "L'erreur à éviter : l'échec en h4",
+    "nom": "L'erreur à éviter : prendre en e5",
     "coups": [
      "e2e4",
      "e7e5",
      "f2f4",
-     "e5f4",
-     "d2d4",
+     "f8c5",
+     "f4e5",
      "d8h4",
-     "e1e2",
-     "d7d5"
+     "g2g3",
+     "h4e4",
+     "d1e2",
+     "e4h1"
     ],
     "notes": {
-     "5": "Trop pressé : la diagonale e1-h4 est ouverte.",
-     "6": "Le roi doit bouger.",
-     "8": "Les Noirs attaquent un roi au centre."
+     "4": "Les Noirs refusent le pion et laissent e5.",
+     "5": "La faute : la diagonale e1-h4 est ouverte.",
+     "6": "Échec sur la diagonale affaiblie : ni g3 ni Re2 ne règlent tout.",
+     "8": "Échec au roi et attaque sur la tour h1.",
+     "10": "La tour est perdue."
     },
     "piege": "noirs"
    }

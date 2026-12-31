@@ -41,7 +41,7 @@ struct Rapport {
         var e = EtatJoueur.actuel
         x.finale = e.finale.flatMap { f in Contenus.finales.first { $0.id == f } }
         // Les révisions futures ne sont pas connues d'avance : le programme montre seulement le travail de fond.
-        e.erreursDues = 0; e.puzzlesDus = 0; e.ouverturesDues = 0
+        e.erreursDues = 0; e.puzzlesDus = 0; e.ouverturesDues = 0; e.leconsDues = []
         let c = Calendar.current, depart = decalage == 0 ? c.date(byAdding: .day, value: 1, to: semaine.upperBound) ?? .now : .now, brut = Profil.commun.d.dureeSeance
         let duree = Planificateur.durees.min { abs($0 - brut) < abs($1 - brut) } ?? 20
         for i in [0, 2, 4] {

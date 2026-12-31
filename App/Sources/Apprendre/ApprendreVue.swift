@@ -58,13 +58,13 @@ struct ApprendreVue: View {
                     Button(Profil.commun.d.placement == nil ? "Passer le test de placement" : "Repasser le test de placement") { nav.apprendre.append(.placement) }.buttonStyle(.secondaire).accessibilityIdentifier("placement")
                     TitreSection("S'entraîner")
                     Carte {
-                        acces("flag.checkered", "Finales", "\(Contenus.finales.count) finales à jouer contre Stockfish", .finales)
+                        acces("flag.checkered", "Finales", "\(Contenus.finales.count) finales à jouer contre Stockfish", .finales).accessibilityIdentifier("acces-finales")
                         Divider()
-                        acces("book", "Ouvertures", "\(Contenus.ouvertures.count) familles, pièges et répertoire", .ouvertures)
+                        acces("book", "Ouvertures", "\(Contenus.ouvertures.count) familles, pièges et répertoire", .ouvertures).accessibilityIdentifier("acces-ouvertures")
                         Divider()
                         acces("eye", "Vision", "Cases, couleurs, cavalier, à l'aveugle", .vision)
                         Divider()
-                        acces("trophy", "Parties célèbres", "\(Contenus.celebres.count) chefs-d'œuvre commentés", .celebres)
+                        acces("trophy", "Parties célèbres", "\(Contenus.celebres.count) chefs-d'œuvre commentés", .celebres).accessibilityIdentifier("acces-celebres")
                         Divider()
                         acces("character.book.closed", "Glossaire", "\(Contenus.glossaire.count) termes expliqués", .glossaire(nil))
                     }

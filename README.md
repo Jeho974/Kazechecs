@@ -3,7 +3,7 @@
 App iPhone native, en français, pour apprendre et jouer aux échecs hors ligne, sans compte, sans publicité, sans traceur.
 
 - **Jouer** : adversaires humains (Maia-3) ou Stockfish 19, partie à deux, coach, toutes les cadences.
-- **Apprendre** : 67 leçons, finales jouées contre le moteur, ouvertures et répertoire, parties célèbres, vision de l'échiquier, glossaire.
+- **Apprendre** : 97 leçons, finales jouées contre le moteur, ouvertures et répertoire, parties célèbres, vision de l'échiquier, glossaire.
 - **Puzzles** : 100 000 puzzles Lichess, niveau adaptatif, thèmes, course, survie, révision des erreurs.
 - **Analyse** : bilan de partie expliqué, analyse libre, bibliothèque, import PGN et FEN.
 
