@@ -27,6 +27,7 @@ if codesign -d --entitlements - "$app" 2>/dev/null | grep -q '<key>'; then echec
 s=$(shasum -a 256 "$app/Reseaux/nn-1a298aa575a0.nnue" | cut -d' ' -f1)
 [ "$s" = 1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2 ] || echec "réseau Stockfish"; ok "réseau Stockfish"
 for m in Maia3-5M Maia3-23M; do [ -s "$app/Reseaux/$m.mlmodelc/weights/weight.bin" ] || echec "réseau $m"; done; ok "réseaux Maia-3"
+[ -z "$(find "$app" -name '*.mlpackage')" ] || echec "modèles Maia sources embarqués en double"; ok "aucun modèle en double"
 n=$(sqlite3 "$app/Puzzles.sqlite" 'SELECT count(*) FROM puzzles')
 [ "$n" -ge 100000 ] || echec "$n puzzles"; ok "$n puzzles"
 n=$(sqlite3 "$app/Ouvertures.sqlite" 'SELECT count(*) FROM ouvertures'); [ "$n" -ge 3500 ] || echec "$n ouvertures"; ok "$n positions d'ouverture"

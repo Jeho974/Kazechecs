@@ -74,8 +74,9 @@ jobs:
         with: { name: maia, path: Maia }
       - name: Tests (perft, règles, moteurs, coach, contenus)
         run: |
-          cp -R Maia/*.mlpackage Reseaux/
-          KAZECHECS_RESEAUX="$PWD/Reseaux" swift test -c release --package-path Paquets/KazCoeur -Xswiftc -enable-testing
+          # Dossier à part : Reseaux est mis en cache et embarqué tel quel dans l'app.
+          mkdir -p ReseauxTests && cp -R Reseaux/*.nnue Maia/*.mlpackage ReseauxTests/
+          KAZECHECS_RESEAUX="$PWD/ReseauxTests" swift test -c release --package-path Paquets/KazCoeur -Xswiftc -enable-testing
   ipa:
     name: IPA non signée
     needs: maia
