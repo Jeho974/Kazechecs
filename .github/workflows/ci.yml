@@ -22,9 +22,12 @@ jobs:
         uses: actions/cache@v4
         with: { path: Maia, key: "maia-${{ hashFiles('Scripts/convertir-maia.py', 'Scripts/telecharger-reseaux.sh') }}" }
       - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: steps.cache.outputs.cache-hit != 'true'
         run: |
           python3 -m venv venv
-          venv/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.7.0+cpu coremltools==9.0 numpy chess
+          venv/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu coremltools==9.0 numpy==2.5.5 chess==1.11.2
           Scripts/telecharger-reseaux.sh points maia
           mkdir -p Maia
           venv/bin/python Scripts/convertir-maia.py points/maia3-5m.pt Maia/Maia3-5M.mlpackage
