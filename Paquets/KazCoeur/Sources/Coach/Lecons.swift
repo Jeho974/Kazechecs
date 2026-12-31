@@ -115,7 +115,7 @@ extension Explicateur {
         return l
     }
     /// Prochains coups du joueur dans la variante, hors reprises immédiates.
-    private static func plan(_ ligne: [Coup], depuis p: Position, style: StyleNotation) -> [String] {
+    static func plan(_ ligne: [Coup], depuis p: Position, style: StyleNotation) -> [String] {
         var q = p, l: [String] = []
         for (i, c) in ligne.prefix(7).enumerated() {
             guard q.estLegal(c) else { break }
