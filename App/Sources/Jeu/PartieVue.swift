@@ -13,11 +13,12 @@ struct PartieVue: View {
     @Environment(\.scenePhase) private var phase
     @State private var confirmation: Confirmation?
     @State private var bilan: PartieJouee?
-    @State private var finMasquee = false
     @State private var retourne = false
     @State private var devoile = false
     /// Échiquier et pendules seulement.
     @State private var concentration = false
+    /// Petit iPhone : rangées resserrées, l'échiquier garde toute la largeur.
+    @State private var petit = false
 
     private enum Confirmation: Identifiable { case abandon, nulle; var id: Self { self } }
     private var fleches: [Fleche] {
@@ -27,7 +28,7 @@ struct PartieVue: View {
     private var orientation: Couleur { retourne ? session.orientation.adverse : session.orientation }
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: petit ? 4 : 8) {
             if concentration { Spacer(minLength: 0) }
             joueur(orientation.adverse)
             EchiquierVue(position: session.alerte.map { session.partie.position.apres($0.coup) } ?? session.position, orientation: orientation, dernierCoup: session.alerte?.coup ?? session.dernierCoup,
@@ -39,8 +40,10 @@ struct PartieVue: View {
             if !concentration { RubanCoups(partie: session.partie, indice: session.vu ?? session.partie.coups.count) { n in session.vu = n == session.partie.coups.count ? nil : n } }
             ScrollView { messages.padding(.horizontal, 12) }.scrollBounceBehavior(.basedOnSize)
             Spacer(minLength: 0)
+            if session.fin != nil { suites }
             actions
         }
+        .onGeometryChange(for: Bool.self) { $0.size.height < 660 } action: { petit = $0 }
         .fondIle()
         .navigationTitle(session.adversaire?.nom ?? String(localized: "Partie à deux"))
         .navigationBarTitleDisplayMode(.inline)
@@ -66,9 +69,10 @@ struct PartieVue: View {
 
     private func joueur(_ c: Couleur) -> some View {
         HStack(spacing: 10) {
-            if let a = session.adversaire, c != session.config.camp { Portrait(symbole: a.symbole, niveau: a.niveau, taille: 38) }
-            else { Portrait(symbole: c == .blanc ? "circle" : "circle.fill", niveau: 1400, taille: 38) }
-            VStack(alignment: .leading, spacing: 2) {
+            if let a = session.adversaire, c != session.config.camp { Portrait(symbole: a.symbole, niveau: a.niveau, taille: petit ? 28 : 38) }
+            else { Portrait(symbole: c == .blanc ? "circle" : "circle.fill", niveau: 1400, taille: petit ? 28 : 38) }
+            let pile = petit ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            pile {
                 HStack(spacing: 6) {
                     Text(verbatim: session.nom(c)).font(.headline).foregroundStyle(Palette.encre)
                     if let a = session.adversaire, c != session.config.camp, session.config.niveauStockfish == nil { Text(verbatim: "\(a.niveau)").font(.subheadline).foregroundStyle(Palette.encreDouce) }
@@ -80,7 +84,7 @@ struct PartieVue: View {
             if session.pendule != nil { penduleVue(c) }
         }
         .padding(.horizontal, 12)
-        .frame(minHeight: 46)
+        .frame(minHeight: petit ? 32 : 46)
     }
     private func penduleVue(_ c: Couleur) -> some View {
         TimelineView(.periodic(from: .now, by: 0.1)) { _ in
@@ -99,7 +103,7 @@ struct PartieVue: View {
 
     @ViewBuilder private var messages: some View {
         VStack(spacing: 8) {
-            if let f = session.fin, !finMasquee { resultat(f) }
+            if let f = session.fin { resultat(f) }
             if let a = session.alerte {
                 Bulle(texte: Text(verbatim: "\(a.titre). \(a.texte)"), ton: .attention)
                 HStack {
@@ -118,7 +122,7 @@ struct PartieVue: View {
             if let r = session.nulleReclamable {
                 Button("Réclamer la nulle (\(r.texte))") { session.reclamerNulle() }.buttonStyle(.secondaire)
             }
-            if !concentration { Text(statut).font(.subheadline).foregroundStyle(Palette.encreDouce).frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("statut") }
+            if !concentration, session.fin == nil { Text(statut).font(.subheadline).foregroundStyle(Palette.encreDouce).frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("statut") }
             if !concentration, let o = session.ouverture {
                 Text(verbatim: "\(o.eco) · \(o.nom)").font(.footnote).foregroundStyle(Palette.encreDouce).frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -133,7 +137,7 @@ struct PartieVue: View {
     }
 
     private func resultat(_ f: FinDePartie) -> some View {
-        Carte {
+        Carte(espacement: 6) {
             HStack(alignment: .firstTextBaseline) {
                 Text(titreFin(f)).font(.title2.bold()).fontDesign(.serif).foregroundStyle(Palette.encre).accessibilityIdentifier("resultat")
                 Spacer()
@@ -142,13 +146,19 @@ struct PartieVue: View {
             Text(verbatim: f.raison.texte.prefix(1).uppercased() + f.raison.texte.dropFirst() + ".").foregroundStyle(Palette.encreDouce)
             Label(session.nature.compte ? "Partie classée" : "\(session.nature.explication)", systemImage: session.nature.compte ? "chart.line.uptrend.xyaxis" : "info.circle")
                 .font(.footnote).foregroundStyle(Palette.encreDouce).accessibilityIdentifier("nature")
-            if let p = session.partieEnregistree { Button("Analyser la partie") { bilan = p }.buttonStyle(.principal) }
+        }
+    }
+    /// Après la partie : toujours visibles, sans faire défiler.
+    private var suites: some View {
+        HStack(spacing: 10) {
             Button("Rejouer") {
                 var c = session.config
                 if !session.aDeux, c.fen == nil { c.camp = c.camp.adverse }
                 rejouer(c)
             }.buttonStyle(.secondaire)
+            if let p = session.partieEnregistree { Button("Analyser la partie") { bilan = p }.buttonStyle(.principal) }
         }
+        .padding(.horizontal, 12)
     }
     private func titreFin(_ f: FinDePartie) -> LocalizedStringKey {
         guard let v = f.resultat.vainqueur else { return "Partie nulle" }
@@ -164,7 +174,7 @@ struct PartieVue: View {
             if Reglages.commun.gaucher { options; aides; navigation; retourner } else { retourner; navigation; aides; options }
         }
         .padding(.vertical, 4)
-        .background(Palette.carte.ignoresSafeArea())
+        .background(Palette.fond.ignoresSafeArea())
         .overlay(alignment: .top) { Divider() }
     }
     private var retourner: some View { action("arrow.up.arrow.down", "Retourner") { retourne.toggle() } }

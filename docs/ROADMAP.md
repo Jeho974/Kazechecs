@@ -6,7 +6,7 @@ Seul l'utilisateur peut valider sur un iPhone : voir `TEST_IPHONE.md`.
 ## Phase 0 — Organisation
 - [x] Audit du dépôt et du code (`AUDIT.md`)
 - [x] Documentation de base
-- [ ] Pull Request vers `main`, fusion après une CI verte
+- [x] Pull Request n° 1 fusionnée dans `main` après une CI verte
 
 ## 1.0.1 — Fiabilité (validée en CI et sur simulateur, à confirmer sur iPhone)
 - [x] Restauration en une transaction, copie de secours, retour en arrière

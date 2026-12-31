@@ -43,6 +43,7 @@ struct AccueilVue: View {
                 }
                 .padding(16)
             }
+            .scrollEdgeEffectStyle(.hard, for: .top)
             .fondIle()
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { Button("Progrès", systemImage: "chart.bar") { feuille = .progres }.accessibilityIdentifier("progres") }
@@ -109,7 +110,9 @@ struct AccueilVue: View {
             pile {
                 chiffre("\(m.serie)", m.serie > 1 ? "jours d'affilée" : "jour d'affilée", "flame")
                 Divider()
-                chiffre("\(jour?.puzzles ?? 0)/\(d.objectifPuzzles)", "puzzles aujourd'hui", "puzzlepiece")
+                let faits = jour?.puzzles ?? 0
+                // Objectif atteint : le nombre seul, « 12/5 » n'aurait pas de sens.
+                chiffre(faits >= d.objectifPuzzles ? "\(faits)" : "\(faits)/\(d.objectifPuzzles)", "puzzles aujourd'hui", faits >= d.objectifPuzzles ? "checkmark.circle" : "puzzlepiece")
                 Divider()
                 chiffre("\(m.cartesDues().count)", "à réviser", "arrow.counterclockwise")
             }
@@ -155,7 +158,9 @@ struct AccueilVue: View {
                     Text(verbatim: e.titre)
                 }.font(.subheadline)
             }
-            Button("Commencer la séance") { seance = l }.buttonStyle(.principal).accessibilityIdentifier("seance")
+            // Débutant : une seule action mise en avant, la première leçon.
+            let lancer = Button("Commencer la séance") { seance = l }.accessibilityIdentifier("seance")
+            if debute { lancer.buttonStyle(.secondaire) } else { lancer.buttonStyle(.principal) }
         }
     }
 }

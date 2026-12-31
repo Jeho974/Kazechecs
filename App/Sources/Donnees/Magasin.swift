@@ -241,6 +241,8 @@ nonisolated enum LectureParallele {
 @Observable
 final class Magasin {
     static let commun: Magasin = {
+        let t = ContinuousClock.now
+        defer { Lancement.progression = Lancement.secondes(depuis: t) }
         do {
             let m = Magasin(conteneur: try ModelContainer(for: Fiche.self, configurations: ModelConfiguration(isStoredInMemoryOnly: Essais.actifs)))
             if Essais.exemple { Essais.remplir(m) }

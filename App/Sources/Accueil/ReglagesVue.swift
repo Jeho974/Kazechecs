@@ -108,6 +108,9 @@ struct MoteursVue: View {
                 if let mesure { Text(verbatim: mesure).monospacedDigit().accessibilityIdentifier("mesure") }
             } footer: { Text("Le profil change la vitesse des calculs, jamais leur profondeur : les bilans restent aussi fiables. L'app réduit d'elle-même la charge si l'iPhone chauffe ou économise sa batterie.") }
             Section("En ce moment") {
+                if let l = Lancement.total {
+                    LabeledContent("Dernier lancement", value: String(localized: "\(l.formatted(.number.precision(.fractionLength(2)))) s, dont \(Lancement.progression.formatted(.number.precision(.fractionLength(2)))) s de lecture")).accessibilityIdentifier("lancement")
+                }
                 LabeledContent("Cœurs utilisés", value: "\(etat.reglages.threads)")
                 LabeledContent("Table de calcul", value: "\(etat.reglages.hachage) Mo")
                 LabeledContent("Mémoire de l'app", value: etat.memoire)

@@ -11,10 +11,15 @@
 
 ### Amélioré
 - Ouverture d'un gros historique répartie sur tous les cœurs.
+- Fin de partie : « Rejouer » et « Analyser la partie » restent visibles sans faire défiler.
+- Petits iPhone : rangées resserrées, l'échiquier garde toute la largeur.
+- Durée réelle du dernier lancement affichée dans Réglages › Moteurs.
 
 ### Corrigé
 - Une gaffe portait « !! », le signe d'un coup brillant : elle porte « ?? ».
 - L'erreur de lecture d'un PGN donne le numéro du coup.
+- La barre d'évaluation paraissait vide quand les Blancs matent.
+- « O-O » pouvait être coupé en fin de ligne, et les dates des graphiques tronquées.
 
 ## 1.0.1 (5)
 
