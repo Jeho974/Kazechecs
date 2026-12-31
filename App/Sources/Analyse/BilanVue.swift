@@ -277,6 +277,8 @@ extension ArbrePartie {
     init(_ p: PartieJouee) {
         self.init(p.partie)
         entetes = ["Event": p.origine == .app ? "KazÉchecs" : p.categorie, "White": p.blancs, "Black": p.noirs, "Date": p.date.formatted(.verbatim("\(year: .defaultDigits).\(month: .twoDigits).\(day: .twoDigits)", timeZone: .current, calendar: .init(identifier: .gregorian)))]
+        entetes[IdentitePartie.entete] = p.origine == .app ? p.id : nil
+        if let a = IdentitePartie.adresse(p.id) { entetes["Site"] = a }
         if let e = p.eco { entetes["ECO"] = e }
         if let o = p.ouverture { entetes["Opening"] = o }
         resultat = p.resultat

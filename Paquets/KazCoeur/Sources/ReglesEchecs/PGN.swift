@@ -147,7 +147,7 @@ public enum LecteurPGN {
     /// Découpe un texte contenant une ou plusieurs parties.
     public static func decouper(_ texte: String) -> [String] {
         var parties: [String] = [], courant: [Substring] = [], coupsVus = false, accolades = 0
-        for l in texte.replacingOccurrences(of: "\r\n", with: "\n").split(separator: "\n", omittingEmptySubsequences: false) {
+        for l in texte.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n").replacingOccurrences(of: "\u{FEFF}", with: "").split(separator: "\n", omittingEmptySubsequences: false) {
             if accolades == 0, l.hasPrefix("["), coupsVus {
                 parties.append(courant.joined(separator: "\n")); courant = []; coupsVus = false
             }
@@ -160,15 +160,22 @@ public enum LecteurPGN {
         return parties
     }
 
+    /// Texte d'un fichier PGN, quel que soit son encodage : UTF-8, UTF-16 ou Windows.
+    public static func texte(_ d: Data) -> String {
+        if d.starts(with: [0xFF, 0xFE]) || d.starts(with: [0xFE, 0xFF]), let s = String(data: d, encoding: .utf16) { return s }
+        return String(data: d, encoding: .utf8) ?? String(data: d, encoding: .windowsCP1252) ?? String(data: d, encoding: .isoLatin1) ?? ""
+    }
+
     /// Lit une partie ; essaie la notation internationale puis la française.
-    public static func lire(_ texte: String) throws -> ArbrePartie {
-        do { return try lire(texte, style: .internationale) } catch let e as ErreurPGN {
-            guard case .coupIllegal = e, let a = try? lire(texte, style: .francaise) else { throw e }
+    /// Sans les variantes, seule la ligne principale est lue : une variante fautive ne fait pas perdre la partie.
+    public static func lire(_ texte: String, variantes: Bool = true) throws -> ArbrePartie {
+        do { return try lire(texte, style: .internationale, variantes: variantes) } catch let e as ErreurPGN {
+            guard case .coupIllegal = e, let a = try? lire(texte, style: .francaise, variantes: variantes) else { throw e }
             return a
         }
     }
 
-    public static func lire(_ texte: String, style: StyleNotation) throws -> ArbrePartie {
+    public static func lire(_ texte: String, style: StyleNotation, variantes: Bool = true) throws -> ArbrePartie {
         let t = Array(texte.replacingOccurrences(of: "\u{FEFF}", with: ""))
         var i = 0
         var entetes: [String: String] = [:]
@@ -223,6 +230,18 @@ public enum LecteurPGN {
                 _ = jusqua("\n")
             case "%" where i == 0 || t[i - 1] == "\n":
                 _ = jusqua("\n")
+            case "(" where !variantes:
+                var niveau = 0
+                repeat {
+                    switch t[i] {
+                    case "(": niveau += 1; i += 1
+                    case ")": niveau -= 1; i += 1
+                    case "{": _ = jusqua("}")
+                    case ";": _ = jusqua("\n")
+                    default: i += 1
+                    }
+                } while niveau > 0 && i < t.count
+                if niveau > 0 { throw ErreurPGN.variantesMalFermees }
             case "(":
                 i += 1
                 guard arbre != nil, let parent = arbre![courant].parent else { throw ErreurPGN.variantesMalFermees }

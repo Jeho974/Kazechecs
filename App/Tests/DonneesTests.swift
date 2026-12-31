@@ -9,7 +9,7 @@ import UIKit
 
 /// Progression, sauvegarde et moteurs réels dans l'app.
 @MainActor struct DonneesTests {
-    private func magasin() throws -> Magasin { Magasin(conteneur: try ModelContainer(for: Fiche.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))) }
+    private func magasin() throws -> Magasin { try .essai() }
     private func partie(_ id: String) -> PartieJouee {
         PartieJouee(id: id, blancs: "Toi", noirs: "Zoé", camp: .blanc, adversaire: "zoe", niveauAdverse: 600, coups: "e2e4 e7e5 d1h5 b8c6 f1c4 g8f6 h5f7", resultat: .blancs, raison: .mat, cadence: "5 + 0", categorie: "blitz")
     }
@@ -25,10 +25,8 @@ import UIKit
         let d = try m.sauvegarde()
         let n = try magasin()
         n.enregistrer(partie("b"))
-        try n.restaurer(d)
+        try n.restaurer(Sauvegarde.controler(d).sauvegarde)
         #expect(n.parties == m.parties && n.puzzles.count == 1 && n.cartes.count == 1 && n.finales["lucena"]?.reussites == 1 && n.jours.count == 1)
-        #expect(throws: (any Error).self) { try n.restaurer(Data("{}".utf8)) }
-        #expect(n.parties.count == 1)
     }
     @Test func pgnAllerRetour() throws {
         let p = partie("a"), t = ArbrePartie(p).pgn()

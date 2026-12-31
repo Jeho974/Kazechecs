@@ -313,6 +313,28 @@
         }
       }
     },
+    "%lld parties déjà présentes.": {
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld partie déjà présente."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld parties déjà présentes."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld parties illisibles ignorées.": {
       "localizations": {
         "fr": {

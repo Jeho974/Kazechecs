@@ -63,3 +63,16 @@ struct SeanceTests {
         #expect(Serie.longueur([5], aujourdhui: 10) == 0)
     }
 }
+
+struct AdmissibiliteTests {
+    @Test func seuleUnePartieSansAideCompte() {
+        #expect(NaturePartie(aDeux: false, coach: false, positionChoisie: false) == .classee)
+        #expect(NaturePartie(aDeux: false, coach: true, positionChoisie: false) == .entrainement)
+        #expect(NaturePartie(aDeux: false, coach: false, assistee: true, positionChoisie: false) == .entrainement)
+        #expect(NaturePartie(aDeux: false, coach: false, positionChoisie: true) == .position)
+        #expect(NaturePartie(aDeux: true, coach: false, positionChoisie: false) == .libre)
+        #expect(NaturePartie(aDeux: false, coach: false, positionChoisie: false, importee: true) == .importee)
+        #expect(NaturePartie(aDeux: false, coach: false, positionChoisie: false, erreurTechnique: true) == .interrompue)
+        #expect(NaturePartie.allCases.filter(\.compte) == [.classee])
+    }
+}

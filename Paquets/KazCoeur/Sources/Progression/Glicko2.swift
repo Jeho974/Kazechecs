@@ -14,6 +14,8 @@ public struct Glicko2: Sendable, Codable, Hashable {
     static let tau = 0.5
     /// Un classement n'est plus provisoire quand son incertitude passe sous 110.
     public var estProvisoire: Bool { deviation > 110 }
+    /// Valeurs plausibles, contrôlées à la lecture d'une sauvegarde.
+    public var estValide: Bool { (0...4000).contains(classement) && (0.0...350.5).contains(deviation) && deviation > 0 && (0.0...1.0).contains(volatilite) && volatilite > 0 }
 
     public struct Resultat: Sendable { 
         public var classement: Double, deviation: Double, score: Double

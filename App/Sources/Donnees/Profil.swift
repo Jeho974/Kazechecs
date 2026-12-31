@@ -7,7 +7,7 @@ import Progression
 final class Profil {
     static let commun = Profil()
 
-    struct Donnees: Codable, Equatable {
+    nonisolated struct Donnees: Codable, Equatable {
         var accueilFait = false
         var puzzles = Glicko2(classement: 900)
         var meilleurPuzzles = 900.0
@@ -28,10 +28,16 @@ final class Profil {
         var pseudoLichess = ""
         var pseudoChesscom = ""
     }
-    var d: Donnees { didSet { if let j = try? JSONEncoder().encode(d) { UserDefaults.standard.set(j, forKey: "profil") } } }
+    var d: Donnees { didSet { if let j = try? JSONEncoder().encode(d) { reglages.set(j, forKey: "profil") } } }
 
-    private init() {
-        d = UserDefaults.standard.data(forKey: "profil").flatMap { try? JSONDecoder().decode(Donnees.self, from: $0) } ?? Donnees()
+    private let reglages: UserDefaults
+    init(_ u: UserDefaults = .standard) {
+        reglages = u
+        let brut = u.data(forKey: "profil")
+        let lu = brut.flatMap { try? JSONDecoder().decode(Donnees.self, from: $0) }
+        // Un profil illisible est mis de côté plutôt qu'écrasé.
+        if let brut, lu == nil { u.set(brut, forKey: "profil-illisible") }
+        d = lu ?? Donnees()
     }
 
     /// Niveau estimé, transmis à Maia pour ses prédictions.
@@ -43,5 +49,34 @@ final class Profil {
     }
     func partie(contre niveau: Int, score: Double) {
         d.jeu = d.jeu.apres([.init(classement: Double(niveau), deviation: 60, score: score)])
+    }
+}
+
+nonisolated extension Profil.Donnees {
+    /// Chaque champ est lu séparément : un champ ajouté par une mise à jour, ou abîmé, prend sa valeur par défaut sans perdre les autres.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        func lire<T: Decodable>(_ k: CodingKeys, _ x: inout T) { if let v = try? c.decode(T.self, forKey: k) { x = v } }
+        self.init()
+        lire(.accueilFait, &accueilFait)
+        lire(.puzzles, &puzzles)
+        lire(.meilleurPuzzles, &meilleurPuzzles)
+        lire(.jeu, &jeu)
+        lire(.niveauOuvert, &niveauOuvert)
+        lire(.dureeSeance, &dureeSeance)
+        lire(.objectifPuzzles, &objectifPuzzles)
+        lire(.recordCourse, &recordCourse)
+        lire(.recordSurvie, &recordSurvie)
+        lire(.recordCases, &recordCases)
+        lire(.recordCouleurs, &recordCouleurs)
+        lire(.badges, &badges)
+        lire(.rappel, &rappel)
+        lire(.rappelHeure, &rappelHeure)
+        lire(.rappelMinute, &rappelMinute)
+        lire(.dernierPuzzleDuJour, &dernierPuzzleDuJour)
+        lire(.pseudoLichess, &pseudoLichess)
+        lire(.pseudoChesscom, &pseudoChesscom)
+        for k in [\Self.puzzles, \.jeu] where !self[keyPath: k].estValide { self[keyPath: k] = Glicko2(classement: 900) }
+        niveauOuvert = min(max(niveauOuvert, 1), 6); objectifPuzzles = min(max(objectifPuzzles, 1), 200); dureeSeance = min(max(dureeSeance, 5), 120)
     }
 }

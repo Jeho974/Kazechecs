@@ -38,9 +38,12 @@ public enum Notation {
         return s
     }
 
+    private static let figurines: [Character: TypePiece] = ["♔": .roi, "♚": .roi, "♕": .dame, "♛": .dame, "♖": .tour, "♜": .tour, "♗": .fou, "♝": .fou, "♘": .cavalier, "♞": .cavalier]
+
     /// Lit un coup en notation algébrique ; tolère les suffixes (!, ?, +, #) et l'absence de « = ».
     public static func lire(_ texte: some StringProtocol, dans p: Position, style: StyleNotation = .francaise) -> Coup? {
-        var s = String(texte).filter { !"+#!?=".contains($0) }
+        var s = String(String(texte).compactMap { figurines[$0].map { Character(style.lettre($0)) } ?? ($0 == "♙" || $0 == "♟" ? nil : $0) })
+        s.removeAll { "+#!?=".contains($0) }
         if s.hasSuffix("e.p.") { s.removeLast(4) }
         let legaux = p.coupsLegaux()
         let r = s.replacingOccurrences(of: "0", with: "O")

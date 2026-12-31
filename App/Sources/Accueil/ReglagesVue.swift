@@ -154,16 +154,22 @@ nonisolated struct FichierJSON: FileDocument {
 struct SauvegardeVue: View {
     @State private var export: FichierJSON?
     @State private var importer = false
-    @State private var lue: Data?
+    @State private var lue: Sauvegarde.Controle?
+    @State private var controle = false
+    @State private var revenir = false
     @State private var message: String?
     @State private var effacer = false
     var body: some View {
         Form {
             Section {
                 Button("Exporter ma progression") { do { export = FichierJSON(try Magasin.commun.sauvegarde()) } catch { message = error.localizedDescription } }
-                Button("Restaurer une sauvegarde") { importer = true }
+                Button("Restaurer une sauvegarde") { importer = true }.disabled(controle)
+                if controle { ProgressView("Vérification du fichier…") }
+                if let d = Magasin.commun.dateSecours { Button("Annuler la dernière restauration") { revenir = true }; Text("Copie faite le \(d.formatted(date: .abbreviated, time: .shortened))").font(.footnote).foregroundStyle(Palette.encreDouce) }
             } footer: { Text("Un seul fichier JSON contient tout : parties, leçons, puzzles, révisions, répertoire et objectifs. Garde-le avant de réinstaller l'app.") }
             Section { Button("Effacer ma progression", role: .destructive) { effacer = true } }
+            if Magasin.commun.inaccessible { Section { Text("Ta progression n'a pas pu être ouverte. Elle est toujours sur ton iPhone : ferme l'app, puis rouvre-la. Ce que tu fais maintenant ne sera pas conservé.").foregroundStyle(Palette.letchi) } }
+            if Magasin.commun.illisibles > 0 { Section { Text("Éléments illisibles, conservés sans être affichés : \(Magasin.commun.illisibles)").foregroundStyle(Palette.letchi) } }
             if let e = Magasin.commun.erreur { Section { Text("Dernier enregistrement en échec : \(e)").foregroundStyle(Palette.letchi) } }
         }
         .scrollContentBackground(.hidden).fondIle().navigationTitle("Sauvegarde").navigationBarTitleDisplayMode(.inline)
@@ -174,18 +180,37 @@ struct SauvegardeVue: View {
             do {
                 let u = try r.get(), ouvert = u.startAccessingSecurityScopedResource()
                 defer { if ouvert { u.stopAccessingSecurityScopedResource() } }
-                lue = try Data(contentsOf: u)
+                let d = try Data(contentsOf: u)
+                controle = true
+                Task {
+                    defer { controle = false }
+                    do { lue = try await Sauvegarde.controlerEnFond(d) } catch { message = error.localizedDescription }
+                }
             } catch { message = error.localizedDescription }
         }
-        .alert("Remplacer ta progression ?", isPresented: .init(get: { lue != nil }, set: { if !$0 { lue = nil } }), presenting: lue) { d in
-            Button("Remplacer", role: .destructive) { do { try Magasin.commun.restaurer(d); message = String(localized: "Progression restaurée.") } catch { message = String(localized: "Ce fichier n'est pas une sauvegarde valide. Rien n'a été modifié.") } }
+        .alert("Remplacer ta progression ?", isPresented: .init(get: { lue != nil }, set: { if !$0 { lue = nil } }), presenting: lue) { c in
+            Button("Remplacer", role: .destructive) { essayer(String(localized: "Progression restaurée et vérifiée.")) { try Magasin.commun.restaurer(c.sauvegarde) } }
             Button("Annuler", role: .cancel) {}
-        } message: { _ in Text("Les données actuelles de l'app seront remplacées par celles du fichier.") }
+        } message: { c in Text(verbatim: resume(c)) }
+        .alert("Revenir à la progression d'avant ?", isPresented: $revenir) {
+            Button("Revenir", role: .destructive) { essayer(String(localized: "Progression d'avant remise en place.")) { try Magasin.commun.annulerRestauration() } }
+            Button("Annuler", role: .cancel) {}
+        } message: { Text("La progression actuelle sera remplacée par celle d'avant la restauration.") }
         .alert("Tout effacer ?", isPresented: $effacer) {
             Button("Effacer", role: .destructive) { do { try Magasin.commun.toutEffacer(); message = String(localized: "Progression effacée.") } catch { message = error.localizedDescription } }
             Button("Annuler", role: .cancel) {}
         } message: { Text("Parties, leçons, puzzles et badges seront définitivement perdus.") }
         .alert("Sauvegarde", isPresented: .init(get: { message != nil }, set: { if !$0 { message = nil } }), presenting: message) { _ in Button("OK") {} } message: { Text(verbatim: $0) }
+    }
+    private func essayer(_ reussite: String, _ f: () throws -> Void) {
+        do { try f(); message = reussite } catch { message = error.localizedDescription }
+    }
+    private func resume(_ c: Sauvegarde.Controle) -> String {
+        let s = c.sauvegarde
+        var l = [String(localized: "Fichier du \(s.date.formatted(date: .abbreviated, time: .shortened)). Parties : \(s.parties.count). Leçons : \(s.lecons.count). Puzzles : \(s.puzzles.count). Révisions : \(s.cartes.count)."),
+                 String(localized: "Les données actuelles de l'app seront remplacées. Une copie est gardée pour pouvoir revenir en arrière.")]
+        if c.ignores > 0 { l.append(String(localized: "Éléments abîmés qui seront ignorés : \(c.ignores).")) }
+        return l.joined(separator: "\n\n")
     }
 }
 

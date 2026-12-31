@@ -57,6 +57,12 @@ nonisolated struct PartieJouee: Stockable, Hashable {
     var favori = false
     var eco: String?
     var ouverture: String?
+    /// Nature de la partie au regard du classement ; absente des parties de la version 1.0.0.
+    var nature: NaturePartie?
+    /// Secondes passées sur chaque coup, si la partie était chronométrée.
+    var temps: [Double]?
+    /// Ce qui permet de reconnaître la partie si elle est importée de nouveau.
+    var identite: IdentitePartie?
     var origine = Origine.app
     var bilan: BilanEnregistre?
 
@@ -188,6 +194,12 @@ nonisolated struct JourActif: Stockable, Hashable {
 }
 
 extension Date {
+    /// « 2026-12-31 », dans le fuseau de l'iPhone.
+    nonisolated var jourISO: String {
+        let c = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: self)
+        return Self.jourISO(c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+    nonisolated static func jourISO(_ a: Int, _ m: Int, _ j: Int) -> String { "\(a)-\(m < 10 ? "0" : "")\(m)-\(j < 10 ? "0" : "")\(j)" }
     /// Numéro de jour local, stable entre deux lancements.
     var numeroDeJour: Int {
         Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0)), to: Calendar.current.startOfDay(for: self)).day ?? 0
@@ -199,9 +211,27 @@ extension Date {
 /// Toute la progression, en mémoire et dans SwiftData.
 @Observable
 final class Magasin {
-    static let commun = Magasin(conteneur: try! ModelContainer(for: Fiche.self, configurations: ModelConfiguration(isStoredInMemoryOnly: Essais.actifs)))
+    static let commun: Magasin = {
+        do { return Magasin(conteneur: try ModelContainer(for: Fiche.self, configurations: ModelConfiguration(isStoredInMemoryOnly: Essais.actifs))) } catch {
+            // La base reste intacte sur le disque : l'app s'ouvre, le signale et n'y touche pas.
+            let m = Magasin(conteneur: try! ModelContainer(for: Fiche.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true)))
+            m.inaccessible = true
+            m.erreur = error.localizedDescription
+            return m
+        }
+    }()
 
-    private let contexte: ModelContext
+    private let conteneur: ModelContainer
+    @ObservationIgnored private var contexte: ModelContext
+    private let profil: Profil
+    /// Dossier de la copie faite avant chaque restauration.
+    private let dossier: URL
+    /// Écriture sur le disque, remplacée dans les tests pour simuler un échec.
+    @ObservationIgnored var valider: (ModelContext) throws -> Void = { try $0.save() }
+    /// La progression enregistrée n'a pas pu être ouverte : rien de nouveau n'est conservé.
+    private(set) var inaccessible = false
+    /// Éléments présents dans la base mais illisibles par cette version. Ils ne sont jamais effacés d'office.
+    private(set) var illisibles = 0
     private(set) var parties: [PartieJouee] = []
     private(set) var lecons: [String: LeconFaite] = [:]
     private(set) var puzzles: [PuzzleFait] = []
@@ -211,39 +241,52 @@ final class Magasin {
     /// Dernière erreur d'enregistrement, affichée dans les réglages.
     private(set) var erreur: String?
 
-    init(conteneur: ModelContainer) {
+    init(conteneur: ModelContainer, profil: Profil = .commun, dossier: URL = .applicationSupportDirectory.appending(path: "Secours")) {
+        self.conteneur = conteneur; self.profil = profil; self.dossier = dossier
         contexte = ModelContext(conteneur)
-        charger()
+        contexte.autosaveEnabled = false
+        recharger()
     }
-    private func charger() {
+    private func recharger() {
+        appliquerProfilEnAttente()
+        illisibles = 0
         func lire<T: Stockable>(_ t: T.Type) -> [T] {
             let g = T.genre, d = JSONDecoder()
-            let l = (try? contexte.fetch(FetchDescriptor<Fiche>(predicate: #Predicate { $0.genre == g }))) ?? []
-            return l.compactMap { try? d.decode(T.self, from: $0.donnees) }
+            do {
+                let l = try contexte.fetch(FetchDescriptor<Fiche>(predicate: #Predicate { $0.genre == g }))
+                let lus = l.compactMap { try? d.decode(T.self, from: $0.donnees) }
+                illisibles += l.count - lus.count
+                return lus
+            } catch { erreur = error.localizedDescription; return [] }
         }
         parties = lire(PartieJouee.self).sorted { $0.date > $1.date }
         lecons = Dictionary(lire(LeconFaite.self).map { ($0.id, $0) }) { a, _ in a }
         puzzles = lire(PuzzleFait.self).sorted { $0.date < $1.date }
         cartes = Dictionary(lire(Revision.self).map { ($0.id, $0) }) { a, _ in a }
         finales = Dictionary(lire(FinaleFaite.self).map { ($0.id, $0) }) { a, _ in a }
-        jours = Dictionary(lire(JourActif.self).map { ($0.date.numeroDeJour, $0) }) { a, _ in a }
+        jours = Dictionary(lire(JourActif.self).map { (Int($0.id) ?? $0.date.numeroDeJour, $0) }) { a, _ in a }
     }
 
-    private func fiche(_ genre: String, _ cle: String) -> Fiche? {
+    private func fiche(_ genre: String, _ cle: String) throws -> Fiche? {
         var d = FetchDescriptor<Fiche>(predicate: #Predicate { $0.genre == genre && $0.cle == cle })
         d.fetchLimit = 1
-        return try? contexte.fetch(d).first
+        return try contexte.fetch(d).first
     }
-    private func ecrire<T: Stockable>(_ x: T) {
-        do {
-            let j = try JSONEncoder().encode(x)
-            if let f = fiche(T.genre, x.id) { f.donnees = j; f.date = x.date } else { contexte.insert(Fiche(genre: T.genre, cle: x.id, date: x.date, donnees: j)) }
-            try contexte.save()
-            erreur = nil
-        } catch { self.erreur = error.localizedDescription }
+    private func ecrire<T: Stockable>(_ l: [T]) {
+        modifier {
+            let e = JSONEncoder()
+            for x in l {
+                let j = try e.encode(x)
+                if let f = try fiche(T.genre, x.id) { f.donnees = j; f.date = x.date } else { contexte.insert(Fiche(genre: T.genre, cle: x.id, date: x.date, donnees: j)) }
+            }
+        }
     }
+    private func ecrire<T: Stockable>(_ x: T) { ecrire([x]) }
     private func effacer<T: Stockable>(_ x: T) {
-        if let f = fiche(T.genre, x.id) { contexte.delete(f); try? contexte.save() }
+        modifier { if let f = try fiche(T.genre, x.id) { contexte.delete(f) } }
+    }
+    private func modifier(_ f: () throws -> Void) {
+        do { try f(); try valider(contexte); if !inaccessible { erreur = nil } } catch { self.erreur = error.localizedDescription }
     }
 
     // MARK: Écriture
@@ -255,6 +298,25 @@ final class Magasin {
             if p.origine == .app { noter { $0.parties += 1 } }
         }
         ecrire(p)
+    }
+    /// Parties importées, écrites en une seule fois.
+    func ajouter(_ l: [PartieJouee]) {
+        let connus = Set(parties.map(\.id)), n = l.filter { !connus.contains($0.id) }
+        parties = (parties + n).sorted { $0.date > $1.date }
+        ecrire(n)
+    }
+    /// De quoi reconnaître les parties déjà présentes pendant un import.
+    var doublons: Doublons {
+        var d = Doublons()
+        for p in parties {
+            if let i = p.identite { d.connaitre(i) } else {
+                // Partie jouée dans l'app ou importée par la version 1.0.0, qui prenait l'adresse comme identifiant.
+                var i = p.identite([:], jour: p.date.jourISO)
+                i.officiel = p.origine == .app ? p.id : IdentitePartie.adresse(p.id)
+                d.connaitre(i, ancienne: true)
+            }
+        }
+        return d
     }
     func supprimer(_ p: PartieJouee) {
         parties.removeAll { $0.id == p.id }
@@ -301,44 +363,77 @@ final class Magasin {
 
     // MARK: Sauvegarde
 
-    struct Sauvegarde: Codable {
-        var version = 1
-        var date = Date.now
-        var profil: Profil.Donnees
-        var parties: [PartieJouee]
-        var lecons: [LeconFaite]
-        var puzzles: [PuzzleFait]
-        var cartes: [Revision]
-        var finales: [FinaleFaite]
-        var jours: [JourActif]
-    }
     func sauvegarde() throws -> Data {
         let e = JSONEncoder()
         e.outputFormatting = [.sortedKeys]
-        return try e.encode(Sauvegarde(profil: Profil.commun.d, parties: parties, lecons: Array(lecons.values), puzzles: puzzles, cartes: Array(cartes.values),
+        return try e.encode(Sauvegarde(profil: profil.d, parties: parties, lecons: Array(lecons.values), puzzles: puzzles, cartes: Array(cartes.values),
                                        finales: Array(finales.values), jours: Array(jours.values)))
     }
-    /// Remplace toute la progression. Un fichier illisible ne change rien.
-    func restaurer(_ data: Data) throws {
-        let d = JSONDecoder()
-        let s = try d.decode(Sauvegarde.self, from: data)
-        let e = JSONEncoder()
-        func fiches<T: Stockable>(_ l: [T]) throws -> [Fiche] { try l.map { Fiche(genre: T.genre, cle: $0.id, date: $0.date, donnees: try e.encode($0)) } }
-        let nouvelles = try fiches(s.parties) + fiches(s.lecons) + fiches(s.puzzles) + fiches(s.cartes) + fiches(s.finales) + fiches(s.jours)
-        // Tout est décodé et prêt avant la moindre suppression.
+
+    private var fichierSecours: URL { dossier.appending(path: "avant-restauration.json") }
+    /// Date de la copie faite avant la dernière restauration, si elle existe.
+    var dateSecours: Date? { (try? FileManager.default.attributesOfItem(atPath: fichierSecours.path))?[.modificationDate] as? Date }
+
+    /// Remplace toute la progression par une sauvegarde déjà contrôlée. En cas d'échec, l'ancienne est intacte.
+    func restaurer(_ s: Sauvegarde) throws {
+        guard !inaccessible else { throw Sauvegarde.Erreur.baseInaccessible }
+        let ancienne = Sauvegarde(profil: profil.d, parties: parties, lecons: Array(lecons.values), puzzles: puzzles, cartes: Array(cartes.values), finales: Array(finales.values), jours: Array(jours.values))
         do {
-            for f in try contexte.fetch(FetchDescriptor<Fiche>()) { contexte.delete(f) }
-            try contexte.save()
-            for f in nouvelles { contexte.insert(f) }
-            try contexte.save()
-        } catch { contexte.rollback(); throw error }
-        Profil.commun.d = s.profil
-        charger()
+            try FileManager.default.createDirectory(at: dossier, withIntermediateDirectories: true)
+            try sauvegarde().write(to: fichierSecours, options: .atomic)
+        } catch { throw Sauvegarde.Erreur.copieImpossible }
+        try remplacer(par: s)
+        // Tout vient d'être relu : ce qui est enregistré est bien ce qui était demandé.
+        guard parties.count == s.parties.count, lecons.count == s.lecons.count, puzzles.count == s.puzzles.count, cartes.count == s.cartes.count,
+              finales.count == s.finales.count, jours.count == s.jours.count, profil.d == s.profil else {
+            try remplacer(par: ancienne)
+            throw Sauvegarde.Erreur.verification
+        }
     }
+    /// Revient à la progression d'avant la dernière restauration.
+    func annulerRestauration() throws { try restaurer(Sauvegarde.controler(Data(contentsOf: fichierSecours)).sauvegarde) }
+
     func toutEffacer() throws {
-        try contexte.delete(model: Fiche.self)
-        try contexte.save()
-        Profil.commun.d = .init()
-        charger()
+        guard !inaccessible else { throw Sauvegarde.Erreur.baseInaccessible }
+        try remplacer(par: Sauvegarde(profil: .init(), parties: [], lecons: [], puzzles: [], cartes: [], finales: [], jours: []), illisibles: true)
+        if FileManager.default.fileExists(atPath: fichierSecours.path) { try FileManager.default.removeItem(at: fichierSecours) }
+        SessionPartie.effacerSauvegarde()
+    }
+
+    private struct Cle: Hashable { var genre: String, cle: String }
+    private static let profilEnAttente = "profil-en-attente"
+
+    /// Ajouts, modifications, suppressions et profil partent dans une seule transaction : tout passe, ou rien ne change.
+    /// Les éléments illisibles par cette version restent en place, sauf demande contraire.
+    private func remplacer(par s: Sauvegarde, illisibles tout: Bool = false) throws {
+        let e = JSONEncoder()
+        var nouvelles: [Cle: (date: Date, donnees: Data)] = [:]
+        func preparer<T: Stockable>(_ l: [T]) throws { for x in l { nouvelles[Cle(genre: T.genre, cle: x.id)] = (x.date, try e.encode(x)) } }
+        try preparer(s.parties); try preparer(s.lecons); try preparer(s.puzzles); try preparer(s.cartes); try preparer(s.finales); try preparer(s.jours)
+        nouvelles[Cle(genre: Self.profilEnAttente, cle: "")] = (.now, try e.encode(s.profil))
+        let connues = Set(parties.map { Cle(genre: PartieJouee.genre, cle: $0.id) } + lecons.values.map { Cle(genre: LeconFaite.genre, cle: $0.id) } + puzzles.map { Cle(genre: PuzzleFait.genre, cle: $0.id) }
+            + cartes.values.map { Cle(genre: Revision.genre, cle: $0.id) } + finales.values.map { Cle(genre: FinaleFaite.genre, cle: $0.id) } + jours.values.map { Cle(genre: JourActif.genre, cle: $0.id) })
+        // Contexte réservé à l'opération : en cas d'échec, il disparaît avec toutes ses modifications.
+        let c = ModelContext(conteneur)
+        c.autosaveEnabled = false
+        do {
+            for f in try c.fetch(FetchDescriptor<Fiche>()) {
+                let k = Cle(genre: f.genre, cle: f.cle)
+                if let n = nouvelles.removeValue(forKey: k) { f.date = n.date; f.donnees = n.donnees } else if tout || connues.contains(k) { c.delete(f) }
+            }
+            for (k, n) in nouvelles { c.insert(Fiche(genre: k.genre, cle: k.cle, date: n.date, donnees: n.donnees)) }
+            try valider(c)
+        } catch { throw Sauvegarde.Erreur.ecriture(error.localizedDescription) }
+        contexte = ModelContext(conteneur)
+        contexte.autosaveEnabled = false
+        erreur = nil
+        recharger()
+    }
+    /// Le profil vit hors de la base : il y attend d'être appliqué, même si l'app a été fermée juste après la transaction.
+    private func appliquerProfilEnAttente() {
+        guard let f = try? fiche(Self.profilEnAttente, "") else { return }
+        if let p = try? JSONDecoder().decode(Profil.Donnees.self, from: f.donnees) { profil.d = p }
+        contexte.delete(f)
+        do { try contexte.save() } catch { contexte.rollback() }
     }
 }

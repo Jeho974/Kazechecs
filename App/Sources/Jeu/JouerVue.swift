@@ -1,4 +1,5 @@
 import Moteurs
+import Progression
 import ReglesEchecs
 import SwiftUI
 
@@ -183,7 +184,7 @@ struct ConfigurationVue: View {
                         Toggle(isOn: $coach) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Avec coach").font(.headline)
-                                Text(coach ? "Indices, alerte avant une gaffe et reprise de coup. La partie ne compte pas dans ton niveau." : "Mode sérieux : aucune aide, la partie compte dans ton niveau.")
+                                Text(coach ? "Indices, alerte avant une gaffe et reprise de coup. La pendule attend pendant ses calculs." : "Aucune aide, comme en compétition.")
                                     .font(.footnote).foregroundStyle(Palette.encreDouce)
                             }
                         }.accessibilityIdentifier("coach")
@@ -191,6 +192,14 @@ struct ConfigurationVue: View {
                 } else {
                     Carte { Toggle("Retourner l'échiquier à chaque coup", isOn: $retournement) }
                 }
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Image(systemName: nature.compte ? "chart.line.uptrend.xyaxis" : "info.circle").foregroundStyle(Palette.lagon).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: nature.nom).font(.headline).foregroundStyle(Palette.encre)
+                        Text(verbatim: nature.explication).font(.footnote).foregroundStyle(Palette.encreDouce)
+                    }
+                }
+                .accessibilityElement(children: .combine).accessibilityIdentifier("nature")
                 Button("Commencer") {
                     lancer(.init(adversaire: cible, niveauStockfish: cible == "stockfish" ? niveau : nil, camp: cible == nil ? .blanc : camp ?? Couleur.allCases.randomElement()!,
                                  cadence: cadence, coach: cible != nil && coach, fen: fen, retournement: retournement, aveugle: cible != nil && aveugle))
@@ -204,6 +213,7 @@ struct ConfigurationVue: View {
         .toolbar(.hidden, for: .tabBar)
         .onAppear { if fen != nil, contreQui == nil { contreQui = "stockfish" } }
     }
+    private var nature: NaturePartie { .init(aDeux: cible == nil, coach: cible != nil && coach, positionChoisie: fen != nil) }
     private var cadence: Cadence? { personnalisee ? Cadence(minutes: minutes, increment: increment) : Cadence.proposees.first { $0.texte == cadenceTexte } }
     private func choix(_ t: LocalizedStringKey, _ actif: Bool, _ a: @escaping () -> Void) -> some View {
         Button(action: a) {

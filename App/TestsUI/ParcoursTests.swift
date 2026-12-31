@@ -142,6 +142,24 @@ final class ParcoursTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Profondeur'")).firstMatch.exists)
     }
 
+    @MainActor func testImportEtSauvegarde() {
+        let app = lancer()
+        app.tabBars.buttons["Analyse"].tap()
+        toucher(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Importer'")).firstMatch, app)
+        let t = app.textViews["texte-import"]
+        XCTAssertTrue(t.waitForExistence(timeout: 10))
+        t.tap(); t.typeText("1. e4 e5 2. Ke8")
+        app.buttons["ouvrir-import"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["message-import"].firstMatch.waitForExistence(timeout: 10))
+        capturer("23-import")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.tabBars.buttons["Accueil"].tap()
+        toucher(app.buttons["reglages"], app)
+        toucher(app.buttons["Sauvegarde"], app)
+        XCTAssertTrue(app.buttons["Exporter ma progression"].waitForExistence(timeout: 10))
+        capturer("24-sauvegarde")
+    }
+
     @MainActor func testReglagesMoteursSeance() {
         let app = lancer()
         app.buttons["progres"].tap()

@@ -1,5 +1,6 @@
 import Coach
 import Moteurs
+import Progression
 import ReglesEchecs
 import SwiftUI
 
@@ -73,8 +74,8 @@ struct PartieVue: View {
         .frame(minHeight: 46)
     }
     private func penduleVue(_ c: Couleur) -> some View {
-        TimelineView(.periodic(from: .now, by: 0.1)) { t in
-            let p = session.pendule!, s = p.restant(c, a: t.date), actif = p.actif == c
+        TimelineView(.periodic(from: .now, by: 0.1)) { _ in
+            let p = session.pendule!, s = p.restant(c), actif = p.actif == c
             Text(verbatim: Pendule.texte(s)).font(.title2.weight(.semibold).monospacedDigit())
                 .foregroundStyle(s < 10 && actif ? Color.white : actif ? Palette.surLagon : Palette.encre)
                 .padding(.horizontal, 10).padding(.vertical, 5)
@@ -101,6 +102,7 @@ struct PartieVue: View {
                 Bulle(texte: Text(verbatim: e), ton: .faux)
                 Button("Réessayer") { session.reessayer() }.buttonStyle(.secondaire)
             }
+            if session.sauvegardeEnEchec { Bulle(texte: Text("Cette partie n'a pas pu être sauvegardée. Vérifie l'espace libre de ton iPhone."), ton: .attention) }
             if let i = session.indice { Bulle(texte: Text(verbatim: i)) }
             if let m = session.message { Bulle(texte: Text(verbatim: m)) }
             if let r = session.nulleReclamable {
@@ -128,6 +130,8 @@ struct PartieVue: View {
                 Text(verbatim: f.resultat == .nulle ? "½ – ½" : f.resultat == .blancs ? "1 – 0" : "0 – 1").font(.title3.monospacedDigit()).foregroundStyle(Palette.encreDouce)
             }
             Text(verbatim: f.raison.texte.prefix(1).uppercased() + f.raison.texte.dropFirst() + ".").foregroundStyle(Palette.encreDouce)
+            Label(session.nature.compte ? "Partie classée" : "\(session.nature.explication)", systemImage: session.nature.compte ? "chart.line.uptrend.xyaxis" : "info.circle")
+                .font(.footnote).foregroundStyle(Palette.encreDouce).accessibilityIdentifier("nature")
             if let p = session.partieEnregistree { Button("Analyser la partie") { bilan = p }.buttonStyle(.principal) }
             Button("Rejouer") {
                 var c = session.config

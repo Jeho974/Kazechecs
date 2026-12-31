@@ -212,8 +212,16 @@ struct AnalyseLibreVue: View {
             Button("Copier la FEN", systemImage: "doc.on.doc") { UIPasteboard.general.string = arbre[noeud].position.fen }
             Button("Copier le PGN", systemImage: "doc.on.clipboard") { UIPasteboard.general.string = arbre.pgn() }
             ShareLink(item: arbre.pgn()) { Label("Partager le PGN", systemImage: "square.and.arrow.up") }
-            Button("Ajouter à mes parties", systemImage: "tray.and.arrow.down") { Magasin.commun.enregistrer(PartieJouee(arbre: arbre)); enregistree = true }.disabled(arbre.lignePrincipale.isEmpty)
+            Button("Ajouter à mes parties", systemImage: "tray.and.arrow.down") { ajouterAMesParties() }.disabled(arbre.lignePrincipale.isEmpty)
         } label: { Label("Options", systemImage: "ellipsis.circle") }
+    }
+
+    /// Une partie de la bibliothèque retravaillée ici est ajoutée à part : l'originale et son bilan restent.
+    private func ajouterAMesParties() {
+        var p = PartieJouee(arbre: arbre)
+        if Magasin.commun.parties.contains(where: { $0.id == p.id }) { p.id = UUID().uuidString; p.identite?.officiel = nil }
+        Magasin.commun.enregistrer(p)
+        enregistree = true
     }
 
     private var barre: some View {
@@ -279,7 +287,7 @@ struct AnalyseLibreVue: View {
     }
 }
 
-extension PartieJouee {
+nonisolated extension PartieJouee {
     /// Partie importée ou construite dans l'analyse libre.
     init(arbre a: ArbrePartie, origine: Origine = .pgn, camp: Couleur? = nil) {
         func e(_ k: String) -> String? { a.entetes[k].flatMap { $0.isEmpty || $0 == "?" ? nil : $0 } }
@@ -293,6 +301,18 @@ extension PartieJouee {
                   categorie: (cadence?.categorie ?? .sansLimite).rawValue, eco: e("ECO"), origine: origine)
         let d = (e("UTCDate") ?? e("Date"))?.split(separator: ".").compactMap { Int($0) } ?? []
         if d.count == 3, let x = Calendar(identifier: .gregorian).date(from: DateComponents(year: d[0], month: d[1], day: d[2], hour: 12)) { date = x }
+        // L'heure exacte, quand elle est donnée en temps universel, classe les parties d'une même journée.
+        let h = e("UTCTime")?.split(separator: ":").compactMap { Int($0) } ?? []
+        if e("UTCDate") != nil, d.count == 3, h.count == 3 {
+            var utc = Calendar(identifier: .gregorian)
+            utc.timeZone = .gmt
+            if let x = utc.date(from: DateComponents(year: d[0], month: d[1], day: d[2], hour: h[0], minute: h[1], second: h[2])) { date = x }
+        }
+        identite = identite(a.entetes, jour: d.count == 3 ? Date.jourISO(d[0], d[1], d[2]) : "")
+        if let o = identite?.officiel { id = o }
+    }
+    func identite(_ entetes: [String: String], jour: String) -> IdentitePartie {
+        IdentitePartie(entetes: entetes, blancs: blancs, noirs: noirs, coups: coups, fen: fen, jour: jour)
     }
 }
 

@@ -11,7 +11,7 @@ PLURIELS = {
     "%lld puzzles par jour": "%lld puzzle par jour", "%lld lignes à revoir": "%lld ligne à revoir", "%lld lignes retenues": "%lld ligne retenue", "%lld lignes révisées.": "%lld ligne révisée.",
     "%lld sauts": "%lld saut", "Ligne terminée, avec %lld erreurs.": "Ligne terminée, avec %lld erreur.", "Revoir %lld puzzles": "Revoir %lld puzzle", "Rejouer %lld erreurs de tes parties": "Rejouer %lld erreur de tes parties",
     "Réviser %lld lignes d'ouverture": "Réviser %lld ligne d'ouverture", "%lld puzzles à ton niveau": "%lld puzzle à ton niveau", "%lld jours d'affilée. À demain !": "%lld jour d'affilée. À demain !",
-    "%lld parties ajoutées à ta bibliothèque.": "%lld partie ajoutée à ta bibliothèque.", "%lld parties illisibles ignorées.": "%lld partie illisible ignorée.",
+    "%lld parties ajoutées à ta bibliothèque.": "%lld partie ajoutée à ta bibliothèque.", "%lld parties illisibles ignorées.": "%lld partie illisible ignorée.", "%lld parties déjà présentes.": "%lld partie déjà présente.",
     "Cette fois, l'adversaire gagne : il a un mat forcé en %lld coups.": "Cette fois, l'adversaire gagne : il a un mat forcé en %lld coup.",
     "%lld exercices sur %lld réussis du premier coup.": None, "%lld réussis, %lld manqués.": None, "%lld gagnées, %lld nulles, %lld perdues": None, "%lld cases trouvées sur %lld": None,
 }

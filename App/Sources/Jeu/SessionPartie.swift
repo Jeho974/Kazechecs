@@ -30,6 +30,7 @@ final class SessionPartie: Identifiable {
         var pendule: Pendule?
         var date: Date
         var assistee: Bool
+        var incident: Bool?
     }
     struct Alerte: Identifiable { let id = UUID(); var coup: Coup; var titre: String; var texte: String }
 
@@ -56,14 +57,22 @@ final class SessionPartie: Identifiable {
     private var analysee: Position.Cle?
     /// Une aide a été utilisée : la partie ne compte pas dans le classement.
     private(set) var assistee = false
+    /// Un moteur a échoué pendant la partie.
+    private(set) var incident = false
+    /// La sauvegarde automatique n'a pas pu être écrite.
+    private(set) var sauvegardeEnEchec = false
     private(set) var partieEnregistree: PartieJouee?
     private(set) var message: String?
 
     private var tache: Task<Void, Never>?
     private var tacheCoach: Task<ResultatAnalyse?, Never>?
     private var battement: Task<Void, Never>?
+    /// Change à chaque contrôle lancé ou abandonné : une réponse tardive ne concerne plus la partie.
+    private var controle = 0
     private var avertiTemps = false
     private var debutActivite = Date.now
+    /// Horloge monotone, remplacée dans les tests.
+    @ObservationIgnored var horloge: () -> Double = { Pendule.maintenant }
 
     init(_ c: Config) {
         id = UUID().uuidString; config = c
@@ -73,7 +82,7 @@ final class SessionPartie: Identifiable {
         assistee = c.coach
     }
     init(_ s: Sauvegarde) {
-        id = s.id; config = s.config; partie = s.partie; pendule = s.pendule; assistee = s.assistee
+        id = s.id; config = s.config; partie = s.partie; pendule = s.pendule; assistee = s.assistee; incident = s.incident ?? false
         adversaire = Self.adversaire(s.config)
     }
 
@@ -98,6 +107,7 @@ final class SessionPartie: Identifiable {
         guard let adversaire else { return c.nom }
         return c == config.camp ? String(localized: "Toi") : adversaire.nom
     }
+    var nature: NaturePartie { .init(aDeux: aDeux, coach: config.coach, assistee: assistee, positionChoisie: config.fen != nil, erreurTechnique: incident) }
     var nulleReclamable: RaisonFin? { auJoueur ? partie.nulleReclamable : nil }
     var peutReprendre: Bool { config.coach && fin == nil && !verifie && partie.coups.count >= (aDeux ? 1 : config.camp == partie.depart.trait ? 1 : 2) }
 
@@ -109,15 +119,15 @@ final class SessionPartie: Identifiable {
         debutActivite = .now
         if partie.coups.isEmpty { Retours.commun.jouer(.debut) }
         // La pendule part au premier coup, sauf reprise.
-        if pendule != nil, !partie.coups.isEmpty, alerte == nil { pendule!.demarrer(partie.position.trait) }
+        if pendule != nil, !partie.coups.isEmpty, alerte == nil, !verifie { pendule!.demarrer(partie.position.trait, a: horloge()) }
         lancerBattement()
         if !auJoueur { repondre() } else { preparerCoach() }
         nommerOuverture()
     }
     func suspendre() {
         tache?.cancel(); tacheCoach?.cancel(); battement?.cancel()
-        reflechit = false; verifie = false
-        pendule?.suspendre()
+        reflechit = false; arreterControle()
+        pendule?.suspendre(a: horloge())
         noterDuree()
         sauvegarder()
     }
@@ -128,19 +138,31 @@ final class SessionPartie: Identifiable {
     }
 
     func jouer(_ c: Coup) {
-        guard auJoueur, enDirect, !verifie, partie.position.estLegal(c) else { return }
+        // Un seul instant pour juger le temps et mettre la pendule à jour.
+        let t = horloge()
+        guard auJoueur, enDirect, !verifie, alerte == nil, partie.position.estLegal(c), !tempsEcoule(a: t) else { return }
         effacerIndice()
-        if config.coach { verifier(c) } else { appliquer(c); suite() }
+        if config.coach { verifier(c, a: t) } else { appliquer(c, a: t); suite() }
     }
-    private func appliquer(_ c: Coup) {
+    private func appliquer(_ c: Coup, a t: Double) {
         let p = partie.position
-        guard partie.jouer(c) else { return }
+        guard fin == nil, !tempsEcoule(a: t), p.estLegal(c) else { return }
+        if pendule != nil { pendule!.coupJoue(par: p.trait, a: t) }
+        partie.jouer(c)
         Retours.commun.jouer(c, dans: p)
-        if pendule != nil { pendule!.coupJoue(par: p.trait) }
         nommerOuverture()
         sauvegarder()
     }
+    /// Termine la partie si le camp au trait n'a plus de temps à cet instant.
+    private func tempsEcoule(a t: Double) -> Bool {
+        guard fin == nil, let c = pendule?.tombee(a: t) else { return false }
+        pendule!.suspendre(a: t)
+        let gagne = partie.position.peutMater(c.adverse)
+        terminer(FinDePartie(gagne ? .victoire(c.adverse) : .nulle, gagne ? .temps : .tempsSansMateriel))
+        return true
+    }
     private func suite() {
+        guard fin == nil else { return }
         if let f = partie.finAutomatique { terminer(f); return }
         if auJoueur {
             if let c = precoup {
@@ -156,7 +178,7 @@ final class SessionPartie: Identifiable {
         tache?.cancel(); tacheCoach?.cancel()
         reflechit = true; erreur = nil
         let g = partie, camp = g.position.trait
-        let restant = pendule.map { Duration.seconds($0.restant(camp)) }
+        let restant = pendule.map { Duration.seconds($0.restant(camp, a: horloge())) }
         let increment = Duration.seconds(config.cadence?.increment ?? 0)
         tache = Task { [weak self] in
             let debut = ContinuousClock.now
@@ -168,14 +190,15 @@ final class SessionPartie: Identifiable {
                 guard let self, self.fin == nil, self.partie == g else { return }
                 self.reflechit = false
                 if self.vu != nil { self.vu = nil }
-                self.appliquer(d.coup)
+                self.appliquer(d.coup, a: self.horloge())
                 self.suite()
             } catch is CancellationError {
             } catch {
                 guard let self, self.partie == g else { return }
                 self.reflechit = false
                 self.erreur = error.localizedDescription
-                self.pendule?.suspendre()
+                self.incident = true
+                self.pendule?.suspendre(a: self.horloge())
             }
         }
     }
@@ -193,12 +216,9 @@ final class SessionPartie: Identifiable {
         }
     }
     private func surveillerPendule() {
-        guard let p = pendule else { return }
-        if let c = p.tombee() {
-            pendule!.suspendre()
-            let gagne = partie.position.peutMater(c.adverse)
-            terminer(FinDePartie(gagne ? .victoire(c.adverse) : .nulle, gagne ? .temps : .tempsSansMateriel))
-        } else if !avertiTemps, let a = p.actif, aDeux || a == config.camp, p.restant(a) < 10, p.cadence.secondes > 30 {
+        let t = horloge()
+        guard !tempsEcoule(a: t), let p = pendule else { return }
+        if !avertiTemps, let a = p.actif, aDeux || a == config.camp, p.restant(a, a: t) < 10, p.cadence.secondes > 30 {
             avertiTemps = true
             Retours.commun.jouer(.temps)
         }
@@ -207,34 +227,39 @@ final class SessionPartie: Identifiable {
     // MARK: Décisions du joueur
 
     func abandonner() {
+        guard !tempsEcoule(a: horloge()) else { return }
         let perdant = aDeux ? partie.position.trait : config.camp
         terminer(FinDePartie(.victoire(perdant.adverse), .abandon))
     }
-    func reclamerNulle() { if let r = nulleReclamable { terminer(FinDePartie(.nulle, r)) } }
+    func reclamerNulle() { if let r = nulleReclamable, !tempsEcoule(a: horloge()) { terminer(FinDePartie(.nulle, r)) } }
     /// À deux, la nulle est immédiate ; contre un adversaire, il juge la position.
     func proposerNulle() {
         if aDeux { terminer(FinDePartie(.nulle, .accord)); return }
         guard auJoueur, !verifie else { return }
-        message = nil; verifie = true
+        guard let n = lancerControle() else { return }
+        message = nil
         let g = partie
         Task {
             let r = try? await Regie.commune.evaluer(g, limite: .noeuds(200_000))
-            // `suspendre` a pu annuler la demande entre-temps.
-            guard verifie, fin == nil, partie == g else { return }
-            verifie = false
+            guard finirControle(n, g) else { return }
+            relancerPendule()
             let pourLui = r?.premiere?.evaluation.inverse
             if g.position.numeroCoup >= 30, let e = pourLui, e.mat == nil, e.centipions <= 20 { terminer(FinDePartie(.nulle, .accord)) }
             else { message = String(localized: "\(adversaire?.nom ?? "") refuse la nulle.") }
         }
     }
     func reprendre() {
-        guard peutReprendre else { return }
+        guard peutReprendre, !tempsEcoule(a: horloge()) else { return }
         tache?.cancel(); tacheCoach?.cancel()
         reflechit = false; precoup = nil; vu = nil
         effacerIndice()
+        let avant = partie.coups.count
         partie.annuler()
         while !aDeux, partie.position.trait != config.camp, !partie.coups.isEmpty { partie.annuler() }
-        if pendule != nil { pendule!.demarrer(partie.position.trait) }
+        pendule?.annuler(avant - partie.coups.count, a: horloge())
+        // De retour au début, la pendule attend de nouveau le premier coup.
+        if partie.coups.isEmpty { pendule = config.cadence.map(Pendule.init) } else { relancerPendule() }
+        ouverture = nil
         nommerOuverture()
         sauvegarder()
         if auJoueur { preparerCoach() } else { repondre() }
@@ -243,10 +268,10 @@ final class SessionPartie: Identifiable {
     private func terminer(_ f: FinDePartie) {
         guard fin == nil else { return }
         tache?.cancel(); tacheCoach?.cancel(); battement?.cancel()
-        reflechit = false; verifie = false; precoup = nil; alerte = nil
-        pendule?.suspendre()
+        reflechit = false; arreterControle(); precoup = nil; alerte = nil
+        pendule?.suspendre(a: horloge())
         fin = f
-        Self.effacerSauvegarde()
+        effacerMaSauvegarde()
         noterDuree()
         Task { await Regie.commune.stockfish.arreter() }
         Retours.commun.jouer(f.resultat == .nulle ? .nulle : aDeux || f.resultat.vainqueur == config.camp ? .victoire : .defaite)
@@ -254,17 +279,17 @@ final class SessionPartie: Identifiable {
         let p = PartieJouee(id: id, blancs: nom(.blanc), noirs: nom(.noir), camp: aDeux ? nil : config.camp, adversaire: adversaire?.id, niveauAdverse: adversaire?.niveau,
                             fen: config.fen, coups: partie.coups.map(\.uci).joined(separator: " "), resultat: f.resultat, raison: f.raison,
                             cadence: config.cadence?.texte ?? String(localized: "Sans limite"), categorie: (config.cadence?.categorie ?? .sansLimite).rawValue,
-                            coach: config.coach, eco: ouverture?.eco, ouverture: ouverture?.nom)
+                            coach: config.coach, eco: ouverture?.eco, ouverture: ouverture?.nom, nature: nature, temps: tempsParCoup)
         Magasin.commun.enregistrer(p)
         partieEnregistree = p
-        if let a = adversaire, !assistee, config.fen == nil, let s = p.score { Profil.commun.partie(contre: a.niveau, score: s) }
+        if nature.compte, let a = adversaire, let s = p.score { Profil.commun.partie(contre: a.niveau, score: s) }
         Badges.verifier()
     }
 
     private func nommerOuverture() {
         guard config.fen == nil, partie.coups.count <= 40, let b = Bases.ouvertures else { return }
         let g = partie
-        Task { if let r = try? await b.reconnaitre(g), g.coups.count == partie.coups.count { ouverture = r.ouverture } }
+        Task { if let r = try? await b.reconnaitre(g), g == partie { ouverture = r.ouverture } }
     }
 
     // MARK: Coach
@@ -288,9 +313,27 @@ final class SessionPartie: Identifiable {
         return try? await Regie.commune.evaluer(partie, limite: .noeuds(200_000))
     }
 
+    /// Commence une réflexion du coach : la pendule s'arrête, le joueur ne paie pas le calcul.
+    private func lancerControle(a t: Double? = nil) -> Int? {
+        let t = t ?? horloge()
+        guard !verifie, !tempsEcoule(a: t) else { return nil }
+        verifie = true; controle += 1
+        pendule?.suspendre(a: t)
+        return controle
+    }
+    /// La réponse concerne-t-elle toujours cette position ?
+    private func finirControle(_ n: Int, _ g: Partie) -> Bool {
+        guard verifie, controle == n, fin == nil, partie == g else { return false }
+        verifie = false
+        return true
+    }
+    private func arreterControle() { verifie = false; controle += 1 }
+    /// La pendule ne tourne qu'après le premier coup.
+    private func relancerPendule() { if !partie.coups.isEmpty { pendule?.demarrer(partie.position.trait, a: horloge()) } }
+
     /// Le coup est montré, contrôlé, puis confirmé ou soumis à réflexion si c'est une gaffe.
-    private func verifier(_ c: Coup) {
-        verifie = true
+    private func verifier(_ c: Coup, a t: Double) {
+        guard let n = lancerControle(a: t) else { return }
         let g = partie, p = g.position
         Task {
             let avant = await analyseCourante()
@@ -306,34 +349,31 @@ final class SessionPartie: Identifiable {
                 }
             }
             // Partie quittée pendant le contrôle : le coup n'est pas joué.
-            guard verifie, fin == nil, partie == g else { return }
-            verifie = false
+            guard finirControle(n, g) else { return }
             if let texte {
-                pendule?.suspendre()
+                // Lire l'explication ne coûte pas de temps non plus.
                 alerte = Alerte(coup: c, titre: String(localized: "Attends une seconde"), texte: texte)
-            } else { appliquer(c); suite() }
+            } else { appliquer(c, a: horloge()); suite() }
         }
     }
     func confirmer(_ a: Alerte) {
         alerte = nil
-        pendule?.demarrer(partie.position.trait)
-        appliquer(a.coup); suite()
+        appliquer(a.coup, a: horloge()); suite()
     }
     func reflechir() {
         alerte = nil
-        pendule?.demarrer(partie.position.trait)
+        relancerPendule()
     }
 
     /// Demande l'indice suivant : idée, puis pièce, puis coup.
     func demanderIndice() {
-        guard config.coach, auJoueur, !verifie else { return }
+        guard config.coach, auJoueur, !verifie, let n = lancerControle() else { return }
         let suivant = Explicateur.Palier(rawValue: (palier?.rawValue ?? 0) + 1) ?? .coup
-        verifie = true
         let g = partie
         Task {
             let r = await analyseCourante()
-            guard verifie, partie == g else { return }
-            verifie = false
+            guard finirControle(n, g) else { return }
+            relancerPendule()
             guard let l = r?.premiere else { indice = String(localized: "Le coach n'a pas pu analyser cette position."); return }
             palier = suivant
             indice = Explicateur.indice(suivant, position: g.position, ligne: l.coups, evaluation: l.evaluation)
@@ -345,13 +385,31 @@ final class SessionPartie: Identifiable {
     // MARK: Sauvegarde
 
     private static var fichier: URL { URL.applicationSupportDirectory.appending(path: "partie-en-cours.json") }
+    /// Le fichier reflète exactement la partie : tous les coups repris, il n'y a plus rien à reprendre.
     private func sauvegarder() {
-        guard fin == nil, !partie.coups.isEmpty else { return }
+        guard fin == nil else { return }
+        guard !partie.coups.isEmpty else { effacerMaSauvegarde(); return }
         var p = pendule
-        p?.suspendre()
-        let s = Sauvegarde(id: id, config: config, partie: partie, pendule: p, date: .now, assistee: assistee)
-        try? FileManager.default.createDirectory(at: .applicationSupportDirectory, withIntermediateDirectories: true)
-        try? JSONEncoder().encode(s).write(to: Self.fichier, options: .atomic)
+        p?.suspendre(a: horloge())
+        let s = Sauvegarde(id: id, config: config, partie: partie, pendule: p, date: .now, assistee: assistee, incident: incident)
+        do {
+            try FileManager.default.createDirectory(at: .applicationSupportDirectory, withIntermediateDirectories: true)
+            try JSONEncoder().encode(s).write(to: Self.fichier, options: .atomic)
+            sauvegardeEnEchec = false
+        } catch { sauvegardeEnEchec = true }
+    }
+    /// N'efface jamais la sauvegarde d'une autre partie.
+    private func effacerMaSauvegarde() { if Self.sauvegardee()?.id == id { Self.effacerSauvegarde() } }
+    /// Secondes passées sur chaque coup, si la partie était chronométrée.
+    private var tempsParCoup: [Double]? {
+        guard let p = pendule, p.historique.count == partie.coups.count else { return nil }
+        var dernier = [Double(p.cadence.secondes), Double(p.cadence.secondes)], l: [Double] = []
+        for (i, h) in p.historique.enumerated() {
+            let c = Int((i % 2 == 0 ? partie.depart.trait : partie.depart.trait.adverse).rawValue)
+            l.append(((dernier[c] - h[c]) * 10).rounded() / 10)
+            dernier[c] = h[c] + Double(p.cadence.increment)
+        }
+        return l
     }
     static func sauvegardee() -> Sauvegarde? {
         (try? Data(contentsOf: fichier)).flatMap { try? JSONDecoder().decode(Sauvegarde.self, from: $0) }
