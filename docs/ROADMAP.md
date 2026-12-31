@@ -8,14 +8,14 @@ Seul l'utilisateur peut valider sur un iPhone : voir `TEST_IPHONE.md`.
 - [x] Documentation de base
 - [ ] Pull Request vers `main`, fusion après une CI verte
 
-## 1.0.1 — Fiabilité (en cours)
+## 1.0.1 — Fiabilité (validée en CI et sur simulateur, à confirmer sur iPhone)
 - [x] Restauration en une transaction, copie de secours, retour en arrière
 - [x] Pendule monotone, refus des coups tardifs, temps du coach neutralisé
 - [x] Reprises de coups et sauvegarde automatique exactes
 - [x] Import sans doublons, en arrière-plan, annulable, avec résumé
 - [x] Règle unique de classement, annoncée avant la partie
 - [x] Règles comparées à python-chess, positions bloquées
-- [ ] CI verte, captures relues, IPA livrée
+- [x] CI verte, captures relues, IPA livrée
 - [ ] Import depuis les vrais serveurs Lichess et Chess.com (bloqué ici : à essayer sur l'iPhone)
 
 ## 1.1.0 — Performance et design

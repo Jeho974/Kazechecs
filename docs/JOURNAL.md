@@ -29,3 +29,11 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 - Lancement : 4,3 s en moyenne (2,9 à 7,1 s) sur le simulateur de la CI, version de débogage sur un Mac partagé. Objectif de 2 s **non atteint sur simulateur**, à mesurer sur l'**iPhone**. Aucun moteur n'est chargé au démarrage.
 - Release `v1.0.0` publiée, IPA téléchargeable sans connexion. Elle pèse 192 Mo au lieu de 141 : la CI y a laissé une copie des modèles Maia sources, jamais lue par l'app. Corrigé pour les versions suivantes, et contrôlé sur chaque IPA.
 - Premier essai réel : l'app s'ouvre et Maéva répond (**iPhone**, confirmé par l'utilisateur). Le reste de `docs/TEST_IPHONE.md` est à cocher.
+
+## 31 décembre 2026 — Version 1.0.1 (5), fiabilité
+
+- Audit du code : tous les problèmes signalés confirmés, plus deux découverts (voir AUDIT.md).
+- Commit `fd3afd6` : 72 tests du cœur, 27 tests de l'app et 10 parcours d'interface réussis (**CI**, **simulateur**).
+- Règles identiques à python-chess sur 900 positions (coups, notation, échec, mat, pat, matériel, perft) et 60 parties (**CI**).
+- Captures relues une à une : rien de coupé. Défaut ancien relevé : une gaffe porte le signe « !! ». Prévu en 1.1.0.
+- Reste à faire sur l'**iPhone** : mise à jour par-dessus la 1.0.0, restauration, fin de temps, import réel.
