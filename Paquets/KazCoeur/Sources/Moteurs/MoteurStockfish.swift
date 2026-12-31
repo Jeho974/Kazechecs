@@ -16,6 +16,8 @@ public actor MoteurStockfish: MoteurEchecs {
     private let reseau: URL
     private var reglages = ReglagesMoteur()
     private let poignee = Poignee()
+    /// Dernières options envoyées au moteur en mémoire.
+    private var options: [String: String] = [:]
 
     public init(reseau: URL) { self.reseau = reseau }
 
@@ -51,17 +53,20 @@ public actor MoteurStockfish: MoteurEchecs {
         guard taille == Self.tailleReseau else { throw ErreurMoteur.reseauAbsent(reseau.lastPathComponent) }
         guard let p = ke_sf_creer(reseau.path) else { throw ErreurMoteur.demarrageImpossible("Stockfish") }
         poignee.definir(p)
+        options = [:]
         _ = ke_sf_option(p, "UCI_ShowWDL", "true")
         appliquer(p)
     }
 
     private func appliquer(_ p: OpaquePointer) {
         let coeurs = ProcessInfo.processInfo.activeProcessorCount
-        _ = ke_sf_option(p, "Threads", String(max(1, min(reglages.threads, coeurs))))
-        _ = ke_sf_option(p, "Hash", String(max(1, min(reglages.hachage, 1024))))
-        _ = ke_sf_option(p, "MultiPV", String(max(1, min(reglages.multiPV, 5))))
-        _ = ke_sf_option(p, "UCI_LimitStrength", reglages.eloLimite == nil ? "false" : "true")
-        if let e = reglages.eloLimite { _ = ke_sf_option(p, "UCI_Elo", String(max(1320, min(3190, e)))) }
+        var voulues = [
+            "Threads": String(max(1, min(reglages.threads, coeurs))), "Hash": String(max(1, min(reglages.hachage, 1024))),
+            "MultiPV": String(max(1, min(reglages.multiPV, 5))), "UCI_LimitStrength": reglages.eloLimite == nil ? "false" : "true",
+        ]
+        if let e = reglages.eloLimite { voulues["UCI_Elo"] = String(max(1320, min(3190, e))) }
+        // Seules les options modifiées sont envoyées : « Threads » et « Hash » recréent threads et mémoire.
+        for (k, v) in voulues where options[k] != v { _ = ke_sf_option(p, k, v); options[k] = v }
     }
 
     public func regler(_ r: ReglagesMoteur) {

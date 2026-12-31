@@ -34,8 +34,8 @@ Scripts                 réseaux, IPA, préparation des données
 ```
 
 - Les moteurs tournent dans le processus. Stockfish est appelé par sa classe C++ `Engine`, sans redirection de flux : ses symboles restent dans son espace de noms.
-- `Regie` garantit un seul moteur lourd chargé à la fois.
-- Progression dans SwiftData, puzzles et ouvertures dans SQLite en lecture seule.
+- `Regie` garantit une seule recherche à la fois. Les bilans de fond cèdent la place à l'écran affiché, puis refont la position interrompue. Les réseaux sont libérés sur alerte mémoire.
+- Séance, répétition espacée et Glicko-2 dans le module `Progression`. Données du joueur dans SwiftData, puzzles et ouvertures dans SQLite en lecture seule.
 
 ## Risques
 

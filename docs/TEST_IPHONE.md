@@ -1,0 +1,32 @@
+# À vérifier sur l'iPhone
+
+Tout le reste est testé en CI ou sur simulateur ; ces points ne peuvent l'être que sur ton iPhone. Compte 15 minutes.
+
+## Installation
+- [ ] L'IPA signée par FlareStore s'installe et s'ouvre.
+- [ ] Le premier lancement propose un niveau de départ. L'app s'ouvre ensuite en moins de 2 secondes.
+
+## En mode avion
+- [ ] Partie contre Maéva avec coach : elle répond, l'indice s'affiche, une gaffe volontaire déclenche l'alerte.
+- [ ] Partie en 3 + 2 : la pendule descend, un coup préparé pendant son tour part tout seul.
+- [ ] Ferme l'app en pleine partie, rouvre-la : la partie est proposée à l'accueil, au bon temps.
+- [ ] Une leçon entière, cinq puzzles, une analyse de partie.
+
+## Ressenti
+- [ ] Glisser une pièce est fluide, même pendant l'analyse.
+- [ ] Sons et vibrations agréables ; aucun son en mode silencieux.
+- [ ] Thème sombre, puis texte agrandi : rien de coupé.
+- [ ] VoiceOver lit les cases et permet de jouer un coup.
+
+## Moteurs (Réglages › Moteurs)
+- [ ] Note les nœuds par seconde de Stockfish et le temps par prédiction de Maia.
+- [ ] Dix minutes d'analyse : l'iPhone reste tiède, l'app ne se ferme pas.
+
+## Sauvegarde
+- [ ] Exporte ta progression, puis restaure le fichier.
+
+## Limites
+- Les niveaux affichés sont internes à l'app : ce ne sont pas des Elo officiels.
+- Les pourcentages « à ton niveau » viennent d'un modèle, pas de statistiques exactes.
+- Lc0, le jeu en ligne sur Lichess, les tables Syzygy et la reformulation par le modèle d'Apple ne sont pas inclus.
+- L'import depuis Lichess et Chess.com n'a pas pu être testé contre les vrais serveurs.
