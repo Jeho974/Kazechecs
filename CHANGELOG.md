@@ -13,6 +13,7 @@
 - Ouverture d'un gros historique répartie sur tous les cœurs.
 - Fin de partie : « Rejouer » et « Analyser la partie » restent visibles sans faire défiler.
 - Petits iPhone : rangées resserrées, l'échiquier garde toute la largeur.
+- Nouvelle partie : « Commencer » reste visible en bas de l'écran, sans faire défiler.
 - Durée réelle du dernier lancement affichée dans Réglages › Moteurs.
 
 ### Corrigé

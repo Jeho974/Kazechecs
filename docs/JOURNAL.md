@@ -43,4 +43,5 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 - Commit `4095af1` : 28 tests de l'app et 12 parcours d'interface réussis (**simulateur**), règles, moteurs, contenus et IPA validés (**CI**).
 - Captures relues : les dix défauts de `docs/AUDIT_VISUEL.md` ont disparu.
 - L'étape « Petit iPhone » échouait avant de lancer l'app : Xcode ne voyait pas le simulateur tout juste créé. Elle précise maintenant la version d'iOS et ne réessaie que dans ce cas.
+- Lancée pour de bon, elle a trouvé un vrai défaut : sur un iPhone SE, « Commencer » était caché sous l'écran « Nouvelle partie ». Le bouton est maintenant fixé en bas.
 - Mesures dans `docs/PERFORMANCES.md`. Rien n'est encore mesuré sur l'**iPhone**.
