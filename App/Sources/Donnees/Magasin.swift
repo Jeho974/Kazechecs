@@ -314,14 +314,13 @@ final class Magasin {
     }
     func sauvegarde() throws -> Data {
         let e = JSONEncoder()
-        e.dateEncodingStrategy = .iso8601; e.outputFormatting = [.sortedKeys]
+        e.outputFormatting = [.sortedKeys]
         return try e.encode(Sauvegarde(profil: Profil.commun.d, parties: parties, lecons: Array(lecons.values), puzzles: puzzles, cartes: Array(cartes.values),
                                        finales: Array(finales.values), jours: Array(jours.values)))
     }
     /// Remplace toute la progression. Un fichier illisible ne change rien.
     func restaurer(_ data: Data) throws {
         let d = JSONDecoder()
-        d.dateDecodingStrategy = .iso8601
         let s = try d.decode(Sauvegarde.self, from: data)
         let e = JSONEncoder()
         func fiches<T: Stockable>(_ l: [T]) throws -> [Fiche] { try l.map { Fiche(genre: T.genre, cle: $0.id, date: $0.date, donnees: try e.encode($0)) } }

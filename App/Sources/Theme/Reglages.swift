@@ -1,7 +1,7 @@
 import ReglesEchecs
 import SwiftUI
 
-enum Apparence: String, CaseIterable, Codable { case systeme, clair, sombre }
+nonisolated enum Apparence: String, CaseIterable, Codable { case systeme, clair, sombre }
 
 /// Préférences enregistrées dans `UserDefaults`.
 @Observable

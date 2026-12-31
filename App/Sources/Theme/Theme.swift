@@ -15,17 +15,19 @@ enum Palette {
     static let surLagon = Color(clair: 0xFFFFFF, sombre: 0x0E2423)
 }
 
-extension Color {
+nonisolated extension Color {
     init(hex: UInt32) {
         self.init(.sRGB, red: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255)
     }
     init(clair: UInt32, sombre: UInt32) {
-        self.init(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: sombre)) : UIColor(Color(hex: clair)) })
+        // SwiftUI résout ces couleurs depuis son fil de rendu : la fermeture ne doit pas être isolée au fil principal.
+        let c = UIColor(Color(hex: clair)), s = UIColor(Color(hex: sombre))
+        self.init(uiColor: UIColor { @Sendable t in t.userInterfaceStyle == .dark ? s : c })
     }
 }
 
 /// Frise de lambrequins, le bord ajouré des cases créoles.
-struct Lambrequin: Shape {
+nonisolated struct Lambrequin: Shape {
     var pas: CGFloat = 18
     func path(in r: CGRect) -> Path {
         var p = Path()

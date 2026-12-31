@@ -60,6 +60,14 @@ import UIKit
             #expect(p.candidats.count == 20 && p.probabilite(Coup(uci: "e2e4")!) > 0.2)
         }
     }
+    /// SwiftUI résout les couleurs hors du fil principal pendant les animations : aucune isolation ne doit l'interdire.
+    @Test func couleursResoluesHorsDuFilPrincipal() async {
+        let c = UIColor(Palette.carte)
+        let (clair, sombre) = await Task.detached {
+            (c.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)), c.resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark)))
+        }.value
+        #expect(clair != sombre)
+    }
     @Test func distancesDuCavalier() {
         #expect(CavalierVue.distance(Case("a1")!, Case("b3")!) == 1)
         #expect(CavalierVue.distance(Case("a1")!, Case("h8")!) == 6)

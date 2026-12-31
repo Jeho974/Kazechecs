@@ -124,7 +124,7 @@ jobs:
           xcodebuild test -project KazEchecs.xcodeproj -scheme KazEchecs \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=latest' \
             -resultBundlePath build/tests.xcresult CODE_SIGNING_ALLOWED=NO > build-tests.log 2>&1 \
-            || { grep -E '(error|failed): |error:' build-tests.log | sort -u | head -80; tail -40 build-tests.log; exit 1; }
+            || { grep -E '(error|failed): |error:|✘' build-tests.log | grep -v CoreData | sort -u | head -80; tail -40 build-tests.log; exit 1; }
           grep -E 'Test (Case|run|Suite)|passed|Executed' build-tests.log | tail -60
       - name: Captures et catalogue de chaînes
         if: always()

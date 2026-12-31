@@ -349,11 +349,11 @@ struct ArbreVue: View {
 }
 
 /// Disposition en lignes, avec retour automatique.
-struct Enroulement: Layout {
+nonisolated struct Enroulement: Layout {
     var espace: CGFloat = 6
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let r = ranger(proposal.width ?? .infinity, subviews)
-        return CGSize(width: proposal.width ?? r.largeur, height: r.hauteur)
+        let l = proposal.width ?? .infinity, r = ranger(l, subviews)
+        return CGSize(width: l.isFinite ? l : r.largeur, height: r.hauteur)
     }
     func placeSubviews(in b: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         for (v, p) in zip(subviews, ranger(b.width, subviews).lieux) { v.place(at: CGPoint(x: b.minX + p.x, y: b.minY + p.y), proposal: .unspecified) }

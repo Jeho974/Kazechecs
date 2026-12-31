@@ -143,7 +143,7 @@ struct MoteursVue: View {
 
 // MARK: Sauvegarde
 
-struct FichierJSON: FileDocument {
+nonisolated struct FichierJSON: FileDocument {
     static let readableContentTypes = [UTType.json]
     var donnees: Data
     init(_ d: Data) { donnees = d }
