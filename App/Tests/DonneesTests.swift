@@ -46,13 +46,14 @@ import UIKit
     }
     /// Un bilan de fond est interrompu par une recherche prioritaire, puis refait en entier.
     @Test func leBilanCedeLaPlace() async throws {
-        let g = Partie(), limite = LimiteRecherche.noeuds(400_000)
+        let g = Partie(), limite = LimiteRecherche.profondeur(18)
         async let fond = Regie.commune.evaluerEnFond(g, limite: limite)
         try await Task.sleep(for: .milliseconds(30))
         let devant = try await Regie.commune.evaluer(g, limite: .noeuds(20_000))
         #expect(devant.meilleur != nil)
         let r = try await fond
-        #expect((r.premiere?.noeuds ?? 0) >= 300_000 && r.lignes.count == 2)
+        // Une recherche interrompue n'atteindrait pas la profondeur demandée.
+        #expect(r.lignes.map(\.profondeur) == [18, 18])
     }
     @Test func maiaRepondDansLApp() async throws {
         for m in MoteurMaia.Modele.allCases {
