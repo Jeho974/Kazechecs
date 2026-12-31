@@ -1,0 +1,89 @@
+name: CI
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+jobs:
+  coeur:
+    name: Règles et moteurs
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: Reseaux, key: "reseaux-${{ hashFiles('Scripts/telecharger-reseaux.sh') }}" }
+      - run: Scripts/telecharger-reseaux.sh Reseaux
+      - name: Tests (perft, règles, Stockfish)
+        run: KAZECHECS_RESEAUX="$PWD/Reseaux" swift test -c release --package-path Paquets/KazCoeur -Xswiftc -enable-testing
+  ipa:
+    name: IPA non signée
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: Reseaux, key: "reseaux-${{ hashFiles('Scripts/telecharger-reseaux.sh') }}" }
+      - run: Scripts/telecharger-reseaux.sh Reseaux
+      - run: brew install xcodegen && xcodegen generate
+      - run: Scripts/construire-ipa.sh
+      - name: Contrôle de l'IPA
+        run: |
+          v=""; if [[ "$GITHUB_REF" == refs/tags/v* ]]; then v="${GITHUB_REF_NAME#v}"; fi
+          Scripts/controler-ipa.sh build/KazEchecs-unsigned.ipa "$v"
+          cd build && shasum -a 256 KazEchecs-unsigned.ipa | tee KazEchecs-unsigned.ipa.sha256
+          { echo "### IPA non signée"; echo "- Taille : $(du -h KazEchecs-unsigned.ipa | cut -f1)"; echo "- SHA-256 : \`$(cut -d' ' -f1 KazEchecs-unsigned.ipa.sha256)\`"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KazEchecs-unsigned
+          path: |
+            build/KazEchecs-unsigned.ipa
+            build/KazEchecs-unsigned.ipa.sha256
+          compression-level: 0
+  simulateur:
+    name: Tests sur simulateur
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: Reseaux, key: "reseaux-${{ hashFiles('Scripts/telecharger-reseaux.sh') }}" }
+      - run: Scripts/telecharger-reseaux.sh Reseaux
+      - run: brew install xcodegen && xcodegen generate
+      - name: Tests unitaires et d'interface
+        run: |
+          set -o pipefail
+          xcodebuild test -project KazEchecs.xcodeproj -scheme KazEchecs \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=latest' \
+            -resultBundlePath build/tests.xcresult CODE_SIGNING_ALLOWED=NO > build-tests.log 2>&1 \
+            || { grep -E '(error|failed): |error:' build-tests.log | sort -u | head -80; tail -40 build-tests.log; exit 1; }
+          grep -E 'Test (Case|run|Suite)|passed|Executed' build-tests.log | tail -60
+      - name: Captures
+        if: always()
+        run: xcrun xcresulttool export attachments --path build/tests.xcresult --output-path build/captures || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: captures, path: build/captures, if-no-files-found: ignore }
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [coeur, ipa, simulateur]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: KazEchecs-unsigned }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          notes="docs/versions/$GITHUB_REF_NAME.md"
+          { [ -f "$notes" ] && cat "$notes"; echo; echo "**Taille :** $(du -h KazEchecs-unsigned.ipa | cut -f1) · **SHA-256 :** \`$(cut -d' ' -f1 KazEchecs-unsigned.ipa.sha256)\`"; } > notes.md
+          gh release create "$GITHUB_REF_NAME" --title "KazÉchecs ${GITHUB_REF_NAME#v}" --notes-file notes.md \
+            KazEchecs-unsigned.ipa KazEchecs-unsigned.ipa.sha256

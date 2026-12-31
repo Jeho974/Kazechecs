@@ -1,0 +1,12 @@
+.build/
+build/
+DerivedData/
+*.xcodeproj/
+App/Info.plist
+/Reseaux/
+*.nnue
+*.pt
+*.pb.gz
+*.ipa
+.DS_Store
+__pycache__/
