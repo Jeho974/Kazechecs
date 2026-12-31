@@ -54,7 +54,10 @@
    "31": "La dame se donne pour dévier le cavalier.",
    "33": "Mat avec les deux dernières pièces blanches."
   },
-  "theme": "Développement"
+  "theme": "Développement",
+  "trouver": [
+   33
+  ]
  },
  {
   "id": "immortelle",
@@ -122,7 +125,14 @@
    "43": "Le dernier sacrifice attire le cavalier.",
    "45": "Mat. Les Noirs ont presque toutes leurs pièces ; aucune ne sert."
   },
-  "theme": "Attaque"
+  "theme": "Attaque",
+  "trouver": [
+   23,
+   25,
+   27,
+   31,
+   45
+  ]
  },
  {
   "id": "toujours-jeune",
@@ -193,7 +203,15 @@
    "43": "Échec double : seul le roi peut répondre.",
    "47": "Mat par les deux fous et le pion f6."
   },
-  "theme": "Attaque"
+  "theme": "Attaque",
+  "trouver": [
+   25,
+   39,
+   41,
+   43,
+   45,
+   47
+  ]
  },
  {
   "id": "legal",
@@ -226,7 +244,10 @@
    "10": "Prendre la dame perd. Il fallait dxe5 et accepter la perte d'un pion.",
    "13": "Mat : un fou et deux cavaliers."
   },
-  "theme": "Clouage"
+  "theme": "Clouage",
+  "trouver": [
+   13
+  ]
  },
  {
   "id": "reti-tartakover",
@@ -269,7 +290,14 @@
    "19": "Échec double de la tour et du fou.",
    "21": "Mat. Rde8 aurait permis Td8 mat."
   },
-  "theme": "Échec double"
+  "theme": "Échec double",
+  "trouver": [
+   13,
+   15,
+   17,
+   19,
+   21
+  ]
  },
  {
   "id": "lasker-bauer",
@@ -366,7 +394,14 @@
    "37": "La tour arrive par la troisième rangée.",
    "43": "La pointe cachée : une double attaque sur les deux fous."
   },
-  "theme": "Sacrifice"
+  "theme": "Sacrifice",
+  "trouver": [
+   27,
+   29,
+   31,
+   33,
+   35
+  ]
  },
  {
   "id": "steinitz-bardeleben",
@@ -437,7 +472,15 @@
    "45": "Encore, et toujours imprenable.",
    "49": "Les Noirs abandonnent : un mat en une dizaine de coups suit."
   },
-  "theme": "Attaque"
+  "theme": "Attaque",
+  "trouver": [
+   17,
+   25,
+   27,
+   33,
+   37,
+   41
+  ]
  },
  {
   "id": "rubinstein-immortelle",
@@ -509,7 +552,11 @@
    "46": "Une seconde tour s'offre.",
    "50": "Abandon : le mat ne peut plus être évité."
   },
-  "theme": "Combinaison"
+  "theme": "Combinaison",
+  "trouver": [
+   46,
+   48
+  ]
  },
  {
   "id": "edlasker-thomas",
@@ -566,7 +613,12 @@
    "27": "Le roi est entraîné vers le camp blanc.",
    "35": "Un coup de roi donne mat, à la découverte. O-O-O matait aussi !"
   },
-  "theme": "Échec double"
+  "theme": "Échec double",
+  "trouver": [
+   21,
+   23,
+   25
+  ]
  },
  {
   "id": "levitsky-marshall",
@@ -632,7 +684,10 @@
    "42": "La tour prend : gxh3 perdrait la dame sur Cf3+.",
    "46": "La dame en g3 ! Trois prises possibles, trois défaites : hxg3 Ce2 mat ; fxg3 Ce2+ puis Txf1 mat ; Dxg3 Ce2+ et les Noirs gagnent une pièce."
   },
-  "theme": "Sacrifice"
+  "theme": "Sacrifice",
+  "trouver": [
+   40
+  ]
  },
  {
   "id": "nimzo-zugzwang",
@@ -704,7 +759,10 @@
    "48": "Le fou enferme la dame blanche.",
    "50": "Un coup d'attente, et les Blancs abandonnent : tout coup perd."
   },
-  "theme": "Zugzwang"
+  "theme": "Zugzwang",
+  "trouver": [
+   34
+  ]
  },
  {
   "id": "capablanca-marshall",
@@ -798,7 +856,11 @@
    "47": "L'attaque est finie, les Blancs ont l'avantage.",
    "71": "Abandon : le mat est inévitable."
   },
-  "theme": "Défense"
+  "theme": "Défense",
+  "trouver": [
+   13,
+   31
+  ]
  },
  {
   "id": "reti-alekhine",
@@ -901,7 +963,15 @@
    "72": "Une cascade d'échecs gagne du matériel.",
    "80": "Et la fourchette finale : le fou f3 et la tour e2 sont attaqués."
   },
-  "theme": "Initiative"
+  "theme": "Initiative",
+  "trouver": [
+   54,
+   60,
+   62,
+   64,
+   68,
+   80
+  ]
  },
  {
   "id": "botvinnik-capablanca",
@@ -1005,7 +1075,15 @@
    "65": "Le pion menace de promouvoir.",
    "81": "Les échecs sont épuisés : le roi a trouvé son abri."
   },
-  "theme": "Déviation"
+  "theme": "Déviation",
+  "trouver": [
+   35,
+   47,
+   61,
+   63,
+   65,
+   75
+  ]
  },
  {
   "id": "byrne-fischer",
@@ -1109,7 +1187,15 @@
    "50": "Les pièces noires coopèrent, la dame blanche regarde.",
    "82": "Mat. Toutes les pièces noires participent."
   },
-  "theme": "Échec à la découverte"
+  "theme": "Échec à la découverte",
+  "trouver": [
+   22,
+   24,
+   26,
+   34,
+   36,
+   38
+  ]
  },
  {
   "id": "morphy-paulsen",
@@ -1187,7 +1273,11 @@
    "48": "Les Blancs doivent rendre la dame.",
    "56": "Abandon : le mat en h2 ne se pare pas."
   },
-  "theme": "Attaque"
+  "theme": "Attaque",
+  "trouver": [
+   36,
+   38
+  ]
  },
  {
   "id": "greco",
@@ -1232,7 +1322,10 @@
    "21": "Le pion ferme la dernière issue.",
    "23": "Mat."
   },
-  "theme": "Sacrifice"
+  "theme": "Sacrifice",
+  "trouver": [
+   15
+  ]
  },
  {
   "id": "morphy-anderssen",
@@ -1286,7 +1379,13 @@
    "29": "Le roi noir est chassé de son abri.",
    "33": "Abandon : Tf1+ arrive et le roi noir est perdu."
   },
-  "theme": "Développement"
+  "theme": "Développement",
+  "trouver": [
+   15,
+   17,
+   19,
+   25
+  ]
  },
  {
   "id": "fegatello",
@@ -1348,7 +1447,11 @@
    "17": "Ouvrir le centre, encore et toujours.",
    "23": "La tour arrive sur la colonne d."
   },
-  "theme": "Attaque"
+  "theme": "Attaque",
+  "trouver": [
+   13,
+   15
+  ]
  },
  {
   "id": "pillsbury-lasker",
@@ -1434,7 +1537,15 @@
    "56": "Le roi blanc est tiré hors de son abri.",
    "62": "Mat au milieu du camp noir."
   },
-  "theme": "Sacrifice"
+  "theme": "Sacrifice",
+  "trouver": [
+   36,
+   40,
+   52,
+   56,
+   60,
+   62
+  ]
  },
  {
   "id": "philidor-bruhl",
@@ -1548,6 +1659,403 @@
    "68": "Les pions noirs reprennent leur marche.",
    "92": "Abandon : les deux pions passés liés décident."
   },
-  "theme": "Structure de pions"
+  "theme": "Structure de pions",
+  "trouver": [
+   36,
+   78,
+   80,
+   94
+  ]
+ },
+ {
+  "id": "kasparov-topalov",
+  "titre": "La marche forcée de Kasparov",
+  "blancs": "Garry Kasparov",
+  "noirs": "Veselin Topalov",
+  "lieu": "Wijk aan Zee",
+  "annee": 1999,
+  "resultat": "1-0",
+  "presentation": "Une tour offerte en d4, et le roi noir traverse tout l'échiquier jusqu'à la première rangée. Une des combinaisons les plus célèbres de l'époque moderne.",
+  "coups": [
+   "e2e4",
+   "d7d6",
+   "d2d4",
+   "g8f6",
+   "b1c3",
+   "g7g6",
+   "c1e3",
+   "f8g7",
+   "d1d2",
+   "c7c6",
+   "f2f3",
+   "b7b5",
+   "g1e2",
+   "b8d7",
+   "e3h6",
+   "g7h6",
+   "d2h6",
+   "c8b7",
+   "a2a3",
+   "e7e5",
+   "e1c1",
+   "d8e7",
+   "c1b1",
+   "a7a6",
+   "e2c1",
+   "e8c8",
+   "c1b3",
+   "e5d4",
+   "d1d4",
+   "c6c5",
+   "d4d1",
+   "d7b6",
+   "g2g3",
+   "c8b8",
+   "b3a5",
+   "b7a8",
+   "f1h3",
+   "d6d5",
+   "h6f4",
+   "b8a7",
+   "h1e1",
+   "d5d4",
+   "c3d5",
+   "b6d5",
+   "e4d5",
+   "e7d6",
+   "d1d4",
+   "c5d4",
+   "e1e7",
+   "a7b6",
+   "f4d4",
+   "b6a5",
+   "b2b4",
+   "a5a4",
+   "d4c3",
+   "d6d5",
+   "e7a7",
+   "a8b7",
+   "a7b7",
+   "d5c4",
+   "c3f6",
+   "a4a3",
+   "f6a6",
+   "a3b4",
+   "c2c3",
+   "b4c3",
+   "a6a1",
+   "c3d2",
+   "a1b2",
+   "d2d1",
+   "h3f1",
+   "d8d2",
+   "b7d7",
+   "d2d7",
+   "f1c4",
+   "b5c4",
+   "b2h8",
+   "d7d3",
+   "h8a8",
+   "c4c3",
+   "a8a4",
+   "d1e1",
+   "f3f4",
+   "f7f5",
+   "b1c1",
+   "d3d2",
+   "a4a7"
+  ],
+  "notes": {
+   "15": "Les Blancs échangent le fou qui gardait les cases sombres.",
+   "35": "Le cavalier s'installe au bord, mais il vise b7 et c6.",
+   "47": "La tour s'offre : si les Noirs la prennent, la seconde tour entre en e7.",
+   "48": "Les Noirs acceptent. Reculer aurait mieux tenu.",
+   "49": "Le roi est tiré de son abri.",
+   "53": "Le roi noir marche vers le camp blanc.",
+   "55": "Un coup calme : la menace est le mat en b3.",
+   "71": "Un coup tranquille au milieu de la tempête : le fou attaque la dame.",
+   "73": "La dernière pointe : la tour s'offre encore, et la dame c4 tombe.",
+   "87": "Abandon : la dame domine la tour, et les pions blancs vont avancer."
+  },
+  "theme": "Roi au centre",
+  "trouver": [
+   49,
+   61,
+   67,
+   69,
+   71,
+   75
+  ]
+ },
+ {
+  "id": "short-timman",
+  "titre": "Le roi attaquant",
+  "blancs": "Nigel Short",
+  "noirs": "Jan Timman",
+  "lieu": "Tilbourg",
+  "annee": 1991,
+  "resultat": "1-0",
+  "presentation": "Les pièces lourdes sont toutes sur l'échiquier, et pourtant le roi blanc traverse le camp adverse pour participer au mat.",
+  "coups": [
+   "e2e4",
+   "g8f6",
+   "e4e5",
+   "f6d5",
+   "d2d4",
+   "d7d6",
+   "g1f3",
+   "g7g6",
+   "f1c4",
+   "d5b6",
+   "c4b3",
+   "f8g7",
+   "d1e2",
+   "b8c6",
+   "e1g1",
+   "e8g8",
+   "h2h3",
+   "a7a5",
+   "a2a4",
+   "d6e5",
+   "d4e5",
+   "c6d4",
+   "f3d4",
+   "d8d4",
+   "f1e1",
+   "e7e6",
+   "b1d2",
+   "b6d5",
+   "d2f3",
+   "d4c5",
+   "e2e4",
+   "c5b4",
+   "b3c4",
+   "d5b6",
+   "b2b3",
+   "b6c4",
+   "b3c4",
+   "f8e8",
+   "e1d1",
+   "b4c5",
+   "e4h4",
+   "b7b6",
+   "c1e3",
+   "c5c6",
+   "e3h6",
+   "g7h8",
+   "d1d8",
+   "c8b7",
+   "a1d1",
+   "h8g7",
+   "d8d7",
+   "e8f8",
+   "h6g7",
+   "g8g7",
+   "d1d4",
+   "a8e8",
+   "h4f6",
+   "g7g8",
+   "h3h4",
+   "h7h5",
+   "g1h2",
+   "e8c8",
+   "h2g3",
+   "c8e8",
+   "g3f4",
+   "b7c8",
+   "f4g5"
+  ],
+  "notes": {
+   "2": "La défense Alekhine : les Noirs provoquent les pions.",
+   "37": "Le pion doublé a une utilité : il contrôle d5.",
+   "47": "La tour prend la seule colonne ouverte.",
+   "57": "La dame s'installe en f6 : les Noirs ne peuvent plus bouger grand-chose.",
+   "61": "Le roi se met en route.",
+   "63": "Rien ne peut l'arrêter : toutes les pièces noires sont liées.",
+   "65": "Il se dirige vers h6.",
+   "67": "Abandon : Rh6 puis Dg7 mat ne se pare pas."
+  },
+  "theme": "Domination",
+  "trouver": [
+   35,
+   39,
+   43,
+   45
+  ]
+ },
+ {
+  "id": "fischer-spassky",
+  "titre": "La sixième de Reykjavik",
+  "blancs": "Robert Fischer",
+  "noirs": "Boris Spassky",
+  "lieu": "Reykjavik",
+  "annee": 1972,
+  "resultat": "1-0",
+  "presentation": "Sixième partie du championnat du monde. Fischer, fidèle à 1. e4, joue un gambit dame. Spassky aurait applaudi avec le public.",
+  "coups": [
+   "c2c4",
+   "e7e6",
+   "g1f3",
+   "d7d5",
+   "d2d4",
+   "g8f6",
+   "b1c3",
+   "f8e7",
+   "c1g5",
+   "e8g8",
+   "e2e3",
+   "h7h6",
+   "g5h4",
+   "b7b6",
+   "c4d5",
+   "f6d5",
+   "h4e7",
+   "d8e7",
+   "c3d5",
+   "e6d5",
+   "a1c1",
+   "c8e6",
+   "d1a4",
+   "c7c5",
+   "a4a3",
+   "f8c8",
+   "f1b5",
+   "a7a6",
+   "d4c5",
+   "b6c5",
+   "e1g1",
+   "a8a7",
+   "b5e2",
+   "b8d7",
+   "f3d4",
+   "e7f8",
+   "d4e6",
+   "f7e6",
+   "e3e4",
+   "d5d4",
+   "f2f4",
+   "f8e7",
+   "e4e5",
+   "c8b8",
+   "e2c4",
+   "g8h8",
+   "a3h3",
+   "d7f8",
+   "b2b3",
+   "a6a5",
+   "f4f5",
+   "e6f5",
+   "f1f5",
+   "f8h7",
+   "c1f1",
+   "e7d8",
+   "h3g3",
+   "a7e7",
+   "h2h4",
+   "b8b7",
+   "e5e6",
+   "b7c7",
+   "g3e5",
+   "d8e8",
+   "a2a4",
+   "e8d8",
+   "f1f2",
+   "d8e8",
+   "f2f3",
+   "e8d8",
+   "c4d3",
+   "d8e8",
+   "e5e4",
+   "h7f6",
+   "f5f6",
+   "g7f6",
+   "f3f6",
+   "h8g8",
+   "d3c4",
+   "g8h8",
+   "e4f4"
+  ],
+  "notes": {
+   "14": "La défense Tartakover, une spécialité de Spassky.",
+   "25": "La dame cloue le pion c5 sur la dame e7.",
+   "35": "Pression sur les pions pendants.",
+   "39": "Les Blancs frappent le centre au bon moment.",
+   "43": "Le pion e5 étouffe les Noirs.",
+   "51": "La colonne f s'ouvre vers le roi.",
+   "61": "Le pion passé coupe l'échiquier en deux.",
+   "75": "Le sacrifice de qualité détruit l'abri du roi.",
+   "81": "Abandon : Tf8+ gagne."
+  },
+  "theme": "Pions pendants",
+  "trouver": [
+   41
+  ]
+ },
+ {
+  "id": "deepblue-kasparov",
+  "titre": "La machine bat le champion",
+  "blancs": "Deep Blue",
+  "noirs": "Garry Kasparov",
+  "lieu": "New York",
+  "annee": 1997,
+  "resultat": "1-0",
+  "presentation": "Dernière partie du match revanche. L'ordinateur sacrifie un cavalier dans l'ouverture ; le champion du monde abandonne au dix-neuvième coup.",
+  "coups": [
+   "e2e4",
+   "c7c6",
+   "d2d4",
+   "d7d5",
+   "b1c3",
+   "d5e4",
+   "c3e4",
+   "b8d7",
+   "e4g5",
+   "g8f6",
+   "f1d3",
+   "e7e6",
+   "g1f3",
+   "h7h6",
+   "g5e6",
+   "d8e7",
+   "e1g1",
+   "f7e6",
+   "d3g6",
+   "e8d8",
+   "c1f4",
+   "b7b5",
+   "a2a4",
+   "c8b7",
+   "f1e1",
+   "f6d5",
+   "f4g3",
+   "d8c8",
+   "a4b5",
+   "c6b5",
+   "d1d3",
+   "b7c6",
+   "g6f5",
+   "e6f5",
+   "e1e7",
+   "f8e7",
+   "c2c4"
+  ],
+  "notes": {
+   "8": "Une Caro-Kann solide, avec un ordre de coups délicat.",
+   "14": "L'erreur : ce pion devait attendre.",
+   "15": "Le cavalier s'offre pour coincer le roi au centre.",
+   "19": "Le roi noir perd le roque et bloque ses pièces.",
+   "22": "Un affaiblissement que les Blancs attaquent aussitôt.",
+   "33": "Le fou attaque e6, le pilier de la défense.",
+   "35": "La dame tombe contre tour et fou.",
+   "37": "Abandon : les lignes s'ouvrent encore vers le roi."
+  },
+  "theme": "Roi au centre",
+  "trouver": [
+   15,
+   17,
+   19,
+   27,
+   35
+  ]
  }
 ]

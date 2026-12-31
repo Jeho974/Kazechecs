@@ -83,6 +83,24 @@ public struct Lecon: Sendable, Codable, Identifiable, Hashable {
     public var erreurFrequente: String
     public var recapitulatif: [String]
     public var termes: [String]
+    /// Exercices neufs du test de validation ; absents quand aucun puzzle ne correspond à la leçon.
+    public var test: [Exercice]?
+    /// Leçon ajoutée après la version 1.0.0 : elle ne retarde pas l'ouverture du niveau suivant.
+    public var complement: Bool?
+    public var estComplement: Bool { complement == true }
+    /// Le test est inédit ; sinon il reprend les exercices de la leçon.
+    public var testInedit: Bool { !(test ?? []).isEmpty }
+
+    /// Trois exercices pour valider la leçon. Une partie contre le moteur serait trop longue ici.
+    public var validation: [Exercice] { testInedit ? test! : Array(exercices.filter { $0.type != .jouer }.suffix(3)) }
+    /// Trois exercices de révision, différents d'une fois à l'autre.
+    public func revision(tour: Int) -> [Exercice] {
+        let l = exercices.filter { $0.type != .jouer } + (test ?? [])
+        guard l.count > 3 else { return l }
+        // Un pas premier avec la longueur parcourt tous les exercices avant de recommencer.
+        let pas = (2...l.count).first { p in !(2...p).contains { p % $0 == 0 && l.count % $0 == 0 } } ?? 1
+        return (0..<3).map { l[(tour * 3 + $0) * pas % l.count] }
+    }
 }
 
 public struct Finale: Sendable, Codable, Identifiable, Hashable {
@@ -119,6 +137,15 @@ public struct Ouverture: Sendable, Codable, Identifiable, Hashable {
     public var planBlancs: [String]
     public var planNoirs: [String]
     public var lignes: [Ligne]
+    /// Fiche : niveau conseillé, origine, erreurs, cases à surveiller, suite et parties illustratives.
+    public var niveau: NiveauParcours
+    public var origine: String
+    public var erreurs: [String]
+    public var cases: [String]
+    public var suite: String
+    public var parties: [String]
+    /// Lignes à s'entraîner : un piège où ton camp se trompe n'en fait pas partie.
+    public var lignesUtiles: [Ligne] { lignes.filter { $0.piege == nil || $0.piege == (couleur == .blanc ? "blancs" : "noirs") } }
     public var couleur: Couleur { camp == "blanc" ? .blanc : .noir }
 }
 
@@ -134,6 +161,8 @@ public struct PartieCelebre: Sendable, Codable, Identifiable, Hashable {
     public var coups: [String]
     public var notes: [String: String]
     public var theme: String
+    /// Demi-coups (à partir de 1) à retrouver : le coup du vainqueur y est nettement le meilleur, d'après Stockfish.
+    public var trouver: [Int]
     public func note(_ demiCoup: Int) -> String? { notes[String(demiCoup)] }
     public var partie: Partie { Partie(coupsUCI: coups)! }
 }

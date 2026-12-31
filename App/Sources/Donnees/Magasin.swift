@@ -155,6 +155,8 @@ nonisolated struct LeconFaite: Stockable, Hashable {
     /// Part d'exercices réussis du premier coup.
     var score: Double
     var fois = 1
+    /// Date de réussite du test de validation ; absente pour une leçon seulement suivie.
+    var valide: Date?
 }
 
 nonisolated struct PuzzleFait: Stockable, Hashable {
@@ -179,6 +181,8 @@ nonisolated struct Revision: Stockable, Hashable {
         case erreur(fen: String, solution: [String], theme: String?, partie: String)
         /// Ligne d'ouverture du répertoire.
         case ouverture(LigneRepertoire)
+        /// Leçon validée, à entretenir par quelques questions.
+        case lecon(String)
     }
     var id: String
     var sujet: Sujet
@@ -201,6 +205,10 @@ nonisolated struct FinaleFaite: Stockable, Hashable {
     var date = Date.now
     var reussites = 0
     var essais = 0
+    /// Réussites d'affilée, sans aide ; absentes avant la version 1.3.0.
+    var suite: Int?
+    /// Trois réussites d'affilée sans aide.
+    var estMaitrisee: Bool { (suite ?? 0) >= 3 }
 }
 
 nonisolated struct JourActif: Stockable, Hashable {
@@ -373,6 +381,18 @@ final class Magasin {
         ecrire(l)
         noter { $0.lecons += 1 }
     }
+    /// Résultat d'un test de validation ou d'une révision : la leçon revient de plus en plus tard si elle est sue.
+    func valider(lecon id: String, justes: Int, sur total: Int) {
+        guard total > 0 else { return }
+        let part = Double(justes) / Double(total), cle = "lecon-\(id)"
+        if part >= 0.6 {
+            var l = lecons[id] ?? LeconFaite(id: id, score: part)
+            if l.valide == nil { l.valide = .now; lecons[id] = l; ecrire(l) }
+        }
+        var c = cartes[cle] ?? Revision(id: cle, sujet: .lecon(id), suivi: CarteRevision())
+        c.suivi = c.suivi.apres(part == 1 ? .facile : part >= 0.6 ? .hesitation : .oubli)
+        enregistrer(c)
+    }
     func enregistrer(_ p: PuzzleFait) {
         puzzles.append(p)
         ecrire(p)
@@ -380,8 +400,10 @@ final class Magasin {
     }
     func enregistrer(_ c: Revision) { cartes[c.id] = c; ecrire(c) }
     func supprimer(_ c: Revision) { cartes[c.id] = nil; effacer(c) }
-    func noter(finale id: String, reussie: Bool) {
+    func noter(finale id: String, reussie: Bool, aidee: Bool = false) {
         var f = finales[id] ?? FinaleFaite(id: id)
+        // Une réussite aidée ne compte pas pour la maîtrise, sans la remettre en cause.
+        f.suite = reussie ? (f.suite ?? 0) + (aidee ? 0 : 1) : 0
         f.essais += 1; f.reussites += reussie ? 1 : 0; f.date = .now
         finales[id] = f
         ecrire(f)

@@ -443,7 +443,8 @@
      "5": "Trop pressé : la diagonale e1-h4 est ouverte.",
      "6": "Le roi doit bouger.",
      "8": "Les Noirs attaquent un roi au centre."
-    }
+    },
+    "piege": "noirs"
    }
   ],
   "niveau": 3,

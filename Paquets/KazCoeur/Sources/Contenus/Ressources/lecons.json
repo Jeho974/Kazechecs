@@ -3005,6 +3005,7 @@
    "Interposition",
    "En prise"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -3166,6 +3167,7 @@
    "Pion empoisonné",
    "Domination"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -3301,6 +3303,7 @@
    "Simplification",
    "Pat"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -5342,6 +5345,7 @@
    "Attaque double",
    "Menace"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -5502,6 +5506,7 @@
    "Défenseur",
    "Surcharge"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -5647,6 +5652,7 @@
    "Batterie",
    "Doubler les tours"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -5799,6 +5805,7 @@
    "Interférence",
    "Sacrifice"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -5965,6 +5972,7 @@
    "Coup calme",
    "Menace"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -6130,6 +6138,7 @@
    "Sacrifice",
    "Calcul"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -6298,6 +6307,7 @@
    "Sacrifice",
    "Développement"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -6442,6 +6452,7 @@
    "Promotion",
    "Pat"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -8354,6 +8365,7 @@
    "Mauvais fou",
    "Espace"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -8514,6 +8526,7 @@
    "Manœuvre",
    "Pièce active"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -8669,6 +8682,7 @@
    "Avant-poste",
    "Position fermée"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -8830,6 +8844,7 @@
    "Rupture",
    "Espace"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -8995,6 +9010,7 @@
    "Rupture",
    "Case faible"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -9162,6 +9178,7 @@
    "Sacrifice",
    "Batterie"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -10934,6 +10951,7 @@
    "Temps",
    "Compensation"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -11094,6 +11112,7 @@
    "Rupture",
    "Avant-poste"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -11265,6 +11284,7 @@
    "Compensation",
    "Qualité"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -11425,6 +11445,7 @@
    "Simplification",
    "Finale de tours"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -11589,6 +11610,7 @@
    "Défense",
    "Contre-jeu"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -11750,6 +11772,7 @@
    "Finale de tours",
    "Septième rangée"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -13626,6 +13649,7 @@
    "Structure de pions",
    "Colonne semi-ouverte"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -13793,6 +13817,7 @@
    "Structure de pions",
    "Rupture"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -13960,6 +13985,7 @@
    "Manœuvre",
    "Conversion"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -14143,6 +14169,7 @@
    "Échec perpétuel",
    "Pat"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -14303,6 +14330,7 @@
    "Évaluation",
    "Calcul"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -14466,6 +14494,7 @@
    "Théorie",
    "Structure de pions"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",
@@ -14621,6 +14650,7 @@
    "Zugzwang",
    "Opposition"
   ],
+  "complement": true,
   "test": [
    {
     "type": "coup",

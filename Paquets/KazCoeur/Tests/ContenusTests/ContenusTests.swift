@@ -19,7 +19,9 @@ struct ContenusTests {
         var g = Partie(depart: try Position(fen: l.demonstration.fen))
         for e in l.demonstration.etapes { let ok = g.jouer(try #require(Coup(uci: e.coup))); #expect(ok); #expect(!e.texte.isEmpty) }
         for t in l.termes { #expect(Contenus.terme(t) != nil, "\(t)") }
-        for e in l.exercices {
+        #expect(l.validation.count == 3 && Set(l.revision(tour: 0)).count == 3 && l.revision(tour: 0) != l.revision(tour: 1))
+        #expect(Set((0..<20).flatMap { l.revision(tour: $0) }).count == l.exercices.count { $0.type != .jouer } + (l.test?.count ?? 0))
+        for e in l.exercices + (l.test ?? []) {
             #expect(!e.consigne.isEmpty && !e.explication.isEmpty)
             if let f = e.fen { _ = try Position(fen: f) }
             switch e.type {
@@ -56,9 +58,60 @@ struct ContenusTests {
             if let l = f.lecon { #expect(Contenus.lecon(l) != nil, "\(l)") }
         }
         for o in Contenus.ouvertures { for l in o.lignes { #expect(Partie(coupsUCI: l.coups) != nil); #expect(!l.notes.isEmpty) } }
-        for p in Contenus.celebres { #expect(Partie(coupsUCI: p.coups) != nil && p.notes.count >= 4) }
+        for o in Contenus.ouvertures {
+            #expect(!o.origine.isEmpty && !o.erreurs.isEmpty && o.cases.count >= 2 && o.cases.allSatisfy { Case($0) != nil } && !o.suite.isEmpty && !o.lignesUtiles.isEmpty, "\(o.id)")
+            for p in o.parties { #expect(Contenus.celebres.contains { $0.id == p }, "\(p)") }
+        }
+        for p in Contenus.celebres {
+            #expect(Partie(coupsUCI: p.coups) != nil && p.notes.count >= 4)
+            // Les coups à retrouver sont ceux du vainqueur.
+            #expect(!p.trouver.isEmpty && p.trouver.allSatisfy { $0 <= p.coups.count && ($0 % 2 == 1) == (p.resultat == "1-0") }, "\(p.id)")
+        }
         for l in ThemesPuzzles.lecons.values { #expect(Contenus.lecon(l) != nil, "\(l)") }
         for g in ThemesPuzzles.groupes { for t in g.themes { #expect(ThemesPuzzles.noms[t] != nil, "\(t)") } }
+    }
+}
+
+struct VariationsTests {
+    @Test func arbre() {
+        let o = Contenus.ouvertures.first { $0.id == "italienne" }!, a = ArbreVariantes(o.lignes), d = a.suites(apres: [])
+        #expect(d.count == 1 && d[0].coup.uci == "e2e4" && d[0].lignes.count == o.lignes.count)
+        // Suivre l'arbre depuis chaque ligne ramène toujours à elle.
+        for (i, l) in a.lignes.enumerated() { for n in l.indices { #expect(a.suites(apres: Array(l.prefix(n))).contains { $0.coup == l[n] && $0.lignes.contains(i) }) } }
+        #expect(a.suites(apres: a.lignes[0]).allSatisfy { !$0.lignes.contains(0) })
+    }
+    @Test func reponsesVariees() {
+        var g = SystemRandomNumberGenerator()
+        for o in Contenus.ouvertures where o.lignesUtiles.count > 1 {
+            let a = ArbreVariantes(o.lignesUtiles)
+            var vues: Set<Int> = []
+            // Chaque partie parcourt une variante neuve tant qu'il en reste.
+            for _ in a.lignes.indices {
+                var j: [Coup] = []
+                while let c = a.reponse(apres: j, vues: vues, &g) { j.append(c) }
+                vues.formUnion(a.compatibles(j).filter { a.lignes[$0].count == j.count })
+            }
+            #expect(vues.count == a.lignes.count, "\(o.id)")
+        }
+    }
+    @Test func rayons() {
+        #expect(RayonRepertoire(camp: .blanc, coups: ["d2d4"]) == .blancs && RayonRepertoire(camp: .noir, coups: ["e2e4"]) == .contreE4)
+        #expect(RayonRepertoire(camp: .noir, coups: ["d2d4"]) == .contreD4 && RayonRepertoire(camp: .noir, coups: ["c2c4"]) == .contreAutres)
+    }
+    @Test func finalesVariees() throws {
+        var g = SystemRandomNumberGenerator()
+        for f in Contenus.finales {
+            let p = f.position, s = VariantesFinale.symetrique(p), c = VariantesFinale.autreCouleur(p)
+            #expect((try? s.valider()) != nil && (try? c.valider()) != nil, "\(f.id)")
+            #expect(s.coupsLegaux().count == p.coupsLegaux().count && c.coupsLegaux().count == p.coupsLegaux().count && c.trait == p.trait.adverse, "\(f.id)")
+            #expect(VariantesFinale.symetrique(s).placementFEN == p.placementFEN)
+            if let r = VariantesFinale.aleatoire(p, &g) {
+                #expect(r.trait == p.trait && r.pieces.map(\.1.lettreFEN).sorted() == p.pieces.map(\.1.lettreFEN).sorted() && !r.echec, "\(f.id)")
+                #expect(r.masque(.pion) == p.masque(.pion))
+            }
+        }
+        // Les mats élémentaires doivent toujours offrir une nouvelle position.
+        for f in Contenus.finales where f.objectif == .mat && f.position.masque(.pion) == 0 { #expect(VariantesFinale.aleatoire(f.position, &g) != nil, "\(f.id)") }
     }
 }
 

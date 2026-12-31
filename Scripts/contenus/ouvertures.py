@@ -45,7 +45,7 @@ OUVERTURES = [
    ["Accepter et rendre le pion au bon moment.", "Frapper au centre par d5."],
    [L("Gambit accepté", "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 Nxc6 d4", {3: "L'offre.", 5: "Cf3 empêche l'échec en h4.", 6: "Les Noirs rendent le pion pour se développer.", 13: "Les Blancs veulent reprendre f4."}),
     L("Contre-gambit Falkbeer", "e4 e5 f4 d5 exd5 e4 d3 Nf6 dxe4 Nxe4 Nf3 Bc5", {4: "Répondre à un gambit par un autre.", 6: "Le pion gêne le développement blanc.", 7: "Il faut l'attaquer aussitôt."}),
-    L("L'erreur à éviter : l'échec en h4", "e4 e5 f4 exf4 d4 Qh4+ Ke2 d5", {5: "Trop pressé : la diagonale e1-h4 est ouverte.", 6: "Le roi doit bouger.", 8: "Les Noirs attaquent un roi au centre."})]),
+    L("L'erreur à éviter : l'échec en h4", "e4 e5 f4 exf4 d4 Qh4+ Ke2 d5", {5: "Trop pressé : la diagonale e1-h4 est ouverte.", 6: "Le roi doit bouger.", 8: "Les Noirs attaquent un roi au centre."}, "noirs")]),
  O("petrov", "Défense russe", OUV, "noir", "C42-C43", "Au lieu de défendre e5, les Noirs attaquent e4. Symétrique et très solide.",
    ["Profiter du petit temps d'avance.", "Jouer c4 pour contester d5."],
    ["Tenir e4 avec d5.", "Échanger les pièces et égaliser."],

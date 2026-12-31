@@ -9,7 +9,7 @@ nonisolated enum RouteJeu: Hashable {
     case config(String?), position(String), editeur, aveugle, partie(SessionPartie.Config, UUID), reprise
 }
 nonisolated enum RouteApprendre: Hashable {
-    case lecon(String), finale(String), finales, ouvertures, ouverture(String), repertoire, revisionOuvertures, celebres, celebre(String), vision, glossaire(String?), placement
+    case lecon(String), validation(String), revisionLecons, finale(String), finales, ouvertures, ouverture(String), arbre(String), repertoire, revisionOuvertures, celebres, celebre(String), trouver(String), vision, glossaire(String?), placement
     case profil, competence(Competence), habitudes, faiblesse(Faiblesse)
 }
 nonisolated enum RoutePuzzles: Hashable { case session(ModePuzzles), themes, mesErreurs, erreurs(FiltreErreurs) }

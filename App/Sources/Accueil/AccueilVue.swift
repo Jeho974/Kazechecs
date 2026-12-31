@@ -188,13 +188,13 @@ extension EtatJoueur {
         var e = EtatJoueur()
         e.themes = m.bilansThemes.filter { ThemesPuzzles.noms[$0.theme] != nil && !["opening", "middlegame", "endgame"].contains($0.theme) }
         for c in m.cartesDues() {
-            switch c.sujet { case .puzzle: e.puzzlesDus += 1; case .erreur: e.erreursDues += 1; case .ouverture: e.ouverturesDues += 1 }
+            switch c.sujet { case .puzzle: e.puzzlesDus += 1; case .erreur: e.erreursDues += 1; case .ouverture: e.ouverturesDues += 1; case .lecon(let id): if Contenus.lecon(id) != nil { e.leconsDues.append(id) } }
         }
         e.prochaineLecon = Parcours.prochaine?.id
         e.leconsDesThemes = ThemesPuzzles.lecons.filter { m.lecons[$0.value] == nil && Contenus.lecon($0.value).map { Parcours.ouvert($0.niveau) } == true }
         e.finale = Contenus.finales.min { a, b in
             let x = m.finales[a.id], y = m.finales[b.id]
-            return (x?.reussites ?? 0, x?.essais ?? 0) < (y?.reussites ?? 0, y?.essais ?? 0)
+            return (x?.suite ?? 0, x?.reussites ?? 0, x?.essais ?? 0) < (y?.suite ?? 0, y?.reussites ?? 0, y?.essais ?? 0)
         }?.id
         let b = m.parties.prefix(20).compactMap { p in p.camp.flatMap { c in p.bilan.map { ($0.perteMoyenne(.finale, c), $0.perteMoyenne(.milieu, c)) } } }
         let f = b.compactMap(\.0), mi = b.compactMap(\.1)
@@ -211,13 +211,14 @@ extension EtapeSeance {
         case .erreurs(let n): String(localized: "Rejouer \(n) erreurs de tes parties")
         case .ouvertures(let n): String(localized: "Réviser \(n) lignes d'ouverture")
         case .lecon(let id): String(localized: "Leçon : \(Contenus.lecon(id)?.titre ?? "")")
+        case .revoirLecon(let id): String(localized: "Revoir la leçon : \(Contenus.lecon(id)?.titre ?? "")")
         case .puzzles(let n, let t): t.flatMap { ThemesPuzzles.noms[$0] }.map { String(localized: "\(n) puzzles : \($0.lowercased())") } ?? String(localized: "\(n) puzzles à ton niveau")
         case .finale(let id): String(localized: "Finale : \(Contenus.finales.first { $0.id == id }?.nom ?? "")")
         case .partie(let m): String(localized: "Une partie rapide (\(m) min)")
         }
     }
     var symbole: String {
-        switch self { case .revision: "arrow.counterclockwise"; case .erreurs: "figure.walk.motion"; case .ouvertures: "book"; case .lecon: "graduationcap"; case .puzzles: "puzzlepiece"; case .finale: "flag.checkered"; case .partie: "checkerboard.rectangle" }
+        switch self { case .revision: "arrow.counterclockwise"; case .erreurs: "figure.walk.motion"; case .ouvertures: "book"; case .lecon: "graduationcap"; case .revoirLecon: "checkmark.seal"; case .puzzles: "puzzlepiece"; case .finale: "flag.checkered"; case .partie: "checkerboard.rectangle" }
     }
 }
 
@@ -253,6 +254,7 @@ struct SeanceVue: View {
         case .erreurs(let n): ErreursVue(filtre: .init(dues: true), objectif: n) { _, _ in suivante() }
         case .ouvertures(let n): RevisionOuverturesVue(maximum: n, surFin: suivante)
         case .lecon(let id): if let l = Contenus.lecon(id) { LeconVue(lecon: l, surFin: suivante) }
+        case .revoirLecon(let id): if let l = Contenus.lecon(id) { ValidationVue(lecon: l, revision: true, surFin: suivante) }
         case .puzzles(let n, let t): HotePuzzles(mode: t.map { .theme($0) } ?? .adaptatif, objectif: n) { ok, ko in
                 // Thème mal réussi : la leçon correspondante s'intercale.
                 etapes = Planificateur.adapter(etapes, apres: rang, reussis: ok, rates: ko, lecon: t.flatMap { ThemesPuzzles.lecons[$0] })

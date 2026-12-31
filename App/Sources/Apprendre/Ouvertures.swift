@@ -7,12 +7,15 @@ extension LigneRepertoire {
     init(_ l: Ouverture.Ligne, de o: Ouverture, camp: Couleur) { self.init(nom: l.nom, ouverture: o.nom, camp: camp, coups: l.coups, notes: l.notes) }
     var id: String { "ouverture-\(camp == .blanc ? "b" : "n")-\(coups.joined())" }
     var partie: Partie { Partie(coupsUCI: coups) ?? Partie() }
+    var rayon: RayonRepertoire { RayonRepertoire(camp: camp, coups: coups) }
 }
 enum Repertoire {
     static var cartes: [(carte: Revision, ligne: LigneRepertoire)] {
         Magasin.commun.cartes.values.compactMap { c in if case .ouverture(let l) = c.sujet { (c, l) } else { nil } }.sorted { ($0.ligne.ouverture, $0.ligne.nom) < ($1.ligne.ouverture, $1.ligne.nom) }
     }
     static var dues: [(carte: Revision, ligne: LigneRepertoire)] { cartes.filter { $0.carte.suivi.estDue() } }
+    /// Lignes retenues d'une même partie du répertoire, prêtes pour un entraînement varié.
+    static func lignes(_ r: RayonRepertoire) -> [LigneRepertoire] { cartes.map(\.ligne).filter { $0.rayon == r } }
     static func contient(_ l: LigneRepertoire) -> Bool { Magasin.commun.cartes[l.id] != nil }
     static func basculer(_ l: LigneRepertoire) {
         if let c = Magasin.commun.cartes[l.id] { Magasin.commun.supprimer(c) } else { Magasin.commun.enregistrer(Revision(id: l.id, sujet: .ouverture(l), suivi: CarteRevision())) }
@@ -39,6 +42,7 @@ struct OuverturesVue: View {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(verbatim: o.nom).font(.headline).foregroundStyle(Palette.encre)
                                     Text(verbatim: "\(o.famille) · \(o.eco)").font(.footnote).foregroundStyle(Palette.encreDouce)
+                                    Pastille(texte: "\(o.niveau.nom)")
                                 }.multilineTextAlignment(.leading)
                                 Spacer(minLength: 0)
                             }
@@ -54,6 +58,9 @@ struct OuverturesVue: View {
 }
 struct OuvertureVue: View {
     let o: Ouverture
+    @Environment(Navigateur.self) private var nav
+    @State private var varie = false
+    @State private var cases = false
     @State private var ligne = 0
     @State private var rang = 0
     @State private var entrainement: LigneRepertoire?
@@ -62,7 +69,8 @@ struct OuvertureVue: View {
         // Au changement de ligne, le rang mémorisé peut dépasser la nouvelle.
         let rang = min(self.rang, g.coups.count)
         VStack(spacing: 8) {
-            EchiquierVue(position: g.positions[rang], orientation: o.couleur, dernierCoup: rang > 0 ? g.coups[rang - 1] : nil).cadreEchiquier()
+            EchiquierVue(position: g.positions[rang], orientation: o.couleur, dernierCoup: rang > 0 ? g.coups[rang - 1] : nil,
+                         marques: cases ? Dictionary(uniqueKeysWithValues: o.cases.compactMap { Case($0).map { ($0, .attention) } }) : [:]).cadreEchiquier()
             RubanCoups(partie: g, indice: rang, teinte: { l.note($0 + 1) == nil ? nil : Palette.curcuma }) { self.rang = $0 }
             Navigation(indice: $rang, total: g.coups.count)
             ScrollView {
@@ -76,9 +84,35 @@ struct OuvertureVue: View {
                         Button("M'entraîner") { entrainement = r }.buttonStyle(.principal)
                         Button(Repertoire.contient(r) ? "Retirer" : "Retenir") { Repertoire.basculer(r) }.buttonStyle(.secondaire).accessibilityHint("Ajoute ou retire la ligne de ton répertoire")
                     }
-                    Carte { TitreSection("L'idée"); Text(verbatim: o.idee) }
+                    Carte {
+                        Button { nav.apprendre.append(.arbre(o.id)) } label: { LigneAcces(symbole: "arrow.triangle.branch", titre: Text("Arbre des variantes"), detail: Text("Explore toutes les suites, coup par coup")) }.accessibilityIdentifier("arbre")
+                        if o.lignesUtiles.count > 1 {
+                            Divider()
+                            Button { varie = true } label: { LigneAcces(symbole: "shuffle", titre: Text("Entraînement varié"), detail: Text("L'adversaire change de réponse à chaque fois")) }.accessibilityIdentifier("varie")
+                        }
+                    }.buttonStyle(.plain)
+                    Carte {
+                        TitreSection("L'idée")
+                        Text(verbatim: o.idee)
+                        Text(verbatim: o.origine).font(.subheadline).foregroundStyle(Palette.encreDouce)
+                        Pastille(texte: "Conseillée au niveau \(o.niveau.nom)", symbole: "graduationcap")
+                    }
                     plan("Plan des Blancs", o.planBlancs)
                     plan("Plan des Noirs", o.planNoirs)
+                    plan("Erreurs fréquentes", o.erreurs, "exclamationmark.triangle", Palette.curcuma)
+                    Carte {
+                        TitreSection("Cases importantes")
+                        Text(verbatim: o.cases.joined(separator: " · ")).font(.headline.monospaced())
+                        Toggle("Les montrer sur l'échiquier", isOn: $cases)
+                    }
+                    Carte { TitreSection("Vers le milieu de jeu"); Text(verbatim: o.suite) }
+                    let parties = o.parties.compactMap { i in Contenus.celebres.first { $0.id == i } }
+                    if !parties.isEmpty {
+                        Carte {
+                            TitreSection("Parties à revoir")
+                            ForEach(parties) { p in Button { nav.apprendre.append(.celebre(p.id)) } label: { LigneAcces(symbole: "trophy", titre: Text(verbatim: p.titre), detail: Text(verbatim: "\(p.blancs) – \(p.noirs), \(p.annee)")) } }
+                        }.buttonStyle(.plain)
+                    }
                 }
                 .padding(.horizontal, 12).padding(.bottom, 16)
             }
@@ -86,9 +120,10 @@ struct OuvertureVue: View {
         .fondIle().navigationTitle(o.nom).navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
         .onChange(of: ligne) { self.rang = 0 }
         .navigationDestination(item: $entrainement) { r in EntrainementLigneVue(ligne: r) { _ in entrainement = nil } }
+        .navigationDestination(isPresented: $varie) { EntrainementVarieVue(titre: o.nom, camp: o.couleur, lignes: o.lignesUtiles.map { LigneRepertoire($0, de: o, camp: o.couleur) }) }
     }
-    private func plan(_ t: LocalizedStringKey, _ l: [String]) -> some View {
-        Carte { TitreSection(t); ForEach(l, id: \.self) { x in Label { Text(verbatim: x) } icon: { Image(systemName: "arrow.right").foregroundStyle(Palette.lagon) } } }
+    private func plan(_ t: LocalizedStringKey, _ l: [String], _ symbole: String = "arrow.right", _ couleur: Color = Palette.lagon) -> some View {
+        Carte { TitreSection(t); ForEach(l, id: \.self) { x in Label { Text(verbatim: x) } icon: { Image(systemName: symbole).foregroundStyle(couleur) } } }
     }
 }
 
@@ -139,14 +174,17 @@ struct EntrainementLigneVue: View {
 
 struct RepertoireVue: View {
     @State private var entrainement: LigneRepertoire?
+    @State private var varie: RayonRepertoire?
     var body: some View {
         let l = Repertoire.cartes
         List {
             if l.isEmpty { ContentUnavailableView("Répertoire vide", systemImage: "bookmark", description: Text("Ouvre une famille d'ouvertures et touche « Retenir » pour l'ajouter ici.")).listRowBackground(Color.clear) }
-            ForEach([("Avec les Blancs", Couleur.blanc), ("Avec les Noirs", .noir)], id: \.0) { t, c in
-                let m = l.filter { $0.ligne.camp == c }
+            ForEach(RayonRepertoire.allCases) { r in
+                let m = l.filter { $0.ligne.rayon == r }
+                if m.isEmpty, !l.isEmpty { Section(r.nom) { Text("Rien de retenu ici pour l'instant.").foregroundStyle(Palette.encreDouce) }.listRowBackground(Palette.carte) }
                 if !m.isEmpty {
-                    Section(t) {
+                    Section(r.nom) {
+                        if m.count > 1 { Button("Entraînement varié", systemImage: "shuffle") { varie = r } }
                         ForEach(m, id: \.carte.id) { x in
                             Button { entrainement = x.ligne } label: {
                                 VStack(alignment: .leading, spacing: 3) {
@@ -164,6 +202,7 @@ struct RepertoireVue: View {
         }
         .scrollContentBackground(.hidden).fondIle().navigationTitle("Mon répertoire").navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $entrainement) { r in EntrainementLigneVue(ligne: r) { _ in entrainement = nil } }
+        .navigationDestination(item: $varie) { r in EntrainementVarieVue(titre: r.nom, camp: r == .blancs ? .blanc : .noir, lignes: Repertoire.lignes(r)) }
     }
 }
 
