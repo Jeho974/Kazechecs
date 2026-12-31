@@ -164,6 +164,14 @@ final class ParcoursTests: XCTestCase {
                 return true
             }
         }
+        // Écran de jeu : échiquier entier et commandes visibles malgré le très grand texte.
+        app.tabBars.buttons["Jouer"].tap()
+        toucher(app.buttons["jouer-deux"], app)
+        toucher(app.buttons["commencer"], app)
+        jouer("e2", "e4", app)
+        for c in ["case-a1", "case-h8"] { XCTAssertTrue(app.frame.contains(app.descendants(matching: .any)[c].firstMatch.frame), c) }
+        XCTAssertTrue(app.buttons["Retourner"].isHittable)
+        capturer("35-sombre-partie")
     }
 
     @MainActor func testLancement() {

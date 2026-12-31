@@ -17,4 +17,6 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 - 100 000 puzzles Lichess ; échantillon fixe de 1 200 puzzles rejoué par Stockfish, aucun désaccord (**CI**).
 - 3 865 positions d'ouverture nommées en français.
 - Interface : jouer, apprendre, puzzles, analyse, séance, progrès, réglages, sauvegarde, import.
+- Parcours complets sur simulateur : partie contre Maia, bilan, leçon, puzzles, analyse, réglages, séance (**simulateur**). Ils ont révélé un plantage des couleurs dynamiques, corrigé et couvert par un test.
+- Cent parties automatiques entre les adversaires, sans coup illégal ni blocage (**CI**).
 - Écarts assumés : voir la section « Limites » de `docs/TEST_IPHONE.md`.

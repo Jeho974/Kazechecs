@@ -174,6 +174,8 @@ struct PartieVue: View {
             Text(t).font(.caption2).lineLimit(1).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity, minHeight: 48).contentShape(.rect)
+        // Cinq commandes sur une ligne : au-delà, l'appui long affiche le libellé en grand.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge).accessibilityShowsLargeContentViewer { Label(t, systemImage: s) }
     }
     private func action(_ s: String, _ t: LocalizedStringKey, _ actif: Bool = true, _ a: @escaping () -> Void) -> some View {
         Button(action: a) { etiquette(s, t) }.disabled(!actif)
