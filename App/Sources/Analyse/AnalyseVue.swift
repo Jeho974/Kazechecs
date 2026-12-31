@@ -143,48 +143,35 @@ struct AnalyseLibreVue: View {
     @State private var commentaire: String?
     @State private var enregistree = false
 
+    private var flechesAffichees: [Fleche] {
+        var l = fleches[noeud] ?? []
+        if moteurActif, traceur == nil, let c = direct.lignes.first?.coups.first, direct.position == arbre[noeud].position { l.insert(Fleche(c), at: 0) }
+        return l
+    }
+    private var marques: [Case: Marque] {
+        if case .some(.some(let c)) = traceur { return [c: .attention] }
+        return [:]
+    }
+    @ViewBuilder private func echiquier(_ p: Position) -> some View {
+        if traceur == nil {
+            EchiquierVue(position: p, orientation: orientation, dernierCoup: arbre[noeud].coup, fleches: flechesAffichees, camps: [.blanc, .noir], surCoup: { jouer($0) })
+        } else {
+            EchiquierVue(position: p, orientation: orientation, dernierCoup: arbre[noeud].coup, fleches: flechesAffichees, marques: marques, surCase: { tracer($0) })
+        }
+    }
+
     var body: some View {
         let p = arbre[noeud].position
         VStack(spacing: 8) {
             if moteurActif { BarreEvaluation(evaluation: direct.evaluation).padding(.horizontal, 12) }
-            EchiquierVue(position: p, orientation: orientation, dernierCoup: arbre[noeud].coup, fleches: (moteurActif && traceur == nil ? direct.lignes.first?.coups.first.map { [Fleche($0)] } ?? [] : []) + (fleches[noeud] ?? []),
-                         marques: (traceur ?? nil).map { [$0: .attention] } ?? [:], camps: [.blanc, .noir], surCoup: jouer, surCase: traceur == nil ? nil : tracer)
-                .padding(.horizontal, 4)
+            echiquier(p).padding(.horizontal, 4)
             barre
-            ScrollView {
-                VStack(alignment: .leading, spacing: 10) {
-                    if traceur != nil { Text("Touche la case de départ puis celle d'arrivée. La même flèche deux fois l'efface.").font(.footnote).foregroundStyle(Palette.encreDouce) }
-                    if let o = ouverture { Text(verbatim: "\(o.eco) · \(o.nom)").font(.subheadline).foregroundStyle(Palette.encreDouce) }
-                    if moteurActif { lignes(p) }
-                    ArbreVue(arbre: arbre, noeud: $noeud)
-                    if !arbre[noeud].commentaire.isEmpty { Bulle(texte: Text(verbatim: arbre[noeud].commentaire)) }
-                    if noeud != 0 {
-                        HStack {
-                            Button("Commenter") { commentaire = arbre[noeud].commentaire }.buttonStyle(.secondaire)
-                            Menu {
-                                Button("Faire de cette ligne la principale", systemImage: "arrow.up") { arbre.promouvoir(noeud) }
-                                Button("Supprimer à partir d'ici", systemImage: "trash", role: .destructive) { let n = noeud; noeud = arbre[n].parent ?? 0; arbre.supprimer(n) }
-                            } label: { Text("Variante").font(.headline).frame(maxWidth: .infinity, minHeight: 48).background(Palette.lagon.opacity(0.1), in: .rect(cornerRadius: 14)) }
-                        }
-                    }
-                }
-                .padding(.horizontal, 12).padding(.bottom, 16)
-            }
+            ScrollView { details(p) }
         }
         .fondIle()
         .navigationTitle("Analyse libre").navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
-        .toolbar {
-            Menu {
-                Toggle("Stockfish", systemImage: "cpu", isOn: $moteurActif)
-                Picker("Nombre de lignes", selection: $direct.nombreDeLignes) { ForEach(1...5, id: \.self) { Text("\($0) lignes").tag($0) } }
-                Button("Retourner l'échiquier", systemImage: "arrow.up.arrow.down") { orientation = orientation.adverse }
-                Button("Copier la FEN", systemImage: "doc.on.doc") { UIPasteboard.general.string = arbre[noeud].position.fen }
-                Button("Copier le PGN", systemImage: "doc.on.clipboard") { UIPasteboard.general.string = arbre.pgn() }
-                ShareLink(item: arbre.pgn()) { Label("Partager le PGN", systemImage: "square.and.arrow.up") }
-                Button("Ajouter à mes parties", systemImage: "tray.and.arrow.down") { Magasin.commun.enregistrer(PartieJouee(arbre: arbre)); enregistree = true }.disabled(arbre.lignePrincipale.isEmpty)
-            } label: { Label("Options", systemImage: "ellipsis.circle") }
-        }
+        .toolbar { menu }
         .onAppear { analyser() }
         .onDisappear { direct.arreter() }
         .onChange(of: noeud) { analyser() }
@@ -195,6 +182,38 @@ struct AnalyseLibreVue: View {
             Button("Annuler", role: .cancel) { commentaire = nil }
         }
         .alert("Partie ajoutée", isPresented: $enregistree) { Button("OK") {} } message: { Text("Tu la retrouveras dans « Mes parties ».") }
+    }
+
+    private func details(_ p: Position) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if traceur != nil { Text("Touche la case de départ puis celle d'arrivée. La même flèche deux fois l'efface.").font(.footnote).foregroundStyle(Palette.encreDouce) }
+            if let o = ouverture { Text(verbatim: "\(o.eco) · \(o.nom)").font(.subheadline).foregroundStyle(Palette.encreDouce) }
+            if moteurActif { lignes(p) }
+            ArbreVue(arbre: arbre, noeud: $noeud)
+            if !arbre[noeud].commentaire.isEmpty { Bulle(texte: Text(verbatim: arbre[noeud].commentaire)) }
+            if noeud != 0 {
+                HStack {
+                    Button("Commenter") { commentaire = arbre[noeud].commentaire }.buttonStyle(.secondaire)
+                    Menu {
+                        Button("Faire de cette ligne la principale", systemImage: "arrow.up") { arbre.promouvoir(noeud) }
+                        Button("Supprimer à partir d'ici", systemImage: "trash", role: .destructive) { let n = noeud; noeud = arbre[n].parent ?? 0; arbre.supprimer(n) }
+                    } label: { Text("Variante").font(.headline).frame(maxWidth: .infinity, minHeight: 48).background(Palette.lagon.opacity(0.1), in: .rect(cornerRadius: 14)) }
+                }
+            }
+        }
+        .padding(.horizontal, 12).padding(.bottom, 16)
+    }
+
+    private var menu: some View {
+        Menu {
+            Toggle("Stockfish", systemImage: "cpu", isOn: $moteurActif)
+            Picker("Nombre de lignes", selection: $direct.nombreDeLignes) { ForEach(1...5, id: \.self) { Text("\($0) lignes").tag($0) } }
+            Button("Retourner l'échiquier", systemImage: "arrow.up.arrow.down") { orientation = orientation.adverse }
+            Button("Copier la FEN", systemImage: "doc.on.doc") { UIPasteboard.general.string = arbre[noeud].position.fen }
+            Button("Copier le PGN", systemImage: "doc.on.clipboard") { UIPasteboard.general.string = arbre.pgn() }
+            ShareLink(item: arbre.pgn()) { Label("Partager le PGN", systemImage: "square.and.arrow.up") }
+            Button("Ajouter à mes parties", systemImage: "tray.and.arrow.down") { Magasin.commun.enregistrer(PartieJouee(arbre: arbre)); enregistree = true }.disabled(arbre.lignePrincipale.isEmpty)
+        } label: { Label("Options", systemImage: "ellipsis.circle") }
     }
 
     private var barre: some View {

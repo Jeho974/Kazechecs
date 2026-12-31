@@ -9,13 +9,13 @@ extension LigneRepertoire {
     var partie: Partie { Partie(coupsUCI: coups) ?? Partie() }
 }
 enum Repertoire {
-    static var cartes: [(carte: Carte, ligne: LigneRepertoire)] {
+    static var cartes: [(carte: Revision, ligne: LigneRepertoire)] {
         Magasin.commun.cartes.values.compactMap { c in if case .ouverture(let l) = c.sujet { (c, l) } else { nil } }.sorted { ($0.ligne.ouverture, $0.ligne.nom) < ($1.ligne.ouverture, $1.ligne.nom) }
     }
-    static var dues: [(carte: Carte, ligne: LigneRepertoire)] { cartes.filter { $0.carte.suivi.estDue() } }
+    static var dues: [(carte: Revision, ligne: LigneRepertoire)] { cartes.filter { $0.carte.suivi.estDue() } }
     static func contient(_ l: LigneRepertoire) -> Bool { Magasin.commun.cartes[l.id] != nil }
     static func basculer(_ l: LigneRepertoire) {
-        if let c = Magasin.commun.cartes[l.id] { Magasin.commun.supprimer(c) } else { Magasin.commun.enregistrer(Carte(id: l.id, sujet: .ouverture(l), suivi: CarteRevision())) }
+        if let c = Magasin.commun.cartes[l.id] { Magasin.commun.supprimer(c) } else { Magasin.commun.enregistrer(Revision(id: l.id, sujet: .ouverture(l), suivi: CarteRevision())) }
     }
 }
 
@@ -169,7 +169,7 @@ struct RevisionOuverturesVue: View {
     var maximum = 50
     var surFin: (() -> Void)?
     @Environment(\.dismiss) private var fermer
-    @State private var file: [Carte]?
+    @State private var file: [Revision]?
     @State private var faites = 0
     var body: some View {
         Group {

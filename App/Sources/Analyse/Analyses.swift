@@ -56,7 +56,7 @@ final class Bilans {
             guard let m = c.meilleure.first else { continue }
             let id = "erreur-\(p.id)-\(c.indice)"
             guard Magasin.commun.cartes[id] == nil else { continue }
-            Magasin.commun.enregistrer(Carte(id: id, sujet: .erreur(fen: g.positions[c.indice].fen, solution: [m], theme: c.theme, partie: p.id), suivi: CarteRevision()))
+            Magasin.commun.enregistrer(Revision(id: id, sujet: .erreur(fen: g.positions[c.indice].fen, solution: [m], theme: c.theme, partie: p.id), suivi: CarteRevision()))
         }
     }
 }

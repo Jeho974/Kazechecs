@@ -144,7 +144,7 @@ nonisolated struct PuzzleFait: Stockable, Hashable {
     var classementApres: Double?
 }
 
-nonisolated struct Carte: Stockable, Hashable {
+nonisolated struct Revision: Stockable, Hashable {
     static let genre = "carte"
     enum Sujet: Codable, Hashable {
         /// Puzzle raté.
@@ -205,7 +205,7 @@ final class Magasin {
     private(set) var parties: [PartieJouee] = []
     private(set) var lecons: [String: LeconFaite] = [:]
     private(set) var puzzles: [PuzzleFait] = []
-    private(set) var cartes: [String: Carte] = [:]
+    private(set) var cartes: [String: Revision] = [:]
     private(set) var finales: [String: FinaleFaite] = [:]
     private(set) var jours: [Int: JourActif] = [:]
     /// Dernière erreur d'enregistrement, affichée dans les réglages.
@@ -224,7 +224,7 @@ final class Magasin {
         parties = lire(PartieJouee.self).sorted { $0.date > $1.date }
         lecons = Dictionary(lire(LeconFaite.self).map { ($0.id, $0) }) { a, _ in a }
         puzzles = lire(PuzzleFait.self).sorted { $0.date < $1.date }
-        cartes = Dictionary(lire(Carte.self).map { ($0.id, $0) }) { a, _ in a }
+        cartes = Dictionary(lire(Revision.self).map { ($0.id, $0) }) { a, _ in a }
         finales = Dictionary(lire(FinaleFaite.self).map { ($0.id, $0) }) { a, _ in a }
         jours = Dictionary(lire(JourActif.self).map { ($0.date.numeroDeJour, $0) }) { a, _ in a }
     }
@@ -272,8 +272,8 @@ final class Magasin {
         ecrire(p)
         noter { $0.puzzles += 1 }
     }
-    func enregistrer(_ c: Carte) { cartes[c.id] = c; ecrire(c) }
-    func supprimer(_ c: Carte) { cartes[c.id] = nil; effacer(c) }
+    func enregistrer(_ c: Revision) { cartes[c.id] = c; ecrire(c) }
+    func supprimer(_ c: Revision) { cartes[c.id] = nil; effacer(c) }
     func noter(finale id: String, reussie: Bool) {
         var f = finales[id] ?? FinaleFaite(id: id)
         f.essais += 1; f.reussites += reussie ? 1 : 0; f.date = .now
@@ -290,7 +290,7 @@ final class Magasin {
 
     // MARK: Lecture
 
-    func cartesDues(_ d: Date = .now) -> [Carte] { cartes.values.filter { $0.suivi.estDue(d) }.sorted { $0.date < $1.date } }
+    func cartesDues(_ d: Date = .now) -> [Revision] { cartes.values.filter { $0.suivi.estDue(d) }.sorted { $0.date < $1.date } }
     var serie: Int { Serie.longueur(Set(jours.filter { $0.value.puzzles + $0.value.lecons + $0.value.parties > 0 }.keys), aujourdhui: Date.now.numeroDeJour) }
     var bilansThemes: [BilanTheme] {
         var t: [String: (Int, Int)] = [:]
@@ -308,7 +308,7 @@ final class Magasin {
         var parties: [PartieJouee]
         var lecons: [LeconFaite]
         var puzzles: [PuzzleFait]
-        var cartes: [Carte]
+        var cartes: [Revision]
         var finales: [FinaleFaite]
         var jours: [JourActif]
     }

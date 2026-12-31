@@ -272,28 +272,40 @@ struct ExerciceVue: View {
 
     private var camp: Couleur { exercice.position?.trait ?? .blanc }
 
+    @ViewBuilder private var echiquier: some View {
+        if let d = defi {
+            EchiquierVue(position: d.partie.position, orientation: camp, dernierCoup: d.partie.coups.last, camps: camps, surCoup: { jouer($0) })
+        } else if exercice.type == .cases {
+            EchiquierVue(position: position, orientation: camp, marques: marques, surCase: { toucher($0) })
+        } else if exercice.fen != nil {
+            EchiquierVue(position: position, orientation: camp, dernierCoup: dernier, fleches: fleche.map { [Fleche($0)] } ?? [], marques: marques, camps: camps, surCoup: { jouer($0) })
+        }
+    }
+    private var trouvees: Int { marques.values.count { $0 == .juste } }
+    private var enonce: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Exercice \(numero) sur \(total)").font(.caption.bold()).foregroundStyle(Palette.encreDouce)
+            Text(verbatim: exercice.consigne).font(.headline).foregroundStyle(Palette.encre).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("consigne")
+            if exercice.type == .cases, !fini { Text("\(trouvees) cases trouvées sur \(exercice.casesAttendues.count)").font(.subheadline).foregroundStyle(Palette.encreDouce) }
+            ForEach(Array((exercice.choix ?? []).enumerated()), id: \.offset) { i, t in choixVue(i, t) }
+        }
+    }
+    @ViewBuilder private var suite: some View {
+        if let d = defi { DefiEtat(d: d) }
+        if let m = message { Bulle(texte: Text(verbatim: m.0), ton: m.1) }
+        if fini {
+            Bulle(texte: Text(verbatim: exercice.explication))
+            Button(numero == total ? "Terminer la leçon" : "Suivant") { suivant(!faute) }.buttonStyle(.principal).accessibilityIdentifier("suivant")
+        } else {
+            Button(exercice.type == .jouer ? "Passer cet exercice" : "Voir la réponse") { montrer() }.buttonStyle(.secondaire).disabled(bloque).accessibilityIdentifier("reponse")
+        }
+    }
+
     var body: some View {
         VStack(spacing: 10) {
-            if exercice.fen != nil {
-                EchiquierVue(position: defi?.partie.position ?? position, orientation: camp, dernierCoup: defi?.partie.coups.last ?? dernier, fleches: fleche.map { [Fleche($0)] } ?? [], marques: marques,
-                             camps: camps, surCoup: jouer, surCase: exercice.type == .cases ? toucher : nil).padding(.horizontal, 4)
-            }
+            echiquier.padding(.horizontal, 4)
             ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Exercice \(numero) sur \(total)").font(.caption.bold()).foregroundStyle(Palette.encreDouce)
-                    Text(verbatim: exercice.consigne).font(.headline).foregroundStyle(Palette.encre).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("consigne")
-                    if exercice.type == .cases, !fini { Text("\(marques.values.count { $0 == .juste }) cases trouvées sur \(exercice.casesAttendues.count)").font(.subheadline).foregroundStyle(Palette.encreDouce) }
-                    if let choix = exercice.choix { ForEach(Array(choix.enumerated()), id: \.offset) { i, t in choixVue(i, t) } }
-                    if let d = defi { DefiEtat(d: d) }
-                    if let (t, ton) = message { Bulle(texte: Text(verbatim: t), ton: ton) }
-                    if fini {
-                        Bulle(texte: Text(verbatim: exercice.explication))
-                        Button(numero == total ? "Terminer la leçon" : "Suivant") { suivant(!faute) }.buttonStyle(.principal).accessibilityIdentifier("suivant")
-                    } else {
-                        Button(exercice.type == .jouer ? "Passer cet exercice" : "Voir la réponse") { montrer() }.buttonStyle(.secondaire).disabled(bloque).accessibilityIdentifier("reponse")
-                    }
-                }
-                .padding(.horizontal, 14).padding(.bottom, 16)
+                VStack(alignment: .leading, spacing: 12) { enonce; suite }.padding(.horizontal, 14).padding(.bottom, 16)
             }
         }
         .onAppear {
@@ -344,7 +356,7 @@ struct ExerciceVue: View {
         if exercice.casesAttendues.contains(c) {
             marques[c] = .juste
             Retours.commun.jouer(.coup)
-            if marques.values.count(where: { $0 == .juste }) == exercice.casesAttendues.count { Retours.commun.jouer(.juste); message = (String(localized: "Tout y est !"), .juste); fini = true }
+            if trouvees == exercice.casesAttendues.count { Retours.commun.jouer(.juste); message = (String(localized: "Tout y est !"), .juste); fini = true }
         } else { marques[c] = .faux; faute = true; Retours.commun.jouer(.faux) }
     }
     private func choixVue(_ i: Int, _ t: String) -> some View {

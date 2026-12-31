@@ -49,12 +49,12 @@ final class SessionPuzzles {
 
     private var solution: [Coup] = []
     private var rang = 0
-    private var carte: Carte?
+    private var carte: Revision?
     private var vus: Set<String> = []
     private var faute = false
     private var bloque = false
     private var tache: Task<Void, Never>?
-    private var file: [Carte] = []
+    private var file: [Revision] = []
 
     init(_ m: ModePuzzles, objectif: Int? = nil) {
         mode = m; self.objectif = objectif
@@ -214,7 +214,7 @@ final class SessionPuzzles {
             // Un indice ne pénalise pas, mais la réussite aidée ne fait pas monter le classement.
             if mode.classe, !(ok && indiceUtilise) { Profil.commun.puzzle(classement: p.classement, reussi: ok); variation = Int(Profil.commun.d.puzzles.classement.rounded()) - Int(avant.rounded()) }
             Magasin.commun.enregistrer(PuzzleFait(puzzle: p.id, classement: p.classement, reussi: ok, themes: themes, mode: mode.cle, classementApres: mode.classe ? Profil.commun.d.puzzles.classement : nil))
-            if !ok, Magasin.commun.cartes["puzzle-\(p.id)"] == nil { Magasin.commun.enregistrer(Carte(id: "puzzle-\(p.id)", sujet: .puzzle(p.id), suivi: CarteRevision(echeance: .now + 86400))) }
+            if !ok, Magasin.commun.cartes["puzzle-\(p.id)"] == nil { Magasin.commun.enregistrer(Revision(id: "puzzle-\(p.id)", sujet: .puzzle(p.id), suivi: CarteRevision(echeance: .now + 86400))) }
             if mode == .jour { Profil.commun.d.dernierPuzzleDuJour = Date.now.numeroDeJour }
         } else { Magasin.commun.noter { $0.puzzles += 1 } }
         if var c = carte { c.suivi = c.suivi.apres(ok ? (indiceUtilise ? .hesitation : .facile) : .oubli); Magasin.commun.enregistrer(c) }
