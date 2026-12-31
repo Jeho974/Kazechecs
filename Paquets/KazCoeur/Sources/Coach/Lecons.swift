@@ -50,7 +50,7 @@ extension Explicateur {
         var raison = e.permet ?? erreurs.first { $0.role == .commise }.map { cause($0.faiblesse, a) }
             ?? (refutation == nil ? "" : "Aucun motif simple ne l'explique : la position devient seulement moins bonne.")
         if n != .debutant, let r = refutation, a.refutation.count > 1 || e.permet == nil { raison += " Suite prévue : \(Notation.suite(a.refutation, depuis: q, style: style, max: longueur))." ; _ = r }
-        if n == .avance { raison += " L'évaluation passe de \(a.avant.pourBlancs(trait: moi).texte) à \(a.apres.pourBlancs(trait: moi).texte), soit \(perdu) % de chances en moins." }
+        if n == .avance { raison += " Vue des Blancs, l'évaluation passe de \(a.avant.pourBlancs(trait: moi).texte) à \(a.apres.pourBlancs(trait: moi).texte), soit \(perdu) % de chances en moins." }
         else if e.permet == nil, perdu > 0 { raison += " Tu perds environ \(perdu) % de chances de gagner." }
         if !raison.isEmpty { dire(.pourquoi, raison.trimmingPrefix(while: { $0 == " " }).description, .apres, refutation.map { [$0] } ?? []) }
 
@@ -167,6 +167,11 @@ public enum ExerciceErreur: String, Sendable, Codable, CaseIterable, Identifiabl
     /// Menace sérieuse présente avant le coup, vérifiée par les échanges ou par un mat.
     public static func menace(_ a: CoupAnalyse) -> Menace? {
         Menace.contre(a.position.trait, dans: a.position)?.first { $0.nature == .mat || DetecteurErreurs.gain($0) >= DetecteurErreurs.serieux }
+    }
+    /// Vrai si ce coup adverse est une menace réelle : un mat, ou un gain de matériel confirmé par les échanges.
+    public static func estMenace(_ c: Coup, _ a: CoupAnalyse) -> Bool {
+        guard let q = a.position.passer(), q.estLegal(c) else { return false }
+        return q.apres(c).estMat || (q.pieceCapturee(par: c) != nil && Echanges.gain(c, dans: q) >= DetecteurErreurs.serieux)
     }
     /// Un autre coup est accepté s'il atteint le même but : `avant` et `apres` sont vus par le joueur.
     public func accepte(avant: Evaluation, apres: Evaluation) -> Bool {

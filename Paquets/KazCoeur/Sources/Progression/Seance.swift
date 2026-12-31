@@ -33,6 +33,27 @@ public enum EtapeSeance: Sendable, Hashable, Codable, Identifiable {
     }
 }
 
+/// Ce que le joueur cherche avant tout.
+public enum ObjectifJoueur: String, Sendable, Codable, CaseIterable, Identifiable {
+    case apprendre, tactique, parties, tournois
+    public var id: String { rawValue }
+    public var nom: String {
+        switch self {
+        case .apprendre: "Apprendre à mon rythme"
+        case .tactique: "Voir les combinaisons"
+        case .parties: "Mieux jouer mes parties"
+        case .tournois: "Préparer des tournois"
+        }
+    }
+}
+
+/// Point à travailler, tiré des parties ou des puzzles.
+public struct CibleTravail: Sendable, Hashable {
+    public var theme: String?
+    public var lecon: String?
+    public init(theme: String?, lecon: String?) { self.theme = theme; self.lecon = lecon }
+}
+
 /// Ce que l'app sait du joueur au moment de composer sa séance.
 public struct EtatJoueur: Sendable {
     public var themes: [BilanTheme] = []
@@ -46,32 +67,55 @@ public struct EtatJoueur: Sendable {
     public var finale: String?
     /// Perte moyenne en finale nettement supérieure aux autres phases.
     public var finaleFaible = false
+    /// Habitudes et compétences à travailler, la plus importante d'abord.
+    public var cibles: [CibleTravail] = []
+    public var objectif: ObjectifJoueur?
+    /// Numéro du jour : les points faibles se relaient d'un jour à l'autre.
+    public var jour = 0
     public init() {}
 }
 
 public enum Planificateur {
+    public static let durees = [5, 10, 15, 20, 30, 45, 60]
+
     /// Point faible : le thème au taux le plus bas, avec au moins quatre essais et moins de 65 % de réussite.
-    public static func pointFaible(_ t: [BilanTheme]) -> BilanTheme? {
-        t.filter { $0.total >= 4 && $0.taux < 0.65 }.min { ($0.taux, -$0.total, $0.theme) < ($1.taux, -$1.total, $1.theme) }
+    public static func pointFaible(_ t: [BilanTheme]) -> BilanTheme? { pointsFaibles(t).first }
+    static func pointsFaibles(_ t: [BilanTheme]) -> [BilanTheme] {
+        t.filter { $0.total >= 4 && $0.taux < 0.65 }.sorted { ($0.taux, -$0.total, $0.theme) < ($1.taux, -$1.total, $1.theme) }
+    }
+    /// Points à travailler, sans doublon : ce que montrent les parties, puis ce que montrent les puzzles.
+    static func cibles(_ e: EtatJoueur) -> [CibleTravail] {
+        var l: [CibleTravail] = []
+        for c in e.cibles + pointsFaibles(e.themes).map({ CibleTravail(theme: $0.theme, lecon: e.leconsDesThemes[$0.theme]) }) where !l.contains(where: { $0.theme == c.theme }) { l.append(c) }
+        return l
     }
 
-    /// Compose une séance de `minutes` (10, 20 ou 30) : d'abord les révisions dues, ensuite le point faible, enfin du neuf.
+    /// Compose une séance : les révisions dues d'abord, ensuite un point faible, enfin du neuf.
     public static func composer(minutes: Int, etat e: EtatJoueur) -> [EtapeSeance] {
         var l: [EtapeSeance] = [], reste = minutes
-        func ajouter(_ x: EtapeSeance) { if x.minutes <= reste { l.append(x); reste -= x.minutes } }
-        if e.erreursDues > 0 { ajouter(.erreurs(nombre: min(e.erreursDues, minutes / 5))) }
-        if e.puzzlesDus > 0 { ajouter(.revision(nombre: min(e.puzzlesDus, minutes / 4))) }
-        if e.ouverturesDues > 0 { ajouter(.ouvertures(nombre: min(e.ouverturesDues, minutes / 3))) }
-        let faible = pointFaible(e.themes)
-        if let f = faible {
-            if let c = e.leconsDesThemes[f.theme] { ajouter(.lecon(id: c)) }
-            ajouter(.puzzles(nombre: minutes >= 20 ? 5 : 3, theme: f.theme))
+        func ajouter(_ x: EtapeSeance) { if x.minutes <= reste, !l.contains(x) { l.append(x); reste -= x.minutes } }
+        var aLecon: Bool { l.contains { if case .lecon = $0 { true } else { false } } }
+        if e.erreursDues > 0 { ajouter(.erreurs(nombre: min(e.erreursDues, max(1, minutes / 5)))) }
+        if e.puzzlesDus > 0 { ajouter(.revision(nombre: min(e.puzzlesDus, max(1, minutes / 4)))) }
+        if e.ouverturesDues > 0, minutes >= 10 { ajouter(.ouvertures(nombre: min(e.ouverturesDues, minutes / 3))) }
+        // Les trois premiers points faibles se relaient ; une longue séance en travaille deux.
+        let c = cibles(e), tete = Array(c.prefix(3)), r = tete.isEmpty ? [] : (0..<tete.count).map { tete[(e.jour + $0) % tete.count] }
+        for x in r.prefix(minutes >= 45 ? 2 : 1) {
+            if minutes >= 10, let s = x.lecon { ajouter(.lecon(id: s)) }
+            if let t = x.theme { ajouter(.puzzles(nombre: minutes >= 20 ? 5 : 3, theme: t)) }
         }
-        if !l.contains(where: { if case .lecon = $0 { true } else { false } }), let c = e.prochaineLecon { ajouter(.lecon(id: c)) }
+        if !aLecon || minutes >= 45 || (e.objectif == .apprendre && minutes >= 20), let s = e.prochaineLecon { ajouter(.lecon(id: s)) }
         if minutes >= 20, let f = e.finale, e.finaleFaible || minutes >= 30 { ajouter(.finale(id: f)) }
-        if reste >= 10 { ajouter(.partie(minutes: 10)) }
-        if reste >= 2 { ajouter(.puzzles(nombre: reste, theme: nil)) }
+        // Une partie complète pour finir, sauf si le joueur vise surtout les combinaisons.
+        if reste >= 10, e.objectif != .tactique { ajouter(.partie(minutes: reste >= 25 ? 15 : 10)) }
+        if reste >= 2 { ajouter(.puzzles(nombre: e.objectif == .tactique ? reste : min(reste, 20), theme: nil)) }
         return l
+    }
+
+    /// Après un thème mal réussi, sa leçon vient s'intercaler, une seule fois.
+    public static func adapter(_ l: [EtapeSeance], apres rang: Int, reussis: Int, rates: Int, lecon: String?) -> [EtapeSeance] {
+        guard l.indices.contains(rang), case .puzzles(_, .some) = l[rang], reussis + rates >= 3, rates > reussis, let s = lecon, !l.contains(.lecon(id: s)) else { return l }
+        var n = l; n.insert(.lecon(id: s), at: rang + 1); return n
     }
 }
 

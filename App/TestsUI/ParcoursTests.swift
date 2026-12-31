@@ -6,6 +6,7 @@ final class ParcoursTests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["-essais"] + options
+        app.launchEnvironment["EXEMPLE"] = Bundle(for: Self.self).path(forResource: "exemple", ofType: "json") ?? ""
         app.launch()
         XCTAssertTrue(app.tabBars.buttons["Jouer"].waitForExistence(timeout: 30))
         return app
@@ -176,6 +177,69 @@ final class ParcoursTests: XCTestCase {
         app.tabBars.buttons["Apprendre"].tap()
         sleep(1)
         capturer("35-apprendre-rempli")
+    }
+
+    /// Coach personnalisé : profil, erreurs récurrentes, « Mes erreurs » et explications, sur des parties réellement analysées.
+    @MainActor func testCoachPersonnalise() {
+        let app = lancer(["-exemple"])
+        app.tabBars.buttons["Apprendre"].tap()
+        toucher(app.buttons["profil"], app)
+        XCTAssertTrue(app.staticTexts["Par priorité de travail"].waitForExistence(timeout: 20))
+        capturer("60-profil")
+        app.swipeUp(); sleep(1)
+        capturer("61-profil-suite")
+        app.swipeDown(velocity: .fast); app.swipeDown(velocity: .fast)
+        toucher(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'competence-'")).firstMatch, app)
+        XCTAssertTrue(app.staticTexts["Sur quoi il repose"].waitForExistence(timeout: 10))
+        capturer("62-competence")
+        app.navigationBars.buttons.firstMatch.tap()
+        toucher(app.buttons["habitudes"], app)
+        XCTAssertTrue(app.staticTexts["Ce qui revient"].waitForExistence(timeout: 10), "aucune habitude récurrente")
+        capturer("63-habitudes")
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'habitude-'")).firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Pour progresser"].waitForExistence(timeout: 10))
+        capturer("64-faiblesse")
+        app.tabBars.buttons["Puzzles"].tap()
+        toucher(app.buttons["mes-erreurs"], app)
+        XCTAssertTrue(app.buttons["rejouer-erreurs"].waitForExistence(timeout: 10))
+        capturer("65-mes-erreurs")
+        app.buttons["rejouer-erreurs"].tap()
+        XCTAssertTrue(app.buttons["solution"].waitForExistence(timeout: 20))
+        verifierLargeur(app)
+        capturer("66-erreur")
+        app.buttons["solution"].tap()
+        XCTAssertTrue(app.buttons["suivant"].waitForExistence(timeout: 10))
+        toucher(app.buttons["coach-meilleur"], app)
+        sleep(1)
+        capturer("67-coach")
+        app.buttons["Complet"].firstMatch.tap()
+        sleep(1)
+        capturer("68-coach-complet")
+    }
+
+    @MainActor func testPlacement() {
+        let app = lancer()
+        app.tabBars.buttons["Apprendre"].tap()
+        toucher(app.buttons["placement"], app)
+        capturer("70-test-intro")
+        app.buttons["commencer-test"].tap()
+        XCTAssertTrue(app.staticTexts["Ton expérience"].waitForExistence(timeout: 5))
+        capturer("71-test-questions")
+        toucher(app.buttons["passer-exercices"], app)
+        for i in 0..<25 {
+            guard app.staticTexts["consigne"].waitForExistence(timeout: 15) else { break }
+            if i == 0 { capturer("72-test-exercice") }
+            toucher(app.buttons["reponse"], app)
+            let s = app.buttons["suivant"]
+            XCTAssertTrue(s.waitForExistence(timeout: 30))
+            toucher(s, app)
+            if app.buttons["finir-test"].waitForExistence(timeout: 2) { break }
+        }
+        XCTAssertTrue(app.staticTexts["resultat-test"].waitForExistence(timeout: 10))
+        capturer("73-test-resultat")
+        // Tout passé : le test situe le joueur au premier niveau, sans rien inventer.
+        XCTAssertTrue(app.staticTexts["resultat-test"].label.contains("Découverte"), app.staticTexts["resultat-test"].label)
+        toucher(app.buttons["finir-test"], app)
     }
 
     @MainActor func testImportEtSauvegarde() {

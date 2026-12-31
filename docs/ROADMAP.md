@@ -27,11 +27,11 @@ Seul l'utilisateur peut valider sur un iPhone : voir `TEST_IPHONE.md`.
 - [x] Rubrique « Confidentialité »
 
 ## 1.2.0 — Coach personnalisé
-- [ ] Test de niveau adaptatif (10 à 25 exercices) avec indice de confiance
-- [ ] Profil de 17 compétences, tiré de données réelles
-- [ ] Erreurs récurrentes et rubrique « Mes erreurs »
-- [ ] Explications à trois niveaux
-- [ ] Séances de 5 à 60 minutes selon les faiblesses
+- [ ] *(écrit, à valider en CI)* Test de niveau adaptatif (10 à 25 exercices) avec indice de confiance
+- [ ] *(écrit, à valider en CI)* Profil de 17 compétences, tiré de données réelles
+- [ ] *(écrit, à valider en CI)* Erreurs récurrentes et rubrique « Mes erreurs »
+- [ ] *(écrit, à valider en CI)* Explications à trois niveaux
+- [ ] *(écrit, à valider en CI)* Séances de 5 à 60 minutes selon les faiblesses
 
 ## 1.3.0 — Université des échecs
 - [ ] Parcours en 6 niveaux ; contenus ajoutés par lots vérifiés par Stockfish

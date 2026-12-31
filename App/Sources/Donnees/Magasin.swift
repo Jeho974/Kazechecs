@@ -24,6 +24,11 @@ enum Essais {
         for l in Contenus.lecons.prefix(18) { m.terminer(lecon: l.id, score: 0.9) }
         let themes = ["fork", "pin", "mateIn2", "backRankMate", "skewer"]
         for i in 0..<60 { m.enregistrer(PuzzleFait(puzzle: "exemple\(i)", date: .now.addingTimeInterval(Double(i - 60) * 40_000), classement: 1400 + i * 3, reussi: i % 5 == 1 ? i % 3 == 0 : i % 7 != 0, themes: [themes[i % 5]], mode: "adaptatif", classementApres: 1380 + Double(i) * 2.5)) }
+        // Parties simulées puis réellement analysées, fournies par les tests d'interface.
+        if let u = ProcessInfo.processInfo.environment["EXEMPLE"], let d = try? Data(contentsOf: URL(fileURLWithPath: u)), let l = try? JSONDecoder().decode([PartieJouee].self, from: d) {
+            for (i, var p) in l.enumerated() { p.date = .now.addingTimeInterval(Double(-i) * 90_000); m.ajouter([p]); Bilans.creerRevisions(p, dans: m) }
+            return
+        }
         for (i, g) in Contenus.celebres.prefix(6).enumerated() {
             m.ajouter([PartieJouee(id: "exemple\(i)", date: .now.addingTimeInterval(Double(-i) * 90_000), blancs: i % 2 == 0 ? "Toi" : "Maéva", noirs: i % 2 == 0 ? "Maéva" : "Toi", camp: i % 2 == 0 ? .blanc : .noir, adversaire: "maeva", niveauAdverse: 1200,
                                    coups: g.partie.coups.map(\.uci).joined(separator: " "), resultat: i % 3 == 0 ? .nulle : .blancs, raison: .abandon, cadence: "10 + 0", categorie: "rapide")])

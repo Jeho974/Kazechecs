@@ -41,16 +41,20 @@ struct BilanVue: View {
     @State private var effort = Bilans.Effort.normal
     @State private var rejouer: Rejeu?
     @State private var methode = false
+    /// Réponse du coach montrée sur l'échiquier.
+    @State private var coach: ReponseCoach?
 
     private struct Rejeu: Identifiable { var id: Int; var fen: String; var solution: Coup; var camp: Couleur; var joue: Coup }
     private var p: PartieJouee { Magasin.commun.parties.first { $0.id == jouee.id } ?? jouee }
 
     var body: some View {
-        let g = p.partie, b = p.bilan
+        let g = p.partie, b = p.bilan, montre = coach.flatMap { c in faute(g, b).map { (c, $0) } }
         VStack(spacing: 8) {
             if let b { BarreEvaluation(evaluation: b.evaluations[min(indice, b.evaluations.count - 1)]).padding(.horizontal, 12) }
-            EchiquierVue(position: position(g), orientation: p.camp ?? .blanc, dernierCoup: dernier(g), fleches: fleches(g, b), marques: marques(g, b))
-                .cadreEchiquier()
+            Group {
+                if let (c, a) = montre { EchiquierVue(position: c.position(a), orientation: p.camp ?? .blanc, dernierCoup: c.vue == .apres ? a.coup : nil, fleches: c.flechesVue, marques: c.marques) }
+                else { EchiquierVue(position: position(g), orientation: p.camp ?? .blanc, dernierCoup: dernier(g), fleches: fleches(g, b), marques: marques(g, b)) }
+            }.cadreEchiquier()
             if let v = variante { barreVariante(v) }
             else {
                 RubanCoups(partie: g, indice: indice, teinte: { i in b.flatMap { i < $0.coups.count && ($0.coups[i].qualite.estFaute || $0.coups[i].qualite == .brillant) ? $0.coups[i].qualite.couleur : nil } }) { indice = $0 }
@@ -82,8 +86,17 @@ struct BilanVue: View {
             } label: { Label("Options", systemImage: "ellipsis.circle") }
         }
         .onAppear { if indice == 0, p.bilan == nil { indice = g.coups.count } }
+        .onChange(of: indice) { coach = nil }
+        .onChange(of: variante == nil) { coach = nil }
         .sheet(item: $rejouer) { r in RejouerMomentVue(fen: r.fen, camp: r.camp, solution: r.solution, joue: r.joue) }
         .sheet(isPresented: $methode) { MethodeVue() }
+    }
+
+    /// Faute affichée, relue pour le coach.
+    private func faute(_ g: Partie, _ b: BilanEnregistre?) -> CoupAnalyse? {
+        guard variante == nil, let b, indice > 0, indice <= b.coups.count, b.coups[indice - 1].qualite.estFaute else { return nil }
+        let c = b.coups[indice - 1], l = c.lignes
+        return CoupAnalyse(indice: c.indice, position: g.positions[c.indice], coup: g.coups[c.indice], avant: c.avant, apres: c.apres, meilleure: l.meilleure, refutation: l.refutation, perte: c.perte, qualite: c.qualite, phase: c.phase, humainJoue: c.humainJoue, humainMeilleur: c.humainMeilleur)
     }
 
     // MARK: Échiquier
@@ -150,10 +163,6 @@ struct BilanVue: View {
                 if c.perte >= 1 { Text(verbatim: "−\(Int(c.perte.rounded())) %").font(.subheadline.monospacedDigit()).foregroundStyle(Palette.encreDouce).accessibilityLabel("\(Int(c.perte.rounded())) pour cent de chances perdues") }
             }
             if c.qualite.estFaute {
-                if let t = c.permet { point("Ce que ça permet", t) } else if !l.refutation.isEmpty { point("La suite prévue", Notation.suite(l.refutation, depuis: pos.apres(coup), style: Reglages.commun.notation, max: 4)) }
-                if let t = c.aVoir { point("Ce qu'il fallait voir", t) }
-                else if let m = l.meilleure.first { point("Meilleur coup", "\(noter(m, dans: pos)) (\(c.avant.pourBlancs(trait: pos.trait).texte))") }
-                if let h = humain(c) { point("À ton niveau", h) }
                 HStack {
                     if !l.meilleure.isEmpty { Button("Meilleure suite") { variante = (pos, l.meilleure, 0, String(localized: "Ce qu'il fallait jouer")) }.buttonStyle(.secondaire) }
                     if !l.refutation.isEmpty { Button("Punition") { variante = (pos.apres(coup), l.refutation, 0, String(localized: "Ce que le coup permettait")) }.buttonStyle(.secondaire) }
@@ -161,6 +170,11 @@ struct BilanVue: View {
                 if let m = l.meilleure.first {
                     Button("Rejoue ce moment") { rejouer = Rejeu(id: c.indice, fen: pos.fen, solution: m, camp: pos.trait, joue: coup) }.buttonStyle(.principal)
                 }
+                if let a = faute(g, b) {
+                    let t = p.rythme.map { (reste: $0.restants[c.indice], depart: $0.depart) }
+                    CoachVue(analyse: a, reconnues: DetecteurErreurs.reconnaitre(a, temps: t), choix: $coach)
+                }
+                if let h = humain(c) { point("À ton niveau", h) }
             } else if let m = l.meilleure.first, m != coup {
                 Text("Stockfish préférait \(noter(m, dans: pos)).").font(.subheadline).foregroundStyle(Palette.encreDouce)
             }

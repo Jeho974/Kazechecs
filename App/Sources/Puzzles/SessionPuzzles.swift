@@ -48,6 +48,8 @@ final class SessionPuzzles {
     private(set) var record = false
 
     private var solution: [Coup] = []
+    /// Écart avec le classement, revu à chaque réponse : la série reste à la portée du joueur.
+    private var ajustement = 0
     private var rang = 0
     private var carte: Revision?
     private var vus: Set<String> = []
@@ -59,7 +61,7 @@ final class SessionPuzzles {
     init(_ m: ModePuzzles, objectif: Int? = nil) {
         mode = m; self.objectif = objectif
         vus = Set(Magasin.commun.puzzles.suffix(3000).map(\.puzzle))
-        if m == .revision { file = Magasin.commun.cartesDues().filter { if case .ouverture = $0.sujet { false } else { true } } }
+        if m == .revision { file = Magasin.commun.cartesDues().filter { if case .puzzle = $0.sujet { true } else { false } } }
     }
 
     var camps: Set<Couleur> { etat == .resolution && !bloque && position.trait == camp ? [camp] : [] }
@@ -88,7 +90,7 @@ final class SessionPuzzles {
         return switch mode {
         case .course: max(500, c - 400) + reussis * 35
         case .survie: max(500, c - 500) + reussis * 45
-        default: c
+        default: c + ajustement
         }
     }
 
@@ -123,13 +125,8 @@ final class SessionPuzzles {
                 themes = ((try? await b.themes(de: p)) ?? []).filter { ThemesPuzzles.noms[$0] != nil }
                 presenter(p)
             }
-        case .erreur(let fen, let s, let t, _):
-            guard let p = try? Position(fen: fen) else { Magasin.commun.supprimer(c); suivanteRevision(); return }
-            puzzle = nil
-            themes = t.flatMap { ThemesPuzzles.depuisMotif[$0] }.map { [$0] } ?? []
-            position = p; camp = p.trait; dernier = nil; solution = s.compactMap { Coup(uci: $0) }; rang = 0
-            etat = .resolution
-        case .ouverture: suivanteRevision()
+        // Les erreurs de partie et les ouvertures ont leur propre écran.
+        case .erreur, .ouverture: suivanteRevision()
         }
     }
     private func presenter(_ p: Puzzle) {
@@ -210,6 +207,7 @@ final class SessionPuzzles {
 
     private func noter(_ ok: Bool) {
         let avant = Profil.commun.d.puzzles.classement
+        ajustement = min(150, max(-250, ajustement + (ok ? 20 : -70)))
         if let p = puzzle {
             // Un indice ne pénalise pas, mais la réussite aidée ne fait pas monter le classement.
             if mode.classe, !(ok && indiceUtilise) { Profil.commun.puzzle(classement: p.classement, reussi: ok); variation = Int(Profil.commun.d.puzzles.classement.rounded()) - Int(avant.rounded()) }

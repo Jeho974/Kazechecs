@@ -7,6 +7,10 @@ import json, pathlib, sys
 
 # Clé du code (au pluriel) → forme au singulier. En français, 0 et 1 prennent le singulier.
 PLURIELS = {
+    "%lld positions à revoir maintenant.": "%lld position à revoir maintenant.", "%lld puzzles à revoir": "%lld puzzle à revoir", "%lld habitudes repérées": "%lld habitude repérée",
+    "Calculé à partir de %lld parties analysées et de tes derniers puzzles.": "Calculé à partir de %lld partie analysée et de tes derniers puzzles.",
+    "Sur tes %lld dernières parties analysées.": "Sur ta dernière partie analysée.",
+    "%lld fois, dans %lld parties sur %lld": None, "Revient dans %lld parties sur %lld": None,
     "%lld minutes": "%lld minute", "%lld positions à revoir": "%lld position à revoir", "%lld réussis": "%lld réussi", "%lld lignes": "%lld ligne", "%lld cœurs": "%lld cœur",
     "%lld puzzles par jour": "%lld puzzle par jour", "%lld lignes à revoir": "%lld ligne à revoir", "%lld lignes retenues": "%lld ligne retenue", "%lld lignes révisées.": "%lld ligne révisée.",
     "%lld sauts": "%lld saut", "Ligne terminée, avec %lld erreurs.": "Ligne terminée, avec %lld erreur.", "Revoir %lld puzzles": "Revoir %lld puzzle", "Rejouer %lld erreurs de tes parties": "Rejouer %lld erreur de tes parties",
@@ -17,6 +21,8 @@ PLURIELS = {
 }
 # Phrases à plusieurs nombres : substitutions indépendantes.
 MULTIPLES = {
+    "%lld fois, dans %lld parties sur %lld": ("%1$lld fois, dans %#@b@ sur %3$lld", [("b", 2, "%arg partie", "%arg parties")]),
+    "Revient dans %lld parties sur %lld": ("Revient dans %#@a@ sur %2$lld", [("a", 1, "%arg partie", "%arg parties")]),
     "%lld exercices sur %lld réussis du premier coup.": ("%#@a@ sur %2$lld du premier coup.", [("a", 1, "%arg exercice réussi", "%arg exercices réussis")]),
     "%lld réussis, %lld manqués.": ("%#@a@, %#@b@.", [("a", 1, "%arg réussi", "%arg réussis"), ("b", 2, "%arg manqué", "%arg manqués")]),
     "%lld gagnées, %lld nulles, %lld perdues": ("%#@a@, %#@b@, %#@c@", [("a", 1, "%arg gagnée", "%arg gagnées"), ("b", 2, "%arg nulle", "%arg nulles"), ("c", 3, "%arg perdue", "%arg perdues")]),

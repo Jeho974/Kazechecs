@@ -11,7 +11,8 @@ struct PuzzlesVue: View {
         NavigationStack(path: $nav.puzzles) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    let d = Profil.commun.d, dues = Magasin.commun.cartesDues().count { if case .ouverture = $0.sujet { false } else { true } }
+                    let d = Profil.commun.d, cartes = Magasin.commun.cartesDues()
+                    let dues = cartes.count { if case .puzzle = $0.sujet { true } else { false } }, erreurs = cartes.count { if case .erreur = $0.sujet { true } else { false } }
                     Carte {
                         Text("Ton niveau en puzzles").font(.subheadline).foregroundStyle(Palette.encreDouce)
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -24,7 +25,9 @@ struct PuzzlesVue: View {
                     Carte {
                         acces("calendar", "Puzzle du jour", d.dernierPuzzleDuJour == Date.now.numeroDeJour ? "Fait aujourd'hui" : "Le même toute la journée", .session(.jour))
                         Divider()
-                        acces("arrow.counterclockwise", "Revoir mes erreurs", dues == 0 ? "Rien à revoir pour l'instant" : "\(dues) positions à revoir", .session(.revision))
+                        acces("figure.walk.motion", "Mes erreurs", erreurs == 0 ? "Les positions de tes parties, à rejouer" : "\(erreurs) positions à revoir", .mesErreurs).accessibilityIdentifier("mes-erreurs")
+                        Divider()
+                        acces("arrow.counterclockwise", "Revoir mes puzzles", dues == 0 ? "Rien à revoir pour l'instant" : "\(dues) puzzles à revoir", .session(.revision))
                         Divider()
                         acces("tag", "Par thème", "Fourchettes, clouages, mats, finales…", .themes)
                     }
@@ -46,6 +49,8 @@ struct PuzzlesVue: View {
                 switch r {
                 case .session(let m): HotePuzzles(mode: m)
                 case .themes: ThemesVue()
+                case .mesErreurs: MesErreursVue()
+                case .erreurs(let f): ErreursVue(filtre: f)
                 }
             }
         }
@@ -89,7 +94,8 @@ struct ThemesVue: View {
 struct HotePuzzles: View {
     var mode: ModePuzzles
     var objectif: Int?
-    var surFin: (() -> Void)?
+    /// Puzzles réussis et manqués, pour la séance.
+    var surFin: ((Int, Int) -> Void)?
     @State private var session: SessionPuzzles?
     var body: some View {
         Group { if let session { PuzzleVue(s: session, recommencer: { self.session = SessionPuzzles(mode, objectif: objectif) }, surFin: surFin).id(ObjectIdentifier(session)) } else { Color.clear } }
@@ -103,7 +109,7 @@ struct HotePuzzles: View {
 struct PuzzleVue: View {
     @State var s: SessionPuzzles
     var recommencer: () -> Void
-    var surFin: (() -> Void)?
+    var surFin: ((Int, Int) -> Void)?
     @Environment(\.dismiss) private var fermer
     @Environment(Navigateur.self) private var nav
 
@@ -130,7 +136,7 @@ struct PuzzleVue: View {
         case .course: "Course"
         case .survie: "Survie"
         case .jour: "Puzzle du jour"
-        case .revision: "Mes erreurs"
+        case .revision: "Révision"
         }
     }
     private var entete: some View {
@@ -149,7 +155,7 @@ struct PuzzleVue: View {
             switch s.etat {
             case .chargement: ProgressView().padding()
             case .vide:
-                ContentUnavailableView(s.mode == .revision ? "Rien à revoir" : "Aucun puzzle", systemImage: "checkmark.seal", description: Text(s.mode == .revision ? "Tes erreurs reviendront ici au bon moment." : "Essaie un autre thème."))
+                ContentUnavailableView(s.mode == .revision ? "Rien à revoir" : "Aucun puzzle", systemImage: "checkmark.seal", description: Text(s.mode == .revision ? "Tes puzzles manqués reviendront ici au bon moment." : "Essaie un autre thème."))
                 Button("Retour") { quitter() }.buttonStyle(.secondaire)
             case .resolution:
                 if let e = s.explication { Bulle(texte: Text(verbatim: e), ton: .faux) }
@@ -188,5 +194,5 @@ struct PuzzleVue: View {
             if surFin == nil, s.mode != .revision { Button("Recommencer") { recommencer() }.buttonStyle(.secondaire) }
         }
     }
-    private func quitter() { if let surFin { surFin() } else { fermer() } }
+    private func quitter() { if let surFin { surFin(s.reussis, s.rates) } else { fermer() } }
 }
