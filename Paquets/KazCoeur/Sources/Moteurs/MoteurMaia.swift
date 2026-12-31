@@ -54,12 +54,15 @@ public actor MoteurMaia: MoteurEchecs, PredicteurHumain {
             "plateau": MLFeatureValue(shapedArray: MLShapedArray<Float>(scalars: EncodageMaia.encoder(positions), shape: [1, 64, 96])),
             "elo": niveau(elo), "eloAdverse": niveau(eloAdverse),
         ])
-        let s = try modele.prediction(from: entree)
+        let s = try executer(modele, entree)
         guard let coups = s.featureValue(for: "coups")?.shapedArrayValue(of: Float.self)?.scalars,
               let issue = s.featureValue(for: "issue")?.shapedArrayValue(of: Float.self)?.scalars,
               coups.count == EncodageMaia.nombreDeCoups, issue.count == 3 else { throw ErreurMoteur.demarrageImpossible("Maia") }
         return PredictionMaia(logitsCoups: { coups[$0] }, logitsIssue: issue, position: p)
     }
+
+    /// Prédiction synchrone, sérialisée par l'acteur.
+    private func executer(_ m: MLModel, _ entree: any MLFeatureProvider) throws -> any MLFeatureProvider { try m.prediction(from: entree) }
 
     // MARK: MoteurEchecs
 

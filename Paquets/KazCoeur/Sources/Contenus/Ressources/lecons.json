@@ -1,0 +1,2545 @@
+[
+ {
+  "id": "echiquier",
+  "niveau": 1,
+  "titre": "L'échiquier et ses cases",
+  "objectif": "Nommer n'importe quelle case sans hésiter.",
+  "explication": [
+   "L'échiquier compte 64 cases. Les colonnes portent une lettre, de a à h ; les rangées un chiffre, de 1 à 8. Une case se nomme par sa colonne puis sa rangée : e4, c7, h1.",
+   "Pose toujours l'échiquier avec une case claire en bas à droite. Les Blancs occupent les rangées 1 et 2, les Noirs les rangées 7 et 8. Chaque dame commence sur sa couleur : la blanche sur d1, case claire, la noire sur d8, case foncée.",
+   "Les cases d4, e4, d5 et e5 forment le centre. Une pièce placée au centre rayonne sur tout l'échiquier : c'est la zone la plus disputée."
+  ],
+  "demonstration": {
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "etapes": [
+    {
+     "coup": "e2e4",
+     "texte": "Le pion blanc avance de deux cases et occupe e4, au centre."
+    },
+    {
+     "coup": "e7e5",
+     "texte": "Les Noirs répondent en e5 : chacun a sa part du centre."
+    },
+    {
+     "coup": "g1f3",
+     "texte": "Le cavalier va de g1 à f3 et regarde e5."
+    },
+    {
+     "coup": "b8c6",
+     "texte": "Le cavalier noir va en c6 et protège e5."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+    "consigne": "Touche la case e4.",
+    "cases": [
+     "e4"
+    ],
+    "controle": "case:e4",
+    "explication": "Colonne e, quatrième rangée."
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+    "consigne": "Touche la case c7.",
+    "cases": [
+     "c7"
+    ],
+    "controle": "case:c7",
+    "explication": "Colonne c, septième rangée."
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+    "consigne": "Touche les quatre cases du centre.",
+    "cases": [
+     "d4",
+     "d5",
+     "e4",
+     "e5"
+    ],
+    "controle": "case:d4,e4,d5,e5",
+    "explication": "d4, e4, d5 et e5 forment le centre."
+   },
+   {
+    "type": "cases",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "consigne": "Touche la dame blanche, puis la dame noire.",
+    "cases": [
+     "d1",
+     "d8"
+    ],
+    "controle": "case:d1,d8",
+    "explication": "Les dames se font face sur la colonne d, chacune sur sa couleur."
+   },
+   {
+    "type": "qcm",
+    "consigne": "De quelle couleur est la case h1 ?",
+    "choix": [
+     "Claire",
+     "Foncée"
+    ],
+    "bonne": 0,
+    "explication": "En bas à droite, la case est toujours claire. C'est le repère pour bien poser l'échiquier."
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+    "consigne": "Touche les deux cases d'angle du côté de la colonne h.",
+    "cases": [
+     "h1",
+     "h8"
+    ],
+    "controle": "case:h1,h8",
+    "explication": "h1 et h8 : même colonne, première et dernière rangées."
+   }
+  ],
+  "erreurFrequente": "Lire la rangée avant la colonne. On dit e4, jamais 4e.",
+  "recapitulatif": [
+   "Colonnes a à h, rangées 1 à 8.",
+   "Une case claire en bas à droite.",
+   "Le centre : d4, e4, d5, e5."
+  ],
+  "termes": [
+   "Colonne",
+   "Rangée",
+   "Centre",
+   "Diagonale"
+  ]
+ },
+ {
+  "id": "tour-fou",
+  "niveau": 1,
+  "titre": "La tour et le fou",
+  "objectif": "Déplacer les pièces à longue portée.",
+  "explication": [
+   "La tour se déplace en ligne droite, le long d'une colonne ou d'une rangée, d'autant de cases qu'elle veut. Le fou fait de même en diagonale.",
+   "Aucune des deux ne saute par-dessus une autre pièce. Pour prendre, elles s'arrêtent sur la case de la pièce adverse, qui quitte l'échiquier.",
+   "Un fou reste toute la partie sur la couleur de sa case de départ. Tu possèdes donc un fou des cases claires et un fou des cases foncées, qui se complètent."
+  ],
+  "demonstration": {
+   "fen": "4k3/8/2p5/8/8/8/6B1/R3K3 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "a1a7",
+     "texte": "La tour glisse le long de la colonne a."
+    },
+    {
+     "coup": "e8f8",
+     "texte": "Le roi noir s'écarte."
+    },
+    {
+     "coup": "g2c6",
+     "texte": "Le fou prend le pion c6, au bout de sa diagonale."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+    "consigne": "Touche toutes les cases où la tour peut aller.",
+    "cases": [
+     "a4",
+     "b4",
+     "c4",
+     "d1",
+     "d2",
+     "d3",
+     "d5",
+     "d6",
+     "d7",
+     "d8",
+     "e4",
+     "f4",
+     "g4",
+     "h4"
+    ],
+    "controle": "coups:d4",
+    "explication": "Toute la colonne d et toute la quatrième rangée : 14 cases, quelle que soit sa place."
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+    "consigne": "Touche toutes les cases où le fou peut aller.",
+    "cases": [
+     "a1",
+     "a7",
+     "b2",
+     "b6",
+     "c3",
+     "c5",
+     "e3",
+     "e5",
+     "f2",
+     "f6",
+     "g1",
+     "g7",
+     "h8"
+    ],
+    "controle": "coups:d4",
+    "explication": "Du centre, le fou contrôle 13 cases. D'un coin, il n'en aurait que 7."
+   },
+   {
+    "type": "coup",
+    "fen": "4k3/8/8/1p6/8/8/8/1R2K3 w - - 0 1",
+    "consigne": "La tour peut prendre un pion. Joue ce coup.",
+    "solution": [
+     "b1b5"
+    ],
+    "explication": "La colonne b est libre jusqu'à b5.",
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "4k3/8/8/7n/8/8/8/3BK3 w - - 0 1",
+    "consigne": "Prends le cavalier avec le fou.",
+    "solution": [
+     "d1h5"
+    ],
+    "explication": "Le fou va de d1 à h5 par e2, f3 et g4 : la diagonale est libre.",
+    "strategique": true
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/3p4/8/1P1R2p1/8/8/3K4 w - - 0 1",
+    "consigne": "Des pièces gênent la tour. Où peut-elle aller ?",
+    "cases": [
+     "c4",
+     "d2",
+     "d3",
+     "d5",
+     "d6",
+     "e4",
+     "f4",
+     "g4"
+    ],
+    "controle": "coups:d4",
+    "explication": "Elle s'arrête avant sa propre pièce, mais peut prendre les pions noirs en d6 et g4."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Ton fou part de c1, une case foncée. Peut-il aller en e4 ?",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "explication": "e4 est une case claire : un fou ne change jamais de couleur."
+   }
+  ],
+  "erreurFrequente": "Vouloir faire sauter une tour par-dessus un pion. Seul le cavalier saute.",
+  "recapitulatif": [
+   "La tour : colonnes et rangées.",
+   "Le fou : diagonales, toujours la même couleur.",
+   "On prend en se posant sur la case adverse."
+  ],
+  "termes": [
+   "Tour",
+   "Fou",
+   "Prise"
+  ]
+ },
+ {
+  "id": "dame-roi",
+  "niveau": 1,
+  "titre": "La dame et le roi",
+  "objectif": "Utiliser la pièce la plus forte et protéger la plus précieuse.",
+  "explication": [
+   "La dame réunit la tour et le fou : elle va en ligne droite ou en diagonale, aussi loin qu'elle veut. C'est la pièce la plus puissante.",
+   "Le roi se déplace d'une seule case, dans toutes les directions. Il ne peut jamais se poser sur une case attaquée : la règle l'interdit.",
+   "La partie se joue autour du roi. Le perdre, c'est perdre la partie ; aucun gain de matériel ne compense."
+  ],
+  "demonstration": {
+   "fen": "4k3/8/8/7p/8/8/8/3QK3 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "d1h5",
+     "texte": "La dame traverse la diagonale et prend le pion h5. C'est aussi un échec."
+    },
+    {
+     "coup": "e8d7",
+     "texte": "Le roi noir, attaqué, s'écarte d'une case."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/8/3Q4/8/K7 w - - 0 1",
+    "consigne": "Touche toutes les cases où la dame peut aller.",
+    "cases": [
+     "a3",
+     "a6",
+     "b1",
+     "b3",
+     "b5",
+     "c2",
+     "c3",
+     "c4",
+     "d1",
+     "d2",
+     "d4",
+     "d5",
+     "d6",
+     "d7",
+     "d8",
+     "e2",
+     "e3",
+     "e4",
+     "f1",
+     "f3",
+     "f5",
+     "g3",
+     "g6",
+     "h3",
+     "h7"
+    ],
+    "controle": "coups:d3",
+    "explication": "Elle combine les coups d'une tour et d'un fou."
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/3K4/8/8/8 w - - 0 1",
+    "consigne": "Où le roi blanc peut-il aller ?",
+    "cases": [
+     "c3",
+     "c4",
+     "c5",
+     "d3",
+     "d5",
+     "e3",
+     "e4",
+     "e5"
+    ],
+    "controle": "coups:d4",
+    "explication": "Huit cases voisines, toutes libres et sûres."
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/3r4/8/4K3/8/8 w - - 0 1",
+    "consigne": "La tour noire contrôle la colonne d. Où le roi peut-il aller ?",
+    "cases": [
+     "e2",
+     "e4",
+     "f2",
+     "f3",
+     "f4"
+    ],
+    "controle": "coups:e3",
+    "explication": "Le roi n'a pas le droit d'entrer sur la colonne d."
+   },
+   {
+    "type": "coup",
+    "fen": "4k3/8/8/8/r7/8/8/3QK3 w - - 0 1",
+    "consigne": "Prends la tour avec la dame.",
+    "solution": [
+     "d1a4"
+    ],
+    "explication": "La diagonale d1-a4 est libre. La dame prend et donne échec.",
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+    "consigne": "La dame peut donner mat, soutenue par son roi. Trouve le coup.",
+    "solution": [
+     "g6g7"
+    ],
+    "explication": "En g7, la dame est protégée par le roi : le roi noir ne peut ni la prendre ni s'enfuir.",
+    "acceptes": [
+     "g6g7"
+    ]
+   }
+  ],
+  "erreurFrequente": "Sortir la dame trop tôt. Elle est forte, donc chaque attaque l'oblige à fuir et te coûte un coup.",
+  "recapitulatif": [
+   "La dame : tour et fou réunis.",
+   "Le roi : une case, jamais sur une case attaquée.",
+   "La sécurité du roi passe avant tout."
+  ],
+  "termes": [
+   "Dame",
+   "Roi"
+  ]
+ },
+ {
+  "id": "cavalier",
+  "niveau": 1,
+  "titre": "Le cavalier",
+  "objectif": "Maîtriser le saut en L.",
+  "explication": [
+   "Le cavalier avance de deux cases en ligne droite, puis d'une case sur le côté : un L. Il arrive toujours sur une case de la couleur opposée à celle qu'il quitte.",
+   "C'est la seule pièce qui saute par-dessus les autres. Dans une position fermée, il passe là où tours et fous restent bloqués.",
+   "Au centre, il contrôle huit cases ; dans un coin, deux seulement. D'où le proverbe : cavalier au bord, cavalier mort."
+  ],
+  "demonstration": {
+   "fen": "4k3/8/8/8/8/8/8/1N2K3 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "b1c3",
+     "texte": "Deux cases vers le haut, une à droite."
+    },
+    {
+     "coup": "e8e7",
+     "texte": "Le roi noir approche."
+    },
+    {
+     "coup": "c3d5",
+     "texte": "Au centre, le cavalier attaque huit cases et donne échec."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/3N4/8/8/4K3 w - - 0 1",
+    "consigne": "Touche les huit cases accessibles au cavalier.",
+    "cases": [
+     "b3",
+     "b5",
+     "c2",
+     "c6",
+     "e2",
+     "e6",
+     "f3",
+     "f5"
+    ],
+    "controle": "coups:d4",
+    "explication": "Un cavalier au centre contrôle huit cases."
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/8/8/8/N3K3 w - - 0 1",
+    "consigne": "Et depuis le coin a1 ?",
+    "cases": [
+     "b3",
+     "c2"
+    ],
+    "controle": "coups:a1",
+    "explication": "Seulement b3 et c2 : dans un coin, il est presque inutile."
+   },
+   {
+    "type": "cases",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "consigne": "Au premier coup, où le cavalier g1 peut-il sauter ?",
+    "cases": [
+     "f3",
+     "h3"
+    ],
+    "controle": "coups:g1",
+    "explication": "Il saute par-dessus les pions : f3 ou h3. f3 est presque toujours le meilleur choix."
+   },
+   {
+    "type": "coup",
+    "fen": "4k3/8/8/2p5/8/3N4/8/4K3 w - - 0 1",
+    "consigne": "Prends le pion avec le cavalier.",
+    "solution": [
+     "d3c5"
+    ],
+    "explication": "De d3 à c5 : deux cases vers le haut, une à gauche.",
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+    "consigne": "Le cavalier peut attaquer le roi et la tour en même temps. Où ?",
+    "solution": [
+     "d5c7"
+    ],
+    "explication": "Depuis c7, il attaque e8 et a8 : c'est ta première fourchette.",
+    "strategique": true
+   },
+   {
+    "type": "qcm",
+    "consigne": "Ton cavalier est sur une case claire. Après un coup, il sera sur une case…",
+    "choix": [
+     "claire",
+     "foncée"
+    ],
+    "bonne": 1,
+    "explication": "Le cavalier change de couleur à chaque saut."
+   }
+  ],
+  "erreurFrequente": "Compter le L de travers. Pense « deux puis un », et vérifie que la couleur de la case change.",
+  "recapitulatif": [
+   "Deux cases, puis une sur le côté.",
+   "Il saute par-dessus les pièces.",
+   "Il est bien plus fort au centre qu'au bord."
+  ],
+  "termes": [
+   "Cavalier",
+   "Fourchette"
+  ]
+ },
+ {
+  "id": "pion",
+  "niveau": 1,
+  "titre": "Le pion et la promotion",
+  "objectif": "Avancer, prendre et promouvoir.",
+  "explication": [
+   "Le pion avance tout droit, d'une case. Depuis sa case de départ, il peut avancer de deux cases. Il ne recule jamais.",
+   "C'est la seule pièce qui prend autrement qu'elle n'avance : elle prend en diagonale, d'une case vers l'avant. Un pion bloqué par une pièce devant lui ne peut pas la prendre.",
+   "Un pion qui atteint la dernière rangée se transforme aussitôt en dame, tour, fou ou cavalier, à ton choix. On prend presque toujours une dame, même si tu as encore la tienne."
+  ],
+  "demonstration": {
+   "fen": "4k3/P7/8/8/8/3p4/4P3/4K3 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "e2d3",
+     "texte": "Le pion prend en diagonale."
+    },
+    {
+     "coup": "e8d7",
+     "texte": "Le roi noir accourt, trop tard."
+    },
+    {
+     "coup": "a7a8q",
+     "texte": "Le pion atteint la huitième rangée et devient une dame."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+    "consigne": "Où ce pion peut-il aller ?",
+    "cases": [
+     "e3",
+     "e4"
+    ],
+    "controle": "coups:e2",
+    "explication": "Une ou deux cases, car il n'a pas encore bougé."
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/2p1p3/3P4/8/8/4K3 w - - 0 1",
+    "consigne": "Touche toutes les cases où le pion d4 peut aller.",
+    "cases": [
+     "c5",
+     "d5",
+     "e5"
+    ],
+    "controle": "coups:d4",
+    "explication": "Il peut avancer en d5, ou prendre en c5 ou en e5."
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/3pp3/3P4/8/8/4K3 w - - 0 1",
+    "consigne": "Le pion d4 est bloqué devant. Que peut-il faire ?",
+    "cases": [
+     "e5"
+    ],
+    "controle": "coups:d4",
+    "explication": "Il ne peut pas prendre devant lui, mais il prend en e5, en diagonale."
+   },
+   {
+    "type": "coup",
+    "fen": "8/1P6/5k2/8/8/8/8/K7 w - - 0 1",
+    "consigne": "Promeus le pion en dame.",
+    "solution": [
+     "b7b8q"
+    ],
+    "explication": "Une dame de plus : la partie est gagnée.",
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/8/8/8/k1K5/2p5/8 b - - 0 1",
+    "consigne": "Aux Noirs : promeus et prends l'avantage.",
+    "solution": [
+     "c2c1q"
+    ],
+    "explication": "La dame arrive avec échec. Les Blancs n'ont plus rien à opposer."
+   },
+   {
+    "type": "coup",
+    "fen": "8/6k1/8/2pP4/8/8/8/6K1 w - c6 0 1",
+    "consigne": "Les Noirs viennent de jouer c7-c5. Quelle prise particulière est permise ?",
+    "solution": [
+     "d5c6"
+    ],
+    "explication": "Prise en passant : tu prends le pion comme s'il n'avait avancé que d'une case, et ton pion file vers la promotion.",
+    "strategique": true
+   }
+  ],
+  "erreurFrequente": "Avancer un pion sans réfléchir. C'est la seule pièce qui ne peut pas revenir en arrière.",
+  "recapitulatif": [
+   "Il avance tout droit et prend en diagonale.",
+   "Deux cases possibles au premier pas.",
+   "Sur la dernière rangée, il se transforme."
+  ],
+  "termes": [
+   "Pion",
+   "Promotion",
+   "Sous-promotion"
+  ]
+ },
+ {
+  "id": "echec",
+  "niveau": 1,
+  "titre": "L'échec et ses trois parades",
+  "objectif": "Répondre correctement à un échec.",
+  "explication": [
+   "Le roi est en échec quand une pièce adverse l'attaque. Tu dois y répondre immédiatement : aucun autre coup n'est permis.",
+   "Il existe trois parades. Fuir : le roi va sur une case sûre. Bloquer : une pièce s'interpose. Prendre : on élimine la pièce qui donne échec.",
+   "Face à un échec de cavalier, bloquer est impossible, car il saute. Face à un échec double, donné par deux pièces à la fois, seule la fuite fonctionne."
+  ],
+  "demonstration": {
+   "fen": "4r1k1/8/8/8/8/3B4/3P1P2/4K3 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "d3e2",
+     "texte": "Le fou s'interpose entre la tour et le roi : l'échec est bloqué. Le roi protège le fou."
+    },
+    {
+     "coup": "g8f7",
+     "texte": "Les Noirs approchent leur roi."
+    },
+    {
+     "coup": "e1f1",
+     "texte": "Le roi sort de la colonne e : le fou n'est plus cloué."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Combien de façons existe-t-il de parer un échec ?",
+    "choix": [
+     "Une : bouger le roi",
+     "Deux : fuir ou prendre",
+     "Trois : fuir, bloquer ou prendre"
+    ],
+    "bonne": 2,
+    "explication": "Passe toujours les trois en revue : la meilleure n'est pas forcément la première."
+   },
+   {
+    "type": "coup",
+    "fen": "4k3/8/8/8/8/2n5/1P6/3K3R w - - 0 1",
+    "consigne": "Ton roi est en échec. Prends la pièce qui l'attaque.",
+    "solution": [
+     "b2c3"
+    ],
+    "explication": "Le pion élimine le cavalier : c'est la meilleure parade."
+   },
+   {
+    "type": "coup",
+    "fen": "4k3/8/8/8/8/8/3Pq3/3QK3 w - - 0 1",
+    "consigne": "La dame adverse donne échec, sans protection. Trouve la bonne parade.",
+    "solution": [
+     "e1e2"
+    ],
+    "explication": "Prendre la pièce qui donne échec : ici, elle ne coûte rien.",
+    "acceptes": [
+     "d1e2"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/8/8/8/3r4/K7 w - - 0 1",
+    "consigne": "Le roi n'est pas en échec, mais la tour l'enferme. Où peut-il aller ?",
+    "cases": [
+     "b1"
+    ],
+    "controle": "coups:a1",
+    "explication": "Seule b1 est libre : la tour contrôle toute la deuxième rangée."
+   },
+   {
+    "type": "coup",
+    "fen": "k3r3/8/8/8/8/8/3P1P2/3QKB2 w - - 0 1",
+    "consigne": "Échec sur la colonne e. Bloque avec la pièce qui se développe.",
+    "solution": [
+     "f1e2"
+    ],
+    "explication": "Le fou s'interpose et protège le roi. Interposer la dame marcherait aussi, mais autant développer une pièce.",
+    "acceptes": [
+     "d1e2"
+    ]
+   },
+   {
+    "type": "coup",
+    "fen": "k7/8/8/8/8/5n2/4P1P1/4K3 w - - 0 1",
+    "consigne": "Échec de cavalier : on ne peut pas bloquer. Quelle est la bonne réponse ?",
+    "solution": [
+     "g2f3"
+    ],
+    "explication": "On prend avec un pion : le cavalier est gagné.",
+    "acceptes": [
+     "g2f3",
+     "e2f3"
+    ]
+   }
+  ],
+  "erreurFrequente": "Oublier de regarder si l'on peut simplement prendre la pièce qui donne échec.",
+  "recapitulatif": [
+   "Fuir, bloquer ou prendre.",
+   "Un échec de cavalier ne se bloque pas.",
+   "Un échec double impose de bouger le roi."
+  ],
+  "termes": [
+   "Échec",
+   "Interposition",
+   "Échec double"
+  ]
+ },
+ {
+  "id": "mat",
+  "niveau": 1,
+  "titre": "Échec et mat",
+  "objectif": "Reconnaître un mat et en donner un.",
+  "explication": [
+   "Il y a échec et mat quand le roi est en échec et qu'aucune des trois parades n'existe. La partie s'arrête aussitôt : celui qui donne mat a gagné.",
+   "Pour vérifier un mat, pose-toi trois questions. Le roi peut-il fuir ? Peut-on bloquer ? Peut-on prendre la pièce qui donne échec ? Trois « non », et c'est mat.",
+   "Les mats les plus simples combinent une pièce qui donne échec et une autre qui la protège ou qui enlève les cases de fuite."
+  ],
+  "demonstration": {
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+   "etapes": [
+    {
+     "coup": "h5f7",
+     "texte": "La dame prend en f7, protégée par le fou c4. Le roi ne peut ni la prendre ni s'échapper : c'est le mat du berger."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Le roi noir est-il mat ?",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "explication": "La tour donne échec sur la huitième rangée, et les trois pions bloquent la fuite du roi.",
+    "fen": "3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+    "controle": "mat"
+   },
+   {
+    "type": "qcm",
+    "consigne": "Et ici, est-ce mat ?",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "explication": "Le pion h a avancé : le roi s'échappe en h7.",
+    "fen": "3R2k1/5pp1/7p/8/8/8/5PPP/6K1 b - - 0 1",
+    "controle": "pasMat"
+   },
+   {
+    "type": "coup",
+    "fen": "5rk1/pp2p2p/2n2pp1/1QP5/6q1/2P1B3/5PPP/3R1K1R b - - 0 21",
+    "consigne": "Trait aux Noirs : donne mat en un coup.",
+    "solution": [
+     "g4d1"
+    ],
+    "source": "E7Fl7",
+    "explication": "Dxd1# : le roi n'a plus aucune parade."
+   },
+   {
+    "type": "coup",
+    "fen": "8/7k/7p/6pK/1Q4P1/1P2Pr2/5r2/8 b - - 1 46",
+    "consigne": "Trait aux Noirs : donne mat en un coup.",
+    "solution": [
+     "f2h2"
+    ],
+    "source": "mR6VU",
+    "explication": "Th2# : le roi n'a plus aucune parade."
+   },
+   {
+    "type": "coup",
+    "fen": "rr4k1/4pp1p/p2p2p1/2pP4/2q1PP2/P1R5/1P1Q2PP/5R1K b - - 0 24",
+    "consigne": "Trait aux Noirs : donne mat en un coup.",
+    "solution": [
+     "c4f1"
+    ],
+    "source": "ITPOz",
+    "explication": "Dxf1# : le roi n'a plus aucune parade."
+   },
+   {
+    "type": "coup",
+    "fen": "4Q3/6bk/p2p1q2/1p6/6R1/1P1P2PP/P4P1K/2r5 b - - 2 44",
+    "consigne": "Trait aux Noirs : donne mat en un coup.",
+    "solution": [
+     "f6f2"
+    ],
+    "source": "u9cqu",
+    "explication": "Dxf2# : le roi n'a plus aucune parade."
+   }
+  ],
+  "erreurFrequente": "Crier victoire trop vite. Vérifie toujours que la pièce qui donne échec ne peut pas être prise.",
+  "recapitulatif": [
+   "Mat : échec sans aucune parade.",
+   "Trois questions : fuir, bloquer, prendre ?",
+   "Une pièce frappe, l'autre soutient."
+  ],
+  "termes": [
+   "Mat",
+   "Mat du berger"
+  ]
+ },
+ {
+  "id": "pat",
+  "niveau": 1,
+  "titre": "Le pat et les parties nulles",
+  "objectif": "Éviter de gâcher une victoire.",
+  "explication": [
+   "Il y a pat quand le joueur au trait n'est pas en échec mais n'a aucun coup légal. La partie est nulle, même s'il lui manque une dame.",
+   "D'autres situations donnent nulle : la même position répétée trois fois, cinquante coups sans prise ni poussée de pion, l'accord des deux joueurs, ou un matériel trop réduit pour mater, comme roi et fou contre roi.",
+   "Quand tu gagnes largement, laisse toujours une case ou un coup à l'adversaire, jusqu'au coup de mat."
+  ],
+  "demonstration": {
+   "fen": "7k/8/6K1/8/8/8/5Q2/8 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "f2f8",
+     "texte": "La dame donne échec et mat : le roi noir n'a plus de case, et il est bien en échec."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Trait aux Noirs. Que se passe-t-il ?",
+    "choix": [
+     "Mat",
+     "Pat",
+     "La partie continue"
+    ],
+    "bonne": 1,
+    "explication": "Le roi noir n'est pas en échec, mais toutes ses cases sont contrôlées : pat, partie nulle.",
+    "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+    "controle": "pat"
+   },
+   {
+    "type": "qcm",
+    "consigne": "Trait aux Noirs. Que se passe-t-il ?",
+    "choix": [
+     "Mat",
+     "Pat",
+     "La partie continue"
+    ],
+    "bonne": 0,
+    "explication": "La dame donne échec, protégée par le roi. Aucune parade : mat.",
+    "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+    "controle": "mat"
+   },
+   {
+    "type": "coup",
+    "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+    "consigne": "Donne mat, sans tomber dans le pat.",
+    "solution": [
+     "c1c8"
+    ],
+    "explication": "Sur la huitième rangée, le roi est en échec et ne peut plus fuir. Dc7, au contraire, ferait pat.",
+    "acceptes": [
+     "c1c8",
+     "c1h1",
+     "c1a3",
+     "c1a1"
+    ]
+   },
+   {
+    "type": "qcm",
+    "consigne": "Roi et fou contre roi seul : qui gagne ?",
+    "choix": [
+     "Le camp du fou",
+     "Personne : nulle"
+    ],
+    "bonne": 1,
+    "explication": "Un fou seul ne peut pas mater. La partie est nulle immédiatement.",
+    "fen": "4k3/8/8/8/8/8/3B4/4K3 w - - 0 1",
+    "controle": "nulle"
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/8/8/8/6k1/5q2/7K b - - 0 1",
+    "consigne": "Aux Noirs : le roi blanc est coincé. Donne mat.",
+    "solution": [
+     "f2f1"
+    ],
+    "explication": "Sur la première rangée, la dame donne mat ; le roi g3 garde g2 et h2.",
+    "acceptes": [
+     "f2f1",
+     "f2g2",
+     "f2h2",
+     "f2e1"
+    ]
+   },
+   {
+    "type": "qcm",
+    "consigne": "Combien de fois la même position doit-elle apparaître pour réclamer la nulle ?",
+    "choix": [
+     "Deux",
+     "Trois",
+     "Cinq"
+    ],
+    "bonne": 1,
+    "explication": "Trois fois, avec le même joueur au trait. À la cinquième, la partie est nulle d'office."
+   }
+  ],
+  "erreurFrequente": "Prendre toutes les pièces d'un roi seul sans surveiller ses cases : c'est ainsi qu'on fait pat.",
+  "recapitulatif": [
+   "Pat : aucun coup légal, pas d'échec, partie nulle.",
+   "Triple répétition et 50 coups donnent aussi nulle.",
+   "En position gagnante, garde de l'air au roi adverse."
+  ],
+  "termes": [
+   "Pat",
+   "Nulle",
+   "Répétition",
+   "Règle des 50 coups"
+  ]
+ },
+ {
+  "id": "coups-speciaux",
+  "niveau": 1,
+  "titre": "Le roque et la prise en passant",
+  "objectif": "Connaître les deux coups spéciaux.",
+  "explication": [
+   "Le roque déplace deux pièces en un coup : le roi avance de deux cases vers une tour, qui passe de l'autre côté. Côté roi, c'est le petit roque ; côté dame, le grand.",
+   "Quatre conditions : ni le roi ni la tour n'ont bougé, les cases entre eux sont vides, le roi n'est pas en échec, et il ne traverse ni n'atteint une case attaquée.",
+   "La prise en passant répond à un pion adverse qui avance de deux cases et se pose à côté du tien. Tu peux le prendre comme s'il n'avait avancé que d'une case, mais seulement au coup suivant."
+  ],
+  "demonstration": {
+   "fen": "r1bqkbnr/pp1ppppp/2n5/2p1P3/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+   "etapes": [
+    {
+     "coup": "d7d5",
+     "texte": "Le pion noir avance de deux cases et passe à côté du pion e5."
+    },
+    {
+     "coup": "e5d6",
+     "texte": "Prise en passant : le pion blanc arrive en d6 et le pion d5 disparaît."
+    },
+    {
+     "coup": "e7d6",
+     "texte": "Les Noirs reprennent."
+    },
+    {
+     "coup": "f1e2",
+     "texte": "Le fou se développe et libère la voie."
+    },
+    {
+     "coup": "g8f6",
+     "texte": "Les Noirs se développent aussi."
+    },
+    {
+     "coup": "e1g1",
+     "texte": "Petit roque : le roi va en g1 et la tour en f1."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "consigne": "Mets ton roi à l'abri en un seul coup.",
+    "solution": [
+     "e1g1"
+    ],
+    "explication": "Le petit roque protège le roi et active la tour.",
+    "acceptes": [
+     "e1g1"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "qcm",
+    "consigne": "Les Blancs peuvent-ils roquer maintenant ?",
+    "choix": [
+     "Oui",
+     "Non : le roi traverserait une case attaquée"
+    ],
+    "bonne": 1,
+    "explication": "La tour noire contrôle f1 : le roi ne peut pas la traverser.",
+    "fen": "4kr2/8/8/8/8/8/8/4K2R w K - 0 1",
+    "controle": "sansCoup:e1g1"
+   },
+   {
+    "type": "qcm",
+    "consigne": "La tour h1 est attaquée. Le petit roque est-il permis ?",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "explication": "Seules comptent les cases du roi : e1, f1 et g1. Une tour attaquée peut roquer.",
+    "fen": "4k2r/8/8/8/8/8/8/4K2R w K - 0 1",
+    "controle": "coup:e1g1"
+   },
+   {
+    "type": "cases",
+    "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+    "consigne": "Les Noirs viennent de jouer d7-d5. Où le pion e5 peut-il aller ?",
+    "cases": [
+     "d6",
+     "e6"
+    ],
+    "controle": "coups:e5",
+    "explication": "En e6, tout droit, ou en d6, en passant."
+   },
+   {
+    "type": "coup",
+    "fen": "4k3/8/8/8/2pP4/8/8/4K3 b - d3 0 1",
+    "consigne": "Aux Noirs : les Blancs viennent de jouer d2-d4. Prends en passant.",
+    "solution": [
+     "c4d3"
+    ],
+    "explication": "Le pion c4 arrive en d3 et le pion d4 disparaît.",
+    "strategique": true
+   },
+   {
+    "type": "qcm",
+    "consigne": "Ton roi a bougé, puis il est revenu en e1. Peux-tu encore roquer ?",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "explication": "Dès que le roi a bougé, le droit au roque est perdu pour toute la partie."
+   }
+  ],
+  "erreurFrequente": "Attendre un coup avant de prendre en passant : le droit disparaît aussitôt.",
+  "recapitulatif": [
+   "Roque : roi deux cases, tour de l'autre côté.",
+   "Jamais en échec, ni à travers une case attaquée.",
+   "En passant : tout de suite ou jamais."
+  ],
+  "termes": [
+   "Roque",
+   "Prise en passant"
+  ]
+ },
+ {
+  "id": "notation",
+  "niveau": 1,
+  "titre": "Lire et noter une partie",
+  "objectif": "Comprendre la notation algébrique.",
+  "explication": [
+   "Chaque coup s'écrit avec l'initiale de la pièce et la case d'arrivée : Cf3, Fb5, Td1. R pour roi, D pour dame, T pour tour, F pour fou, C pour cavalier. Le pion n'a pas d'initiale : e4.",
+   "Une prise se note par un x : Fxc6, exd5. L'échec par +, le mat par #. Le petit roque s'écrit O-O, le grand O-O-O. Une promotion s'écrit e8=D.",
+   "Si deux pièces semblables peuvent aller sur la même case, on précise la colonne ou la rangée de départ : Cbd2, T1e3. Dans les livres anglais, les lettres changent : K, Q, R, B, N."
+  ],
+  "demonstration": {
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "etapes": [
+    {
+     "coup": "e2e4",
+     "texte": "1. e4 : un pion, donc aucune initiale."
+    },
+    {
+     "coup": "e7e5",
+     "texte": "1… e5."
+    },
+    {
+     "coup": "g1f3",
+     "texte": "2. Cf3 : C pour cavalier."
+    },
+    {
+     "coup": "b8c6",
+     "texte": "2… Cc6."
+    },
+    {
+     "coup": "f1b5",
+     "texte": "3. Fb5 : F pour fou. C'est la partie espagnole."
+    },
+    {
+     "coup": "a7a6",
+     "texte": "3… a6."
+    },
+    {
+     "coup": "b5c6",
+     "texte": "4. Fxc6 : le x indique une prise."
+    },
+    {
+     "coup": "d7c6",
+     "texte": "4… dxc6 : pour un pion, on note la colonne de départ."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "consigne": "Joue 1. d4.",
+    "solution": [
+     "d2d4"
+    ],
+    "explication": "d4 : le pion d avance de deux cases.",
+    "acceptes": [
+     "d2d4"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "consigne": "Joue 2. Cf3.",
+    "solution": [
+     "g1f3"
+    ],
+    "explication": "Le cavalier g1 va en f3.",
+    "acceptes": [
+     "g1f3"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "consigne": "Aux Noirs : joue 3… a6.",
+    "solution": [
+     "a7a6"
+    ],
+    "explication": "Le pion a avance et questionne le fou.",
+    "acceptes": [
+     "a7a6"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "qcm",
+    "consigne": "Que signifie « Txe5+ » ?",
+    "choix": [
+     "Une tour va en e5 sans prendre",
+     "Une tour prend en e5 et donne échec",
+     "Un pion se transforme en tour en e5"
+    ],
+    "bonne": 1,
+    "explication": "T : tour ; x : prise ; + : échec."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Comment écrit-on le grand roque ?",
+    "choix": [
+     "O-O",
+     "O-O-O",
+     "Rc1"
+    ],
+    "bonne": 1,
+    "explication": "Trois O pour le grand roque, deux pour le petit."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Les cavaliers b1 et f3 peuvent aller en d2. Celui de b1 y va. On écrit…",
+    "choix": [
+     "Cd2",
+     "Cbd2",
+     "C1xd2"
+    ],
+    "bonne": 1,
+    "explication": "On précise la colonne de départ pour lever l'ambiguïté."
+   }
+  ],
+  "erreurFrequente": "Confondre R (roi, en français) et R (rook, la tour, en anglais). Dans les réglages, tu peux choisir ta notation.",
+  "recapitulatif": [
+   "Initiale de la pièce, puis case d'arrivée.",
+   "x : prise ; + : échec ; # : mat.",
+   "O-O et O-O-O pour les roques."
+  ],
+  "termes": [
+   "Notation algébrique",
+   "PGN"
+  ]
+ },
+ {
+  "id": "valeur",
+  "niveau": 2,
+  "titre": "La valeur des pièces",
+  "objectif": "Savoir si un échange est bon avant de le jouer.",
+  "explication": [
+   "On compte en pions. Le cavalier et le fou valent 3, la tour 5, la dame 9. Le roi n'a pas de prix : on ne l'échange jamais.",
+   "Ces chiffres servent à juger les échanges. Donner un fou pour une tour rapporte 2 points : on dit qu'on gagne la qualité. Donner une tour pour un cavalier les perd.",
+   "Ce sont des repères, pas des lois. Un cavalier installé au centre peut valoir plus qu'une tour enfermée. Mais tant que rien ne justifie le contraire, fie-toi au compte."
+  ],
+  "demonstration": {
+   "fen": "3r2k1/5ppp/8/8/7B/8/5PPP/6K1 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "h4d8",
+     "texte": "Le fou prend la tour : 5 points gagnés pour l'instant."
+    },
+    {
+     "coup": "g8f8",
+     "texte": "Les Noirs n'ont rien pour reprendre."
+    },
+    {
+     "coup": "d8c7",
+     "texte": "Le fou se retire : les Blancs ont une pièce de plus."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Tu peux échanger ton cavalier contre une tour. Combien de points gagnes-tu ?",
+    "choix": [
+     "1",
+     "2",
+     "3"
+    ],
+    "bonne": 1,
+    "explication": "5 − 3 = 2. C'est gagner la qualité."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Qui a l'avantage matériel ?",
+    "choix": [
+     "Les Blancs",
+     "Les Noirs",
+     "Égalité"
+    ],
+    "bonne": 0,
+    "explication": "Les Blancs ont une tour, les Noirs un cavalier : 5 contre 3.",
+    "fen": "6k1/5ppp/3n4/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "controle": "materiel:2"
+   },
+   {
+    "type": "qcm",
+    "consigne": "Et ici ?",
+    "choix": [
+     "Les Blancs",
+     "Les Noirs",
+     "Égalité"
+    ],
+    "bonne": 2,
+    "explication": "Fou et cavalier valent 6, tour et pion aussi. En pratique, au milieu de jeu, deux pièces sont souvent préférables.",
+    "fen": "3r2k1/5ppp/8/8/8/5N2/5PP1/2B3K1 w - - 0 1",
+    "controle": "materiel:0"
+   },
+   {
+    "type": "coup",
+    "fen": "1r6/3k4/4p3/3p4/p6P/2B2P2/5P2/1R2K2R b K - 0 26",
+    "consigne": "Trait aux Noirs : gagne du matériel.",
+    "solution": [
+     "b8b1",
+     "e1d2",
+     "b1h1"
+    ],
+    "source": "h4h58",
+    "explication": "26… Txb1+ 27. Rd2 Txh1. Le compte des points est clairement bon."
+   },
+   {
+    "type": "coup",
+    "fen": "r5k1/ppp2ppp/2n5/8/8/P1Q2P2/5rKP/R1Bq3R w - - 0 19",
+    "consigne": "Trait aux Blancs : gagne du matériel.",
+    "solution": [
+     "g2f2",
+     "d1d4",
+     "c3d4"
+    ],
+    "source": "Q2B8p",
+    "explication": "19. Rxf2 Dd4+ 20. Dxd4. Le compte des points est clairement bon."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/8/p4P2/8/2k1rK2/8/8 w - - 0 57",
+    "consigne": "Trait aux Blancs : gagne du matériel.",
+    "solution": [
+     "f3e3",
+     "a5a4",
+     "f5f6",
+     "a4a3",
+     "f6f7",
+     "a3a2",
+     "f7f8q"
+    ],
+    "source": "EEwrR",
+    "explication": "57. Rxe3 a4 58. f6 a3 59. f7 a2 60. f8=D. Le compte des points est clairement bon."
+   }
+  ],
+  "erreurFrequente": "Échanger parce que c'est possible. Compte d'abord ce que tu donnes et ce que tu reçois.",
+  "recapitulatif": [
+   "Pion 1, cavalier 3, fou 3, tour 5, dame 9.",
+   "Tour contre pièce mineure : la qualité, 2 points.",
+   "La position peut corriger le compte, jamais l'ignorer."
+  ],
+  "termes": [
+   "Matériel",
+   "Qualité",
+   "Pièce mineure",
+   "Pièce lourde"
+  ]
+ },
+ {
+  "id": "non-defendues",
+  "niveau": 2,
+  "titre": "Les pièces non défendues",
+  "objectif": "Repérer d'un coup d'œil ce qui est en l'air.",
+  "explication": [
+   "Une pièce non défendue est une cible. Même si rien ne l'attaque encore, elle rend possibles les fourchettes et les attaques doubles.",
+   "Avant chaque coup, fais le tour de l'échiquier : quelles pièces adverses ne sont protégées par personne ? Puis la même question pour les tiennes.",
+   "Ce contrôle prend cinq secondes. Au niveau débutant, il décide plus de parties que toute la théorie des ouvertures."
+  ],
+  "demonstration": {
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1bB1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5",
+   "etapes": [
+    {
+     "coup": "e1g1",
+     "texte": "Les Blancs mettent leur roi à l'abri."
+    },
+    {
+     "coup": "d7d6",
+     "texte": "Le pion e5 est maintenant solidement protégé."
+    },
+    {
+     "coup": "c3d5",
+     "texte": "Le cavalier attaque le fou b4, que rien ne défend."
+    },
+    {
+     "coup": "b4c5",
+     "texte": "Le fou se met en sécurité."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "cases",
+    "fen": "6k1/1p3ppp/2n5/8/4b3/8/5PPP/3R2K1 w - - 0 1",
+    "consigne": "Touche les pièces et pions noirs que rien ne défend.",
+    "cases": [
+     "b7",
+     "e4"
+    ],
+    "controle": "nonDefendues:noir",
+    "explication": "Fais le tour pièce par pièce : qui la protège ?"
+   },
+   {
+    "type": "cases",
+    "fen": "2r3k1/pb3ppp/8/8/8/2N5/PP3PPP/2R3K1 b - - 0 1",
+    "consigne": "Touche les pièces et pions blancs que rien ne défend.",
+    "cases": [
+     "b2",
+     "c1"
+    ],
+    "controle": "nonDefendues:blanc",
+    "explication": "Une pièce ou un pion sans protecteur mérite toujours ton attention."
+   },
+   {
+    "type": "coup",
+    "fen": "r7/ppkR2pp/2p1np2/2b1p3/4P3/P1N1BN1P/1PP2PP1/6K1 b - - 0 18",
+    "consigne": "Trait aux Noirs : une pièce adverse est mal défendue. Prends-la.",
+    "solution": [
+     "c7d7",
+     "e3c5",
+     "e6c5"
+    ],
+    "source": "YtR4p",
+    "explication": "Rxd7 : la pièce n'était pas suffisamment défendue."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/8/1K6/p7/Rk6/8/8 b - - 0 88",
+    "consigne": "Trait aux Noirs : une pièce adverse est mal défendue. Prends-la.",
+    "solution": [
+     "b3a3",
+     "b5c4",
+     "a3b2"
+    ],
+    "source": "rSttq",
+    "explication": "Rxa3 : la pièce n'était pas suffisamment défendue."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b3k1/1p3rpB/p3pp1B/q2pn3/1b5P/2N2P2/PPPQ1P2/1K1R2R1 b - - 0 18",
+    "consigne": "Trait aux Noirs : une pièce adverse est mal défendue. Prends-la.",
+    "solution": [
+     "g8h7",
+     "g1g7",
+     "f7g7",
+     "h6g7",
+     "h7g7"
+    ],
+    "source": "Jvd0p",
+    "explication": "Rxh7 : la pièce n'était pas suffisamment défendue."
+   },
+   {
+    "type": "coup",
+    "fen": "6r1/8/p1p5/1p1p2kp/4p3/P1P1K1b1/1P6/3B2R1 w - - 0 38",
+    "consigne": "Trait aux Blancs : une pièce adverse est mal défendue. Prends-la.",
+    "solution": [
+     "g1g3",
+     "g5f6",
+     "g3g8"
+    ],
+    "source": "RuvcB",
+    "explication": "Txg3+ : la pièce n'était pas suffisamment défendue."
+   }
+  ],
+  "erreurFrequente": "Regarder seulement les pièces attaquées. Celles qui ne sont pas défendues sont les prochaines cibles.",
+  "recapitulatif": [
+   "Pièce non défendue : cible.",
+   "Contrôle les deux camps avant chaque coup.",
+   "Protège tes pièces entre elles."
+  ],
+  "termes": [
+   "Pièce en prise",
+   "Défenseur"
+  ]
+ },
+ {
+  "id": "compter",
+  "niveau": 2,
+  "titre": "Compter attaquants et défenseurs",
+  "objectif": "Savoir si une case tient ou craque.",
+  "explication": [
+   "Une case est attaquée plusieurs fois ? Compte tes attaquants, puis ses défenseurs. Pour gagner un pion ou une pièce de même valeur, il te faut plus d'attaquants que de défenseurs.",
+   "L'ordre compte aussi : commence par prendre avec la pièce la moins chère. Si la tour ouvre le bal et que l'adversaire reprend avec un pion, le calcul s'effondre.",
+   "Pour défendre, fais le même compte. Il suffit d'autant de défenseurs que d'attaquants, à valeur égale."
+  ],
+  "demonstration": {
+   "fen": "3r2k1/3r1ppp/8/3p4/8/2N5/3R1PPP/3R2K1 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "c3d5",
+     "texte": "Trois attaquants : cavalier et deux tours. Deux défenseurs : les tours noires. On prend d'abord avec la pièce la moins chère."
+    },
+    {
+     "coup": "d7d5",
+     "texte": "La tour noire reprend."
+    },
+    {
+     "coup": "d2d5",
+     "texte": "Une tour blanche reprend."
+    },
+    {
+     "coup": "d8d5",
+     "texte": "L'autre tour noire aussi."
+    },
+    {
+     "coup": "d1d5",
+     "texte": "Il reste une tour aux Blancs, et plus rien aux Noirs."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "cases",
+    "fen": "3r2k1/5ppp/2n5/3pp3/8/2N2N2/5PPP/3R2K1 w - - 0 1",
+    "consigne": "Touche les pièces blanches qui attaquent d5.",
+    "cases": [
+     "c3",
+     "d1"
+    ],
+    "controle": "attaquants:blanc,d5",
+    "explication": "Le cavalier c3 et la tour d1."
+   },
+   {
+    "type": "cases",
+    "fen": "3r2k1/5ppp/2n5/3pp3/8/2N2N2/5PPP/3R2K1 w - - 0 1",
+    "consigne": "Touche les pièces et pions noirs qui défendent e5.",
+    "cases": [
+     "c6"
+    ],
+    "controle": "attaquants:noir,e5",
+    "explication": "Un seul défenseur : le cavalier c6."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Attaquants blancs de d5 : cavalier c3 et tour d1. Défenseur noir : la tour d8. Les Blancs peuvent-ils prendre d5 ?",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "explication": "Deux attaquants contre un défenseur : le pion tombe.",
+    "fen": "3r2k1/5ppp/2n5/3pp3/8/2N2N2/5PPP/3R2K1 w - - 0 1",
+    "controle": "blancs:65"
+   },
+   {
+    "type": "coup",
+    "fen": "k2r1r2/1p6/p1p5/3qP3/5Q2/7P/4R1P1/5R1K w - - 3 32",
+    "consigne": "Trait aux Blancs : le compte est bon. Gagne du matériel.",
+    "solution": [
+     "f4f8",
+     "d8f8",
+     "f1f8"
+    ],
+    "source": "zDzZH",
+    "explication": "32. Dxf8 Txf8 33. Txf8+."
+   },
+   {
+    "type": "coup",
+    "fen": "6r1/1p1r3k/p1p1p1q1/2P1P1Rb/PP1Bp3/4P2P/2Q4K/6R1 b - - 0 40",
+    "consigne": "Trait aux Noirs : le compte est bon. Gagne du matériel.",
+    "solution": [
+     "g6g5",
+     "g1g5",
+     "g8g5"
+    ],
+    "source": "bJb4k",
+    "explication": "40… Dxg5 41. Txg5 Txg5."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b1kb1r/ppppqQpp/2n2n2/4p3/2B1P3/3P4/PPP2PPP/RNB1K1NR b KQkq - 0 5",
+    "consigne": "Trait aux Noirs : le compte est bon. Gagne du matériel.",
+    "solution": [
+     "e7f7",
+     "c4f7",
+     "e8f7"
+    ],
+    "source": "jKXNP",
+    "explication": "5… Dxf7 6. Fxf7+ Rxf7."
+   }
+  ],
+  "erreurFrequente": "Prendre d'abord avec la pièce la plus chère. Commence toujours par la moins chère.",
+  "recapitulatif": [
+   "Plus d'attaquants que de défenseurs : la case cède.",
+   "On prend avec la pièce la moins chère.",
+   "Une pièce alignée derrière une autre compte aussi."
+  ],
+  "termes": [
+   "Défenseur",
+   "Batterie"
+  ]
+ },
+ {
+  "id": "echanges",
+  "niveau": 2,
+  "titre": "Quand échanger ?",
+  "objectif": "Choisir les échanges qui t'arrangent.",
+  "explication": [
+   "Échanger simplifie la position. Quand tu as plus de matériel, chaque échange de pièces rapproche ta victoire : à trois contre deux, puis deux contre un, l'écart grandit.",
+   "Quand tu as moins de matériel, évite les échanges de pièces et cherche plutôt ceux de pions : sans pions, l'adversaire aura plus de mal à gagner.",
+   "Échange aussi une pièce passive contre une pièce active, ou le principal défenseur du roi adverse."
+  ],
+  "demonstration": {
+   "fen": "3r1k2/3r1ppp/8/8/8/3R1N2/3R1PPP/6K1 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "d3d7",
+     "texte": "Les Blancs ont un cavalier de plus : ils échangent les tours."
+    },
+    {
+     "coup": "d8d7",
+     "texte": "Reprise."
+    },
+    {
+     "coup": "d2d7",
+     "texte": "Et cette tour-là n'était plus défendue."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Tu as un cavalier de plus. Quel échange t'arrange ?",
+    "choix": [
+     "Les dames",
+     "Les pions",
+     "Aucun"
+    ],
+    "bonne": 0,
+    "explication": "Échange les pièces et garde tes pions : ils deviendront des dames."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Tu as un pion de moins en finale. Que cherches-tu à échanger ?",
+    "choix": [
+     "Les pièces",
+     "Les pions"
+    ],
+    "bonne": 1,
+    "explication": "Moins il reste de pions, plus la nulle est proche."
+   },
+   {
+    "type": "coup",
+    "fen": "3q1k2/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1",
+    "consigne": "Prends la dame, défendue une seule fois.",
+    "solution": [
+     "d2d8"
+    ],
+    "explication": "La dame prend avec échec et mat : la tour d1 soutient d8.",
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "r5k1/5ppp/8/3b4/8/8/5PPP/R3R1K1 w - - 0 1",
+    "consigne": "Les Blancs ont la qualité de plus. Propose l'échange d'une paire de tours avec gain.",
+    "solution": [
+     "a1a8"
+    ],
+    "explication": "Prendre force la reprise, et la tour e1 donne ensuite mat du couloir ou pénètre en e8.",
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "3r2k1/pr4pp/8/2Rb4/4B3/1P2K3/P4PPP/8 w - - 0 24",
+    "consigne": "Trait aux Blancs : force un échange favorable.",
+    "solution": [
+     "e4d5",
+     "d8d5",
+     "c5d5"
+    ],
+    "source": "rwpvM",
+    "explication": "24. Fxd5+ Txd5 25. Txd5."
+   },
+   {
+    "type": "coup",
+    "fen": "8/1K6/R1Pp4/3k4/8/8/r7/8 b - - 3 67",
+    "consigne": "Trait aux Noirs : force un échange favorable.",
+    "solution": [
+     "a2a6",
+     "b7a6",
+     "d5c6"
+    ],
+    "source": "zuApH",
+    "explication": "67… Txa6 68. Rxa6 Rxc6."
+   }
+  ],
+  "erreurFrequente": "Échanger par peur de la complication quand on est derrière : cela facilite la tâche de l'adversaire.",
+  "recapitulatif": [
+   "Devant au matériel : échange les pièces.",
+   "Derrière : garde les pièces, échange les pions.",
+   "Échange ta mauvaise pièce contre une bonne."
+  ],
+  "termes": [
+   "Simplification",
+   "Qualité"
+  ]
+ },
+ {
+  "id": "couloir",
+  "niveau": 2,
+  "titre": "Le mat du couloir",
+  "objectif": "Punir un roi enfermé derrière ses pions.",
+  "explication": [
+   "Après le roque, les pions f, g et h protègent le roi, mais ils peuvent aussi l'emprisonner. Une tour ou une dame arrivant sur la dernière rangée donne alors mat.",
+   "Cherche ce mat dès que la dernière rangée adverse n'est plus gardée. Une pièce la défend ? Vois si tu peux l'échanger ou la détourner.",
+   "Pour te protéger, donne de l'air à ton roi : un petit coup comme h3 ou h6 suffit. Joue-le quand tu as le temps, pas quand il est trop tard."
+  ],
+  "demonstration": {
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "d1d8",
+     "texte": "La tour arrive sur la dernière rangée. Les pions bloquent toute fuite : mat."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1",
+    "consigne": "Aux Noirs : la menace est Td8 mat. Donne de l'air à ton roi.",
+    "solution": [
+     "h7h6"
+    ],
+    "explication": "Le roi pourra fuir en h7. g6 ou g5 conviendraient aussi.",
+    "acceptes": [
+     "g7g6",
+     "g7g5",
+     "h7h5",
+     "g8f8",
+     "f7f6",
+     "f7f5"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "1r3rk1/Q4pp1/2R4p/4P3/2Pp1B2/P1b2B2/6PP/7K b - - 0 28",
+    "consigne": "Trait aux Noirs : exploite la dernière rangée.",
+    "solution": [
+     "b8b1",
+     "f4c1",
+     "b1c1",
+     "f3d1",
+     "c1d1"
+    ],
+    "source": "sDOj0",
+    "explication": "28… Tb1+ 29. Fc1 Txc1+ 30. Fd1 Txd1# : le roi est enfermé derrière ses pions."
+   },
+   {
+    "type": "coup",
+    "fen": "4r3/p1p4R/1pk5/3n4/1P1p1P2/P2P1R2/6PP/7K b - - 0 33",
+    "consigne": "Trait aux Noirs : exploite la dernière rangée.",
+    "solution": [
+     "e8e1",
+     "f3f1",
+     "e1f1"
+    ],
+    "source": "H2oRR",
+    "explication": "33… Te1+ 34. Tf1 Txf1# : le roi est enfermé derrière ses pions."
+   },
+   {
+    "type": "coup",
+    "fen": "2r5/pR6/4k2p/3p4/PP1B4/5N2/5PPP/6K1 b - - 4 40",
+    "consigne": "Trait aux Noirs : exploite la dernière rangée.",
+    "solution": [
+     "c8c1",
+     "f3e1",
+     "c1e1"
+    ],
+    "source": "k6cxR",
+    "explication": "40… Tc1+ 41. Ce1 Txe1# : le roi est enfermé derrière ses pions."
+   },
+   {
+    "type": "coup",
+    "fen": "rn2r2k/p3Nppp/1p2p3/1Q1p4/1B1P3q/4PPn1/PPP4P/R3K2R w KQ - 2 16",
+    "consigne": "Trait aux Blancs : exploite la dernière rangée.",
+    "solution": [
+     "b5e8"
+    ],
+    "source": "pfXAl",
+    "explication": "16. Dxe8# : le roi est enfermé derrière ses pions."
+   },
+   {
+    "type": "coup",
+    "fen": "6Q1/pppk1r2/3p4/5qp1/4R3/8/PP3PPP/R5K1 b - - 0 28",
+    "consigne": "Trait aux Noirs : exploite la dernière rangée.",
+    "solution": [
+     "f5f2",
+     "g1h1",
+     "f2f1",
+     "a1f1",
+     "f7f1"
+    ],
+    "source": "5gLIT",
+    "explication": "28… Dxf2+ 29. Rh1 Df1+ 30. Txf1 Txf1# : le roi est enfermé derrière ses pions."
+   }
+  ],
+  "erreurFrequente": "Oublier sa propre dernière rangée au moment d'attaquer. Vérifie-la avant de déplacer ta dernière tour.",
+  "recapitulatif": [
+   "Roi enfermé derrière ses pions : danger.",
+   "Échange ou détourne le gardien de la dernière rangée.",
+   "Une fuite pour le roi : h3 ou h6."
+  ],
+  "termes": [
+   "Mat du couloir",
+   "Donner de l'air"
+  ]
+ },
+ {
+  "id": "escalier",
+  "niveau": 2,
+  "titre": "Le mat de l'escalier",
+  "objectif": "Mater avec deux tours, sans l'aide du roi.",
+  "explication": [
+   "Deux tours, ou une tour et une dame, matent seules. L'une interdit une rangée, l'autre donne échec sur la suivante : le roi recule marche après marche.",
+   "Si le roi s'approche d'une tour, déplace-la à l'autre bout de la rangée. Elle garde sa ligne et se met hors d'atteinte.",
+   "Au bord de l'échiquier, le dernier échec est mat."
+  ],
+  "demonstration": {
+   "fen": "8/8/8/4k3/7R/8/8/K5R1 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "g1g5",
+     "texte": "La tour g donne échec. La tour h garde la quatrième rangée."
+    },
+    {
+     "coup": "e5f6",
+     "texte": "Le roi recule et attaque la tour."
+    },
+    {
+     "coup": "g5a5",
+     "texte": "Elle file à l'autre bout de la rangée."
+    },
+    {
+     "coup": "f6g6",
+     "texte": "Le roi approche de h4."
+    },
+    {
+     "coup": "h4b4",
+     "texte": "La seconde tour s'éloigne aussi."
+    },
+    {
+     "coup": "g6f6",
+     "texte": "Le roi attend."
+    },
+    {
+     "coup": "b4b6",
+     "texte": "Échec, une marche de plus."
+    },
+    {
+     "coup": "f6e7",
+     "texte": "Le roi recule."
+    },
+    {
+     "coup": "a5a7",
+     "texte": "Encore une marche."
+    },
+    {
+     "coup": "e7d8",
+     "texte": "Dernière rangée."
+    },
+    {
+     "coup": "b6b8",
+     "texte": "Mat."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "3k4/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+    "consigne": "Dernière marche : donne mat.",
+    "solution": [
+     "b1b8"
+    ],
+    "explication": "La tour a7 garde la septième rangée, l'autre frappe en b8."
+   },
+   {
+    "type": "coup",
+    "fen": "8/4k3/R7/8/8/8/8/1R4K1 w - - 0 1",
+    "consigne": "Monte d'une marche avec échec.",
+    "solution": [
+     "b1b7"
+    ],
+    "explication": "La tour a6 garde la sixième rangée. Le roi doit reculer sur la huitième.",
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "8/1k6/7R/6R1/8/8/8/6K1 w - - 0 1",
+    "consigne": "Le roi noir est en b7. Donne échec pour le repousser sur le bord.",
+    "solution": [
+     "g5g7"
+    ],
+    "explication": "La tour h6 garde la sixième rangée : le roi doit aller sur la huitième.",
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "1k6/6R1/7R/8/8/8/8/6K1 w - - 0 1",
+    "consigne": "Conclus.",
+    "solution": [
+     "h6h8"
+    ],
+    "explication": "Mat : la septième rangée est interdite."
+   },
+   {
+    "type": "jouer",
+    "fen": "8/8/3k4/8/8/8/R7/1R4K1 w - - 0 1",
+    "consigne": "À toi : mate avec les deux tours.",
+    "objectif": "mat",
+    "coupsMax": 20,
+    "explication": "Une marche après l'autre, en éloignant les tours du roi."
+   }
+  ],
+  "erreurFrequente": "Avancer une tour à côté du roi. Avant chaque échec, demande-toi si le roi peut la prendre.",
+  "recapitulatif": [
+   "Une tour garde, l'autre frappe.",
+   "Tour attaquée : change-la de côté sur la même ligne.",
+   "Au bord, l'échec devient mat."
+  ],
+  "termes": [
+   "Mat de l'escalier",
+   "Échec"
+  ]
+ },
+ {
+  "id": "mat-dame",
+  "niveau": 2,
+  "titre": "Mater avec la dame",
+  "objectif": "Gagner roi et dame contre roi à coup sûr.",
+  "explication": [
+   "La dame seule ne mate pas : elle a besoin du roi. La méthode tient en trois temps : enfermer, approcher, mater.",
+   "Place la dame à un saut de cavalier du roi adverse. Quand il bouge, suis-le du même mouvement : sa boîte rétrécit toute seule, jusqu'au bord.",
+   "Une fois le roi au bord, cesse de donner des échecs. Laisse-lui deux cases, amène ton roi, puis donne mat. Avant chaque coup, vérifie qu'il lui reste une case : sinon, c'est pat."
+  ],
+  "demonstration": {
+   "fen": "8/8/8/3k4/8/8/1Q6/1K6 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "b2b4",
+     "texte": "La dame coupe la quatrième rangée : le roi noir ne peut plus descendre."
+    },
+    {
+     "coup": "d5e5",
+     "texte": "Il tourne en rond."
+    },
+    {
+     "coup": "b1c2",
+     "texte": "Le roi blanc monte aider."
+    },
+    {
+     "coup": "e5d5",
+     "texte": "La boîte ne bouge pas."
+    },
+    {
+     "coup": "c2d3",
+     "texte": "Encore un pas."
+    },
+    {
+     "coup": "d5e5",
+     "texte": "Le roi noir attend."
+    },
+    {
+     "coup": "b4c5",
+     "texte": "Échec : une rangée de gagnée."
+    },
+    {
+     "coup": "e5f6",
+     "texte": "Le roi recule."
+    },
+    {
+     "coup": "c5d5",
+     "texte": "La dame se replace à un saut de cavalier du roi."
+    },
+    {
+     "coup": "f6e7",
+     "texte": "Encore un pas vers le bord."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "k7/8/1K6/8/8/8/7Q/8 w - - 0 1",
+    "consigne": "Le roi est au bord, ton roi en b6. Mate en un coup.",
+    "solution": [
+     "h2h8"
+    ],
+    "explication": "Le roi a8 n'a plus de case : a7 et b7 sont gardées par ton roi. Il y a plusieurs mats, tous acceptés.",
+    "acceptes": [
+     "h2g2"
+    ]
+   },
+   {
+    "type": "qcm",
+    "consigne": "Trait aux Noirs. La dame est en b6, le roi noir en a8, le roi blanc en c5. C'est…",
+    "choix": [
+     "mat",
+     "pat",
+     "ni l'un ni l'autre"
+    ],
+    "bonne": 1,
+    "explication": "Aucune case, pas d'échec : pat. La victoire s'envole.",
+    "fen": "k7/8/1Q6/2K5/8/8/8/8 b - - 0 1",
+    "controle": "pat"
+   },
+   {
+    "type": "coup",
+    "fen": "4k3/1Q6/8/4K3/8/8/8/8 w - - 0 1",
+    "consigne": "Le roi noir est enfermé sur la huitième rangée. Approche ton roi pour préparer le mat.",
+    "solution": [
+     "e5e6"
+    ],
+    "explication": "En e6, ton roi garde d7, e7 et f7 : le mat suit au coup suivant.",
+    "acceptes": [
+     "e5d6",
+     "e5f6"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "4k3/1Q6/4K3/8/8/8/8/8 w - - 0 1",
+    "consigne": "Et maintenant ?",
+    "solution": [
+     "b7e7"
+    ],
+    "explication": "Protégée par ton roi, la dame mate. Db8 marche aussi.",
+    "acceptes": [
+     "b7b8",
+     "b7c8",
+     "b7a8"
+    ]
+   },
+   {
+    "type": "jouer",
+    "fen": "8/8/8/3k4/8/8/8/Q3K3 w - - 0 1",
+    "consigne": "Mate le roi seul avec la dame.",
+    "objectif": "mat",
+    "coupsMax": 30,
+    "explication": "Enferme, approche, mate. Et garde toujours une case libre au roi adverse jusqu'au coup final."
+   }
+  ],
+  "erreurFrequente": "Donner échec sur échec : le roi se promène et rien n'avance. Enferme d'abord.",
+  "recapitulatif": [
+   "Enfermer, approcher, mater.",
+   "Un saut de cavalier entre dame et roi.",
+   "Attention au pat dans les coins."
+  ],
+  "termes": [
+   "Pat",
+   "Boîte"
+  ]
+ },
+ {
+  "id": "mat-tour",
+  "niveau": 2,
+  "titre": "Mater avec la tour",
+  "objectif": "Gagner roi et tour contre roi.",
+  "explication": [
+   "Le principe est le même qu'avec la dame, mais le roi travaille davantage. La tour trace une ligne que le roi adverse ne peut pas franchir ; ton roi le repousse.",
+   "La position clé : les rois face à face, une case entre eux, et toi à jouer. Un échec de la tour sur le côté force alors le roi à reculer d'une rangée.",
+   "Quand les rois ne sont pas face à face, joue un coup d'attente avec la tour, le long de sa ligne. L'adversaire devra se placer lui-même au mauvais endroit."
+  ],
+  "demonstration": {
+   "fen": "8/8/8/3k4/7R/3K4/8/8 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "h4h5",
+     "texte": "Rois face à face : l'échec repousse le roi d'une rangée."
+    },
+    {
+     "coup": "d5d6",
+     "texte": "Le roi recule."
+    },
+    {
+     "coup": "d3d4",
+     "texte": "Le roi blanc suit et reprend l'opposition."
+    },
+    {
+     "coup": "d6e6",
+     "texte": "Le roi noir s'écarte."
+    },
+    {
+     "coup": "h5a5",
+     "texte": "Coup d'attente sur la même rangée, loin du roi."
+    },
+    {
+     "coup": "e6d6",
+     "texte": "Il revient en face : c'est ce qu'on attendait."
+    },
+    {
+     "coup": "a5a6",
+     "texte": "Nouvel échec, encore une rangée gagnée."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "3k4/8/3K4/8/8/8/8/7R w - - 0 1",
+    "consigne": "Rois face à face au bord. Mate en un coup.",
+    "solution": [
+     "h1h8"
+    ],
+    "explication": "Ton roi interdit c7, d7 et e7 ; la tour frappe sur la huitième rangée."
+   },
+   {
+    "type": "coup",
+    "fen": "8/3k4/7R/3K4/8/8/8/8 w - - 0 1",
+    "consigne": "Rois face à face : gagne une rangée.",
+    "solution": [
+     "h6h7"
+    ],
+    "explication": "Le roi noir doit reculer sur la dernière rangée.",
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "2k5/7R/2K5/8/8/8/8/8 w - - 0 1",
+    "consigne": "Rois face à face au bord. Mate en un coup.",
+    "solution": [
+     "h7h8"
+    ],
+    "explication": "Même figure, décalée d'une colonne."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/6k1/R7/6K1/8/8/8 w - - 0 1",
+    "consigne": "Trouve l'échec qui fait reculer le roi.",
+    "solution": [
+     "a5a6"
+    ],
+    "explication": "Rois face à face, une case entre eux : l'échec latéral gagne une rangée.",
+    "strategique": true
+   },
+   {
+    "type": "jouer",
+    "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+    "consigne": "Mate le roi seul avec la tour.",
+    "objectif": "mat",
+    "coupsMax": 35,
+    "explication": "Coupe, approche ton roi, attends le face-à-face, donne échec."
+   }
+  ],
+  "erreurFrequente": "Donner échec trop tôt : le roi contourne la ligne. Attends le face-à-face.",
+  "recapitulatif": [
+   "La tour coupe, le roi pousse.",
+   "Échec seulement quand les rois sont face à face.",
+   "Un coup d'attente vaut parfois mieux qu'un échec."
+  ],
+  "termes": [
+   "Opposition",
+   "Coup d'attente"
+  ]
+ },
+ {
+  "id": "centre",
+  "niveau": 2,
+  "titre": "Ouvrir au centre",
+  "objectif": "Bien commencer ses dix premiers coups.",
+  "explication": [
+   "Le premier objectif de l'ouverture est le centre. Un pion en e4 ou en d4 gagne de l'espace et ouvre la route de tes pièces.",
+   "Le deuxième est le développement : sors cavaliers et fous vers des cases actives, une pièce par coup, sans rejouer la même.",
+   "Le troisième est la sécurité du roi : roque tôt, en général avant le dixième coup. Les ouvertures célèbres ne sont que des façons différentes d'appliquer ces trois idées."
+  ],
+  "demonstration": {
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "etapes": [
+    {
+     "coup": "e2e4",
+     "texte": "Un pion au centre ; le fou f1 et la dame respirent."
+    },
+    {
+     "coup": "e7e5",
+     "texte": "Les Noirs prennent leur part."
+    },
+    {
+     "coup": "g1f3",
+     "texte": "Un cavalier sort en attaquant e5."
+    },
+    {
+     "coup": "b8c6",
+     "texte": "Défense et développement en un seul coup."
+    },
+    {
+     "coup": "f1c4",
+     "texte": "Le fou vise f7, le point faible."
+    },
+    {
+     "coup": "f8c5",
+     "texte": "Symétrie."
+    },
+    {
+     "coup": "e1g1",
+     "texte": "Le roi est à l'abri au cinquième coup."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "consigne": "Choisis un premier coup qui occupe le centre.",
+    "solution": [
+     "e2e4"
+    ],
+    "explication": "e4 et d4 sont les deux coups les plus directs. c4 et Cf3 le préparent.",
+    "acceptes": [
+     "d2d4",
+     "c2c4",
+     "g1f3"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "consigne": "Développe une pièce en attaquant le centre.",
+    "solution": [
+     "g1f3"
+    ],
+    "explication": "Cf3 attaque e5 et prépare le roque.",
+    "acceptes": [
+     "b1c3",
+     "f1c4"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "consigne": "Aux Noirs : défends e5 en développant une pièce.",
+    "solution": [
+     "b8c6"
+    ],
+    "explication": "Le cavalier défend e5 et vient au centre. d6 défend aussi, mais enferme le fou f8.",
+    "acceptes": [
+     "d7d6",
+     "g8f6"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "consigne": "Sors ton fou vers une case active.",
+    "solution": [
+     "f1c4"
+    ],
+    "explication": "Fc4 vise f7, Fb5 met la pression sur c6. Les deux libèrent le roque.",
+    "acceptes": [
+     "f1b5"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "qcm",
+    "consigne": "Quel coup respecte le mieux les principes, après 1. e4 e5 ?",
+    "choix": [
+     "2. a4",
+     "2. Cf3",
+     "2. Dh5"
+    ],
+    "bonne": 1,
+    "explication": "Cf3 développe en attaquant. a4 ne fait rien pour le centre ; Dh5 sort la dame trop tôt."
+   }
+  ],
+  "erreurFrequente": "Jouer cinq coups de pions sur les ailes pendant que l'adversaire sort ses pièces.",
+  "recapitulatif": [
+   "Le centre.",
+   "Le développement, une pièce par coup.",
+   "Le roque, avant le dixième coup."
+  ],
+  "termes": [
+   "Centre",
+   "Développement",
+   "Ouverture"
+  ]
+ },
+ {
+  "id": "developpement",
+  "niveau": 2,
+  "titre": "L'avance de développement",
+  "objectif": "Ne pas perdre de temps dans l'ouverture.",
+  "explication": [
+   "Chaque coup d'ouverture est précieux. Une pièce qui bouge deux fois, un pion inutile, une dame chassée : autant de temps offerts à l'adversaire.",
+   "Quand tu es en avance, ouvre le jeu : tes pièces, déjà en place, arrivent les premières. Quand tu es en retard, garde la position fermée et rattrape-toi.",
+   "Un bon coup de développement fait deux choses : il sort une pièce et il crée une menace."
+  ],
+  "demonstration": {
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "etapes": [
+    {
+     "coup": "e2e4",
+     "texte": "Les Blancs prennent le centre."
+    },
+    {
+     "coup": "d7d5",
+     "texte": "La défense scandinave."
+    },
+    {
+     "coup": "e4d5",
+     "texte": "Prise."
+    },
+    {
+     "coup": "d8d5",
+     "texte": "La dame sort très tôt."
+    },
+    {
+     "coup": "b1c3",
+     "texte": "Le cavalier se développe en attaquant la dame : un temps gagné."
+    },
+    {
+     "coup": "d5a5",
+     "texte": "Elle doit rejouer."
+    },
+    {
+     "coup": "d2d4",
+     "texte": "Les Blancs ont un centre et de l'avance."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+    "consigne": "Développe une pièce en gagnant un temps.",
+    "solution": [
+     "b1c3"
+    ],
+    "explication": "Le cavalier attaque la dame, qui doit bouger encore.",
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "consigne": "Aux Noirs : développe une pièce vers une bonne case.",
+    "solution": [
+     "g8f6"
+    ],
+    "explication": "Cf6 attaque e4 ; Fc5 est l'autre grand coup.",
+    "acceptes": [
+     "f8c5",
+     "f8e7"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "qcm",
+    "consigne": "Lequel de ces coups perd un temps ?",
+    "choix": [
+     "Roquer",
+     "Rejouer un cavalier déjà bien placé",
+     "Sortir un fou"
+    ],
+    "bonne": 1,
+    "explication": "Une pièce, un coup : c'est la règle, sauf raison concrète."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Tu as trois pièces sorties, ton adversaire une seule. Que faire ?",
+    "choix": [
+     "Ouvrir des lignes au centre",
+     "Fermer la position"
+    ],
+    "bonne": 0,
+    "explication": "En avance de développement, ouvre le jeu avant qu'il ne se rattrape."
+   },
+   {
+    "type": "coup",
+    "fen": "rnbqk2r/pp3ppp/2p1pn2/8/2PP4/B2B1N2/P1P2PPP/R2QK2R b KQkq - 1 9",
+    "consigne": "Trait aux Noirs : l'adversaire a négligé son développement. Punis-le.",
+    "solution": [
+     "d8a5",
+     "d1d2",
+     "a5a3"
+    ],
+    "source": "R8nlC",
+    "explication": "9… Da5+ 10. Dd2 Dxa3."
+   },
+   {
+    "type": "coup",
+    "fen": "rnbqkbnr/p1pp2pp/1p6/4p3/4P3/2N5/PPPP1PPP/R1BQKB1R w KQkq - 0 5",
+    "consigne": "Trait aux Blancs : l'adversaire a négligé son développement. Punis-le.",
+    "solution": [
+     "d1h5",
+     "g7g6",
+     "h5e5",
+     "d8e7",
+     "e5h8"
+    ],
+    "source": "GPJj4",
+    "explication": "5. Dh5+ g6 6. Dxe5+ De7 7. Dxh8."
+   }
+  ],
+  "erreurFrequente": "Attaquer avec deux pièces pendant que les autres dorment.",
+  "recapitulatif": [
+   "Une pièce, un coup.",
+   "Développer en menaçant : un temps gagné.",
+   "En avance, ouvre ; en retard, ferme."
+  ],
+  "termes": [
+   "Temps",
+   "Développement"
+  ]
+ },
+ {
+  "id": "berger",
+  "niveau": 2,
+  "titre": "Parer le mat du berger",
+  "objectif": "Ne plus jamais perdre en quatre coups.",
+  "explication": [
+   "Le mat du berger vise f7, la case la plus fragile au début : seul le roi la défend. La dame blanche et le fou c4 l'attaquent ensemble.",
+   "La parade est simple. Défends f7 ou ferme la ligne de la dame, de préférence en développant une pièce. Face à Dh5, joue Cc6 pour défendre e5, puis g6 pour chasser la dame.",
+   "Ensuite, profite du temps gagné : chaque fois que la dame recule, tu développes."
+  ],
+  "demonstration": {
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "etapes": [
+    {
+     "coup": "e2e4",
+     "texte": "Les Blancs préparent le piège."
+    },
+    {
+     "coup": "e7e5",
+     "texte": "Réponse classique."
+    },
+    {
+     "coup": "d1h5",
+     "texte": "La dame sort et attaque e5."
+    },
+    {
+     "coup": "b8c6",
+     "texte": "On défend e5 en développant."
+    },
+    {
+     "coup": "f1c4",
+     "texte": "Menace : Dxf7 mat."
+    },
+    {
+     "coup": "g7g6",
+     "texte": "La dame est chassée et la diagonale fermée."
+    },
+    {
+     "coup": "h5f3",
+     "texte": "Nouvelle menace sur f7."
+    },
+    {
+     "coup": "g8f6",
+     "texte": "Bloquée, en développant. Les Noirs sont très bien."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+    "consigne": "Aux Noirs : pare le mat en chassant la dame.",
+    "solution": [
+     "g7g6"
+    ],
+    "explication": "g6 ferme la diagonale h5-f7. De7 défend aussi, mais gêne le fou.",
+    "acceptes": [
+     "d8e7",
+     "d8f6"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+    "consigne": "Aux Noirs : la dame vise encore f7. Bloque en développant.",
+    "solution": [
+     "g8f6"
+    ],
+    "explication": "Le cavalier ferme la colonne f et attaque e4.",
+    "acceptes": [
+     "d8f6"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+    "consigne": "Aux Blancs : les Noirs ont joué trop vite Cf6. Punis-les.",
+    "solution": [
+     "h5f7"
+    ],
+    "explication": "La dame, soutenue par le fou, donne mat."
+   },
+   {
+    "type": "coup",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+    "consigne": "Aux Noirs : la dame attaque e5. Quel est le meilleur coup ?",
+    "solution": [
+     "b8c6"
+    ],
+    "explication": "Il défend e5 et développe. Surtout pas g6 tout de suite : Dxe5+ gagnerait la tour h8.",
+    "acceptes": [
+     "g8f6",
+     "d8e7",
+     "d7d6"
+    ],
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "r1bqk2r/1pp2ppp/p2b4/4p3/2BB4/2P2Q2/PPP2PPP/R3K2R w KQkq - 0 11",
+    "consigne": "Trait aux Blancs : attaque le point faible.",
+    "solution": [
+     "f3f7"
+    ],
+    "source": "9ukRh",
+    "explication": "11. Dxf7#."
+   }
+  ],
+  "erreurFrequente": "Jouer Cf6 sans voir la menace sur f7. Demande-toi toujours ce que veut le dernier coup adverse.",
+  "recapitulatif": [
+   "f7 et f2 : les cases les plus fragiles.",
+   "Défends en développant.",
+   "Une dame sortie trop tôt te donne des temps."
+  ],
+  "termes": [
+   "Mat du berger",
+   "Temps"
+  ]
+ },
+ {
+  "id": "menaces",
+  "niveau": 2,
+  "titre": "Que veut l'adversaire ?",
+  "objectif": "Voir la menace avant qu'elle ne tombe.",
+  "explication": [
+   "Après chaque coup adverse, pose une seule question : que menace-t-il ? Imagine qu'il rejoue tout de suite. Que ferait-il ?",
+   "Si la menace est sérieuse, tu as quatre réponses : déplacer la pièce visée, la défendre, éliminer l'attaquant, ou créer une menace plus forte.",
+   "Cette question vaut mieux que cent coups d'ouverture appris par cœur. Elle évite presque toutes les gaffes."
+  ],
+  "demonstration": {
+   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "etapes": [
+    {
+     "coup": "c2c3",
+     "texte": "Les Blancs préparent d4."
+    },
+    {
+     "coup": "g8f6",
+     "texte": "Les Noirs attaquent e4."
+    },
+    {
+     "coup": "d2d3",
+     "texte": "La menace est vue et parée : e4 est défendu."
+    },
+    {
+     "coup": "e8g8",
+     "texte": "Les Noirs mettent leur roi à l'abri."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "3r4/1BQ1kp1p/3p1q2/6p1/3nPB2/3P2Pb/7P/6RK b - - 1 30",
+    "consigne": "Trait aux Noirs : l'adversaire menace. Trouve la bonne défense.",
+    "solution": [
+     "d8d7",
+     "f4d6",
+     "f6d6"
+    ],
+    "source": "pNdx3",
+    "explication": "30… Td7 31. Fxd6+ Dxd6."
+   },
+   {
+    "type": "coup",
+    "fen": "R7/p4pkp/2B3p1/1P6/3b1p2/7P/2r1KPP1/8 w - - 13 35",
+    "consigne": "Trait aux Blancs : l'adversaire menace. Trouve la bonne défense.",
+    "solution": [
+     "e2d3",
+     "c2a2",
+     "d3d4"
+    ],
+    "source": "GPyGX",
+    "explication": "35. Rd3 Ta2 36. Rxd4."
+   },
+   {
+    "type": "coup",
+    "fen": "8/p5pp/2k2p2/1p6/1P1P4/2P1n1P1/1PK2R1P/4r3 w - - 2 28",
+    "consigne": "Trait aux Blancs : l'adversaire menace. Trouve la bonne défense.",
+    "solution": [
+     "c2d2",
+     "e1b1",
+     "d2e3"
+    ],
+    "source": "mjqWA",
+    "explication": "28. Rd2 Tb1 29. Rxe3."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/1p6/8/p1Pbp1kP/5pP1/P4P1N/4K3 b - - 5 54",
+    "consigne": "Trait aux Noirs : l'adversaire menace. Trouve la bonne défense.",
+    "solution": [
+     "g4h3",
+     "h2f3",
+     "e4f3"
+    ],
+    "source": "vKELX",
+    "explication": "54… Rh3 55. Cxf3 exf3."
+   },
+   {
+    "type": "coup",
+    "fen": "1k1q1b1r/pp6/2p5/4Q1p1/6P1/2N5/PPP2PP1/5RK1 b - - 0 20",
+    "consigne": "Trait aux Noirs : l'adversaire menace. Trouve la bonne défense.",
+    "solution": [
+     "f8d6",
+     "e5h8",
+     "d8h8"
+    ],
+    "source": "k44Je",
+    "explication": "20… Fd6 21. Dxh8 Dxh8."
+   }
+  ],
+  "erreurFrequente": "Ne penser qu'à son propre plan. Un bon plan ne sert à rien si l'on perd une pièce au coup suivant.",
+  "recapitulatif": [
+   "Que menace-t-il ?",
+   "Fuir, défendre, éliminer ou contre-attaquer.",
+   "La question se pose à chaque coup."
+  ],
+  "termes": [
+   "Menace",
+   "Gaffe"
+  ]
+ }
+]
