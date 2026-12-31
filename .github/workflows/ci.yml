@@ -121,16 +121,31 @@ jobs:
       - name: Tests unitaires et d'interface
         run: |
           set -o pipefail
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | test("iOS-")) | .key as $k | .value[] | select(.name == "iPhone 17 Pro Max") | {id: .udid, v: ($k | [scan("[0-9]+") | tonumber])}] | sort_by(.v) | last | .id')
+          echo "SIMULATEUR=$id" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$id" -b > /dev/null
+          xcrun simctl ui "$id" appearance light
           xcodebuild test -project KazEchecs.xcodeproj -scheme KazEchecs \
-            -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=latest' \
+            -destination "id=$id" \
             -resultBundlePath build/tests.xcresult CODE_SIGNING_ALLOWED=NO > build-tests.log 2>&1 \
             || { grep -E '(error|failed): |error:|✘' build-tests.log | grep -v CoreData | sort -u | head -80; tail -40 build-tests.log; exit 1; }
           grep -E 'Test (Case|run|Suite)|passed|Executed' build-tests.log | tail -60
+          grep -E 'measured.*average' build-tests.log | cut -c1-400 || true
+      - name: Thème sombre de l'iPhone
+        if: ${{ !cancelled() && env.SIMULATEUR != '' }}
+        run: |
+          xcrun simctl bootstatus "$SIMULATEUR" -b > /dev/null
+          xcrun simctl ui "$SIMULATEUR" appearance dark
+          TEST_RUNNER_THEME_SYSTEME=sombre xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
+            -destination "id=$SIMULATEUR" -only-testing:KazEchecsTestsUI/ParcoursTests/testSuitLeThemeDuSysteme \
+            -resultBundlePath build/theme.xcresult CODE_SIGNING_ALLOWED=NO > theme.log 2>&1 || { grep -E 'error:' theme.log | sort -u | head; tail -20 theme.log; exit 1; }
+          grep -E 'Test Case.*passed' theme.log
       - name: Captures et catalogue de chaînes
         if: always()
         run: |
           mkdir -p build/captures
           xcrun xcresulttool export attachments --path build/tests.xcresult --output-path build/captures || true
+          xcrun xcresulttool export attachments --path build/theme.xcresult --output-path build/captures/theme || true
           cp App/Ressources/Localizable.xcstrings build/captures/ || true
           find ~/Library/Developer/Xcode/DerivedData -path '*KazEchecs.build*' -name '*.stringsdata' -print0 | xargs -0 -n 500 xcrun xcstringstool sync build/captures/Localizable.xcstrings --stringsdata || true
       - uses: actions/upload-artifact@v4

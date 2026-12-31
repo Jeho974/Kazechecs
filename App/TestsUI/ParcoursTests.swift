@@ -52,6 +52,7 @@ final class ParcoursTests: XCTestCase {
         toucher(app.buttons["adversaire-maeva"], app)
         let blancs = app.buttons["Blancs"]
         toucher(blancs, app)
+        sleep(1)
         capturer("03-configuration")
         toucher(app.buttons["commencer"], app)
         attendre(app.staticTexts["statut"], "À toi")
@@ -195,16 +196,14 @@ final class ParcoursTests: XCTestCase {
         capturer("35-sombre-partie")
     }
 
-    /// Par défaut, l'app suit le thème de l'iPhone.
+    /// Par défaut, l'app suit le thème de l'iPhone. La CI joue ce test deux fois, simulateur clair puis sombre :
+    /// `XCUIDevice.appearance` est sans effet sous `xcodebuild` avec iOS 26.
     @MainActor func testSuitLeThemeDuSysteme() {
-        defer { XCUIDevice.shared.appearance = .light }
-        let app = lancer()
-        XCTAssertGreaterThan(luminosite(), 0.6)
-        XCUIDevice.shared.appearance = .dark
-        sleep(3)
-        XCTAssertEqual(XCUIDevice.shared.appearance, .dark)
-        XCTAssertLessThan(luminosite(), 0.4)
-        XCTAssertTrue(app.exists)
+        let sombre = ProcessInfo.processInfo.environment["THEME_SYSTEME"] == "sombre"
+        _ = lancer()
+        sleep(1)
+        capturer(sombre ? "36-systeme-sombre" : "36-systeme-clair")
+        if sombre { XCTAssertLessThan(luminosite(), 0.4) } else { XCTAssertGreaterThan(luminosite(), 0.6) }
     }
 
     @MainActor func testLancement() {

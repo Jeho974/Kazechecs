@@ -6,6 +6,8 @@ import SwiftUI
 
 /// Accueil : séance du jour, reprises et progression.
 struct AccueilVue: View {
+    @Environment(\.dynamicTypeSize) private var taille
+    @ScaledMetric(relativeTo: .subheadline) private var largeurSymbole = 24.0
     @Environment(Navigateur.self) private var nav
     @State private var seance: [EtapeSeance]?
     @State private var sauvegardee: SessionPartie.Sauvegarde?
@@ -28,7 +30,9 @@ struct AccueilVue: View {
                     }
                     carteSeance
                     Carte {
-                        HStack {
+                        // Très grand texte : une ligne par chiffre, sans rien réduire ni couper.
+                        let pile = taille.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout())
+                        pile {
                             chiffre("\(m.serie)", m.serie > 1 ? "jours d'affilée" : "jour d'affilée", "flame")
                             Divider()
                             chiffre("\(jour?.puzzles ?? 0)/\(d.objectifPuzzles)", "puzzles aujourd'hui", "puzzlepiece")
@@ -68,10 +72,12 @@ struct AccueilVue: View {
         }
     }
     private func chiffre(_ v: String, _ t: LocalizedStringKey, _ s: String) -> some View {
-        VStack(spacing: 3) {
-            Label { Text(verbatim: v).font(.title2.bold().monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5) } icon: { Image(systemName: s).foregroundStyle(Palette.curcuma).imageScale(.small) }.labelStyle(.titleAndIcon)
-            Text(t).font(.caption).foregroundStyle(Palette.encreDouce).multilineTextAlignment(.center)
-        }.frame(maxWidth: .infinity).accessibilityElement(children: .combine)
+        let grand = taille.isAccessibilitySize
+        let pile = grand ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 3))
+        return pile {
+            Label { Text(verbatim: v).font(.title2.bold().monospacedDigit()) } icon: { Image(systemName: s).foregroundStyle(Palette.curcuma).imageScale(.small) }.labelStyle(.titleAndIcon)
+            Text(t).font(.caption).foregroundStyle(Palette.encreDouce).multilineTextAlignment(grand ? .leading : .center)
+        }.frame(maxWidth: .infinity, alignment: grand ? .leading : .center).accessibilityElement(children: .combine)
     }
     private var carteSeance: some View {
         let minutes = Profil.commun.d.dureeSeance, l = Planificateur.composer(minutes: minutes, etat: .actuel)
@@ -79,7 +85,12 @@ struct AccueilVue: View {
             HStack { TitreSection("Ta séance"); Spacer()
                 Picker("Durée", selection: .init(get: { minutes }, set: { Profil.commun.d.dureeSeance = $0 })) { ForEach([10, 20, 30], id: \.self) { Text("\($0) min").tag($0) } }.pickerStyle(.segmented).frame(maxWidth: 200)
             }
-            ForEach(l) { e in Label { Text(verbatim: e.titre) } icon: { Image(systemName: e.symbole).foregroundStyle(Palette.lagon) }.font(.subheadline) }
+            ForEach(l) { e in
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Image(systemName: e.symbole).foregroundStyle(Palette.lagon).frame(width: largeurSymbole).accessibilityHidden(true)
+                    Text(verbatim: e.titre)
+                }.font(.subheadline)
+            }
             Button("Commencer la séance") { seance = l }.buttonStyle(.principal).accessibilityIdentifier("seance")
         }
     }
