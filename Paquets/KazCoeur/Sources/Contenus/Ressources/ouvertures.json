@@ -1,0 +1,1422 @@
+[
+ {
+  "id": "italienne",
+  "nom": "Partie italienne",
+  "famille": "Jeux ouverts (1. e4 e5)",
+  "camp": "blanc",
+  "eco": "C50-C54",
+  "idee": "Développement rapide et pression sur f7. L'ouverture idéale pour apprendre.",
+  "planBlancs": [
+   "Préparer d4 avec c3.",
+   "Mettre le roi à l'abri, puis manœuvrer le cavalier b1 vers g3 par d2 et f1.",
+   "Garder le fou c4 en le repliant sur b3 ou a2."
+  ],
+  "planNoirs": [
+   "Égaliser au centre par d6 puis d5 au bon moment.",
+   "Échanger le fou c4 avec Fe6.",
+   "Contre-attaquer e4."
+  ],
+  "lignes": [
+   {
+    "nom": "Giuoco Pianissimo",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "f1c4",
+     "f8c5",
+     "c2c3",
+     "g8f6",
+     "d2d3",
+     "d7d6",
+     "e1g1",
+     "a7a6",
+     "f1e1",
+     "e8g8"
+    ],
+    "notes": {
+     "5": "Le fou vise f7.",
+     "7": "c3 prépare d4.",
+     "9": "d3 : jeu calme, on garde la tension.",
+     "12": "a6 donne une retraite au fou en a7."
+    }
+   },
+   {
+    "nom": "Attaque au centre",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "f1c4",
+     "f8c5",
+     "c2c3",
+     "g8f6",
+     "d2d4",
+     "e5d4",
+     "c3d4",
+     "c5b4",
+     "c1d2",
+     "b4d2",
+     "b1d2",
+     "d7d5"
+    ],
+    "notes": {
+     "9": "Les Blancs prennent tout le centre.",
+     "12": "L'échec est nécessaire.",
+     "16": "La riposte clé : ne laisse jamais ce centre avancer."
+    }
+   },
+   {
+    "nom": "Deux cavaliers",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "f1c4",
+     "g8f6",
+     "f3g5",
+     "d7d5",
+     "e4d5",
+     "c6a5",
+     "c4b5",
+     "c7c6",
+     "d5c6",
+     "b7c6"
+    ],
+    "notes": {
+     "7": "Attaque directe de f7.",
+     "8": "La seule bonne défense.",
+     "10": "Cxd5 est jouable mais très risqué.",
+     "14": "Les Noirs ont un pion de moins, et l'initiative."
+    }
+   },
+   {
+    "nom": "L'attaque Fegatello",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "f1c4",
+     "g8f6",
+     "f3g5",
+     "d7d5",
+     "e4d5",
+     "f6d5",
+     "g5f7",
+     "e8f7",
+     "d1f3",
+     "f7e6",
+     "b1c3"
+    ],
+    "notes": {
+     "10": "Naturel, mais dangereux.",
+     "11": "Le sacrifice attire le roi.",
+     "13": "Échec et attaque de d5.",
+     "15": "Le roi noir est au milieu de l'échiquier."
+    }
+   }
+  ]
+ },
+ {
+  "id": "espagnole",
+  "nom": "Partie espagnole",
+  "famille": "Jeux ouverts (1. e4 e5)",
+  "camp": "blanc",
+  "eco": "C60-C99",
+  "idee": "Le fou en b5 attaque le défenseur de e5. Une pression de longue durée, jouée au plus haut niveau depuis des siècles.",
+  "planBlancs": [
+   "Construire le centre avec c3 et d4.",
+   "Manœuvrer Cb1-d2-f1-g3 vers le roi.",
+   "Jouer a4 pour attaquer l'aile dame noire."
+  ],
+  "planNoirs": [
+   "Chasser le fou par a6 et b5.",
+   "Tenir e5, puis jouer Ca5 et c5.",
+   "Avec l'attaque Marshall, offrir un pion pour l'initiative."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante fermée",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "f1b5",
+     "a7a6",
+     "b5a4",
+     "g8f6",
+     "e1g1",
+     "f8e7",
+     "f1e1",
+     "b7b5",
+     "a4b3",
+     "d7d6",
+     "c2c3",
+     "e8g8",
+     "h2h3"
+    ],
+    "notes": {
+     "5": "Le fou met la pression sur c6.",
+     "6": "On lui pose la question.",
+     "9": "e4 n'est pas vraiment en prise : la tour récupère le pion.",
+     "17": "h3 empêche Fg4 avant de jouer d4."
+    }
+   },
+   {
+    "nom": "Variante d'échange",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "f1b5",
+     "a7a6",
+     "b5c6",
+     "d7c6",
+     "e1g1",
+     "f7f6",
+     "d2d4",
+     "e5d4",
+     "f3d4",
+     "c6c5"
+    ],
+    "notes": {
+     "7": "Structure contre paire de fous.",
+     "10": "Solide, et e5 est défendu.",
+     "14": "Les Noirs acceptent la finale et comptent sur leurs fous."
+    }
+   },
+   {
+    "nom": "Défense berlinoise",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "f1b5",
+     "g8f6",
+     "e1g1",
+     "f6e4",
+     "d2d4",
+     "e4d6",
+     "b5c6",
+     "d7c6",
+     "d4e5",
+     "d6f5",
+     "d1d8",
+     "e8d8"
+    ],
+    "notes": {
+     "6": "Le « mur de Berlin ».",
+     "16": "Sans dames, le roi noir ne risque presque rien."
+    }
+   },
+   {
+    "nom": "Piège : l'arche de Noé",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "f1b5",
+     "a7a6",
+     "b5a4",
+     "d7d6",
+     "d2d4",
+     "b7b5",
+     "a4b3",
+     "c6d4",
+     "f3d4",
+     "e5d4",
+     "d1d4",
+     "c7c5",
+     "d4d5",
+     "c8e6",
+     "d5c6",
+     "e6d7",
+     "c6d5",
+     "c5c4"
+    ],
+    "notes": {
+     "15": "L'erreur : la dame prend sans réfléchir.",
+     "16": "Elle doit fuir.",
+     "22": "Le fou b3 est enfermé par les pions."
+    },
+    "piege": "noirs"
+   }
+  ]
+ },
+ {
+  "id": "ecossaise",
+  "nom": "Partie écossaise",
+  "famille": "Jeux ouverts (1. e4 e5)",
+  "camp": "blanc",
+  "eco": "C44-C45",
+  "idee": "Les Blancs ouvrent le centre dès le troisième coup : jeu clair et pièces actives.",
+  "planBlancs": [
+   "Profiter de l'espace et de la case e4.",
+   "Développer vite, roquer des deux côtés selon le cas."
+  ],
+  "planNoirs": [
+   "Attaquer d4 ou e4 sans tarder.",
+   "Utiliser Fc5 et Df6 pour gagner des temps."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante classique",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "d2d4",
+     "e5d4",
+     "f3d4",
+     "f8c5",
+     "c1e3",
+     "d8f6",
+     "c2c3",
+     "g8e7",
+     "f1c4",
+     "e8g8",
+     "e1g1"
+    ],
+    "notes": {
+     "5": "On ouvre tout de suite.",
+     "8": "Les Noirs attaquent d4.",
+     "10": "La dame ajoute un attaquant.",
+     "11": "Et les Blancs un défenseur."
+    }
+   },
+   {
+    "nom": "Variante Mieses",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "d2d4",
+     "e5d4",
+     "f3d4",
+     "g8f6",
+     "d4c6",
+     "b7c6",
+     "e4e5",
+     "d8e7",
+     "d1e2",
+     "f6d5",
+     "c2c4"
+    ],
+    "notes": {
+     "11": "Le pion chasse le cavalier.",
+     "12": "Il est attaqué à son tour.",
+     "15": "Une position déséquilibrée et riche."
+    }
+   }
+  ]
+ },
+ {
+  "id": "gambit-roi",
+  "nom": "Gambit du roi",
+  "famille": "Jeux ouverts (1. e4 e5)",
+  "camp": "blanc",
+  "eco": "C30-C39",
+  "idee": "Un pion pour le centre et la colonne f. Romantique, risqué, très instructif.",
+  "planBlancs": [
+   "Ouvrir la colonne f vers f7.",
+   "Occuper le centre avec d4.",
+   "Développer vite, sans craindre les sacrifices."
+  ],
+  "planNoirs": [
+   "Accepter et rendre le pion au bon moment.",
+   "Frapper au centre par d5."
+  ],
+  "lignes": [
+   {
+    "nom": "Gambit accepté",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "f2f4",
+     "e5f4",
+     "g1f3",
+     "d7d5",
+     "e4d5",
+     "g8f6",
+     "f1b5",
+     "c7c6",
+     "d5c6",
+     "b8c6",
+     "d2d4"
+    ],
+    "notes": {
+     "3": "L'offre.",
+     "5": "Cf3 empêche l'échec en h4.",
+     "6": "Les Noirs rendent le pion pour se développer.",
+     "13": "Les Blancs veulent reprendre f4."
+    }
+   },
+   {
+    "nom": "Contre-gambit Falkbeer",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "f2f4",
+     "d7d5",
+     "e4d5",
+     "e5e4",
+     "d2d3",
+     "g8f6",
+     "d3e4",
+     "f6e4",
+     "g1f3",
+     "f8c5"
+    ],
+    "notes": {
+     "4": "Répondre à un gambit par un autre.",
+     "6": "Le pion gêne le développement blanc.",
+     "7": "Il faut l'attaquer aussitôt."
+    }
+   },
+   {
+    "nom": "L'erreur à éviter : l'échec en h4",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "f2f4",
+     "e5f4",
+     "d2d4",
+     "d8h4",
+     "e1e2",
+     "d7d5"
+    ],
+    "notes": {
+     "5": "Trop pressé : la diagonale e1-h4 est ouverte.",
+     "6": "Le roi doit bouger.",
+     "8": "Les Noirs attaquent un roi au centre."
+    }
+   }
+  ]
+ },
+ {
+  "id": "petrov",
+  "nom": "Défense russe",
+  "famille": "Jeux ouverts (1. e4 e5)",
+  "camp": "noir",
+  "eco": "C42-C43",
+  "idee": "Au lieu de défendre e5, les Noirs attaquent e4. Symétrique et très solide.",
+  "planBlancs": [
+   "Profiter du petit temps d'avance.",
+   "Jouer c4 pour contester d5."
+  ],
+  "planNoirs": [
+   "Tenir e4 avec d5.",
+   "Échanger les pièces et égaliser."
+  ],
+  "lignes": [
+   {
+    "nom": "Ligne principale",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "g8f6",
+     "f3e5",
+     "d7d6",
+     "e5f3",
+     "f6e4",
+     "d2d4",
+     "d6d5",
+     "f1d3",
+     "b8c6",
+     "e1g1",
+     "f8e7",
+     "c2c4",
+     "c6b4"
+    ],
+    "notes": {
+     "4": "La contre-attaque.",
+     "6": "On chasse d'abord le cavalier.",
+     "10": "Le cavalier e4 est soutenu.",
+     "16": "Les Noirs questionnent le fou d3."
+    }
+   },
+   {
+    "nom": "Piège : la copie trop fidèle",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "g8f6",
+     "f3e5",
+     "f6e4",
+     "d1e2",
+     "e4f6",
+     "e5c6"
+    ],
+    "notes": {
+     "6": "L'erreur : il fallait jouer d6.",
+     "7": "La dame attaque le cavalier.",
+     "9": "Échec à la découverte : la dame noire est perdue."
+    },
+    "piege": "blancs"
+   }
+  ]
+ },
+ {
+  "id": "sicilienne",
+  "nom": "Défense sicilienne",
+  "famille": "Jeux semi-ouverts (1. e4)",
+  "camp": "noir",
+  "eco": "B20-B99",
+  "idee": "Les Noirs échangent un pion d'aile contre un pion central et jouent pour gagner.",
+  "planBlancs": [
+   "Développer vite et attaquer le roi.",
+   "Selon la variante : grand roque, puis g4 et h4.",
+   "Occuper la case d5."
+  ],
+  "planNoirs": [
+   "Exploiter la colonne c semi-ouverte.",
+   "Attaquer à l'aile dame avec b5.",
+   "Préparer la rupture d5."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante Najdorf",
+    "coups": [
+     "e2e4",
+     "c7c5",
+     "g1f3",
+     "d7d6",
+     "d2d4",
+     "c5d4",
+     "f3d4",
+     "g8f6",
+     "b1c3",
+     "a7a6",
+     "c1e3",
+     "e7e5",
+     "d4b3",
+     "c8e6",
+     "f2f3",
+     "f8e7",
+     "d1d2"
+    ],
+    "notes": {
+     "2": "Le combat commence.",
+     "6": "Un pion c contre un pion d : la colonne c s'ouvre.",
+     "10": "a6 prend b5 et prépare b5.",
+     "12": "Les Noirs chassent le cavalier, au prix de la case d5."
+    }
+   },
+   {
+    "nom": "Variante du Dragon",
+    "coups": [
+     "e2e4",
+     "c7c5",
+     "g1f3",
+     "d7d6",
+     "d2d4",
+     "c5d4",
+     "f3d4",
+     "g8f6",
+     "b1c3",
+     "g7g6",
+     "c1e3",
+     "f8g7",
+     "f2f3",
+     "e8g8",
+     "d1d2",
+     "b8c6",
+     "e1c1"
+    ],
+    "notes": {
+     "10": "Le fou ira sur la grande diagonale.",
+     "13": "f3 soutient e4 et prépare l'attaque.",
+     "17": "Roques opposés : la course est lancée."
+    }
+   },
+   {
+    "nom": "Variante Taïmanov",
+    "coups": [
+     "e2e4",
+     "c7c5",
+     "g1f3",
+     "e7e6",
+     "d2d4",
+     "c5d4",
+     "f3d4",
+     "b8c6",
+     "b1c3",
+     "d8c7",
+     "c1e3",
+     "a7a6",
+     "d1d2",
+     "g8f6",
+     "e1c1",
+     "f8b4"
+    ],
+    "notes": {
+     "4": "Souple : le fou f8 garde toutes ses options.",
+     "10": "La dame contrôle e5.",
+     "16": "Pression sur e4."
+    }
+   },
+   {
+    "nom": "Variante Alapine",
+    "coups": [
+     "e2e4",
+     "c7c5",
+     "c2c3",
+     "g8f6",
+     "e4e5",
+     "f6d5",
+     "d2d4",
+     "c5d4",
+     "g1f3",
+     "b8c6",
+     "c3d4",
+     "d7d6",
+     "f1c4"
+    ],
+    "notes": {
+     "3": "Les Blancs préparent d4.",
+     "4": "La meilleure réponse : attaquer e4.",
+     "12": "On conteste e5 aussitôt."
+    }
+   },
+   {
+    "nom": "Piège : le fou enfermé",
+    "coups": [
+     "e2e4",
+     "c7c5",
+     "g1f3",
+     "b8c6",
+     "f1c4",
+     "e7e6",
+     "e1g1",
+     "a7a6",
+     "a2a3",
+     "b7b5",
+     "c4a2",
+     "c5c4"
+    ],
+    "notes": {
+     "5": "Le fou regarde un mur : e6 arrive.",
+     "10": "Il est chassé.",
+     "12": "Le fou a2 est enterré pour longtemps."
+    }
+   }
+  ]
+ },
+ {
+  "id": "francaise",
+  "nom": "Défense française",
+  "famille": "Jeux semi-ouverts (1. e4)",
+  "camp": "noir",
+  "eco": "C00-C19",
+  "idee": "Une chaîne solide, un contre-jeu à l'aile dame, et un fou c8 à libérer.",
+  "planBlancs": [
+   "Garder l'espace gagné par e5.",
+   "Attaquer à l'aile roi.",
+   "Soutenir d4 avec c3."
+  ],
+  "planNoirs": [
+   "Attaquer la chaîne par c5, puis f6.",
+   "Résoudre le problème du fou c8.",
+   "Pression sur d4 avec Cc6 et Db6."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante d'avance",
+    "coups": [
+     "e2e4",
+     "e7e6",
+     "d2d4",
+     "d7d5",
+     "e4e5",
+     "c7c5",
+     "c2c3",
+     "b8c6",
+     "g1f3",
+     "d8b6",
+     "a2a3",
+     "g8h6",
+     "b2b4",
+     "c5d4",
+     "c3d4",
+     "h6f5"
+    ],
+    "notes": {
+     "5": "Les Blancs ferment le centre.",
+     "6": "On attaque la base de la chaîne.",
+     "10": "Encore un attaquant sur d4.",
+     "16": "Le cavalier arrive sur sa meilleure case."
+    }
+   },
+   {
+    "nom": "Variante Winawer",
+    "coups": [
+     "e2e4",
+     "e7e6",
+     "d2d4",
+     "d7d5",
+     "b1c3",
+     "f8b4",
+     "e4e5",
+     "c7c5",
+     "a2a3",
+     "b4c3",
+     "b2c3",
+     "g8e7",
+     "d1g4",
+     "d8c7"
+    ],
+    "notes": {
+     "6": "Le clouage attaque e4.",
+     "10": "Les Noirs abîment la structure.",
+     "13": "La dame vise g7.",
+     "14": "Les Noirs offrent des pions pour l'initiative."
+    }
+   },
+   {
+    "nom": "Variante Tarrasch",
+    "coups": [
+     "e2e4",
+     "e7e6",
+     "d2d4",
+     "d7d5",
+     "b1d2",
+     "g8f6",
+     "e4e5",
+     "f6d7",
+     "f1d3",
+     "c7c5",
+     "c2c3",
+     "b8c6",
+     "g1e2",
+     "c5d4",
+     "c3d4",
+     "f7f6"
+    ],
+    "notes": {
+     "5": "Le cavalier évite le clouage.",
+     "16": "La seconde rupture, contre la tête de la chaîne."
+    }
+   },
+   {
+    "nom": "Piège : le pion d4 empoisonné",
+    "coups": [
+     "e2e4",
+     "e7e6",
+     "d2d4",
+     "d7d5",
+     "e4e5",
+     "c7c5",
+     "c2c3",
+     "b8c6",
+     "g1f3",
+     "d8b6",
+     "f1d3",
+     "c5d4",
+     "c3d4",
+     "c6d4",
+     "f3d4",
+     "b6d4",
+     "d3b5"
+    ],
+    "notes": {
+     "12": "On échange d'abord.",
+     "14": "Un cavalier trop gourmand : il manquait Fd7.",
+     "17": "Échec à la découverte : la dame est perdue."
+    },
+    "piege": "blancs"
+   }
+  ]
+ },
+ {
+  "id": "caro-kann",
+  "nom": "Défense Caro-Kann",
+  "famille": "Jeux semi-ouverts (1. e4)",
+  "camp": "noir",
+  "eco": "B10-B19",
+  "idee": "La solidité de la Française, avec un fou c8 libre.",
+  "planBlancs": [
+   "Gagner de l'espace avec e5.",
+   "Chasser le fou f5 avec h4 et Cg3.",
+   "Jouer c4 dans l'attaque Panov."
+  ],
+  "planNoirs": [
+   "Sortir le fou avant e6.",
+   "Préparer c5.",
+   "Viser une finale saine."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante classique",
+    "coups": [
+     "e2e4",
+     "c7c6",
+     "d2d4",
+     "d7d5",
+     "b1c3",
+     "d5e4",
+     "c3e4",
+     "c8f5",
+     "e4g3",
+     "f5g6",
+     "h2h4",
+     "h7h6",
+     "g1f3",
+     "b8d7",
+     "h4h5",
+     "g6h7",
+     "f1d3",
+     "h7d3",
+     "d1d3"
+    ],
+    "notes": {
+     "2": "c6 prépare d5.",
+     "8": "Le fou sort : tout l'intérêt de l'ouverture.",
+     "12": "h6 évite h5 et l'enfermement du fou."
+    }
+   },
+   {
+    "nom": "Variante d'avance",
+    "coups": [
+     "e2e4",
+     "c7c6",
+     "d2d4",
+     "d7d5",
+     "e4e5",
+     "c8f5",
+     "g1f3",
+     "e7e6",
+     "f1e2",
+     "c6c5",
+     "c1e3",
+     "d8b6",
+     "b1c3",
+     "b8c6"
+    ],
+    "notes": {
+     "6": "Dehors avant e6.",
+     "10": "La rupture, même au prix d'un temps."
+    }
+   },
+   {
+    "nom": "Attaque Panov",
+    "coups": [
+     "e2e4",
+     "c7c6",
+     "d2d4",
+     "d7d5",
+     "e4d5",
+     "c6d5",
+     "c2c4",
+     "g8f6",
+     "b1c3",
+     "e7e6",
+     "g1f3",
+     "f8e7",
+     "c4d5",
+     "f6d5",
+     "f1d3"
+    ],
+    "notes": {
+     "7": "Les Blancs veulent des pièces actives.",
+     "14": "Il en sortira un pion isolé en d4."
+    }
+   },
+   {
+    "nom": "Piège : le mat en d6",
+    "coups": [
+     "e2e4",
+     "c7c6",
+     "d2d4",
+     "d7d5",
+     "b1c3",
+     "d5e4",
+     "c3e4",
+     "b8d7",
+     "d1e2",
+     "g8f6",
+     "e4d6"
+    ],
+    "notes": {
+     "8": "Solide, mais attention à la suite.",
+     "9": "La dame regarde e7 à travers l'échiquier.",
+     "10": "Naturel, et perdant.",
+     "11": "Le pion e7 est cloué : mat."
+    },
+    "piege": "blancs"
+   }
+  ]
+ },
+ {
+  "id": "scandinave",
+  "nom": "Défense scandinave",
+  "famille": "Jeux semi-ouverts (1. e4)",
+  "camp": "noir",
+  "eco": "B01",
+  "idee": "Attaquer e4 dès le premier coup. Peu de théorie, des schémas clairs.",
+  "planBlancs": [
+   "Gagner des temps sur la dame noire.",
+   "Prendre le centre avec d4."
+  ],
+  "planNoirs": [
+   "Placer la dame en a5 ou d6.",
+   "Structure solide avec c6 et e6, fou en f5 ou g4."
+  ],
+  "lignes": [
+   {
+    "nom": "Dame en a5",
+    "coups": [
+     "e2e4",
+     "d7d5",
+     "e4d5",
+     "d8d5",
+     "b1c3",
+     "d5a5",
+     "d2d4",
+     "g8f6",
+     "g1f3",
+     "c7c6",
+     "f1c4",
+     "c8f5",
+     "c1d2",
+     "e7e6"
+    ],
+    "notes": {
+     "5": "Un temps gagné.",
+     "6": "La case la plus solide.",
+     "10": "La dame aura une retraite.",
+     "12": "Le fou sort avant e6."
+    }
+   },
+   {
+    "nom": "Variante moderne",
+    "coups": [
+     "e2e4",
+     "d7d5",
+     "e4d5",
+     "g8f6",
+     "d2d4",
+     "f6d5",
+     "g1f3",
+     "g7g6",
+     "c2c4",
+     "d5b6",
+     "b1c3",
+     "f8g7"
+    ],
+    "notes": {
+     "4": "On reprendra avec le cavalier.",
+     "10": "Il reste actif et surveille c4."
+    }
+   }
+  ]
+ },
+ {
+  "id": "gambit-dame",
+  "nom": "Gambit dame",
+  "famille": "Jeux fermés (1. d4 d5)",
+  "camp": "blanc",
+  "eco": "D06-D69",
+  "idee": "Le pion c attaque d5. Un combat stratégique pour le centre.",
+  "planBlancs": [
+   "Pression sur la colonne c.",
+   "Attaque de minorité dans la variante d'échange.",
+   "Rupture e4."
+  ],
+  "planNoirs": [
+   "Tenir d5, puis jouer c5.",
+   "Activer le fou c8.",
+   "Échanger des pièces pour respirer."
+  ],
+  "lignes": [
+   {
+    "nom": "Refusé, ligne orthodoxe",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "e7e6",
+     "b1c3",
+     "g8f6",
+     "c1g5",
+     "f8e7",
+     "e2e3",
+     "e8g8",
+     "g1f3",
+     "h7h6",
+     "g5h4",
+     "b7b6"
+    ],
+    "notes": {
+     "3": "L'offre n'en est pas une : le pion se récupère.",
+     "7": "Le clouage augmente la pression.",
+     "14": "Le fou ira en b7."
+    }
+   },
+   {
+    "nom": "Variante d'échange",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "e7e6",
+     "b1c3",
+     "g8f6",
+     "c4d5",
+     "e6d5",
+     "c1g5",
+     "f8e7",
+     "e2e3",
+     "c7c6",
+     "f1d3",
+     "e8g8",
+     "d1c2",
+     "b8d7"
+    ],
+    "notes": {
+     "7": "La structure est fixée.",
+     "15": "Prépare le plan b4-b5 : l'attaque de minorité."
+    }
+   },
+   {
+    "nom": "Gambit accepté",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "d5c4",
+     "g1f3",
+     "g8f6",
+     "e2e3",
+     "e7e6",
+     "f1c4",
+     "c7c5",
+     "e1g1",
+     "a7a6"
+    ],
+    "notes": {
+     "4": "Les Noirs prennent, mais ne garderont pas le pion.",
+     "10": "Aussitôt, on attaque d4."
+    }
+   },
+   {
+    "nom": "Piège : l'éléphant",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "e7e6",
+     "b1c3",
+     "g8f6",
+     "c1g5",
+     "b8d7",
+     "c4d5",
+     "e6d5",
+     "c3d5",
+     "f6d5",
+     "g5d8",
+     "f8b4",
+     "d1d2",
+     "b4d2",
+     "e1d2",
+     "e8d8"
+    ],
+    "notes": {
+     "11": "Les Blancs croient le cavalier cloué.",
+     "12": "Il ne l'était qu'en apparence.",
+     "14": "Un échec, et la dame revient avec une pièce de plus."
+    },
+    "piege": "noirs"
+   }
+  ]
+ },
+ {
+  "id": "slave",
+  "nom": "Défense slave",
+  "famille": "Jeux fermés (1. d4 d5)",
+  "camp": "noir",
+  "eco": "D10-D19",
+  "idee": "Défendre d5 avec c6 pour garder libre le fou c8.",
+  "planBlancs": [
+   "Récupérer c4 avec a4.",
+   "Prendre le centre avec e4."
+  ],
+  "planNoirs": [
+   "Sortir le fou en f5 ou g4.",
+   "Prendre c4 au bon moment.",
+   "Rompre par c5 ou e5."
+  ],
+  "lignes": [
+   {
+    "nom": "Ligne principale",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "c7c6",
+     "g1f3",
+     "g8f6",
+     "b1c3",
+     "d5c4",
+     "a2a4",
+     "c8f5",
+     "e2e3",
+     "e7e6",
+     "f1c4",
+     "f8b4",
+     "e1g1",
+     "e8g8"
+    ],
+    "notes": {
+     "4": "Solide, et le fou c8 reste libre.",
+     "8": "Menace b5.",
+     "9": "a4 l'empêche, mais affaiblit b4.",
+     "14": "Justement."
+    }
+   },
+   {
+    "nom": "Semi-slave",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "c7c6",
+     "g1f3",
+     "g8f6",
+     "b1c3",
+     "e7e6",
+     "e2e3",
+     "b8d7",
+     "f1d3",
+     "d5c4",
+     "d3c4",
+     "b7b5",
+     "c4d3",
+     "c8b7"
+    ],
+    "notes": {
+     "8": "Une forteresse souple.",
+     "12": "Au bon moment, on prend et on gagne de l'espace."
+    }
+   }
+  ]
+ },
+ {
+  "id": "londres",
+  "nom": "Système de Londres",
+  "famille": "Jeux fermés (1. d4 d5)",
+  "camp": "blanc",
+  "eco": "D02",
+  "idee": "Le même schéma contre presque tout : d4, Ff4, e3, c3.",
+  "planBlancs": [
+   "Installer un cavalier en e5.",
+   "Attaquer à l'aile roi avec Fd3 et Df3.",
+   "Ou jouer e4."
+  ],
+  "planNoirs": [
+   "Attaquer d4 et b2 par c5 et Db6.",
+   "Échanger le fou f4."
+  ],
+  "lignes": [
+   {
+    "nom": "Schéma de base",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c1f4",
+     "g8f6",
+     "e2e3",
+     "c7c5",
+     "c2c3",
+     "b8c6",
+     "b1d2",
+     "e7e6",
+     "g1f3",
+     "f8d6",
+     "f4g3",
+     "e8g8",
+     "f1d3"
+    ],
+    "notes": {
+     "3": "Le fou sort avant e3.",
+     "7": "Le triangle c3-d4-e3.",
+     "13": "Le fou se replie : l'échanger en g3 ouvrirait la colonne h."
+    }
+   },
+   {
+    "nom": "Contre l'indienne",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c1f4",
+     "g7g6",
+     "e2e3",
+     "f8g7",
+     "g1f3",
+     "e8g8",
+     "f1e2",
+     "d7d6",
+     "h2h3"
+    ],
+    "notes": {
+     "11": "h3 garde une retraite au fou en h2."
+    }
+   }
+  ]
+ },
+ {
+  "id": "est-indienne",
+  "nom": "Défense est-indienne",
+  "famille": "Défenses indiennes (1. d4 Cf6)",
+  "camp": "noir",
+  "eco": "E60-E99",
+  "idee": "Laisser le centre aux Blancs, puis le frapper avec e5 ou c5. Pour les attaquants.",
+  "planBlancs": [
+   "Avancer à l'aile dame avec c5.",
+   "Ouvrir la colonne c."
+  ],
+  "planNoirs": [
+   "Fermer le centre, puis lancer f5, g5 et g4.",
+   "Attaquer le roi blanc."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante classique",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c2c4",
+     "g7g6",
+     "b1c3",
+     "f8g7",
+     "e2e4",
+     "d7d6",
+     "g1f3",
+     "e8g8",
+     "f1e2",
+     "e7e5",
+     "e1g1",
+     "b8c6",
+     "d4d5",
+     "c6e7"
+    ],
+    "notes": {
+     "7": "Les Blancs prennent tout le centre.",
+     "12": "Le coup thématique.",
+     "15": "Centre fermé : chacun attaque sur son aile.",
+     "16": "Le cavalier va vers g6 et f4."
+    }
+   },
+   {
+    "nom": "Variante Sämisch",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c2c4",
+     "g7g6",
+     "b1c3",
+     "f8g7",
+     "e2e4",
+     "d7d6",
+     "f2f3",
+     "e8g8",
+     "c1e3",
+     "e7e5",
+     "d4d5",
+     "f6h5",
+     "d1d2",
+     "f7f5"
+    ],
+    "notes": {
+     "9": "f3 consolide e4.",
+     "16": "La rupture arrive aussitôt."
+    }
+   }
+  ]
+ },
+ {
+  "id": "nimzo",
+  "nom": "Défense nimzo-indienne",
+  "famille": "Défenses indiennes (1. d4 Cf6)",
+  "camp": "noir",
+  "eco": "E20-E59",
+  "idee": "Clouer le cavalier c3 pour contrôler e4. Souple et profonde.",
+  "planBlancs": [
+   "Obtenir la paire de fous avec a3.",
+   "Construire un centre avec e4."
+  ],
+  "planNoirs": [
+   "Doubler les pions c et les attaquer.",
+   "Contrôler les cases claires avec b6 et Fb7."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante Rubinstein",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c2c4",
+     "e7e6",
+     "b1c3",
+     "f8b4",
+     "e2e3",
+     "e8g8",
+     "f1d3",
+     "d7d5",
+     "g1f3",
+     "c7c5",
+     "e1g1",
+     "b8c6",
+     "a2a3",
+     "b4c3",
+     "b2c3"
+    ],
+    "notes": {
+     "6": "Le clouage empêche e4.",
+     "16": "Le fou contre la structure.",
+     "17": "Pions doublés, mais centre mobile."
+    }
+   },
+   {
+    "nom": "Variante classique",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c2c4",
+     "e7e6",
+     "b1c3",
+     "f8b4",
+     "d1c2",
+     "e8g8",
+     "a2a3",
+     "b4c3",
+     "c2c3",
+     "b7b6",
+     "c1g5",
+     "c8b7"
+    ],
+    "notes": {
+     "7": "Aucun pion doublé.",
+     "14": "Les Noirs visent e4 et g2."
+    }
+   }
+  ]
+ },
+ {
+  "id": "grunfeld",
+  "nom": "Défense Grünfeld",
+  "famille": "Défenses indiennes (1. d4 Cf6)",
+  "camp": "noir",
+  "eco": "D70-D99",
+  "idee": "Offrir un grand centre aux Blancs pour mieux l'attaquer.",
+  "planBlancs": [
+   "Avancer le centre par d5.",
+   "Soutenir d4 avec toutes les pièces."
+  ],
+  "planNoirs": [
+   "Attaquer d4 avec c5, Fg7 et Cc6.",
+   "Jouer la majorité de l'aile dame en finale."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante d'échange",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c2c4",
+     "g7g6",
+     "b1c3",
+     "d7d5",
+     "c4d5",
+     "f6d5",
+     "e2e4",
+     "d5c3",
+     "b2c3",
+     "f8g7",
+     "g1f3",
+     "c7c5",
+     "a1b1",
+     "e8g8"
+    ],
+    "notes": {
+     "6": "La signature de l'ouverture.",
+     "11": "Un centre imposant… et une cible.",
+     "14": "L'attaque commence."
+    }
+   }
+  ]
+ },
+ {
+  "id": "anglaise",
+  "nom": "Ouverture anglaise",
+  "famille": "Ouvertures de flanc",
+  "camp": "blanc",
+  "eco": "A10-A39",
+  "idee": "Contrôler d5 depuis l'aile. Souple, elle rejoint souvent d'autres ouvertures.",
+  "planBlancs": [
+   "Fianchetto en g2 et pression sur la grande diagonale.",
+   "Expansion par b4."
+  ],
+  "planNoirs": [
+   "Prendre le centre avec e5 et d5.",
+   "Ou jouer symétrique avec c5."
+  ],
+  "lignes": [
+   {
+    "nom": "Sicilienne inversée",
+    "coups": [
+     "c2c4",
+     "e7e5",
+     "b1c3",
+     "g8f6",
+     "g1f3",
+     "b8c6",
+     "g2g3",
+     "d7d5",
+     "c4d5",
+     "f6d5",
+     "f1g2",
+     "d5b6",
+     "e1g1",
+     "f8e7"
+    ],
+    "notes": {
+     "8": "Les Noirs jouent une Sicilienne avec un temps de moins.",
+     "12": "Le cavalier évite les échanges qui aident les Blancs."
+    }
+   },
+   {
+    "nom": "Symétrique",
+    "coups": [
+     "c2c4",
+     "c7c5",
+     "g1f3",
+     "g8f6",
+     "b1c3",
+     "b8c6",
+     "g2g3",
+     "g7g6",
+     "f1g2",
+     "f8g7",
+     "e1g1",
+     "e8g8",
+     "d2d4"
+    ],
+    "notes": {
+     "13": "Le premier qui ouvre prend l'initiative."
+    }
+   }
+  ]
+ }
+]

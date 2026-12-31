@@ -1,0 +1,105 @@
+"""Parties célèbres du domaine public. Commentaires originaux, indexés par « numéro de coup + b/n »."""
+import chess
+
+
+def G(id, titre, blancs, noirs, lieu, annee, resultat, presentation, coups, notes, theme):
+    b, r, idx = chess.Board(), [], {}
+    for s in coups.split():
+        if s.endswith("."): continue
+        cle = f"{b.fullmove_number}{'b' if b.turn else 'n'}"
+        try: m = b.parse_san(s)
+        except ValueError as e: raise AssertionError((id, cle, s, b.fen())) from e
+        idx[cle] = len(r) + 1; r.append(m.uci()); b.push(m)
+    for k in notes: assert k in idx, (id, k)
+    assert len(notes) >= 4, id
+    if coups.rstrip().endswith("#"): assert b.is_checkmate(), id
+    return dict(id=id, titre=titre, blancs=blancs, noirs=noirs, lieu=lieu, annee=annee, resultat=resultat, presentation=presentation,
+                coups=r, notes={str(idx[k]): v for k, v in notes.items()}, theme=theme)
+
+
+PARTIES = [
+G("opera", "La partie de l'Opéra", "Paul Morphy", "Duc de Brunswick et comte Isouard", "Paris", 1858, "1-0",
+  "Dans une loge de l'Opéra, Morphy donne la plus belle leçon de développement de l'histoire : chaque coup sort une pièce ou crée une menace.",
+  "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#",
+  {"3n": "Un clouage prématuré, qui forcera les Noirs à céder leur fou.", "7b": "Double attaque : f7 et b7.", "8b": "Morphy pouvait prendre b7. Il préfère développer.", "9b": "Encore une pièce en jeu, avec clouage.", "10b": "Le sacrifice ouvre les lignes vers un roi resté au centre.", "12b": "Toutes les pièces blanches jouent. Combien de noires ?", "13b": "La tour prend le cavalier cloué, et sa sœur la remplace aussitôt.", "16b": "La dame se donne pour dévier le cavalier.", "17b": "Mat avec les deux dernières pièces blanches."}, "Développement"),
+G("immortelle", "L'Immortelle", "Adolf Anderssen", "Lionel Kieseritzky", "Londres", 1851, "1-0",
+  "Une partie amicale jouée en marge d'un tournoi. Anderssen donne les deux tours, un fou et la dame, puis mate avec trois pièces mineures.",
+  "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6 g4 Nf6 Rg1 cxb5 h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5 Nd5 Qxb2 Bd6 Bxg1 e5 Qxa1+ Ke2 Na6 Nxg7+ Kd8 Qf6+ Nxf6 Be7#",
+  {"2b": "Gambit du roi : l'ouverture favorite de l'époque.", "3n": "L'échec empêche le roque, mais la dame devra voyager.", "11b": "Anderssen laisse un fou pour gagner du temps contre la dame.", "14n": "La dame n'a presque plus de cases : le retard de développement est immense.", "18b": "Un coup devenu légendaire : les deux tours sont abandonnées.", "19b": "Ce pion coupe la dame noire de la défense de g7.", "22b": "Le dernier sacrifice attire le cavalier.", "23b": "Mat. Les Noirs ont presque toutes leurs pièces ; aucune ne sert."}, "Attaque"),
+G("toujours-jeune", "La Toujours-Jeune", "Adolf Anderssen", "Jean Dufresne", "Berlin", 1852, "1-0",
+  "Un gambit Evans mené tambour battant, conclu par un échec double et l'une des combinaisons les plus admirées.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6 Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8 Rad1 Qxf3 Rxe7+ Nxe7 Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#",
+  {"4b": "Le gambit Evans : un pion pour des temps.", "7n": "Les Noirs prennent du retard en gardant leurs pions.", "10b": "Le fou empêche le petit roque.", "17b": "Le cavalier se sacrifie pour ouvrir la colonne e.", "19b": "Un coup calme au milieu de la tempête, longtemps débattu.", "20b": "La tour ouvre la combinaison.", "21b": "La dame attire le roi en d7.", "22b": "Échec double : seul le roi peut répondre.", "24b": "Mat par les deux fous et le pion f6."}, "Attaque"),
+G("legal", "Le mat de Légal", "Sire de Légal", "Saint-Brie", "Paris", 1750, "1-0",
+  "Au café de la Régence, Légal, maître de Philidor, donne sa dame pour mater avec trois pièces mineures. La date exacte est incertaine.",
+  "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#",
+  {"3n": "Le clouage semble gênant pour les Blancs.", "4n": "Un coup trop lent : le développement compte davantage.", "5b": "Le cavalier cloué joue quand même !", "5n": "Prendre la dame perd. Il fallait dxe5 et accepter la perte d'un pion.", "7b": "Mat : un fou et deux cavaliers."}, "Clouage"),
+G("reti-tartakover", "L'échec double de Réti", "Richard Réti", "Savielly Tartakover", "Vienne", 1910, "1-0",
+  "Onze coups, un sacrifice de dame et un échec double. La miniature parfaite.",
+  "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O Nxe4 Qd8+ Kxd8 Bg5+ Kc7 Bd8#",
+  {"1n": "La défense Caro-Kann.", "5n": "Tartakover ouvre le centre avec un roi non roqué.", "8b": "Les Blancs laissent leur cavalier en prise.", "8n": "La faute : la colonne d est grande ouverte.", "9b": "La dame attire le roi.", "10b": "Échec double de la tour et du fou.", "11b": "Mat. Rde8 aurait permis Td8 mat."}, "Échec double"),
+G("lasker-bauer", "Le double sacrifice de fous", "Emanuel Lasker", "Johann Bauer", "Amsterdam", 1889, "1-0",
+  "Le futur champion du monde invente un modèle : un fou en h7, l'autre en g7, puis la tour par la troisième rangée.",
+  "f4 d5 e3 Nf6 b3 e6 Bb2 Be7 Bd3 b6 Nf3 Bb7 Nc3 Nbd7 O-O O-O Ne2 c5 Ng3 Qc7 Ne5 Nxe5 Bxe5 Qc6 Qe2 a6 Nh5 Nxh5 Bxh7+ Kxh7 Qxh5+ Kg8 Bxg7 Kxg7 Qg4+ Kh7 Rf3 e5 Rh3+ Qh6 Rxh6+ Kxh6 Qd7 Bf6 Qxb7 Kg7 Rf1 Rab8 Qd7 Rfd8 Qg4+ Kf8 fxe5 Bg7 e6 Rb7 Qg6 f6 Rxf6+ Bxf6 Qxf6+ Ke8 Qh8+ Ke7 Qg7+ Kxe6 Qxb7 Rd6 Qxa6 d4 exd4 cxd4 h4 d3 Qxd3",
+  {"4b": "Les deux fous visent l'aile roi.", "10b": "Le cavalier rejoint l'attaque.", "14b": "Il va éliminer le principal défenseur, f6.", "15b": "Premier fou.", "17b": "Second fou : le roque est rasé.", "19b": "La tour arrive par la troisième rangée.", "22b": "La pointe cachée : une double attaque sur les deux fous."}, "Sacrifice"),
+G("steinitz-bardeleben", "La course de la tour", "Wilhelm Steinitz", "Curt von Bardeleben", "Hastings", 1895, "1-0",
+  "Une tour s'offre quatre fois de suite sans pouvoir être prise. Von Bardeleben quitta la salle plutôt que d'attendre la fin.",
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 d5 exd5 Nxd5 O-O Be6 Bg5 Be7 Bxd5 Bxd5 Nxd5 Qxd5 Bxe7 Nxe7 Re1 f6 Qe2 Qd7 Rac1 c6 d5 cxd5 Nd4 Kf7 Ne6 Rhc8 Qg4 g6 Ng5+ Ke8 Rxe7+ Kf8 Rf7+ Kg8 Rg7+ Kh8 Rxh7+",
+  {"7b": "Les Blancs offrent e4 pour l'initiative.", "13b": "Le roi noir ne pourra plus roquer.", "17b": "Un pion offert pour la case d4.", "19b": "Le cavalier s'installe au cœur de la position.", "22b": "La tour se donne. Dxe7 perd la tour c8 ; Rxe7 mène au mat.", "23b": "Encore, et toujours imprenable.", "25b": "Les Noirs abandonnent : un mat en une dizaine de coups suit."}, "Attaque"),
+G("rubinstein-immortelle", "L'Immortelle de Rubinstein", "Georg Rotlewi", "Akiba Rubinstein", "Łódź", 1907, "0-1",
+  "Deux fous sur les grandes diagonales, et une dame offerte. Une des combinaisons les plus harmonieuses jamais jouées.",
+  "d4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3 Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3",
+  {"9b": "Un emplacement discutable pour la dame.", "13b": "Les Blancs perdent un temps : la position est symétrique, avec les Noirs au trait.", "15n": "Rubinstein ouvre ses diagonales.", "20n": "L'attaque commence.", "22n": "La dame est laissée en prise.", "23n": "Une seconde tour s'offre.", "25n": "Abandon : le mat ne peut plus être évité."}, "Combinaison"),
+G("edlasker-thomas", "La marche du roi", "Edward Lasker", "George Alan Thomas", "Londres", 1912, "1-0",
+  "Un sacrifice de dame, puis le roi noir traverse tout l'échiquier pour être maté dans le camp adverse.",
+  "d4 e6 Nf3 f5 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 e4 fxe4 Nxe4 b6 Ne5 O-O Bd3 Bb7 Qh5 Qe7 Qxh7+ Kxh7 Nxf6+ Kh6 Neg4+ Kg5 h4+ Kf4 g3+ Kf3 Be2+ Kg2 Rh2+ Kg1 Kd2#",
+  {"5b": "Échange du défenseur de l'aile roi.", "8b": "Un avant-poste superbe.", "10b": "La dame menace h7.", "11b": "Le sacrifice : le roi doit prendre.", "12b": "Échec double : seule la fuite est permise.", "14b": "Le roi est entraîné vers le camp blanc.", "18b": "Un coup de roi donne mat, à la découverte. O-O-O matait aussi !"}, "Échec double"),
+G("levitsky-marshall", "La pluie de pièces d'or", "Stepan Levitsky", "Frank Marshall", "Breslau", 1912, "0-1",
+  "Marshall pose sa dame en g3, attaquée par trois pièces. La légende veut que des spectateurs aient couvert l'échiquier de pièces d'or.",
+  "d4 e6 e4 d5 Nc3 c5 Nf3 Nc6 exd5 exd5 Be2 Nf6 O-O Be7 Bg5 O-O dxc5 Be6 Nd4 Bxc5 Nxe6 fxe6 Bg4 Qd6 Bh3 Rae8 Qd2 Bb4 Bxf6 Rxf6 Rad1 Qc5 Qe2 Bxc3 bxc3 Qxc3 Rxd5 Nd4 Qh5 Ref8 Re5 Rh6 Qg5 Rxh3 Rc5 Qg3",
+  {"11n": "Les Noirs acceptent un pion faible contre la colonne f.", "18n": "Le cavalier vise e2 et f3.", "20n": "Les tours entrent en jeu.", "21n": "La tour prend : gxh3 perdrait la dame sur Cf3+.", "23n": "La dame en g3 ! Trois prises possibles, trois défaites : hxg3 Ce2 mat ; fxg3 Ce2+ puis Txf1 mat ; Dxg3 Ce2+ et les Noirs gagnent une pièce."}, "Sacrifice"),
+G("nimzo-zugzwang", "Le zugzwang immortel", "Friedrich Sämisch", "Aaron Nimzowitsch", "Copenhague", 1923, "0-1",
+  "Au milieu de jeu, avec presque toutes les pièces, les Blancs n'ont plus un seul coup utile. Nimzowitsch met ses théories en pratique.",
+  "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 Nc3 O-O O-O d5 Ne5 c6 cxd5 cxd5 Bf4 a6 Rc1 b5 Qb3 Nc6 Nxc6 Bxc6 h3 Qd7 Kh2 Nh5 Bd2 f5 Qd1 b4 Nb1 Bb5 Rg1 Bd6 e4 fxe4 Qxh5 Rxf2 Qg5 Raf8 Kh1 R8f5 Qe3 Bd3 Rce1 h6",
+  {"10n": "L'expansion à l'aile dame commence.", "15n": "Le cavalier prépare f5.", "17n": "Le cavalier blanc est renvoyé au fond.", "20n": "Un sacrifice de pièce pour deux pions et la septième rangée.", "21n": "La tour pénètre.", "24n": "Le fou enferme la dame blanche.", "25n": "Un coup d'attente, et les Blancs abandonnent : tout coup perd."}, "Zugzwang"),
+G("capablanca-marshall", "La naissance de l'attaque Marshall", "José Raúl Capablanca", "Frank Marshall", "New York", 1918, "1-0",
+  "Marshall aurait gardé ce gambit secret pendant des années. Capablanca le réfute sur l'échiquier, à force de sang-froid.",
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 Nf6 Re1 Bd6 h3 Ng4 Qf3 Qh4 d4 Nxf2 Re2 Bg4 hxg4 Bh2+ Kf1 Bg3 Rxf2 Qh1+ Ke2 Bxf2 Bd2 Bh4 Qh3 Rae8+ Kd3 Qf1+ Kc2 Bf2 Qf3 Qg1 Bd5 c5 dxc5 Bxc5 b4 Bd6 a4 a5 axb5 axb4 Ra6 bxc3 Nxc3 Bb4 b6 Bxc3 Bxc3 h6 b7 Re3 Bxf7+",
+  {"8n": "Le fameux coup : un pion pour l'attaque.", "12n": "Toutes les pièces noires regardent le roi blanc.", "14b": "Capablanca développe au lieu de paniquer.", "15n": "Le cavalier se jette dans la mêlée.", "17n": "L'attaque semble terrible.", "19b": "Le roi marche tranquillement vers l'aile dame.", "24b": "L'attaque est finie, les Blancs ont l'avantage.", "36b": "Abandon : le mat est inévitable."}, "Défense"),
+G("reti-alekhine", "Les tours d'Alekhine", "Richard Réti", "Alexandre Alekhine", "Baden-Baden", 1925, "0-1",
+  "Alekhine considérait cette partie comme l'une de ses deux plus belles. Une tour s'invite en e3, attaquée, pendant plusieurs coups.",
+  "g3 e5 Nf3 e4 Nd4 d5 d3 exd3 Qxd3 Nf6 Bg2 Bb4+ Bd2 Bxd2+ Nxd2 O-O c4 Na6 cxd5 Nb4 Qc4 Nbxd5 N2b3 c6 O-O Re8 Rfd1 Bg4 Rd2 Qc8 Nc5 Bh3 Bf3 Bg4 Bg2 Bh3 Bf3 Bg4 Bh1 h5 b4 a6 Rc1 h4 a4 hxg3 hxg3 Qc7 b5 axb5 axb5 Re3 Nf3 cxb5 Qxb5 Nc3 Qxb7 Qxb7 Nxb7 Nxe2+ Kh2 Ne4 Rc4 Nxf2 Bg2 Be6 Rcc2 Ng4+ Kh3 Ne5+ Kh2 Rxf3 Rxe2 Ng4+ Kh3 Ne3+ Kh2 Nxc2 Bxf3 Nd4",
+  {"1n": "Face à une ouverture d'aile, Alekhine prend tout le centre.", "20b": "Réti refuse la répétition.", "20n": "Le pion h part à l'assaut.", "26n": "La tour se pose en e3 : fxe3 livrerait le roi.", "28n": "Le cavalier attaque la dame et e2.", "31n": "Les pièces noires tournent autour du roi blanc.", "36n": "Une cascade d'échecs gagne du matériel.", "40n": "Et la fourchette finale : le fou f3 et la tour e2 sont attaqués."}, "Initiative"),
+G("botvinnik-capablanca", "Le fou en a3", "Mikhaïl Botvinnik", "José Raúl Capablanca", "Rotterdam", 1938, "1-0",
+  "Au tournoi AVRO, le jeune Botvinnik bat une légende grâce à un sacrifice de déviation et à un pion passé.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 e3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 Bd3 O-O Ne2 b6 O-O Ba6 Bxa6 Nxa6 Bb2 Qd7 a4 Rfe8 Qd3 c4 Qc2 Nb8 Rae1 Nc6 Ng3 Na5 f3 Nb3 e4 Qxa4 e5 Nd7 Qf2 g6 f4 f5 exf6 Nxf6 f5 Rxe1 Rxe1 Re8 Re6 Rxe6 fxe6 Kg7 Qf4 Qe8 Qe5 Qe7 Ba3 Qxa3 Nh5+ gxh5 Qg5+ Kf8 Qxf6+ Kg8 e7 Qc1+ Kf2 Qc2+ Kg3 Qd3+ Kh4 Qe4+ Kxh5 Qe2+ Kh4 Qe4+ g4 Qe1+ Kh5",
+  {"11n": "La lutte se dessine : pions d'aile dame contre centre blanc.", "18n": "Capablanca gagne un pion loin de l'action.", "19b": "Le centre se met en marche.", "26b": "Le pion passé e6 devient le héros.", "30b": "Déviation : la dame ne peut plus bloquer le pion.", "31b": "Second sacrifice pour dégager f6.", "33b": "Le pion menace de promouvoir.", "41b": "Les échecs sont épuisés : le roi a trouvé son abri."}, "Déviation"),
+G("byrne-fischer", "La partie du siècle", "Donald Byrne", "Robert Fischer", "New York", 1956, "0-1",
+  "Fischer a treize ans. Il laisse sa dame en prise et récolte tout le reste avec un moulin d'échecs à la découverte.",
+  "Nf3 Nf6 c4 g6 Nc3 Bg7 d4 O-O Bf4 d5 Qb3 dxc4 Qxc4 c6 e4 Nbd7 Rd1 Nb6 Qc5 Bg4 Bg5 Na4 Qa3 Nxc3 bxc3 Nxe4 Bxe7 Qb6 Bc4 Nxc3 Bc5 Rfe8+ Kf1 Be6 Bxb6 Bxc4+ Kg1 Ne2+ Kf1 Nxd4+ Kg1 Ne2+ Kf1 Nc3+ Kg1 axb6 Qb4 Ra4 Qxb6 Nxd1 h3 Rxa2 Kh2 Nxf2 Re1 Rxe1 Qd8+ Bf8 Nxe1 Bd5 Nf3 Ne4 Qb8 b5 h4 h5 Ne5 Kg7 Kg1 Bc5+ Kf1 Ng3+ Ke1 Bb4+ Kd1 Bb3+ Kc1 Ne2+ Kb1 Nc3+ Kc1 Rc2#",
+  {"11n": "Le cavalier s'offre au bord : après Cxa4 Cxe4, la colonne e et la grande diagonale s'ouvrent.", "13n": "Les Noirs sacrifient pour la colonne e.", "17n": "Le coup du siècle : la dame est offerte.", "18n": "Le moulin démarre : échecs à la découverte en série.", "22n": "Les Noirs ont tour, deux fous et un pion pour la dame.", "25n": "Les pièces noires coopèrent, la dame blanche regarde.", "41n": "Mat. Toutes les pièces noires participent."}, "Échec à la découverte"),
+G("morphy-paulsen", "La dame pour l'attaque", "Louis Paulsen", "Paul Morphy", "New York", 1857, "0-1",
+  "Au premier congrès américain, Morphy sacrifie sa dame contre un fou après douze minutes de réflexion, un temps énorme pour lui.",
+  "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Re8 Nxc6 dxc6 Bc4 b5 Be2 Nxe4 Nxe4 Rxe4 Bf3 Re6 c3 Qd3 b4 Bb6 a4 bxa4 Qxa4 Bd7 Ra2 Rae8 Qa6 Qxf3 gxf3 Rg6+ Kh1 Bh3 Rd1 Bg2+ Kg1 Bxf3+ Kf1 Bg2+ Kg1 Bh3+ Kh1 Bxf2 Qf1 Bxf1 Rxf1 Re2 Ra1 Rh6 d4 Be3",
+  {"6n": "Morphy rend le pion sous une autre forme : des lignes.", "12n": "La dame en d3 paralyse toute l'aile dame blanche.", "16n": "La dernière tour entre en jeu : tout est prêt.", "17n": "La dame est donnée pour ouvrir la colonne g.", "19n": "Le mat menace déjà.", "24n": "Les Blancs doivent rendre la dame.", "28n": "Abandon : le mat en h2 ne se pare pas."}, "Attaque"),
+G("greco", "Une étude de Greco", "Gioachino Greco", "Adversaire inconnu", "Manuscrit", 1620, "1-0",
+  "Greco, premier grand analyste du jeu, notait des parties modèles. Celle-ci montre le sacrifice en h7, déjà parfaitement compris.",
+  "e4 e6 d4 Nf6 Bd3 Nc6 Nf3 Be7 h4 O-O e5 Nd5 Bxh7+ Kxh7 Ng5+ Bxg5 hxg5+ Kg8 Qh5 f5 g6 Re8 Qh8#",
+  {"5b": "La tour h1 participera à l'attaque.", "6b": "Le pion chasse le défenseur de h7.", "7b": "Le « cadeau grec ».", "8b": "Le cavalier arrive avec échec.", "9b": "Et voilà la colonne h ouverte.", "11b": "Le pion ferme la dernière issue.", "12b": "Mat."}, "Sacrifice"),
+G("morphy-anderssen", "Morphy contre Anderssen", "Paul Morphy", "Adolf Anderssen", "Paris", 1858, "1-0",
+  "Neuvième partie de leur match. Dix-sept coups suffisent contre le vainqueur du tournoi de Londres.",
+  "e4 c5 d4 cxd4 Nf3 Nc6 Nxd4 e6 Nb5 d6 Bf4 e5 Be3 f5 N1c3 f4 Nd5 fxe3 Nbc7+ Kf7 Qf3+ Nf6 Bc4 Nd4 Nxf6+ d5 Bxd5+ Kg6 Qh5+ Kxf6 fxe3 Nxc2+ Ke2",
+  {"5b": "Le cavalier attaque la case d6.", "7n": "Les Noirs avancent des pions au lieu de sortir des pièces.", "9b": "Morphy laisse son fou pour deux cavaliers dominants.", "11b": "La dame entre avec échec.", "15b": "Le roi noir est chassé de son abri.", "17b": "Abandon : Tf1+ arrive et le roi noir est perdu."}, "Développement"),
+G("fegatello", "Le foie grillé", "Giulio Cesare Polerio", "Domenico d'Arminio", "Rome", 1610, "1-0",
+  "L'une des plus anciennes parties connues. Le roi noir est attiré au centre et n'en revient pas.",
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nce7 d4 c6 Bg5 h6 Bxe7 Bxe7 O-O-O Rf8 Qe4 Rxf2 dxe5 Bg5+ Kb1 Rd2 h4 Rxd1+ Rxd1 Bxh4 Nxd5 cxd5 Rxd5 Qg5 Rd6+ Ke7 Rg6",
+  {"5n": "La réponse naturelle, et risquée. Ca5 est plus sûr.", "6b": "Le sacrifice : le roi doit sortir.", "7b": "Échec et attaque de d5.", "8n": "Tout le camp noir défend une seule pièce.", "9b": "Ouvrir le centre, encore et toujours.", "12b": "La tour arrive sur la colonne d."}, "Attaque"),
+G("pillsbury-lasker", "La revanche de Lasker", "Harry Pillsbury", "Emanuel Lasker", "Saint-Pétersbourg", 1896, "0-1",
+  "Lasker sacrifie deux fois une tour sur la même case, a3, pour ouvrir le roque adverse.",
+  "d4 d5 c4 e6 Nc3 Nf6 Nf3 c5 Bg5 cxd4 Qxd4 Nc6 Qh4 Be7 O-O-O Qa5 e3 Bd7 Kb1 h6 cxd5 exd5 Nd4 O-O Bxf6 Bxf6 Qh5 Nxd4 exd4 Be6 f4 Rac8 f5 Rxc3 fxe6 Ra3 exf7+ Rxf7 bxa3 Qb6+ Bb5 Qxb5+ Ka1 Rc7 Rd2 Rc4 Rhd1 Rc3 Qf5 Qc4 Kb2 Rxa3 Qe6+ Kh7 Kxa3 Qc3+ Ka4 b5+ Kxb5 Qc4+ Ka5 Bd8+ Qb6 Bxb6#",
+  {"8b": "Grand roque face à une position ouverte : un choix ambitieux.", "16n": "La tour prend le cavalier : le combat éclate.", "17n": "Elle s'offre une seconde fois, en a3.", "19n": "Le roque blanc est ouvert.", "26n": "Et une autre tour se sacrifie sur la même case.", "28n": "Le roi blanc est tiré hors de son abri.", "31n": "Mat au milieu du camp noir."}, "Sacrifice"),
+G("philidor-bruhl", "Les pions de Philidor", "Comte Brühl", "François-André Danican Philidor", "Londres", 1783, "0-1",
+  "Philidor joue à l'aveugle. Il applique sa maxime : les pions sont l'âme des échecs.",
+  "e4 e5 Bc4 c6 Qe2 d6 c3 f5 d3 Nf6 exf5 Bxf5 d4 e4 Bg5 d5 Bb3 Bd6 Nd2 Nbd7 h3 h6 Be3 Qe7 f4 h5 c4 a6 cxd5 cxd5 Qf2 O-O Ne2 b5 O-O Nb6 Ng3 g6 Rac1 Nc4 Nxf5 gxf5 Qg3+ Qg7 Qxg7+ Kxg7 Bxc4 bxc4 g3 Rab8 b3 Ba3 Rc2 cxb3 axb3 Rbc8 Rxc8 Rxc8 Ra1 Bb4 Rxa6 Rc3 Kf2 Rd3 Ra2 Bxd2 Rxd2 Rxb3 Rc2 h4 Rc7+ Kg6 gxh4 Nh5 Rd7 Nxf4 Bxf4 Rf3+ Kg2 Rxf4 Rxd5 Rf3 Rd8 Rd3 d5 f4 d6 Rd2+ Kf1 Kf7 h5 e3 h6 f3",
+  {"7n": "Un pion soutenu au centre gagne de l'espace.", "20n": "Un avant-poste pour le cavalier.", "22n": "Philidor accepte la finale : sa majorité centrale est mobile.", "34n": "Les pions noirs reprennent leur marche.", "46n": "Abandon : les deux pions passés liés décident."}, "Structure de pions"),
+]
