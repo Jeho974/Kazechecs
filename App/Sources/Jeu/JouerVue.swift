@@ -5,6 +5,7 @@ import SwiftUI
 /// Onglet « Jouer » : reprise, adversaires, Stockfish, deux joueurs, position.
 struct JouerVue: View {
     @Environment(Navigateur.self) private var nav
+    @Environment(\.dynamicTypeSize) private var tailleTexte
     @State private var sauvegardee: SessionPartie.Sauvegarde?
     @State private var remplacer: SessionPartie.Config?
 
@@ -29,7 +30,7 @@ struct JouerVue: View {
                     VStack(alignment: .leading, spacing: 10) {
                         TitreSection("Choisis ton adversaire")
                         Text("Leurs coups viennent de Maia-3, un réseau qui imite les joueurs humains de chaque niveau.").font(.subheadline).foregroundStyle(Palette.encreDouce)
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 10)], spacing: 10) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: tailleTexte.isAccessibilitySize ? 300 : 160), spacing: 10)], spacing: 10) {
                             ForEach(Adversaire.tous) { a in
                                 Button { nav.jouer.append(.config(a.id)) } label: { carteAdversaire(a) }.buttonStyle(.plain).accessibilityIdentifier("adversaire-\(a.id)")
                             }
@@ -83,7 +84,7 @@ struct JouerVue: View {
                 Text(verbatim: "\(a.niveau)").font(.subheadline.bold().monospacedDigit()).foregroundStyle(Palette.encreDouce)
             }
             Text(verbatim: a.nom).font(.headline).foregroundStyle(Palette.encre)
-            Text(verbatim: a.accroche).font(.footnote).foregroundStyle(Palette.encreDouce).lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
+            Text(verbatim: a.accroche).font(.footnote).foregroundStyle(Palette.encreDouce).lineLimit(tailleTexte.isAccessibilitySize ? 6 : 2, reservesSpace: !tailleTexte.isAccessibilitySize).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
         }
         .padding(12).frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.carte, in: .rect(cornerRadius: 16)).overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Palette.trait) }
