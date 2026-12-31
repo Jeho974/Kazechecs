@@ -165,7 +165,7 @@ struct FinaleVue: View {
                 }
             }
         }
-        .fondIle().navigationTitle(finale.nom).navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
+        .fondIle().compterLeTemps().navigationTitle(finale.nom).navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
         .onAppear { if defi == nil { defi = DefiMoteur(finale.position, objectif: finale.objectif, coupsMax: finale.coupsMax) } }
         .onDisappear { defi?.arreter() }
         .onChange(of: defi?.issue) { _, i in

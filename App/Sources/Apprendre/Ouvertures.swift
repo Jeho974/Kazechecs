@@ -119,7 +119,7 @@ struct EntrainementLigneVue: View {
                 }.padding(.horizontal, 14)
             }
         }
-        .fondIle().navigationTitle("Entraînement").navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
+        .fondIle().compterLeTemps().navigationTitle("Entraînement").navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
         .onAppear { adverse() }
     }
     private func jouer(_ c: Coup) {

@@ -158,7 +158,7 @@ struct LeconVue: View {
             case .fin: fin
             }
         }
-        .fondIle()
+        .fondIle().compterLeTemps()
         .navigationTitle(lecon.titre).navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
     }

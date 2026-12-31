@@ -1,3 +1,4 @@
+import Coach
 import Contenus
 import Moteurs
 import Progression
@@ -12,7 +13,7 @@ struct AccueilVue: View {
     @State private var seance: [EtapeSeance]?
     @State private var sauvegardee: SessionPartie.Sauvegarde?
     @State private var feuille: Feuille?
-    private enum Feuille: String, Identifiable { case progres, reglages; var id: String { rawValue } }
+    private enum Feuille: String, Identifiable { case progres, reglages, rapport; var id: String { rawValue } }
 
     var body: some View {
         let m = Magasin.commun, d = Profil.commun.d, jour = m.jours[Date.now.numeroDeJour]
@@ -28,6 +29,9 @@ struct AccueilVue: View {
                     if debute { premiersPas } else if experimente { outils }
                     carteSeance
                     if !debute { carteJour(m, d, jour) }
+                    if rapportPret(m, d) {
+                        Button { Profil.commun.d.dernierRapport = lundiDernier; feuille = .rapport } label: { Carte { LigneAcces(symbole: "doc.text", titre: Text("Ton rapport de la semaine"), detail: Text("Bilan, objectif et programme"), couleur: Palette.curcuma) } }.buttonStyle(.plain).accessibilityIdentifier("rapport-accueil")
+                    }
                     if !debute { conseils(m) }
                     Carte {
                         if !debute, let l = Parcours.prochaine {
@@ -55,6 +59,7 @@ struct AccueilVue: View {
                 switch f {
                 case .progres: ProgresVue()
                 case .reglages: ReglagesVue()
+                case .rapport: NavigationStack { RapportVue(decalage: -1) { feuille = nil; nav.ouvrir($0) }.toolbar { Button("Fermer") { feuille = nil } } }
                 }
             }
             .fullScreenCover(isPresented: .init(get: { seance != nil }, set: { if !$0 { seance = nil } })) { SeanceVue(etapes: seance ?? []) }
@@ -76,6 +81,13 @@ struct AccueilVue: View {
                 Text("Niveau \(NiveauParcours(rawValue: d.niveauOuvert)?.nom ?? "") · classement \(Int(d.jeu.classement))\(d.jeu.estProvisoire ? String(localized: ", encore provisoire") : "")").font(.subheadline).foregroundStyle(Palette.encreDouce)
             }.accessibilityElement(children: .combine).accessibilityIdentifier("salutation")
         }
+    }
+    private var lundiDernier: String { RapportHebdo.semaine(.now, decalage: -1).lowerBound.jourISO }
+    /// La semaine écoulée contient de l'activité, et son rapport n'a pas encore été ouvert.
+    private func rapportPret(_ m: Magasin, _ d: Profil.Donnees) -> Bool {
+        guard d.dernierRapport != lundiDernier else { return false }
+        let s = RapportHebdo.semaine(.now, decalage: -1)
+        return m.jours.values.contains { s.contains($0.date) && $0.puzzles + $0.lecons + $0.parties > 0 }
     }
     private var salutation: LocalizedStringKey {
         switch Calendar.current.component(.hour, from: .now) { case 5..<18: "Bonjour, prêt à t'entraîner ?"; default: "Bonsoir, une petite séance ?" }
@@ -215,7 +227,6 @@ struct SeanceVue: View {
     @Environment(\.dismiss) private var fermer
     @Environment(Navigateur.self) private var nav
     @State private var rang = 0
-    @State private var debut = Date.now
     var body: some View {
         NavigationStack {
             Group {
@@ -233,7 +244,7 @@ struct SeanceVue: View {
                 }
             }
         }
-        .onDisappear { let m = min(120, Date.now.timeIntervalSince(debut) / 60); Magasin.commun.noter { $0.minutes += m } }
+        .compterLeTemps()
     }
     private func suivante() { rang += 1 }
     @ViewBuilder private func etape(_ e: EtapeSeance) -> some View {

@@ -34,7 +34,7 @@ struct RacineVue: View {
         .animation(.snappy, value: badges.nouveau?.id)
         .fullScreenCover(isPresented: $bienvenue) { BienvenueVue { bienvenue = false; Profil.commun.d.accueilFait = true } }
         .onChange(of: phase) { _, p in
-            if p == .active { Task { await Regie.commune.reveiller() } } else if p == .background { Task { await Regie.commune.suspendre() } }
+            if p == .active { Chronometre.commun.reprendre(); Task { await Regie.commune.reveiller() } } else if p == .background { Chronometre.commun.suspendre(); Task { await Regie.commune.suspendre() } }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in Task { await Regie.commune.liberer() } }
     }

@@ -47,7 +47,7 @@ struct PlacementVue: View {
             case .resultat: if let r = Profil.commun.d.placement { resultat(r) }
             }
         }
-        .fondIle().navigationTitle("Placement").navigationBarTitleDisplayMode(.inline)
+        .fondIle().compterLeTemps().navigationTitle("Placement").navigationBarTitleDisplayMode(.inline)
     }
 
     private var intro: some View {
