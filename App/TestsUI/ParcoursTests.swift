@@ -29,6 +29,21 @@ final class ParcoursTests: XCTestCase {
         waitForExpectations(timeout: t)
     }
 
+    /// L'échiquier occupe presque toute la largeur de l'écran.
+    @MainActor private func verifierLargeur(_ app: XCUIApplication, line: UInt = #line) {
+        let c = app.descendants(matching: .any)["case-a1"].firstMatch.frame.width
+        XCTAssertGreaterThan(c * 8, app.frame.width * 0.95, "échiquier trop petit", line: line)
+    }
+    /// Luminosité moyenne de l'écran, de 0 (noir) à 1 (blanc).
+    @MainActor private func luminosite() -> CGFloat {
+        guard let i = XCUIScreen.main.screenshot().image.cgImage else { return .nan }
+        var p = [UInt8](repeating: 0, count: 4)
+        let c = CGContext(data: &p, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        c?.interpolationQuality = .medium
+        c?.draw(i, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        return (CGFloat(p[0]) + CGFloat(p[1]) + CGFloat(p[2])) / 765
+    }
+
     @MainActor func testPartieContreMaia() {
         let app = lancer()
         capturer("01-accueil")
@@ -46,6 +61,7 @@ final class ParcoursTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(app.scrollViews["ruban"].buttons.count, 2)
         app.buttons["Indice"].tap()
         sleep(3)
+        verifierLargeur(app)
         capturer("04-partie-coach")
         // Interruption puis reprise.
         app.navigationBars.buttons.firstMatch.tap()
@@ -62,6 +78,8 @@ final class ParcoursTests: XCTestCase {
         for (d, a) in [("e2", "e4"), ("e7", "e5"), ("d1", "h5"), ("b8", "c6"), ("f1", "c4"), ("g8", "f6"), ("h5", "f7")] { jouer(d, a, app); usleep(400_000) }
         XCTAssertTrue(app.staticTexts["resultat"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.staticTexts["resultat"].label, "Les Blancs gagnent")
+        sleep(4)
+        verifierLargeur(app)
         capturer("05-fin")
         app.buttons["Analyser la partie"].tap()
         toucher(app.buttons["analyser"], app)
@@ -77,6 +95,7 @@ final class ParcoursTests: XCTestCase {
         app.tabBars.buttons["Apprendre"].tap()
         capturer("08-apprendre")
         app.buttons["lecon-suivante"].tap()
+        sleep(1)
         capturer("09-lecon")
         toucher(app.buttons["continuer"], app)
         capturer("10-demonstration")
@@ -100,6 +119,7 @@ final class ParcoursTests: XCTestCase {
         app.buttons["puzzles-adaptatif"].tap()
         XCTAssertTrue(app.buttons["solution"].waitForExistence(timeout: 20))
         sleep(1)
+        verifierLargeur(app)
         capturer("14-puzzle")
         app.buttons["solution"].tap()
         XCTAssertTrue(app.buttons["suivant"].waitForExistence(timeout: 30))
@@ -116,6 +136,7 @@ final class ParcoursTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Stockfish 19"].waitForExistence(timeout: 30))
         jouer("e2", "e4", app)
         sleep(4)
+        verifierLargeur(app)
         capturer("17-analyse-libre")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Profondeur'")).firstMatch.exists)
     }
@@ -127,6 +148,7 @@ final class ParcoursTests: XCTestCase {
         capturer("18-progres")
         app.buttons["Fermer"].tap()
         app.buttons["reglages"].tap()
+        sleep(1)
         capturer("19-reglages")
         toucher(app.descendants(matching: .any)["moteurs"].firstMatch, app)
         app.buttons["vitesse"].tap()
@@ -146,16 +168,15 @@ final class ParcoursTests: XCTestCase {
 
     /// Thème sombre et très grand texte : captures de contrôle, et audit d'accessibilité d'Apple bloquant sur chaque onglet.
     @MainActor func testSombreGrandTexteEtAudit() throws {
-        XCUIDevice.shared.appearance = .dark
-        defer { XCUIDevice.shared.appearance = .light }
         let app = XCUIApplication()
-        app.launchArguments = ["-essais", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
+        app.launchArguments = ["-essais", "-apparence", "sombre", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
         app.launch()
         continueAfterFailure = true
         for (i, o) in ["Accueil", "Jouer", "Apprendre", "Puzzles", "Analyse"].enumerated() {
             XCTAssertTrue(app.tabBars.buttons[o].waitForExistence(timeout: 30))
             app.tabBars.buttons[o].tap()
             sleep(1)
+            XCTAssertLessThan(luminosite(), 0.4, "\(o) n'est pas en thème sombre")
             capturer("3\(i)-sombre-\(o.lowercased())")
             try app.performAccessibilityAudit(for: [.sufficientElementDescription, .contrast, .textClipped, .hitRegion]) { p in
                 // Contenu qui passe sous la barre d'onglets translucide : le contraste mesuré est celui du mélange.
@@ -172,6 +193,18 @@ final class ParcoursTests: XCTestCase {
         for c in ["case-a1", "case-h8"] { XCTAssertTrue(app.frame.contains(app.descendants(matching: .any)[c].firstMatch.frame), c) }
         XCTAssertTrue(app.buttons["Retourner"].isHittable)
         capturer("35-sombre-partie")
+    }
+
+    /// Par défaut, l'app suit le thème de l'iPhone.
+    @MainActor func testSuitLeThemeDuSysteme() {
+        defer { XCUIDevice.shared.appearance = .light }
+        let app = lancer()
+        XCTAssertGreaterThan(luminosite(), 0.6)
+        XCUIDevice.shared.appearance = .dark
+        sleep(3)
+        XCTAssertEqual(XCUIDevice.shared.appearance, .dark)
+        XCTAssertLessThan(luminosite(), 0.4)
+        XCTAssertTrue(app.exists)
     }
 
     @MainActor func testLancement() {

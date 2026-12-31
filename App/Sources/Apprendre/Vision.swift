@@ -73,7 +73,7 @@ struct TrouverCaseVue: View {
     var body: some View {
         Chrono(record: record, score: $score, surRecord: { Profil.commun.d.recordCases = $0 }) {
             Text(verbatim: cible.nom).font(.system(size: 52, weight: .bold, design: .serif)).foregroundStyle(Palette.lagon).accessibilityLabel("Touche la case \(cible.nom)")
-            EchiquierVue(position: vide(), orientation: orientation, marques: marque, surCase: toucher).padding(.horizontal, 4)
+            EchiquierVue(position: vide(), orientation: orientation, marques: marque, surCase: toucher).cadreEchiquier()
             Button("Retourner l'échiquier") { orientation = orientation.adverse }
         }
         .navigationTitle("Trouve la case").navigationBarTitleDisplayMode(.inline)
@@ -125,7 +125,7 @@ struct CavalierVue: View {
     var body: some View {
         VStack(spacing: 14) {
             Text("Amène le cavalier en \(arrivee.nom) en \(minimum) sauts.").font(.headline).padding(.horizontal)
-            EchiquierVue(position: position, marques: marques, surCase: toucher).padding(.horizontal, 4)
+            EchiquierVue(position: position, marques: marques, surCase: toucher).cadreEchiquier()
             if fini {
                 Bulle(texte: trajet.count == minimum ? Text("Trajet le plus court !") : Text("Arrivé en \(trajet.count) sauts : \(minimum) suffisaient."), ton: trajet.count == minimum ? .juste : .attention).padding(.horizontal, 12)
                 Button("Nouveau trajet") { nouveau() }.buttonStyle(.principal).padding(.horizontal, 12)

@@ -31,7 +31,7 @@ struct CelebreVue: View {
     var body: some View {
         let g = p.partie
         VStack(spacing: 8) {
-            EchiquierVue(position: g.positions[rang], dernierCoup: rang > 0 ? g.coups[rang - 1] : nil).padding(.horizontal, 4)
+            EchiquierVue(position: g.positions[rang], dernierCoup: rang > 0 ? g.coups[rang - 1] : nil).cadreEchiquier()
             RubanCoups(partie: g, indice: rang, teinte: { p.note($0 + 1) == nil ? nil : Palette.curcuma }) { rang = $0 }
             Navigation(indice: $rang, total: g.coups.count)
             ScrollView {

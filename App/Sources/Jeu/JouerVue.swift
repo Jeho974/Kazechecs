@@ -201,6 +201,7 @@ struct ConfigurationVue: View {
         }
         .fondIle()
         .navigationTitle("Nouvelle partie").navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .onAppear { if fen != nil, contreQui == nil { contreQui = "stockfish" } }
     }
     private var cadence: Cadence? { personnalisee ? Cadence(minutes: minutes, increment: increment) : Cadence.proposees.first { $0.texte == cadenceTexte } }

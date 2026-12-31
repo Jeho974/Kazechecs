@@ -69,7 +69,7 @@ struct AccueilVue: View {
     }
     private func chiffre(_ v: String, _ t: LocalizedStringKey, _ s: String) -> some View {
         VStack(spacing: 3) {
-            Label { Text(verbatim: v).font(.title2.bold().monospacedDigit()) } icon: { Image(systemName: s).foregroundStyle(Palette.curcuma).imageScale(.small) }.labelStyle(.titleAndIcon)
+            Label { Text(verbatim: v).font(.title2.bold().monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5) } icon: { Image(systemName: s).foregroundStyle(Palette.curcuma).imageScale(.small) }.labelStyle(.titleAndIcon)
             Text(t).font(.caption).foregroundStyle(Palette.encreDouce).multilineTextAlignment(.center)
         }.frame(maxWidth: .infinity).accessibilityElement(children: .combine)
     }

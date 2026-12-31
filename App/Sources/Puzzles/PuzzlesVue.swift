@@ -111,7 +111,7 @@ struct PuzzleVue: View {
         VStack(spacing: 10) {
             entete
             EchiquierVue(position: s.position, orientation: s.camp, dernierCoup: s.dernier, fleches: s.fleche.map { [Fleche($0)] } ?? [],
-                         marques: marques, camps: s.camps, surCoup: { s.jouer($0) }).padding(.horizontal, 4)
+                         marques: marques, camps: s.camps, surCoup: { s.jouer($0) }).cadreEchiquier()
             ScrollView { bas.padding(.horizontal, 12) }.scrollBounceBehavior(.basedOnSize)
         }
         .navigationTitle(titre).navigationBarTitleDisplayMode(.inline)

@@ -141,7 +141,7 @@ struct FinaleVue: View {
     var body: some View {
         VStack(spacing: 10) {
             if let d = defi {
-                EchiquierVue(position: d.partie.position, orientation: d.camp, dernierCoup: d.partie.coups.last, fleches: d.indice.map { [Fleche($0)] } ?? [], camps: d.camps, surCoup: { d.jouer($0) }).padding(.horizontal, 4)
+                EchiquierVue(position: d.partie.position, orientation: d.camp, dernierCoup: d.partie.coups.last, fleches: d.indice.map { [Fleche($0)] } ?? [], camps: d.camps, surCoup: { d.jouer($0) }).cadreEchiquier()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(verbatim: finale.but).font(.headline)

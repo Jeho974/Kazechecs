@@ -62,7 +62,7 @@ struct OuvertureVue: View {
         // Au changement de ligne, le rang mémorisé peut dépasser la nouvelle.
         let rang = min(self.rang, g.coups.count)
         VStack(spacing: 8) {
-            EchiquierVue(position: g.positions[rang], orientation: o.couleur, dernierCoup: rang > 0 ? g.coups[rang - 1] : nil).padding(.horizontal, 4)
+            EchiquierVue(position: g.positions[rang], orientation: o.couleur, dernierCoup: rang > 0 ? g.coups[rang - 1] : nil).cadreEchiquier()
             RubanCoups(partie: g, indice: rang, teinte: { l.note($0 + 1) == nil ? nil : Palette.curcuma }) { self.rang = $0 }
             Navigation(indice: $rang, total: g.coups.count)
             ScrollView {
@@ -105,7 +105,7 @@ struct EntrainementLigneVue: View {
         let g = ligne.partie, fini = rang >= g.coups.count
         VStack(spacing: 10) {
             EchiquierVue(position: g.positions[rang], orientation: ligne.camp, dernierCoup: rang > 0 ? g.coups[rang - 1] : nil, fleches: fleche.map { [Fleche($0)] } ?? [],
-                         camps: fini || bloque || g.positions[rang].trait != ligne.camp ? [] : [ligne.camp], surCoup: jouer).padding(.horizontal, 4)
+                         camps: fini || bloque || g.positions[rang].trait != ligne.camp ? [] : [ligne.camp], surCoup: jouer).cadreEchiquier()
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(verbatim: ligne.ouverture).font(.caption.bold()).foregroundStyle(Palette.encreDouce)

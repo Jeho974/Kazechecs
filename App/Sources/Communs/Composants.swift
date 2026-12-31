@@ -101,11 +101,11 @@ struct Captures: View {
             ForEach(Array(prises.enumerated()), id: \.offset) { _, t in
                 Image(Reglages.commun.jeuPieces.image(Piece(t, camp.adverse))).resizable().scaledToFit().frame(width: 18, height: 18)
             }
-            if avance > 0 { Text(verbatim: "+\(avance / 100)").font(.caption.bold()).foregroundStyle(Palette.encreDouce).padding(.leading, 9) }
+            if avance > 0 { Text(verbatim: "+\(avance)").font(.caption.bold()).foregroundStyle(Palette.encreDouce).padding(.leading, 9) }
         }
         .frame(height: 18)
         .accessibilityElement()
-        .accessibilityLabel(avance > 0 ? Text("Avantage matériel : \(avance / 100)") : Text(verbatim: ""))
+        .accessibilityLabel(avance > 0 ? Text("Avantage matériel : \(avance)") : Text(verbatim: ""))
         .accessibilityHidden(avance <= 0)
     }
 }

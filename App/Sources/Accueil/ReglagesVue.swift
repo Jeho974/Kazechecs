@@ -94,7 +94,7 @@ struct MoteursVue: View {
                 if let mesure { Text(verbatim: mesure).monospacedDigit().accessibilityIdentifier("mesure") }
             } footer: { Text("L'app réduit d'elle-même la charge si l'iPhone chauffe ou économise sa batterie.") }
             Section {
-                fiche(Regie.commune.identiteMaia(.leger), "Adversaires humains et regard humain sur tes erreurs")
+                fiche(Regie.commune.identiteMaia(MoteurMaia.Modele(rawValue: modele) ?? .complet), "Adversaires humains et regard humain sur tes erreurs")
                 Picker("Modèle", selection: $modele) {
                     Text("5M, plus léger").tag(MoteurMaia.Modele.leger.rawValue)
                     Text("23M, plus fidèle").tag(MoteurMaia.Modele.complet.rawValue)

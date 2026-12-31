@@ -164,7 +164,7 @@ struct AnalyseLibreVue: View {
         let p = arbre[noeud].position
         VStack(spacing: 8) {
             if moteurActif { BarreEvaluation(evaluation: direct.evaluation).padding(.horizontal, 12) }
-            echiquier(p).padding(.horizontal, 4)
+            echiquier(p).cadreEchiquier()
             barre
             ScrollView { details(p) }
         }

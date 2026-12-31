@@ -49,7 +49,7 @@ struct BilanVue: View {
         VStack(spacing: 8) {
             if let b { BarreEvaluation(evaluation: b.evaluations[min(indice, b.evaluations.count - 1)]).padding(.horizontal, 12) }
             EchiquierVue(position: position(g), orientation: p.camp ?? .blanc, dernierCoup: dernier(g), fleches: fleches(g, b), marques: marques(g, b))
-                .padding(.horizontal, 4)
+                .cadreEchiquier()
             if let v = variante { barreVariante(v) }
             else {
                 RubanCoups(partie: g, indice: indice, teinte: { i in b.flatMap { i < $0.coups.count && ($0.coups[i].qualite.estFaute || $0.coups[i].qualite == .brillant) ? $0.coups[i].qualite.couleur : nil } }) { indice = $0 }
@@ -305,7 +305,7 @@ struct RejouerMomentVue: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 14) {
-                EchiquierVue(position: position, orientation: camp, dernierCoup: essai, fleches: montre ? [Fleche(solution)] : [], camps: essai == nil && !verifie ? [camp] : [], surCoup: jouer).padding(.horizontal, 4)
+                EchiquierVue(position: position, orientation: camp, dernierCoup: essai, fleches: montre ? [Fleche(solution)] : [], camps: essai == nil && !verifie ? [camp] : [], surCoup: jouer).cadreEchiquier()
                 VStack(spacing: 12) {
                     if let v = verdict { Bulle(texte: Text(verbatim: v.texte), ton: v.juste ? .juste : .faux) }
                     else if verifie { ProgressView("Stockfish vérifie…") }

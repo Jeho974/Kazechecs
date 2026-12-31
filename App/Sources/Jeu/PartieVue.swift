@@ -26,7 +26,7 @@ struct PartieVue: View {
                          fleches: session.enDirect ? session.flecheIndice.map { [Fleche($0)] } ?? [] : [], camps: session.camps,
                          precoupAutorise: !session.aDeux && !session.config.coach, precoup: session.precoup, aveugle: session.config.aveugle && !devoile && session.fin == nil,
                          surCoup: { session.jouer($0) }, surPrecoup: { session.precoup = $0 })
-                .padding(.horizontal, 4)
+                .cadreEchiquier()
             joueur(orientation)
             RubanCoups(partie: session.partie, indice: session.vu ?? session.partie.coups.count) { n in session.vu = n == session.partie.coups.count ? nil : n }
             ScrollView { messages.padding(.horizontal, 12) }.scrollBounceBehavior(.basedOnSize)
