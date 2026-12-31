@@ -40,6 +40,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazechecs
         PRODUCT_NAME: KazEchecs
+        # XcodeGen déclare « 1,2 » au niveau de la cible : il faut le redéfinir ici.
+        TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_FILE: App/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_EMIT_LOC_STRINGS: YES
@@ -63,13 +65,13 @@ targets:
     platform: iOS
     sources: [App/Tests]
     dependencies: [{ target: KazEchecs }]
-    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazechecs.tests } }
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazechecs.tests, TARGETED_DEVICE_FAMILY: "1" } }
   KazEchecsTestsUI:
     type: bundle.ui-testing
     platform: iOS
     sources: [App/TestsUI]
     dependencies: [{ target: KazEchecs }]
-    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazechecs.testsui } }
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazechecs.testsui, TARGETED_DEVICE_FAMILY: "1", SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated } }
 schemes:
   KazEchecs:
     build: { targets: { KazEchecs: all } }

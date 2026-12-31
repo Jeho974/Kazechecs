@@ -18,7 +18,8 @@ vtool -show-build "$app/KazEchecs" | grep -q 'platform IOS$' || echec "binaire n
 v=$(lire CFBundleShortVersionString)
 if [ -n "$version" ] && [ "$v" != "$version" ]; then echec "version $v au lieu de $version"; fi
 ok "version $v ($(lire CFBundleVersion))"
-[ "$(lire UIDeviceFamily | tr -d ' \n')" = "Array{1}" ] || echec "UIDeviceFamily doit valoir [1]"; ok "iPhone uniquement"
+famille=$(plutil -extract UIDeviceFamily json -o - "$app/Info.plist")
+[ "$famille" = "[1]" ] || echec "UIDeviceFamily vaut $famille au lieu de [1]"; ok "iPhone uniquement"
 lire MinimumOSVersion | grep -q '^26' || echec "version minimale d'iOS"; ok "iOS $(lire MinimumOSVersion) minimum"
 [ ! -e "$app/embedded.mobileprovision" ] || echec "profil de provisionnement présent"; ok "aucun profil"
 [ ! -d "$app/PlugIns" ] || echec "extension présente"; ok "aucune extension"
