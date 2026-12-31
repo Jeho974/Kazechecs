@@ -30,6 +30,7 @@ let package = Package(
     products: [
         .library(name: "ReglesEchecs", targets: ["ReglesEchecs"]),
         .library(name: "Moteurs", targets: ["Moteurs"]),
+        .library(name: "Coach", targets: ["Coach"]),
     ],
     targets: [
         .target(name: "ReglesEchecs"),
@@ -39,8 +40,10 @@ let package = Package(
             cxxSettings: reglagesStockfish,
             linkerSettings: [.linkedLibrary("c++", .when(platforms: apple)), .linkedLibrary("stdc++", .when(platforms: [.linux]))]),
         .target(name: "Moteurs", dependencies: ["CStockfish", "ReglesEchecs"]),
+        .target(name: "Coach", dependencies: ["Moteurs", "ReglesEchecs"]),
+        .testTarget(name: "CoachTests", dependencies: ["Coach"]),
         .testTarget(name: "ReglesEchecsTests", dependencies: ["ReglesEchecs"]),
-        .testTarget(name: "MoteursTests", dependencies: ["Moteurs"]),
+        .testTarget(name: "MoteursTests", dependencies: ["Moteurs"], resources: [.copy("Ressources")]),
     ],
     cxxLanguageStandard: .cxx20
 )

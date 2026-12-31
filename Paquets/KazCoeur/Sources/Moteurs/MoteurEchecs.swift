@@ -22,7 +22,7 @@ public struct Evaluation: Sendable, Hashable, Codable {
     /// Probabilité de gain pratique (0…1) d'un joueur humain, fonction logistique de l'évaluation.
     /// Coefficient publié par Lichess (« Accuracy metric ») : 0,00368208.
     public var probabiliteDeGain: Double {
-        if let m = mat { return m > 0 ? 1 : 0 }
+        if let m = mat { return m > 0 || (m == 0 && centipions > 0) ? 1 : 0 }
         return 1 / (1 + exp(-0.00368208 * Double(max(-1500, min(1500, centipions)))))
     }
     /// « +1,3 », « −0,4 », « M3 », « −M2 ».

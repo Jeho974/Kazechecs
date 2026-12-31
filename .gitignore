@@ -10,3 +10,7 @@ App/Info.plist
 *.ipa
 .DS_Store
 __pycache__/
+/Maia/
+__pycache__/
+*.mlpackage
+*.mlmodelc

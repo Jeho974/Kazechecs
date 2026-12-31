@@ -12,8 +12,28 @@ permissions:
 env:
   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
 jobs:
+  maia:
+    name: Conversion de Maia-3
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache
+        uses: actions/cache@v4
+        with: { path: Maia, key: "maia-${{ hashFiles('Scripts/convertir-maia.py', 'Scripts/telecharger-reseaux.sh') }}" }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          python3 -m venv venv
+          venv/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.7.0+cpu coremltools==9.0 numpy chess
+          Scripts/telecharger-reseaux.sh points maia
+          mkdir -p Maia
+          venv/bin/python Scripts/convertir-maia.py points/maia3-5m.pt Maia/Maia3-5M.mlpackage
+          venv/bin/python Scripts/convertir-maia.py points/maia3-23m.pt Maia/Maia3-23M.mlpackage
+      - uses: actions/upload-artifact@v4
+        with: { name: maia, path: Maia, retention-days: 5, compression-level: 0 }
   coeur:
     name: Règles et moteurs
+    needs: maia
     runs-on: macos-26
     timeout-minutes: 40
     steps:
@@ -21,10 +41,15 @@ jobs:
       - uses: actions/cache@v4
         with: { path: Reseaux, key: "reseaux-${{ hashFiles('Scripts/telecharger-reseaux.sh') }}" }
       - run: Scripts/telecharger-reseaux.sh Reseaux
-      - name: Tests (perft, règles, Stockfish)
-        run: KAZECHECS_RESEAUX="$PWD/Reseaux" swift test -c release --package-path Paquets/KazCoeur -Xswiftc -enable-testing
+      - uses: actions/download-artifact@v4
+        with: { name: maia, path: Maia }
+      - name: Tests (perft, règles, moteurs, coach, contenus)
+        run: |
+          cp -R Maia/*.mlpackage Reseaux/
+          KAZECHECS_RESEAUX="$PWD/Reseaux" swift test -c release --package-path Paquets/KazCoeur -Xswiftc -enable-testing
   ipa:
     name: IPA non signée
+    needs: maia
     runs-on: macos-26
     timeout-minutes: 40
     steps:
@@ -32,6 +57,9 @@ jobs:
       - uses: actions/cache@v4
         with: { path: Reseaux, key: "reseaux-${{ hashFiles('Scripts/telecharger-reseaux.sh') }}" }
       - run: Scripts/telecharger-reseaux.sh Reseaux
+      - uses: actions/download-artifact@v4
+        with: { name: maia, path: Maia }
+      - run: Scripts/compiler-maia.sh Maia Reseaux
       - run: brew install xcodegen && xcodegen generate
       - run: Scripts/construire-ipa.sh
       - name: Contrôle de l'IPA
@@ -49,6 +77,7 @@ jobs:
           compression-level: 0
   simulateur:
     name: Tests sur simulateur
+    needs: maia
     runs-on: macos-26
     timeout-minutes: 60
     steps:
@@ -56,6 +85,9 @@ jobs:
       - uses: actions/cache@v4
         with: { path: Reseaux, key: "reseaux-${{ hashFiles('Scripts/telecharger-reseaux.sh') }}" }
       - run: Scripts/telecharger-reseaux.sh Reseaux
+      - uses: actions/download-artifact@v4
+        with: { name: maia, path: Maia }
+      - run: Scripts/compiler-maia.sh Maia Reseaux
       - run: brew install xcodegen && xcodegen generate
       - name: Tests unitaires et d'interface
         run: |
@@ -85,5 +117,9 @@ jobs:
         run: |
           notes="docs/versions/$GITHUB_REF_NAME.md"
           { [ -f "$notes" ] && cat "$notes"; echo; echo "**Taille :** $(du -h KazEchecs-unsigned.ipa | cut -f1) · **SHA-256 :** \`$(cut -d' ' -f1 KazEchecs-unsigned.ipa.sha256)\`"; } > notes.md
-          gh release create "$GITHUB_REF_NAME" --title "KazÉchecs ${GITHUB_REF_NAME#v}" --notes-file notes.md \
-            KazEchecs-unsigned.ipa KazEchecs-unsigned.ipa.sha256
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --title "KazÉchecs ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" --title "KazÉchecs ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          fi
+          gh release upload "$GITHUB_REF_NAME" --clobber KazEchecs-unsigned.ipa KazEchecs-unsigned.ipa.sha256

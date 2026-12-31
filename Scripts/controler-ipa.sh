@@ -26,3 +26,6 @@ lire MinimumOSVersion | grep -q '^26' || echec "version minimale d'iOS"; ok "iOS
 if codesign -d --entitlements - "$app" 2>/dev/null | grep -q '<key>'; then echec "droits présents"; fi; ok "aucun droit déclaré"
 s=$(shasum -a 256 "$app/Reseaux/nn-1a298aa575a0.nnue" | cut -d' ' -f1)
 [ "$s" = 1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2 ] || echec "réseau Stockfish"; ok "réseau Stockfish"
+for m in Maia3-5M Maia3-23M; do [ -s "$app/Reseaux/$m.mlmodelc/weights/weight.bin" ] || echec "réseau $m"; done; ok "réseaux Maia-3"
+n=$(sqlite3 "$app/Puzzles.sqlite" 'SELECT count(*) FROM puzzles')
+[ "$n" -ge 100000 ] || echec "$n puzzles"; ok "$n puzzles"
