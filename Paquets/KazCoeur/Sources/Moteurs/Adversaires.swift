@@ -130,6 +130,15 @@ public struct Adversaire: Sendable, Identifiable, Hashable {
     ]
 }
 
+extension Adversaire {
+    /// Stockfish à un niveau donné (1…10), sans personnage ni répertoire.
+    public static func stockfish(_ n: Int) -> Adversaire {
+        let l = NiveauStockfish.tous[min(max(n, 1), 10) - 1]
+        return Adversaire(id: "stockfish-\(l.rang)", nom: "Stockfish, niveau \(l.rang)", niveau: l.elo ?? 3500, cerveau: .stockfish(l), style: .init(),
+                          accroche: l.elo.map { "Environ \($0)" } ?? "Force maximale", description: "Le moteur de référence, à force réglable.", repertoire: [], symbole: "cpu")
+    }
+}
+
 /// Temps de réflexion crédible : bref si le coup est évident, plus long si la position est difficile.
 public enum Reflexion {
     /// - restant: temps à la pendule de l'adversaire (`nil` sans limite).

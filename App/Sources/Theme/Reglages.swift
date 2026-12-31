@@ -18,6 +18,9 @@ final class Reglages {
     var coupsLegaux: Bool { didSet { d.set(coupsLegaux, forKey: "coupsLegaux") } }
     var coordonnees: Bool { didSet { d.set(coordonnees, forKey: "coordonnees") } }
 
+    /// Import de parties publiques ; aucune requête réseau tant que c'est désactivé.
+    var enLigne: Bool { didSet { d.set(enLigne, forKey: "enLigne") } }
+
     init(_ d: UserDefaults = .standard) {
         self.d = d
         func lire<T: RawRepresentable>(_ k: String, _ defaut: T) -> T where T.RawValue == String {
@@ -32,5 +35,6 @@ final class Reglages {
         vibrations = lire("vibrations", true)
         coupsLegaux = lire("coupsLegaux", true)
         coordonnees = lire("coordonnees", true)
+        enLigne = lire("enLigne", false)
     }
 }

@@ -151,21 +151,30 @@ public struct BilanPartie: Sendable {
 public struct Analyste: Sendable {
     let moteur: any MoteurEchecs
     let humain: (any PredicteurHumain)?
-    public init(moteur: any MoteurEchecs, humain: (any PredicteurHumain)? = nil) { self.moteur = moteur; self.humain = humain }
+    let evaluer: (@Sendable (Partie, LimiteRecherche) async throws -> ResultatAnalyse)?
+    /// - evaluer: remplace l'appel direct au moteur, par exemple pour céder la place à une recherche plus urgente.
+    ///   Il doit fournir deux lignes par position.
+    public init(moteur: any MoteurEchecs, humain: (any PredicteurHumain)? = nil,
+                evaluer: (@Sendable (Partie, LimiteRecherche) async throws -> ResultatAnalyse)? = nil) {
+        self.moteur = moteur; self.humain = humain; self.evaluer = evaluer
+    }
 
     /// - limite: effort par position.
     /// - theorie: nombre de demi-coups reconnus comme théoriques.
-    public func analyser(_ g: Partie, limite: LimiteRecherche = .noeuds(300_000), theorie: Int = 0, elo: [Couleur: Int] = [:],
+    public func analyser(_ g: Partie, limite: LimiteRecherche = .noeuds(300_000), theorie: Int = 0, elo: [Couleur: Int] = [:], reglages: ReglagesMoteur = .init(),
                          progression: @Sendable (Double) -> Void = { _ in }) async throws -> BilanPartie {
-        await moteur.nouvellePartie()
-        try await moteur.regler(ReglagesMoteur(threads: 2, hachage: 64, multiPV: 2).adaptes(
-            chaleur: ProcessInfo.processInfo.chaleur, economie: false))
+        if evaluer == nil {
+            await moteur.nouvellePartie()
+            var r = reglages
+            r.multiPV = 2; r.eloLimite = nil
+            try await moteur.regler(r)
+        }
         var resultats: [ResultatAnalyse] = []
         for i in g.positions.indices {
             try Task.checkCancellation()
             var h = Partie(depart: g.depart)
             for c in g.coups.prefix(i) { h.jouer(c) }
-            resultats.append(try await moteur.resultat(h, limite: limite))
+            if let evaluer { resultats.append(try await evaluer(h, limite)) } else { resultats.append(try await moteur.resultat(h, limite: limite)) }
             progression(Double(i + 1) / Double(g.positions.count))
         }
         /// Évaluation du camp au trait, positions terminales comprises.
@@ -215,4 +224,12 @@ extension Partie {
 extension Evaluation {
     /// Un mat déjà donné (`mat == 0`) est perdu pour le camp au trait.
     var estPerdueParMat: Bool { mat.map { $0 <= 0 } ?? false }
+}
+
+extension CoupAnalyse {
+    /// Coup envisagé pendant une partie, évalué avant et après.
+    public init(essai c: Coup, dans p: Position, avant: LigneAnalyse, apres: LigneAnalyse, perte: Double) {
+        self.init(indice: 0, position: p, coup: c, avant: avant.evaluation, apres: apres.evaluation.inverse, meilleure: avant.coups, refutation: apres.coups,
+                  perte: perte, qualite: Classement.qualite(perte: perte, estMeilleur: c == avant.coups.first, avant: avant.evaluation), phase: PhaseJeu.de(p))
+    }
 }

@@ -7,7 +7,10 @@ public struct Joueur: Sendable {
 
     let humain: any PredicteurHumain
     let stockfish: any MoteurEchecs
-    public init(humain: any PredicteurHumain, stockfish: any MoteurEchecs) { self.humain = humain; self.stockfish = stockfish }
+    let reglages: ReglagesMoteur
+    public init(humain: any PredicteurHumain, stockfish: any MoteurEchecs, reglages: ReglagesMoteur = .init()) {
+        self.humain = humain; self.stockfish = stockfish; self.reglages = reglages
+    }
 
     public func decider(_ a: Adversaire, _ g: Partie, eloJoueur: Int, restant: Duration? = nil, increment: Duration = .zero) async throws -> Decision {
         var h = SystemRandomNumberGenerator()
@@ -24,7 +27,9 @@ public struct Joueur: Sendable {
             let c = p.tirer(temperature: a.style.fantaisie, poids: { a.style.poids($0, dans: g.position) }, hasard: &h) ?? legaux[0]
             return Decision(coup: c, reflexion: pause(p.candidats[0].probabilite))
         case .stockfish(let n):
-            await (stockfish as? MoteurStockfish)?.regler(ReglagesMoteur(threads: 2, hachage: 64, eloLimite: n.elo))
+            var r = reglages
+            r.eloLimite = n.elo; r.multiPV = 1
+            try await stockfish.regler(r)
             var l = LimiteRecherche(noeuds: n.noeuds)
             let max: Duration = restant.map { $0 / 30 + increment / 2 } ?? .seconds(3)
             l.duree = min(max, .seconds(5))

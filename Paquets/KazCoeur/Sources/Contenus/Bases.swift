@@ -179,4 +179,9 @@ public enum ThemesPuzzles {
         "advancedPawn": "pion-passe", "promotion": "pion-passe", "pawnEndgame": "opposition", "rookEndgame": "philidor", "bishopEndgame": "fous-opposes", "attackingF2F7": "berger", "kingsideAttack": "affaiblir-roque", "exposedKing": "roi-centre",
         "mateIn1": "mat", "mateIn2": "calcul", "mateIn3": "calcul-long", "capturingDefender": "surcharge",
     ]
+    /// Correspondance entre les motifs du coach et les thèmes de puzzles.
+    public static let depuisMotif: [String: String] = [
+        "mat": "mateIn2", "couloir": "backRankMate", "pieceEnPrise": "hangingPiece", "fourchette": "fork", "clouage": "pin", "enfilade": "skewer", "decouverte": "discoveredAttack",
+        "echecDouble": "doubleCheck", "promotion": "promotion", "pionPasse": "advancedPawn", "roiExpose": "exposedKing", "piecePiegee": "trappedPiece",
+    ]
 }

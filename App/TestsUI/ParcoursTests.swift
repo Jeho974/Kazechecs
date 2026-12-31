@@ -1,22 +1,153 @@
 import XCTest
 
+/// Parcours complets, moteurs réels compris. Progression vierge à chaque lancement.
 final class ParcoursTests: XCTestCase {
-    @MainActor func testStockfishRepond() {
+    @MainActor private func lancer() -> XCUIApplication {
+        continueAfterFailure = false
         let app = XCUIApplication()
+        app.launchArguments = ["-essais"]
         app.launch()
-        XCTAssertTrue(app.staticTexts["statut"].waitForExistence(timeout: 20))
-        func toucher(_ c: String) { app.descendants(matching: .any)["case-\(c)"].firstMatch.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.5)).tap() }
-        toucher("e2"); toucher("e4")
-        let coups = app.staticTexts["coups"]
-        XCTAssertTrue(coups.waitForExistence(timeout: 10))
-        let reponse = NSPredicate(format: "label MATCHES %@", "1\\. e4 .+")
-        expectation(for: reponse, evaluatedWith: coups)
-        waitForExpectations(timeout: 30)
-        capturer("essai")
+        XCTAssertTrue(app.tabBars.buttons["Jouer"].waitForExistence(timeout: 30))
+        return app
     }
-    @MainActor func capturer(_ nom: String) {
+    @MainActor private func capturer(_ nom: String) {
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         a.name = nom; a.lifetime = .keepAlways
         add(a)
+    }
+    /// Fait défiler jusqu'à l'élément puis le touche.
+    @MainActor private func toucher(_ e: XCUIElement, _ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        for _ in 0..<8 where !(e.exists && e.isHittable) { if e.waitForExistence(timeout: 1), e.isHittable { break }; app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(e.waitForExistence(timeout: 5), "\(e)", file: file, line: line)
+        e.tap()
+    }
+    @MainActor private func jouer(_ d: String, _ a: String, _ app: XCUIApplication) {
+        for c in [d, a] { app.descendants(matching: .any)["case-\(c)"].firstMatch.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.5)).tap() }
+    }
+    @MainActor private func attendre(_ e: XCUIElement, _ texte: String, _ t: TimeInterval = 40) {
+        expectation(for: NSPredicate(format: "label CONTAINS %@", texte), evaluatedWith: e)
+        waitForExpectations(timeout: t)
+    }
+
+    @MainActor func testPartieContreMaia() {
+        let app = lancer()
+        capturer("01-accueil")
+        app.tabBars.buttons["Jouer"].tap()
+        capturer("02-jouer")
+        toucher(app.buttons["adversaire-maeva"], app)
+        let blancs = app.buttons["Blancs"]
+        toucher(blancs, app)
+        capturer("03-configuration")
+        toucher(app.buttons["commencer"], app)
+        attendre(app.staticTexts["statut"], "À toi")
+        jouer("e2", "e4", app)
+        // Le coach contrôle le coup, puis Maia répond.
+        attendre(app.staticTexts["statut"], "À toi", 60)
+        XCTAssertGreaterThanOrEqual(app.scrollViews["ruban"].buttons.count, 2)
+        app.buttons["Indice"].tap()
+        sleep(3)
+        capturer("04-partie-coach")
+        // Interruption puis reprise.
+        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons.firstMatch.tap()
+        toucher(app.buttons["Reprendre la partie"], app)
+        attendre(app.staticTexts["statut"], "À toi")
+        XCTAssertGreaterThanOrEqual(app.scrollViews["ruban"].buttons.count, 2)
+    }
+
+    @MainActor func testMatADeuxPuisBilan() {
+        let app = lancer()
+        app.tabBars.buttons["Jouer"].tap()
+        toucher(app.buttons["jouer-deux"], app)
+        toucher(app.buttons["commencer"], app)
+        for (d, a) in [("e2", "e4"), ("e7", "e5"), ("d1", "h5"), ("b8", "c6"), ("f1", "c4"), ("g8", "f6"), ("h5", "f7")] { jouer(d, a, app); usleep(400_000) }
+        XCTAssertTrue(app.staticTexts["resultat"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["resultat"].label, "Les Blancs gagnent")
+        capturer("05-fin")
+        app.buttons["Analyser la partie"].tap()
+        toucher(app.buttons["analyser"], app)
+        XCTAssertTrue(app.staticTexts["Le fil de la partie"].waitForExistence(timeout: 120))
+        capturer("06-bilan")
+        app.scrollViews["ruban"].buttons.element(boundBy: 5).tap()
+        XCTAssertTrue(app.buttons["Rejoue ce moment"].waitForExistence(timeout: 10))
+        capturer("07-gaffe")
+    }
+
+    @MainActor func testLecon() {
+        let app = lancer()
+        app.tabBars.buttons["Apprendre"].tap()
+        capturer("08-apprendre")
+        app.buttons["lecon-suivante"].tap()
+        capturer("09-lecon")
+        toucher(app.buttons["continuer"], app)
+        capturer("10-demonstration")
+        toucher(app.buttons["continuer"], app)
+        for i in 0..<12 {
+            guard app.staticTexts["consigne"].waitForExistence(timeout: 5) else { break }
+            if i == 0 { capturer("11-exercice") }
+            toucher(app.buttons["reponse"], app)
+            let s = app.buttons["suivant"]
+            XCTAssertTrue(s.waitForExistence(timeout: 20))
+            toucher(s, app)
+        }
+        XCTAssertTrue(app.staticTexts["Leçon terminée"].waitForExistence(timeout: 10))
+        capturer("12-lecon-finie")
+    }
+
+    @MainActor func testPuzzles() {
+        let app = lancer()
+        app.tabBars.buttons["Puzzles"].tap()
+        capturer("13-puzzles")
+        app.buttons["puzzles-adaptatif"].tap()
+        XCTAssertTrue(app.buttons["solution"].waitForExistence(timeout: 20))
+        sleep(1)
+        capturer("14-puzzle")
+        app.buttons["solution"].tap()
+        XCTAssertTrue(app.buttons["suivant"].waitForExistence(timeout: 30))
+        capturer("15-puzzle-solution")
+        toucher(app.buttons["suivant"], app)
+        XCTAssertTrue(app.buttons["solution"].waitForExistence(timeout: 20))
+    }
+
+    @MainActor func testAnalyseEtImport() {
+        let app = lancer()
+        app.tabBars.buttons["Analyse"].tap()
+        capturer("16-analyse")
+        app.buttons["analyse-libre"].tap()
+        XCTAssertTrue(app.staticTexts["Stockfish 19"].waitForExistence(timeout: 30))
+        jouer("e2", "e4", app)
+        sleep(4)
+        capturer("17-analyse-libre")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Profondeur'")).firstMatch.exists)
+    }
+
+    @MainActor func testReglagesMoteursSeance() {
+        let app = lancer()
+        app.buttons["progres"].tap()
+        XCTAssertTrue(app.staticTexts["Badges"].waitForExistence(timeout: 10))
+        capturer("18-progres")
+        app.buttons["Fermer"].tap()
+        app.buttons["reglages"].tap()
+        capturer("19-reglages")
+        toucher(app.descendants(matching: .any)["moteurs"].firstMatch, app)
+        app.buttons["vitesse"].tap()
+        XCTAssertTrue(app.staticTexts["mesure"].waitForExistence(timeout: 30))
+        attendre(app.staticTexts["mesure"], "nœuds par seconde")
+        capturer("20-moteurs")
+        app.navigationBars.buttons.firstMatch.tap()
+        toucher(app.descendants(matching: .any)["licences"].firstMatch, app)
+        XCTAssertTrue(app.staticTexts["Stockfish 19"].waitForExistence(timeout: 10))
+        capturer("21-licences")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["Fermer"].tap()
+        toucher(app.buttons["seance"], app)
+        XCTAssertTrue(app.buttons["quitter-seance"].waitForExistence(timeout: 10))
+        capturer("22-seance")
+    }
+
+    @MainActor func testLancement() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-essais"]
+        measure(metrics: [XCTApplicationLaunchMetric()]) { app.launch() }
     }
 }

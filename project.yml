@@ -29,6 +29,8 @@ targets:
     sources:
       - path: App/Sources
       - path: App/Ressources
+      - path: LICENSE
+        buildPhase: resources
       - path: Reseaux
         buildPhase: resources
         type: folder
@@ -36,6 +38,9 @@ targets:
     dependencies:
       - { package: KazCoeur, product: ReglesEchecs }
       - { package: KazCoeur, product: Moteurs }
+      - { package: KazCoeur, product: Coach }
+      - { package: KazCoeur, product: Contenus }
+      - { package: KazCoeur, product: Progression }
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazechecs

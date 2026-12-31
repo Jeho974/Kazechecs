@@ -1,0 +1,29 @@
+import Observation
+import ReglesEchecs
+import SwiftUI
+
+enum Onglet: Hashable { case accueil, jouer, apprendre, puzzles, analyse }
+
+nonisolated enum RouteJeu: Hashable {
+    case config(String?), position(String), editeur, aveugle, partie(SessionPartie.Config, UUID), reprise
+}
+nonisolated enum RouteApprendre: Hashable {
+    case lecon(String), finale(String), finales, ouvertures, ouverture(String), repertoire, revisionOuvertures, celebres, celebre(String), vision, glossaire(String?), placement
+}
+nonisolated enum RoutePuzzles: Hashable { case session(ModePuzzles), themes }
+nonisolated enum RouteAnalyse: Hashable { case bilan(String), libre(String?), pgn(String), editeur, importer, bibliotheque }
+
+/// Onglet affiché et pile de chaque onglet : permet à l'accueil d'ouvrir n'importe quel écran.
+@Observable
+final class Navigateur {
+    var onglet = Onglet.accueil
+    var jouer: [RouteJeu] = []
+    var apprendre: [RouteApprendre] = []
+    var puzzles: [RoutePuzzles] = []
+    var analyse: [RouteAnalyse] = []
+
+    func ouvrir(_ r: RouteJeu) { jouer = [r]; onglet = .jouer }
+    func ouvrir(_ r: RouteApprendre) { apprendre = [r]; onglet = .apprendre }
+    func ouvrir(_ r: RoutePuzzles) { puzzles = [r]; onglet = .puzzles }
+    func ouvrir(_ r: RouteAnalyse) { analyse = [r]; onglet = .analyse }
+}
