@@ -53,6 +53,8 @@ final class SessionPartie: Identifiable {
     private(set) var indice: String?
     private(set) var palier: Explicateur.Palier?
     private(set) var flecheIndice: Coup?
+    /// Menaces affichées à la demande, pour la position courante seulement.
+    private(set) var menaces: [Menace]?
     private var analyse: ResultatAnalyse?
     private var analysee: Position.Cle?
     /// Une aide a été utilisée : la partie ne compte pas dans le classement.
@@ -201,6 +203,14 @@ final class SessionPartie: Identifiable {
                 self.pendule?.suspendre(a: self.horloge())
             }
         }
+    }
+    /// Montre ou masque ce que l'adversaire menace. Réservé aux parties avec coach.
+    func montrerMenaces() {
+        guard config.coach, auJoueur, enDirect, alerte == nil else { return }
+        if menaces != nil { menaces = nil; return }
+        effacerIndice()
+        menaces = Menace.contre(partie.position.trait, dans: partie.position)
+        message = menaces == nil ? String(localized: "Tu es en échec : réponds d'abord à cette menace.") : menaces!.isEmpty ? String(localized: "Aucune menace immédiate : ni mat en un coup, ni pièce à prendre.") : nil
     }
     func reessayer() { activer() }
 
@@ -380,7 +390,7 @@ final class SessionPartie: Identifiable {
             flecheIndice = suivant == .coup ? l.coups.first : nil
         }
     }
-    private func effacerIndice() { indice = nil; palier = nil; flecheIndice = nil; message = nil }
+    private func effacerIndice() { indice = nil; palier = nil; flecheIndice = nil; message = nil; menaces = nil }
 
     // MARK: Sauvegarde
 

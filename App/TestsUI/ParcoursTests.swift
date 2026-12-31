@@ -2,10 +2,10 @@ import XCTest
 
 /// Parcours complets, moteurs réels compris. Progression vierge à chaque lancement.
 final class ParcoursTests: XCTestCase {
-    @MainActor private func lancer() -> XCUIApplication {
+    @MainActor private func lancer(_ options: [String] = []) -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-essais"]
+        app.launchArguments = ["-essais"] + options
         app.launch()
         XCTAssertTrue(app.tabBars.buttons["Jouer"].waitForExistence(timeout: 30))
         return app
@@ -64,6 +64,18 @@ final class ParcoursTests: XCTestCase {
         sleep(3)
         verifierLargeur(app)
         capturer("04-partie-coach")
+        app.buttons["options-partie"].tap()
+        capturer("25-options-partie")
+        app.buttons["Voir les menaces"].tap()
+        sleep(1)
+        capturer("26-menaces")
+        app.buttons["options-partie"].tap()
+        app.buttons["Mode concentration"].tap()
+        sleep(1)
+        capturer("27-concentration")
+        app.buttons["options-partie"].tap()
+        app.buttons["Quitter la concentration"].tap()
+        XCTAssertTrue(app.navigationBars.buttons.firstMatch.waitForExistence(timeout: 5))
         // Interruption puis reprise.
         app.navigationBars.buttons.firstMatch.tap()
         toucher(app.buttons["Reprendre la partie"], app)
@@ -142,6 +154,29 @@ final class ParcoursTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Profondeur'")).firstMatch.exists)
     }
 
+    /// Écrans d'un joueur régulier, avec une progression inventée.
+    @MainActor func testProgressionRemplie() {
+        let app = lancer(["-exemple"])
+        XCTAssertTrue(app.buttons["Importer"].waitForExistence(timeout: 10))
+        capturer("30-accueil-rempli")
+        app.swipeUp()
+        sleep(1)
+        capturer("31-accueil-rempli-bas")
+        app.buttons["progres"].tap()
+        XCTAssertTrue(app.staticTexts["Badges"].waitForExistence(timeout: 10))
+        capturer("32-progres-rempli")
+        app.swipeUp()
+        sleep(1)
+        capturer("33-progres-rempli-bas")
+        app.buttons["Fermer"].tap()
+        app.tabBars.buttons["Analyse"].tap()
+        sleep(1)
+        capturer("34-analyse-remplie")
+        app.tabBars.buttons["Apprendre"].tap()
+        sleep(1)
+        capturer("35-apprendre-rempli")
+    }
+
     @MainActor func testImportEtSauvegarde() {
         let app = lancer()
         app.tabBars.buttons["Analyse"].tap()
@@ -158,6 +193,10 @@ final class ParcoursTests: XCTestCase {
         toucher(app.buttons["Sauvegarde"], app)
         XCTAssertTrue(app.buttons["Exporter ma progression"].waitForExistence(timeout: 10))
         capturer("24-sauvegarde")
+        app.navigationBars.buttons.firstMatch.tap()
+        toucher(app.descendants(matching: .any)["confidentialite"].firstMatch, app)
+        sleep(1)
+        capturer("28-confidentialite")
     }
 
     @MainActor func testReglagesMoteursSeance() {

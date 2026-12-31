@@ -16,9 +16,15 @@ struct ReglagesVue: View {
                 Section("Échiquier") {
                     MiniEchiquier(position: .initiale).frame(maxWidth: 220).frame(maxWidth: .infinity).listRowSeparator(.hidden)
                     Picker("Couleurs", selection: $r.themeEchiquier) { ForEach(ThemeEchiquier.allCases) { Text($0.nom).tag($0) } }
+                    if r.themeEchiquier == .personnel {
+                        ColorPicker("Cases claires", selection: .init(get: { Color(hex: r.caseClaire) }, set: { r.caseClaire = $0.hex }), supportsOpacity: false)
+                        ColorPicker("Cases foncées", selection: .init(get: { Color(hex: r.caseFoncee) }, set: { r.caseFoncee = $0.hex }), supportsOpacity: false)
+                    }
                     Picker("Pièces", selection: $r.jeuPieces) { ForEach(JeuPieces.allCases) { Text($0.nom).tag($0) } }
                     Toggle("Montrer les coups légaux", isOn: $r.coupsLegaux)
                     Toggle("Coordonnées", isOn: $r.coordonnees)
+                    Picker("Déplacement des pièces", selection: $r.vitesse) { ForEach(VitesseAnimation.allCases) { Text($0.nom).tag($0) } }
+                    Toggle("Commandes pour gaucher", isOn: $r.gaucher)
                     Picker("Notation", selection: $r.notation) { Text("Française (C, F, T, D, R)").tag(StyleNotation.francaise); Text("Internationale (N, B, R, Q, K)").tag(StyleNotation.internationale) }
                 }
                 Section("Apparence et retours") {
@@ -43,6 +49,7 @@ struct ReglagesVue: View {
                 Section("Moteurs et données") {
                     NavigationLink("Moteurs") { MoteursVue() }.accessibilityIdentifier("moteurs")
                     NavigationLink("Sauvegarde") { SauvegardeVue() }
+                    NavigationLink("Confidentialité") { ConfidentialiteVue() }.accessibilityIdentifier("confidentialite")
                     NavigationLink("Licences") { LicencesVue() }.accessibilityIdentifier("licences")
                 }
                 Section { Text("KazÉchecs \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") · logiciel libre, AGPL-3.0").font(.footnote).foregroundStyle(Palette.encreDouce) }
@@ -79,6 +86,8 @@ enum Rappels {
 
 struct MoteursVue: View {
     @AppStorage("threads") private var threads = 2
+    @State private var profil = Regie.profilChoisi
+    @State private var etat = EtatAppareil()
     @AppStorage("hachage") private var hachage = 64
     @AppStorage("modeleMaia") private var modele = MoteurMaia.Modele.complet.rawValue
     @State private var mesure: String?
@@ -88,11 +97,23 @@ struct MoteursVue: View {
         Form {
             Section {
                 fiche(Regie.commune.stockfish.identite, "Analyse, coach et adversaires de Stockfish")
-                Stepper("\(threads) cœurs", value: $threads, in: 1...max(1, ProcessInfo.processInfo.activeProcessorCount))
-                Picker("Mémoire", selection: $hachage) { ForEach([16, 32, 64, 128, 256], id: \.self) { Text("\($0) Mo").tag($0) } }
+                Picker("Profil", selection: $profil) {
+                    Text("Économique").tag(ProfilCalcul?.some(.economique)); Text("Équilibré").tag(ProfilCalcul?.some(.equilibre)); Text("Performance").tag(ProfilCalcul?.some(.performance)); Text("Personnalisé").tag(ProfilCalcul?.none)
+                }.accessibilityIdentifier("profil-calcul")
+                if profil == nil {
+                    Stepper("\(threads) cœurs", value: $threads, in: 1...max(1, ProcessInfo.processInfo.activeProcessorCount))
+                    Picker("Mémoire", selection: $hachage) { ForEach([16, 32, 64, 128, 256], id: \.self) { Text("\($0) Mo").tag($0) } }
+                }
                 Button("Tester la vitesse") { testerStockfish() }.disabled(enCours).accessibilityIdentifier("vitesse")
                 if let mesure { Text(verbatim: mesure).monospacedDigit().accessibilityIdentifier("mesure") }
-            } footer: { Text("L'app réduit d'elle-même la charge si l'iPhone chauffe ou économise sa batterie.") }
+            } footer: { Text("Le profil change la vitesse des calculs, jamais leur profondeur : les bilans restent aussi fiables. L'app réduit d'elle-même la charge si l'iPhone chauffe ou économise sa batterie.") }
+            Section("En ce moment") {
+                LabeledContent("Cœurs utilisés", value: "\(etat.reglages.threads)")
+                LabeledContent("Table de calcul", value: "\(etat.reglages.hachage) Mo")
+                LabeledContent("Mémoire de l'app", value: etat.memoire)
+                LabeledContent("Température", value: etat.temperature)
+                LabeledContent("Économie d'énergie", value: etat.economie ? String(localized: "Active") : String(localized: "Inactive"))
+            }
             Section {
                 fiche(Regie.commune.identiteMaia(MoteurMaia.Modele(rawValue: modele) ?? .complet), "Adversaires humains et regard humain sur tes erreurs")
                 Picker("Modèle", selection: $modele) {
@@ -105,6 +126,8 @@ struct MoteursVue: View {
             if enCours { ProgressView("Mesure en cours…") }
         }
         .scrollContentBackground(.hidden).fondIle().navigationTitle("Moteurs").navigationBarTitleDisplayMode(.inline)
+        .onChange(of: profil) { UserDefaults.standard.set(profil?.rawValue ?? "personnel", forKey: "profilCalcul") }
+        .task(id: [profil?.rawValue ?? "", "\(threads)", "\(hachage)"]) { while !Task.isCancelled { etat = EtatAppareil(); try? await Task.sleep(for: .seconds(2)) } }
     }
     private func fiche(_ i: IdentiteMoteur, _ role: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 5) {
@@ -211,6 +234,44 @@ struct SauvegardeVue: View {
                  String(localized: "Les données actuelles de l'app seront remplacées. Une copie est gardée pour pouvoir revenir en arrière.")]
         if c.ignores > 0 { l.append(String(localized: "Éléments abîmés qui seront ignorés : \(c.ignores).")) }
         return l.joined(separator: "\n\n")
+    }
+}
+
+/// Ce que les moteurs utilisent réellement, et l'état de l'iPhone.
+struct EtatAppareil {
+    let reglages = Regie.reglages()
+    let economie = ProcessInfo.processInfo.isLowPowerModeEnabled
+    let temperature: String = switch ProcessInfo.processInfo.thermalState {
+    case .nominal: String(localized: "Normale")
+    case .fair: String(localized: "Tiède")
+    case .serious: String(localized: "Chaude")
+    case .critical: String(localized: "Très chaude")
+    @unknown default: "–"
+    }
+    /// Mémoire comptée par iOS pour l'app.
+    let memoire: String = {
+        var i = task_vm_info_data_t(), n = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+        let r = withUnsafeMutablePointer(to: &i) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(n)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &n) } }
+        return r == KERN_SUCCESS ? "\(i.phys_footprint / 1_048_576) Mo" : "–"
+    }()
+}
+
+// MARK: Confidentialité
+
+struct ConfidentialiteVue: View {
+    var body: some View {
+        List {
+            Section { Text("KazÉchecs ne collecte rien : ni compte, ni publicité, ni traceur, ni statistique envoyée.") }
+            point("Ce qui est enregistré", "internaldrive", "Tes parties, leçons, puzzles, révisions, objectifs et réglages. Tout reste dans l'espace privé de l'app, sur ton iPhone, et sert seulement à ton entraînement.")
+            point("Hors ligne", "airplane", "Jouer, apprendre, résoudre et analyser fonctionnent sans Internet : les moteurs sont dans l'app.")
+            point("Services facultatifs", "network", "L'import de parties est désactivé au départ. Si tu l'actives, ton pseudo est envoyé à Lichess ou à Chess.com, au moment où tu lances l'import. Aucun mot de passe n'est demandé.")
+            point("Exporter", "square.and.arrow.up", "La sauvegarde est un fichier lisible, non chiffré : elle contient tes parties et tes pseudos. Range-la où tu veux.")
+            point("Supprimer", "trash", "« Effacer ma progression », dans Sauvegarde, supprime tout, copie de sécurité comprise. Supprimer l'app aussi.")
+        }
+        .scrollContentBackground(.hidden).fondIle().navigationTitle("Confidentialité").navigationBarTitleDisplayMode(.inline)
+    }
+    private func point(_ t: LocalizedStringKey, _ s: String, _ d: LocalizedStringKey) -> some View {
+        Section { VStack(alignment: .leading, spacing: 6) { Label(t, systemImage: s).font(.headline); Text(d).foregroundStyle(Palette.encreDouce) }.padding(.vertical, 2) }
     }
 }
 

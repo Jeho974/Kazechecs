@@ -76,8 +76,8 @@ struct EchiquierVue: View {
         .onAppear { suivi.mettreAJour(position) }
         .onChange(of: position) {
             selection = nil; promotion = nil
-            if animationsReduites { suivi.mettreAJour(position) }
-            else { withAnimation(.snappy(duration: 0.2)) { suivi.mettreAJour(position) } }
+            if animationsReduites || reglages.vitesse == .aucune { suivi.mettreAJour(position) }
+            else { withAnimation(.snappy(duration: reglages.vitesse.duree)) { suivi.mettreAJour(position) } }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Échiquier")
@@ -285,9 +285,13 @@ extension View {
 
 /// Cases et coordonnées, dessinées une seule fois.
 struct FondEchiquier: View, Equatable {
-    var theme: ThemeEchiquier
+    private let claire: Color, foncee: Color
     var orientation: Couleur
     var coordonnees: Bool
+    init(theme: ThemeEchiquier, orientation: Couleur, coordonnees: Bool) {
+        // Couleurs lues ici : changer « Mes couleurs » redessine l'échiquier.
+        claire = theme.claire; foncee = theme.foncee; self.orientation = orientation; self.coordonnees = coordonnees
+    }
     var body: some View {
         Canvas { ctx, taille in
             let k = taille.width / 8
@@ -295,9 +299,9 @@ struct FondEchiquier: View, Equatable {
                 for x in 0..<8 {
                     let clair = (x + y) % 2 == 0
                     let r = CGRect(x: CGFloat(x) * k, y: CGFloat(y) * k, width: k + 0.5, height: k + 0.5)
-                    ctx.fill(Path(r), with: .color(clair ? theme.claire : theme.foncee))
+                    ctx.fill(Path(r), with: .color(clair ? claire : foncee))
                     guard coordonnees else { continue }
-                    let teinte = clair ? theme.foncee : theme.claire
+                    let teinte = clair ? foncee : claire
                     let police = Font.system(size: k * 0.2, weight: .bold, design: .rounded)
                     if x == 0 {
                         let n = orientation == .blanc ? 8 - y : y + 1
