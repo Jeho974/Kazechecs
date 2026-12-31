@@ -162,7 +162,7 @@ struct AnalyseLibreVue: View {
 
     var body: some View {
         let p = arbre[noeud].position
-        VStack(spacing: 8) {
+        EcranEchiquier(espace: 8) {
             if moteurActif { BarreEvaluation(evaluation: direct.evaluation).padding(.horizontal, 12) }
             echiquier(p).cadreEchiquier()
             barre
@@ -226,15 +226,15 @@ struct AnalyseLibreVue: View {
 
     private var barre: some View {
         HStack(spacing: 0) {
-            bouton("backward.end.fill", "Début", noeud != 0) { noeud = 0 }
-            bouton("chevron.left", "Coup précédent", noeud != 0) { noeud = arbre[noeud].parent ?? 0 }
-            bouton("chevron.right", "Coup suivant", arbre.suivant(noeud) != nil) { noeud = arbre.suivant(noeud) ?? noeud }
-            bouton("forward.end.fill", "Fin", arbre.suivant(noeud) != nil) { noeud = arbre.ligne(depuis: noeud).last ?? noeud }
-            bouton(traceur == nil ? "pencil.tip" : "pencil.tip.crop.circle.fill", traceur == nil ? "Tracer des flèches" : "Arrêter de tracer", true) { traceur = traceur == nil ? .some(nil) : nil }
+            bouton("backward.end.fill", "Début", .upArrow, noeud != 0) { noeud = 0 }
+            bouton("chevron.left", "Coup précédent", .leftArrow, noeud != 0) { noeud = arbre[noeud].parent ?? 0 }
+            bouton("chevron.right", "Coup suivant", .rightArrow, arbre.suivant(noeud) != nil) { noeud = arbre.suivant(noeud) ?? noeud }
+            bouton("forward.end.fill", "Fin", .downArrow, arbre.suivant(noeud) != nil) { noeud = arbre.ligne(depuis: noeud).last ?? noeud }
+            bouton(traceur == nil ? "pencil.tip" : "pencil.tip.crop.circle.fill", traceur == nil ? "Tracer des flèches" : "Arrêter de tracer", "t", true) { traceur = traceur == nil ? .some(nil) : nil }
         }
     }
-    private func bouton(_ s: String, _ l: LocalizedStringKey, _ actif: Bool, _ a: @escaping () -> Void) -> some View {
-        Button(action: a) { Image(systemName: s).font(.title3).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect) }.disabled(!actif).accessibilityLabel(l)
+    private func bouton(_ s: String, _ l: LocalizedStringKey, _ touche: KeyEquivalent, _ actif: Bool, _ a: @escaping () -> Void) -> some View {
+        Button(action: a) { Image(systemName: s).font(.title3).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect) }.keyboardShortcut(touche, modifiers: []).disabled(!actif).accessibilityLabel(l)
     }
 
     @ViewBuilder private func lignes(_ p: Position) -> some View {

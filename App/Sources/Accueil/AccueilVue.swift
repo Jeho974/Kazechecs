@@ -55,6 +55,10 @@ struct AccueilVue: View {
             }
             .onAppear { sauvegardee = SessionPartie.sauvegardee() }
             .task(id: SuiviJoueur.commun.signature) { await SuiviJoueur.commun.actualiser() }
+            .onChange(of: nav.demandeSeance, initial: true) {
+                guard nav.demandeSeance else { return }
+                nav.demandeSeance = false; feuille = nil; if seance == nil { seance = etapesDuJour }
+            }
             .sheet(item: $feuille) { f in
                 switch f {
                 case .progres: ProgresVue()
@@ -162,8 +166,10 @@ struct AccueilVue: View {
             Text(t).font(.caption).foregroundStyle(Palette.encreDouce).multilineTextAlignment(grand ? .leading : .center)
         }.frame(maxWidth: .infinity, alignment: grand ? .leading : .center).accessibilityElement(children: .combine)
     }
+    private var minutesSeance: Int { let b = Profil.commun.d.dureeSeance; return Planificateur.durees.min { abs($0 - b) < abs($1 - b) } ?? 20 }
+    private var etapesDuJour: [EtapeSeance] { Planificateur.composer(minutes: minutesSeance, etat: .actuel) }
     private var carteSeance: some View {
-        let brut = Profil.commun.d.dureeSeance, minutes = Planificateur.durees.min { abs($0 - brut) < abs($1 - brut) } ?? 20, l = Planificateur.composer(minutes: minutes, etat: .actuel)
+        let minutes = minutesSeance, l = etapesDuJour
         return Carte {
             HStack { TitreSection("Ta séance"); Spacer()
                 Picker("Durée", selection: .init(get: { minutes }, set: { Profil.commun.d.dureeSeance = $0 })) { ForEach(Planificateur.durees, id: \.self) { Text("\($0) min").tag($0) } }.pickerStyle(.menu).labelsHidden().accessibilityIdentifier("duree-seance")

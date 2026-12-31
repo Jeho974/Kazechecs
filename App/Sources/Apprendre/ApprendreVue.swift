@@ -210,7 +210,7 @@ struct LeconVue: View {
         let d = lecon.demonstration, depart = (try? Position(fen: d.fen)) ?? .initiale
         let coups = d.etapes.compactMap { Coup(uci: $0.coup) }
         let p = coups.prefix(rangDemo).reduce(depart) { $0.apres($1) }
-        return VStack(spacing: 12) {
+        return EcranEchiquier(espace: 12) {
             EchiquierVue(position: p, orientation: depart.trait, dernierCoup: rangDemo > 0 ? coups[rangDemo - 1] : nil,
                          marques: rangDemo > 0 && d.etapes[rangDemo - 1].faute == true ? [coups[rangDemo - 1].arrivee: .faux] : [:]).cadreEchiquier()
             Navigation(indice: .init(get: { rangDemo }, set: { lecture = false; rangDemo = $0 }), total: coups.count)
@@ -335,7 +335,7 @@ struct ExerciceVue: View {
     }
 
     var body: some View {
-        VStack(spacing: 10) {
+        EcranEchiquier(espace: 10) {
             echiquier.cadreEchiquier()
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) { enonce; suite }.padding(.horizontal, 14).padding(.bottom, 16)

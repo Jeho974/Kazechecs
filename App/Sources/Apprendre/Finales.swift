@@ -164,7 +164,7 @@ struct FinaleVue: View {
     @State private var cherche = false
     @State private var avis: String?
     var body: some View {
-        VStack(spacing: 10) {
+        EcranEchiquier(espace: 10) {
             if let d = defi {
                 EchiquierVue(position: d.partie.position, orientation: d.camp, dernierCoup: d.partie.coups.last, fleches: d.aide >= 2 ? d.indice.map { [Fleche($0)] } ?? [] : [], marques: d.aide == 1 ? d.indice.map { [$0.depart: .attention] } ?? [:] : [:], camps: d.camps, surCoup: { d.jouer($0) }).cadreEchiquier()
                 ScrollView {

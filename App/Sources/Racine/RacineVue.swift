@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct RacineVue: View {
-    @State private var nav = Navigateur()
+    @State private var nav = Navigateur.commun
     @Environment(\.scenePhase) private var phase
     @State private var bienvenue = !Profil.commun.d.accueilFait && !Essais.actifs
     @Environment(\.accessibilityReduceMotion) private var animationsReduites
@@ -14,6 +14,7 @@ struct RacineVue: View {
             Tab("Puzzles", systemImage: "puzzlepiece", value: Onglet.puzzles) { PuzzlesVue() }
             Tab("Analyse", systemImage: "chart.xyaxis.line", value: Onglet.analyse) { AnalyseVue() }
         }
+        .tabViewStyle(.sidebarAdaptable)
         .environment(nav)
         .task { Lancement.afficher() }
         .tint(Palette.lagon)
@@ -34,6 +35,7 @@ struct RacineVue: View {
         .animation(.snappy, value: badges.nouveau?.id)
         .fullScreenCover(isPresented: $bienvenue) { BienvenueVue { bienvenue = false; Profil.commun.d.accueilFait = true } }
         .onChange(of: phase) { _, p in
+            if p != .inactive { Task { await Rappels.actualiser() } }
             if p == .active { Chronometre.commun.reprendre(); Task { await Regie.commune.reveiller() } } else if p == .background { Chronometre.commun.suspendre(); Task { await Regie.commune.suspendre() } }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in Task { await Regie.commune.liberer() } }

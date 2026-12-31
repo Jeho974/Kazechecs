@@ -1,10 +1,12 @@
 import SwiftUI
+import UserNotifications
 
 @main
 struct KazEchecsApp: App {
     init() {
         Lancement.commencer()
         Essais.preparer()
+        UNUserNotificationCenter.current().delegate = DelegueRappels.commun
         // Grands titres dans la même police à empattement que l'accueil.
         let base = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .largeTitle)
         if let d = base.withDesign(.serif)?.withSymbolicTraits(.traitBold) {

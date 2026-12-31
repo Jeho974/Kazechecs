@@ -115,5 +115,5 @@ struct TitreSection: View {
 
 extension View {
     /// Fond commun à tous les écrans.
-    func fondIle() -> some View { background(Palette.fond.ignoresSafeArea()) }
+    func fondIle() -> some View { margeLecture().background(Palette.fond.ignoresSafeArea()) }
 }

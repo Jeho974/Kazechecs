@@ -907,6 +907,28 @@
         }
       }
     },
+    "%lld éléments à revoir.": {
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld élément à revoir."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld éléments à revoir."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Calculé à partir de %lld parties analysées et de tes derniers puzzles.": {
       "localizations": {
         "fr": {
@@ -988,6 +1010,28 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Cette fois, l'adversaire gagne : il a un mat forcé en %lld coups."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Encore %lld puzzles pour l'atteindre.": {
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Encore %lld puzzle pour l'atteindre."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Encore %lld puzzles pour l'atteindre."
                 }
               }
             }
