@@ -240,9 +240,13 @@ nonisolated enum LectureParallele {
 /// Toute la progression, en mémoire et dans SwiftData.
 @Observable
 final class Magasin {
-    static let commun: Magasin = {
-        let t = ContinuousClock.now
-        defer { Lancement.progression = Lancement.secondes(depuis: t) }
+    static let commun = ouvrir()
+    private static func ouvrir() -> Magasin {
+        let t = ContinuousClock.now, m = ouvrirBase()
+        Lancement.progression = Lancement.secondes(depuis: t)
+        return m
+    }
+    private static func ouvrirBase() -> Magasin {
         do {
             let m = Magasin(conteneur: try ModelContainer(for: Fiche.self, configurations: ModelConfiguration(isStoredInMemoryOnly: Essais.actifs)))
             if Essais.exemple { Essais.remplir(m) }
@@ -254,7 +258,7 @@ final class Magasin {
             m.erreur = error.localizedDescription
             return m
         }
-    }()
+    }
 
     private let conteneur: ModelContainer
     @ObservationIgnored private var contexte: ModelContext
