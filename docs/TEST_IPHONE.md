@@ -3,10 +3,11 @@
 Tout le reste est testé en CI ou sur simulateur ; ces points ne peuvent l'être que sur ton iPhone. Compte 15 minutes.
 
 ## Installation
-- [ ] L'IPA signée par FlareStore s'installe et s'ouvre.
+- [x] L'IPA signée par FlareStore s'installe et s'ouvre. *(confirmé le 31 décembre 2026)*
 - [ ] Le premier lancement propose un niveau de départ. L'app s'ouvre ensuite en moins de 2 secondes.
 
 ## En mode avion
+- [x] Maéva répond au premier coup. *(confirmé le 31 décembre 2026, mode avion non précisé)*
 - [ ] Partie contre Maéva avec coach : elle répond, l'indice s'affiche, une gaffe volontaire déclenche l'alerte.
 - [ ] Partie en 3 + 2 : la pendule descend, un coup préparé pendant son tour part tout seul.
 - [ ] Ferme l'app en pleine partie, rouvre-la : la partie est proposée à l'accueil, au bon temps.

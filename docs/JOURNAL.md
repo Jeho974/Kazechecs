@@ -28,3 +28,4 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 - Thème de l'iPhone suivi en clair et en sombre, simulateur basculé par `simctl` : `XCUIDevice.appearance` est sans effet sous `xcodebuild` avec iOS 26.
 - Lancement : 4,3 s en moyenne (2,9 à 7,1 s) sur le simulateur de la CI, version de débogage sur un Mac partagé. Objectif de 2 s **non atteint sur simulateur**, à mesurer sur l'**iPhone**. Aucun moteur n'est chargé au démarrage.
 - Release `v1.0.0` publiée, IPA téléchargeable sans connexion. Elle pèse 192 Mo au lieu de 141 : la CI y a laissé une copie des modèles Maia sources, jamais lue par l'app. Corrigé pour les versions suivantes, et contrôlé sur chaque IPA.
+- Premier essai réel : l'app s'ouvre et Maéva répond (**iPhone**, confirmé par l'utilisateur). Le reste de `docs/TEST_IPHONE.md` est à cocher.
