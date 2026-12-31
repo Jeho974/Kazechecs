@@ -4,6 +4,7 @@ import Progression
 import ReglesEchecs
 import SwiftData
 import Testing
+import UIKit
 @testable import KazEchecs
 
 /// Progression, sauvegarde et moteurs réels dans l'app.

@@ -126,9 +126,13 @@ jobs:
             -resultBundlePath build/tests.xcresult CODE_SIGNING_ALLOWED=NO > build-tests.log 2>&1 \
             || { grep -E '(error|failed): |error:' build-tests.log | sort -u | head -80; tail -40 build-tests.log; exit 1; }
           grep -E 'Test (Case|run|Suite)|passed|Executed' build-tests.log | tail -60
-      - name: Captures
+      - name: Captures et catalogue de chaînes
         if: always()
-        run: xcrun xcresulttool export attachments --path build/tests.xcresult --output-path build/captures || true
+        run: |
+          mkdir -p build/captures
+          xcrun xcresulttool export attachments --path build/tests.xcresult --output-path build/captures || true
+          cp App/Ressources/Localizable.xcstrings build/captures/ || true
+          find ~/Library/Developer/Xcode/DerivedData -path '*KazEchecs.build*' -name '*.stringsdata' -print0 | xargs -0 -n 500 xcrun xcstringstool sync build/captures/Localizable.xcstrings --stringsdata || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: captures, path: build/captures, if-no-files-found: ignore }
