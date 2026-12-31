@@ -119,6 +119,22 @@
      "15": "Le roi noir est au milieu de l'échiquier."
     }
    }
+  ],
+  "niveau": 1,
+  "origine": "L'une des plus anciennes ouvertures connues : elle figure déjà dans des manuscrits italiens des XVIe et XVIIe siècles, dont celui de Greco.",
+  "erreurs": [
+   "Jouer Cg5 avant d'avoir développé.",
+   "Oublier de prévoir une retraite pour le fou c4."
+  ],
+  "cases": [
+   "f7",
+   "e5",
+   "d4"
+  ],
+  "suite": "Le centre reste souvent fermé : les pièces manœuvrent vers l'aile roi avant l'ouverture par d4 ou d5.",
+  "parties": [
+   "steinitz-bardeleben",
+   "fegatello"
   ]
  },
  {
@@ -249,6 +265,21 @@
     },
     "piege": "noirs"
    }
+  ],
+  "niveau": 3,
+  "origine": "Étudiée par le prêtre espagnol Ruy López au XVIe siècle, d'où son autre nom, « Ruy Lopez ».",
+  "erreurs": [
+   "Croire que Fxc6 suivi de Cxe5 gagne un pion au troisième coup.",
+   "Laisser enfermer le fou b3."
+  ],
+  "cases": [
+   "e5",
+   "d4",
+   "f5"
+  ],
+  "suite": "Position fermée, longues manœuvres : le cavalier blanc va vers f5, les Noirs jouent à l'aile dame.",
+  "parties": [
+   "capablanca-marshall"
   ]
  },
  {
@@ -318,7 +349,20 @@
      "15": "Une position déséquilibrée et riche."
     }
    }
-  ]
+  ],
+  "niveau": 2,
+  "origine": "Son nom vient d'une partie par correspondance entre Édimbourg et Londres, dans les années 1820.",
+  "erreurs": [
+   "Reprendre en d4 et laisser la dame se faire chasser.",
+   "Oublier la pression sur d4."
+  ],
+  "cases": [
+   "d4",
+   "e4",
+   "c5"
+  ],
+  "suite": "Peu de pions au centre : les pièces comptent plus que la structure.",
+  "parties": []
  },
  {
   "id": "gambit-roi",
@@ -401,6 +445,21 @@
      "8": "Les Noirs attaquent un roi au centre."
     }
    }
+  ],
+  "niveau": 3,
+  "origine": "Très à la mode au XIXe siècle, à l'époque romantique des sacrifices.",
+  "erreurs": [
+   "Affaiblir son roi sans développer.",
+   "Vouloir garder le pion f4 à tout prix avec les Noirs."
+  ],
+  "cases": [
+   "f7",
+   "e5",
+   "f4"
+  ],
+  "suite": "La colonne f s'ouvre : l'initiative vaut le pion.",
+  "parties": [
+   "immortelle"
   ]
  },
  {
@@ -466,7 +525,18 @@
     },
     "piege": "blancs"
    }
-  ]
+  ],
+  "niveau": 2,
+  "origine": "Analysée par le Russe Alexandre Petrov au XIXe siècle.",
+  "erreurs": [
+   "Reprendre tout de suite en e4 au troisième coup."
+  ],
+  "cases": [
+   "e4",
+   "d5"
+  ],
+  "suite": "La symétrie mène souvent à des positions ouvertes et équilibrées, avec la colonne e disputée.",
+  "parties": []
  },
  {
   "id": "sicilienne",
@@ -612,6 +682,21 @@
      "12": "Le fou a2 est enterré pour longtemps."
     }
    }
+  ],
+  "niveau": 3,
+  "origine": "Mentionnée par Polerio puis par Greco, elle est devenue la réponse la plus jouée des maîtres à 1. e4.",
+  "erreurs": [
+   "Retarder le roque pour courir après un pion.",
+   "Avec les Blancs, attaquer sans développer l'aile dame."
+  ],
+  "cases": [
+   "d5",
+   "c4",
+   "e5"
+  ],
+  "suite": "Colonne c pour les Noirs, espace et attaque pour les Blancs : chacun joue sur son aile.",
+  "parties": [
+   "morphy-anderssen"
   ]
  },
  {
@@ -737,6 +822,22 @@
     },
     "piege": "blancs"
    }
+  ],
+  "niveau": 2,
+  "origine": "Elle doit son nom à une partie par correspondance gagnée par Paris contre Londres dans les années 1830.",
+  "erreurs": [
+   "Oublier le fou c8 enfermé.",
+   "Avec les Blancs, ne pas soutenir d4."
+  ],
+  "cases": [
+   "d4",
+   "e5",
+   "c5"
+  ],
+  "suite": "La chaîne d4-e5 fixe les plans : aile roi pour les Blancs, aile dame pour les Noirs.",
+  "parties": [
+   "levitsky-marshall",
+   "greco"
   ]
  },
  {
@@ -856,6 +957,21 @@
     },
     "piege": "blancs"
    }
+  ],
+  "niveau": 2,
+  "origine": "Porte les noms de Horatio Caro et Marcus Kann, qui l'ont analysée à la fin du XIXe siècle.",
+  "erreurs": [
+   "Jouer e6 avant de sortir le fou.",
+   "Laisser enfermer le fou par h4 et g4."
+  ],
+  "cases": [
+   "d5",
+   "f5",
+   "c5"
+  ],
+  "suite": "Structure saine : beaucoup de parties se décident en finale.",
+  "parties": [
+   "reti-tartakover"
   ]
  },
  {
@@ -920,7 +1036,20 @@
      "10": "Il reste actif et surveille c4."
     }
    }
-  ]
+  ],
+  "niveau": 1,
+  "origine": "L'une des plus vieilles défenses recensées : on la trouve dans une partie valencienne de la fin du XVe siècle.",
+  "erreurs": [
+   "Promener la dame plus de deux fois.",
+   "Oublier c6, qui lui donne une retraite."
+  ],
+  "cases": [
+   "d5",
+   "c6",
+   "f5"
+  ],
+  "suite": "Une structure proche de la Caro-Kann, solide et sans théorie.",
+  "parties": []
  },
  {
   "id": "gambit-dame",
@@ -1039,6 +1168,21 @@
     },
     "piege": "noirs"
    }
+  ],
+  "niveau": 2,
+  "origine": "Citée dans le manuscrit de Göttingen, vers 1500. Très jouée depuis le premier championnat du monde.",
+  "erreurs": [
+   "Croire que le pion c4 est vraiment perdu.",
+   "Se précipiter en d5 sans compter."
+  ],
+  "cases": [
+   "d5",
+   "e4",
+   "c5"
+  ],
+  "suite": "Structure Carlsbad ou pion isolé : le plan dépend de l'échange au centre.",
+  "parties": [
+   "rubinstein-immortelle"
   ]
  },
  {
@@ -1110,7 +1254,20 @@
      "12": "Au bon moment, on prend et on gagne de l'espace."
     }
    }
-  ]
+  ],
+  "niveau": 2,
+  "origine": "Développée par des joueurs d'Europe centrale et de Russie au début du XXe siècle.",
+  "erreurs": [
+   "Garder le pion c4 trop longtemps.",
+   "Enfermer le fou c8 sans raison."
+  ],
+  "cases": [
+   "c4",
+   "e4",
+   "d5"
+  ],
+  "suite": "Les Noirs jouent c5 ou e5 dès que leurs pièces sont prêtes.",
+  "parties": []
  },
  {
   "id": "londres",
@@ -1173,7 +1330,20 @@
      "11": "h3 garde une retraite au fou en h2."
     }
    }
-  ]
+  ],
+  "niveau": 1,
+  "origine": "Popularisé après le tournoi de Londres de 1922.",
+  "erreurs": [
+   "Jouer sans plan, par automatisme.",
+   "Oublier la réponse Db6 contre b2."
+  ],
+  "cases": [
+   "e5",
+   "b2",
+   "c5"
+  ],
+  "suite": "Souvent un cavalier en e5 et une attaque à l'aile roi.",
+  "parties": []
  },
  {
   "id": "est-indienne",
@@ -1243,7 +1413,20 @@
      "16": "La rupture arrive aussitôt."
     }
    }
-  ]
+  ],
+  "niveau": 4,
+  "origine": "Longtemps jugée douteuse, elle est devenue une grande arme à partir des années 1940.",
+  "erreurs": [
+   "Attaquer sans fermer le centre.",
+   "Ouvrir le jeu quand les Blancs dominent."
+  ],
+  "cases": [
+   "e5",
+   "f4",
+   "d6"
+  ],
+  "suite": "Centre fermé par d5 : course entre l'aile roi noire et l'aile dame blanche.",
+  "parties": []
  },
  {
   "id": "nimzo",
@@ -1311,6 +1494,20 @@
      "14": "Les Noirs visent e4 et g2."
     }
    }
+  ],
+  "niveau": 4,
+  "origine": "Créée par Aaron Nimzowitsch, l'un des penseurs du mouvement hypermoderne.",
+  "erreurs": [
+   "Échanger le fou sans contrepartie.",
+   "Ouvrir le jeu face à la paire de fous."
+  ],
+  "cases": [
+   "e4",
+   "c4"
+  ],
+  "suite": "Pions doublés contre paire de fous : garde la position fermée avec les Noirs.",
+  "parties": [
+   "botvinnik-capablanca"
   ]
  },
  {
@@ -1355,6 +1552,19 @@
      "14": "L'attaque commence."
     }
    }
+  ],
+  "niveau": 4,
+  "origine": "Introduite par l'Autrichien Ernst Grünfeld en 1922.",
+  "erreurs": [
+   "Laisser le centre blanc avancer sans l'attaquer."
+  ],
+  "cases": [
+   "d4",
+   "c4"
+  ],
+  "suite": "Le centre blanc devient une force ou une cible : tout dépend des premiers échanges.",
+  "parties": [
+   "byrne-fischer"
   ]
  },
  {
@@ -1417,6 +1627,1381 @@
      "13": "Le premier qui ouvre prend l'initiative."
     }
    }
+  ],
+  "niveau": 3,
+  "origine": "Jouée par l'Anglais Howard Staunton contre Saint-Amant en 1843.",
+  "erreurs": [
+   "Oublier de contester le centre plus tard."
+  ],
+  "cases": [
+   "d5",
+   "b5",
+   "e4"
+  ],
+  "suite": "Souple, elle rejoint souvent une Sicilienne inversée ou un gambit dame.",
+  "parties": []
+ },
+ {
+  "id": "viennoise",
+  "nom": "Partie viennoise",
+  "famille": "Jeux ouverts (1. e4 e5)",
+  "camp": "blanc",
+  "eco": "C25-C29",
+  "idee": "Développer le cavalier c3 avant f3, pour garder la poussée f4 en réserve.",
+  "planBlancs": [
+   "Pousser f4, souvent avec plus de sécurité que dans le gambit du roi.",
+   "Placer le fou en c4 ou en g2.",
+   "Attaquer à l'aile roi."
+  ],
+  "planNoirs": [
+   "Frapper au centre par d5 dès que possible.",
+   "Développer Cf6 et ne pas craindre f4."
+  ],
+  "lignes": [
+   {
+    "nom": "Gambit viennois",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "b1c3",
+     "g8f6",
+     "f2f4",
+     "d7d5",
+     "f4e5",
+     "f6e4",
+     "g1f3",
+     "f8e7",
+     "d2d4",
+     "e8g8"
+    ],
+    "notes": {
+     "3": "Le cavalier soutient e4 et laisse libre le pion f.",
+     "5": "La poussée thématique.",
+     "6": "La meilleure réponse : jamais exf4 ici.",
+     "8": "Le cavalier est solidement installé."
+    }
+   },
+   {
+    "nom": "Fou en c4",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "b1c3",
+     "g8f6",
+     "f1c4",
+     "b8c6",
+     "d2d3",
+     "f8b4",
+     "g1e2",
+     "d7d5",
+     "e4d5",
+     "f6d5"
+    ],
+    "notes": {
+     "5": "Les Blancs visent f7.",
+     "8": "Le clouage prépare d5.",
+     "10": "Les Noirs égalisent au centre."
+    }
+   },
+   {
+    "nom": "Fianchetto",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "b1c3",
+     "b8c6",
+     "g2g3",
+     "f8c5",
+     "f1g2",
+     "d7d6",
+     "d2d3",
+     "a7a6",
+     "g1e2",
+     "g8f6",
+     "e1g1",
+     "e8g8"
+    ],
+    "notes": {
+     "5": "Un jeu calme.",
+     "10": "a6 donne une retraite au fou.",
+     "14": "Les Blancs prépareront f4."
+    }
+   },
+   {
+    "nom": "À éviter : prendre en f4",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "b1c3",
+     "g8f6",
+     "f2f4",
+     "e5f4",
+     "e4e5",
+     "f6g8",
+     "g1f3",
+     "d7d6",
+     "d2d4",
+     "d6e5",
+     "d1e2"
+    ],
+    "notes": {
+     "6": "Prendre laisse passer e5.",
+     "8": "Le cavalier rentre à la maison : deux temps de perdus.",
+     "13": "Le pion e5 est cloué : les Blancs développent plus vite."
+    }
+   }
+  ],
+  "niveau": 2,
+  "origine": "Analysée par des joueurs viennois au XIXe siècle.",
+  "erreurs": [
+   "Pousser f4 sans regarder d5.",
+   "Prendre en f4 avec les Noirs."
+  ],
+  "cases": [
+   "e4",
+   "d5",
+   "f4"
+  ],
+  "suite": "Elle rejoint un gambit du roi amélioré ou une Italienne calme.",
+  "parties": []
+ },
+ {
+  "id": "attaque-est-indienne",
+  "nom": "Attaque est-indienne",
+  "famille": "Ouvertures de flanc",
+  "camp": "blanc",
+  "eco": "A07-A08",
+  "idee": "Un même schéma contre presque tout : Cf3, g3, Fg2, roque, d3 et e4.",
+  "planBlancs": [
+   "Installer e4, puis e5 pour gagner de l'espace.",
+   "Amener le cavalier d2 en f1, puis e3 ou h2, vers le roi.",
+   "Avancer le pion h en soutien."
+  ],
+  "planNoirs": [
+   "Gagner de l'espace à l'aile dame par c5 et b5.",
+   "Garder la possibilité d'échanger au centre."
+  ],
+  "lignes": [
+   {
+    "nom": "Contre la Française",
+    "coups": [
+     "e2e4",
+     "e7e6",
+     "d2d3",
+     "d7d5",
+     "b1d2",
+     "g8f6",
+     "g1f3",
+     "c7c5",
+     "g2g3",
+     "b8c6",
+     "f1g2",
+     "f8e7",
+     "e1g1",
+     "e8g8",
+     "f1e1",
+     "b7b5",
+     "e4e5",
+     "f6d7"
+    ],
+    "notes": {
+     "3": "Les Blancs évitent la théorie.",
+     "9": "Le fou soutiendra e4.",
+     "16": "Les Noirs attaquent à l'aile dame.",
+     "17": "Les Blancs prennent l'espace à l'aile roi."
+    }
+   },
+   {
+    "nom": "Par l'ordre Réti",
+    "coups": [
+     "g1f3",
+     "d7d5",
+     "g2g3",
+     "g8f6",
+     "f1g2",
+     "c7c6",
+     "e1g1",
+     "c8g4",
+     "d2d3",
+     "b8d7",
+     "b1d2",
+     "e7e5",
+     "e2e4",
+     "d5e4",
+     "d3e4",
+     "f8c5"
+    ],
+    "notes": {
+     "8": "Le fou sort avant e6.",
+     "13": "Le coup clé arrive quand tout est prêt."
+    }
+   }
+  ],
+  "niveau": 2,
+  "origine": "C'est la défense est-indienne jouée par les Blancs. Bobby Fischer l'employait dans sa jeunesse.",
+  "erreurs": [
+   "Attaquer sans avoir joué e5.",
+   "Négliger l'aile dame."
+  ],
+  "cases": [
+   "e5",
+   "e4",
+   "h4"
+  ],
+  "suite": "Après e5, les pièces blanches convergent vers le roi noir.",
+  "parties": []
+ },
+ {
+  "id": "reti",
+  "nom": "Ouverture Réti",
+  "famille": "Ouvertures de flanc",
+  "camp": "blanc",
+  "eco": "A04-A09",
+  "idee": "Contrôler le centre à distance, avec les pièces, avant d'y mettre des pions.",
+  "planBlancs": [
+   "Attaquer d5 par c4.",
+   "Placer les fous sur les grandes diagonales.",
+   "Choisir le moment pour d4 ou e4."
+  ],
+  "planNoirs": [
+   "Occuper le centre et le tenir.",
+   "Développer le fou c8 avant e6.",
+   "Prendre en c4 si les Blancs tardent."
+  ],
+  "lignes": [
+   {
+    "nom": "Réti classique",
+    "coups": [
+     "g1f3",
+     "d7d5",
+     "c2c4",
+     "e7e6",
+     "g2g3",
+     "g8f6",
+     "f1g2",
+     "f8e7",
+     "e1g1",
+     "e8g8",
+     "b2b3",
+     "c7c5",
+     "c1b2",
+     "b8c6",
+     "e2e3"
+    ],
+    "notes": {
+     "3": "On attaque le centre par le côté.",
+     "11": "Le second fou prend l'autre grande diagonale.",
+     "15": "e3 prépare d4 ou De2."
+    }
+   },
+   {
+    "nom": "Schéma avec c6",
+    "coups": [
+     "g1f3",
+     "d7d5",
+     "c2c4",
+     "c7c6",
+     "b2b3",
+     "c8f5",
+     "g2g3",
+     "g8f6",
+     "f1g2",
+     "e7e6",
+     "e1g1",
+     "b8d7",
+     "c1b2",
+     "f8e7",
+     "d2d3",
+     "e8g8"
+    ],
+    "notes": {
+     "6": "Le fou sort tôt : une réponse très solide.",
+     "15": "Les Blancs gardent toutes leurs options."
+    }
+   },
+   {
+    "nom": "Prise en c4",
+    "coups": [
+     "g1f3",
+     "d7d5",
+     "c2c4",
+     "d5c4",
+     "e2e3",
+     "g8f6",
+     "f1c4",
+     "e7e6",
+     "e1g1",
+     "c7c5",
+     "d2d4",
+     "a7a6"
+    ],
+    "notes": {
+     "4": "Les Noirs acceptent.",
+     "7": "Le pion est récupéré sans effort.",
+     "11": "On rejoint le gambit dame accepté."
+    }
+   }
+  ],
+  "niveau": 4,
+  "origine": "Porte le nom de Richard Réti, qui battit Capablanca avec elle à New York en 1924.",
+  "erreurs": [
+   "Laisser les Noirs garder un centre sans l'attaquer."
+  ],
+  "cases": [
+   "d5",
+   "e4",
+   "d4"
+  ],
+  "suite": "Les ordres de coups comptent : elle mène à l'Anglaise, à la Catalane ou au gambit dame.",
+  "parties": []
+ },
+ {
+  "id": "quatre-cavaliers",
+  "nom": "Partie des quatre cavaliers",
+  "famille": "Jeux ouverts (1. e4 e5)",
+  "camp": "blanc",
+  "eco": "C46-C49",
+  "idee": "Tout le monde sort ses cavaliers. Saine, symétrique, idéale pour apprendre à développer.",
+  "planBlancs": [
+   "Jouer Fb5 ou d4 pour rompre la symétrie.",
+   "Développer sans faiblesse."
+  ],
+  "planNoirs": [
+   "Copier un moment, puis choisir le bon instant pour d5 ou Cd4."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante espagnole",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "b1c3",
+     "g8f6",
+     "f1b5",
+     "f8b4",
+     "e1g1",
+     "e8g8",
+     "d2d3",
+     "d7d6",
+     "c1g5",
+     "b4c3",
+     "b2c3",
+     "d8e7"
+    ],
+    "notes": {
+     "7": "Pression sur c6.",
+     "8": "Symétrie complète.",
+     "14": "Les Noirs rompent la symétrie avant qu'elle ne se retourne contre eux."
+    }
+   },
+   {
+    "nom": "Variante écossaise",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "b1c3",
+     "g8f6",
+     "d2d4",
+     "e5d4",
+     "f3d4",
+     "f8b4",
+     "d4c6",
+     "b7c6",
+     "f1d3",
+     "d7d5",
+     "e4d5",
+     "c6d5",
+     "e1g1",
+     "e8g8"
+    ],
+    "notes": {
+     "7": "Les Blancs ouvrent le centre.",
+     "10": "Le clouage menace e4.",
+     "14": "Les Noirs égalisent aussitôt."
+    }
+   }
+  ],
+  "niveau": 1,
+  "origine": "Une des ouvertures les plus naturelles, recommandée aux débutants depuis plus d'un siècle.",
+  "erreurs": [
+   "Copier l'adversaire trop longtemps."
+  ],
+  "cases": [
+   "d4",
+   "d5",
+   "e5"
+  ],
+  "suite": "Positions symétriques : celui qui rompt au bon moment prend l'initiative.",
+  "parties": [
+   "morphy-paulsen"
+  ]
+ },
+ {
+  "id": "gdr",
+  "nom": "Gambit dame refusé",
+  "famille": "Jeux fermés (1. d4 d5)",
+  "camp": "noir",
+  "eco": "D30-D69",
+  "idee": "Tenir d5 avec e6 : la défense la plus classique contre 1. d4.",
+  "planBlancs": [
+   "Clouer par Fg5 ou développer en f4.",
+   "Choisir entre e4 et l'attaque de minorité."
+  ],
+  "planNoirs": [
+   "Finir le développement, puis jouer c5.",
+   "Résoudre le problème du fou c8 par b6 ou dxc4.",
+   "Échanger des pièces pour respirer."
+  ],
+  "lignes": [
+   {
+    "nom": "Tartakover",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "e7e6",
+     "b1c3",
+     "g8f6",
+     "c1g5",
+     "f8e7",
+     "e2e3",
+     "e8g8",
+     "g1f3",
+     "h7h6",
+     "g5h4",
+     "b7b6",
+     "c4d5",
+     "f6d5",
+     "h4e7",
+     "d8e7",
+     "c3d5",
+     "e6d5"
+    ],
+    "notes": {
+     "4": "Solide, au prix du fou c8.",
+     "14": "Le fou ira en b7 ou en e6.",
+     "20": "Les échanges ont libéré les Noirs."
+    }
+   },
+   {
+    "nom": "Lasker",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "e7e6",
+     "b1c3",
+     "g8f6",
+     "c1g5",
+     "f8e7",
+     "e2e3",
+     "e8g8",
+     "g1f3",
+     "h7h6",
+     "g5h4",
+     "f6e4",
+     "h4e7",
+     "d8e7",
+     "c4d5",
+     "e4c3",
+     "b2c3",
+     "e6d5"
+    ],
+    "notes": {
+     "14": "Le coup de Lasker : provoquer des échanges.",
+     "20": "La position est simple et saine."
+    }
+   },
+   {
+    "nom": "Fou en f4",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "e7e6",
+     "b1c3",
+     "g8f6",
+     "g1f3",
+     "f8e7",
+     "c1f4",
+     "e8g8",
+     "e2e3",
+     "c7c5",
+     "d4c5",
+     "e7c5",
+     "d1c2",
+     "b8c6",
+     "a2a3",
+     "d8a5"
+    ],
+    "notes": {
+     "9": "Le fou sort hors de la chaîne.",
+     "12": "La rupture libératrice.",
+     "18": "La dame crée des menaces sur c3."
+    }
+   }
+  ],
+  "niveau": 3,
+  "origine": "La défense la plus jouée du match Capablanca-Alekhine de 1927.",
+  "erreurs": [
+   "Laisser le fou c8 passif toute la partie.",
+   "Subir le clouage sans réagir."
+  ],
+  "cases": [
+   "d5",
+   "c5",
+   "e4"
+  ],
+  "suite": "Après c5 ou l'échange en d5, on choisit entre pion isolé et structure Carlsbad.",
+  "parties": [
+   "pillsbury-lasker"
+  ]
+ },
+ {
+  "id": "semi-slave",
+  "nom": "Défense semi-slave",
+  "famille": "Jeux fermés (1. d4 d5)",
+  "camp": "noir",
+  "eco": "D43-D49",
+  "idee": "c6 et e6 ensemble : une carapace qui cache un contre-jeu très tranchant.",
+  "planBlancs": [
+   "Préparer e4.",
+   "Clouer par Fg5 et accepter les complications."
+  ],
+  "planNoirs": [
+   "Prendre en c4, puis étendre l'aile dame par b5.",
+   "Rompre par c5 ou e5.",
+   "Activer le fou b7 sur la grande diagonale."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante de Méran",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "c7c6",
+     "g1f3",
+     "g8f6",
+     "b1c3",
+     "e7e6",
+     "e2e3",
+     "b8d7",
+     "f1d3",
+     "d5c4",
+     "d3c4",
+     "b7b5",
+     "c4d3",
+     "c8b7",
+     "e1g1",
+     "a7a6",
+     "e3e4",
+     "c6c5"
+    ],
+    "notes": {
+     "12": "Les Noirs attendent que le fou ait bougé.",
+     "14": "Un temps gagné.",
+     "20": "La rupture arrive juste à temps."
+    }
+   },
+   {
+    "nom": "Variante anti-Méran",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "c7c6",
+     "g1f3",
+     "g8f6",
+     "b1c3",
+     "e7e6",
+     "e2e3",
+     "b8d7",
+     "d1c2",
+     "f8d6",
+     "f1d3",
+     "e8g8",
+     "e1g1",
+     "d5c4",
+     "d3c4",
+     "b7b5",
+     "c4e2",
+     "c8b7"
+    ],
+    "notes": {
+     "11": "Les Blancs gardent leur fou en réserve.",
+     "18": "Même idée, un peu plus tard."
+    }
+   },
+   {
+    "nom": "Variante de Moscou",
+    "coups": [
+     "d2d4",
+     "d7d5",
+     "c2c4",
+     "c7c6",
+     "g1f3",
+     "g8f6",
+     "b1c3",
+     "e7e6",
+     "c1g5",
+     "h7h6",
+     "g5f6",
+     "d8f6",
+     "e2e3",
+     "b8d7",
+     "f1d3",
+     "d5c4",
+     "d3c4",
+     "g7g6",
+     "e1g1",
+     "f8g7"
+    ],
+    "notes": {
+     "10": "Les Noirs forcent un choix.",
+     "12": "Ils ont la paire de fous.",
+     "18": "Le fou ira sur la grande diagonale."
+    }
+   }
+  ],
+  "niveau": 5,
+  "origine": "Sa variante de Méran vient d'une partie de Rubinstein jouée dans cette ville en 1924.",
+  "erreurs": [
+   "Prendre en c4 trop tôt.",
+   "Oublier la poussée e4."
+  ],
+  "cases": [
+   "e4",
+   "c5",
+   "b5"
+  ],
+  "suite": "L'aile dame noire avance, le centre blanc aussi : positions tranchantes.",
+  "parties": []
+ },
+ {
+  "id": "hollandaise",
+  "nom": "Défense hollandaise",
+  "famille": "Jeux fermés (1. d4 d5)",
+  "camp": "noir",
+  "eco": "A80-A99",
+  "idee": "f5 dès le premier coup : contrôler e4 et regarder l'aile roi.",
+  "planBlancs": [
+   "Fianchetto en g2 contre la case e4.",
+   "Rompre par e4.",
+   "Exploiter les cases affaiblies autour du roi noir."
+  ],
+  "planNoirs": [
+   "Installer un cavalier en e4.",
+   "Attaquer par De8 et Dh5 dans la variante classique.",
+   "Tenir le mur dans le Stonewall."
+  ],
+  "lignes": [
+   {
+    "nom": "Stonewall",
+    "coups": [
+     "d2d4",
+     "f7f5",
+     "c2c4",
+     "g8f6",
+     "g2g3",
+     "e7e6",
+     "f1g2",
+     "d7d5",
+     "g1f3",
+     "c7c6",
+     "e1g1",
+     "f8d6",
+     "b2b3",
+     "d8e7"
+    ],
+    "notes": {
+     "8": "Le mur : f5, e6, d5, c6.",
+     "12": "Le fou est bien placé : il garde e5.",
+     "13": "Les Blancs veulent échanger ce fou par Fa3.",
+     "14": "Les Noirs l'empêchent."
+    }
+   },
+   {
+    "nom": "Leningrad",
+    "coups": [
+     "d2d4",
+     "f7f5",
+     "g2g3",
+     "g8f6",
+     "f1g2",
+     "g7g6",
+     "g1f3",
+     "f8g7",
+     "e1g1",
+     "e8g8",
+     "c2c4",
+     "d7d6",
+     "b1c3",
+     "d8e8"
+    ],
+    "notes": {
+     "6": "Un fou d'est-indienne.",
+     "14": "La dame soutient e5."
+    }
+   },
+   {
+    "nom": "Classique",
+    "coups": [
+     "d2d4",
+     "f7f5",
+     "c2c4",
+     "g8f6",
+     "g2g3",
+     "e7e6",
+     "f1g2",
+     "f8e7",
+     "g1f3",
+     "e8g8",
+     "e1g1",
+     "d7d6",
+     "b1c3",
+     "f6e4"
+    ],
+    "notes": {
+     "12": "Les Noirs préparent e5.",
+     "14": "Le cavalier occupe la case clé."
+    }
+   }
+  ],
+  "niveau": 4,
+  "origine": "Proposée par Elias Stein, établi à La Haye, dans un livre de 1789.",
+  "erreurs": [
+   "Oublier que f5 affaiblit le roi.",
+   "Laisser e5 aux pièces blanches."
+  ],
+  "cases": [
+   "e4",
+   "e5"
+  ],
+  "suite": "Les Noirs cherchent l'attaque ; les Blancs visent les cases sombres.",
+  "parties": [
+   "edlasker-thomas"
+  ]
+ },
+ {
+  "id": "ouest-indienne",
+  "nom": "Défense ouest-indienne",
+  "famille": "Défenses indiennes (1. d4 Cf6)",
+  "camp": "noir",
+  "eco": "E12-E19",
+  "idee": "Contrôler e4 avec le fou b7, sans se presser d'occuper le centre.",
+  "planBlancs": [
+   "Opposer un fou en g2 sur la même diagonale.",
+   "Obtenir e4 ou d5."
+  ],
+  "planNoirs": [
+   "Garder e4 sous contrôle.",
+   "Échanger des pièces et rompre par c5 ou d5."
+  ],
+  "lignes": [
+   {
+    "nom": "Ligne principale",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c2c4",
+     "e7e6",
+     "g1f3",
+     "b7b6",
+     "g2g3",
+     "c8b7",
+     "f1g2",
+     "f8e7",
+     "e1g1",
+     "e8g8",
+     "b1c3",
+     "f6e4",
+     "d1c2",
+     "e4c3",
+     "c2c3",
+     "c7c5"
+    ],
+    "notes": {
+     "6": "Le fou vise e4.",
+     "14": "Le cavalier occupe la case disputée.",
+     "18": "La rupture au bon moment."
+    }
+   },
+   {
+    "nom": "Fou en a6",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c2c4",
+     "e7e6",
+     "g1f3",
+     "b7b6",
+     "g2g3",
+     "c8a6",
+     "b2b3",
+     "f8b4",
+     "c1d2",
+     "b4e7",
+     "f1g2",
+     "c7c6",
+     "d2c3",
+     "d7d5"
+    ],
+    "notes": {
+     "8": "Attaque de c4 avant tout.",
+     "10": "L'échec dérange les Blancs.",
+     "12": "Le fou d2 est mal placé : c'était le but."
+    }
+   },
+   {
+    "nom": "Variante Petrossian",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c2c4",
+     "e7e6",
+     "g1f3",
+     "b7b6",
+     "a2a3",
+     "c8b7",
+     "b1c3",
+     "d7d5",
+     "c4d5",
+     "f6d5",
+     "d1c2",
+     "d5c3",
+     "b2c3",
+     "f8e7"
+    ],
+    "notes": {
+     "7": "a3 empêche le clouage en b4.",
+     "10": "Les Noirs doivent tenir compte de la poussée d5.",
+     "16": "Un centre blanc, un jeu de pièces noir."
+    }
+   }
+  ],
+  "niveau": 4,
+  "origine": "Très appréciée des hypermodernes, puis de champions comme Petrossian et Karpov.",
+  "erreurs": [
+   "Laisser passer d5.",
+   "Oublier de contester le centre."
+  ],
+  "cases": [
+   "e4",
+   "d5"
+  ],
+  "suite": "Jeu de pièces autour de e4, souvent calme et stratégique.",
+  "parties": [
+   "nimzo-zugzwang"
+  ]
+ },
+ {
+  "id": "pirc",
+  "nom": "Défense Pirc",
+  "famille": "Jeux semi-ouverts (1. e4)",
+  "camp": "noir",
+  "eco": "B07-B09",
+  "idee": "Laisser le centre aux Blancs, puis l'attaquer avec les pièces.",
+  "planBlancs": [
+   "Occuper le centre avec d4 et e4, parfois f4.",
+   "Attaquer par Dd2, Fh6 et h4."
+  ],
+  "planNoirs": [
+   "Frapper par e5 ou c5.",
+   "S'étendre par c6 et b5.",
+   "Garder le roi en sécurité avant tout."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante classique",
+    "coups": [
+     "e2e4",
+     "d7d6",
+     "d2d4",
+     "g8f6",
+     "b1c3",
+     "g7g6",
+     "g1f3",
+     "f8g7",
+     "f1e2",
+     "e8g8",
+     "e1g1",
+     "c7c6",
+     "a2a4",
+     "b8d7"
+    ],
+    "notes": {
+     "4": "On attaque e4 pour provoquer Cc3.",
+     "12": "c6 prépare b5.",
+     "13": "Les Blancs l'empêchent.",
+     "14": "Les Noirs préparent e5."
+    }
+   },
+   {
+    "nom": "Attaque autrichienne",
+    "coups": [
+     "e2e4",
+     "d7d6",
+     "d2d4",
+     "g8f6",
+     "b1c3",
+     "g7g6",
+     "f2f4",
+     "f8g7",
+     "g1f3",
+     "c7c5",
+     "d4c5",
+     "d8a5",
+     "f1d3",
+     "a5c5",
+     "d1e2",
+     "e8g8"
+    ],
+    "notes": {
+     "7": "Le plan le plus agressif.",
+     "10": "Il faut réagir tout de suite.",
+     "14": "Le pion est récupéré, et le roi blanc ne roque plus facilement."
+    }
+   },
+   {
+    "nom": "Attaque anglaise",
+    "coups": [
+     "e2e4",
+     "d7d6",
+     "d2d4",
+     "g8f6",
+     "b1c3",
+     "g7g6",
+     "c1e3",
+     "f8g7",
+     "d1d2",
+     "c7c6",
+     "f2f3",
+     "b7b5",
+     "g1e2",
+     "b8d7",
+     "e3h6",
+     "g7h6",
+     "d2h6",
+     "c8b7"
+    ],
+    "notes": {
+     "9": "Les Blancs veulent échanger le fou g7.",
+     "12": "Les Noirs gardent leur roi au centre et attaquent d'abord.",
+     "16": "Pas de roque : l'attaque n'a pas de cible."
+    }
+   }
+  ],
+  "niveau": 3,
+  "origine": "Porte le nom du grand maître slovène Vasja Pirc.",
+  "erreurs": [
+   "Rester passif trop longtemps.",
+   "Roquer dans une attaque déjà prête."
+  ],
+  "cases": [
+   "e5",
+   "d4",
+   "e4"
+  ],
+  "suite": "La rupture e5 ou c5 décide si le centre blanc est fort ou fragile.",
+  "parties": []
+ },
+ {
+  "id": "moderne",
+  "nom": "Défense moderne",
+  "famille": "Jeux semi-ouverts (1. e4)",
+  "camp": "noir",
+  "eco": "B06",
+  "idee": "Le fou en g7 avant tout, et le cavalier f6 en réserve. Très souple.",
+  "planBlancs": [
+   "Prendre tout le centre.",
+   "Développer vite avant que les Noirs ne réagissent."
+  ],
+  "planNoirs": [
+   "Attaquer d4 par c5 ou e5.",
+   "S'étendre par a6 et b5.",
+   "Retarder Cf6 pour ne pas subir e5."
+  ],
+  "lignes": [
+   {
+    "nom": "Schéma avec a6",
+    "coups": [
+     "e2e4",
+     "g7g6",
+     "d2d4",
+     "f8g7",
+     "b1c3",
+     "d7d6",
+     "c1e3",
+     "a7a6",
+     "d1d2",
+     "b7b5",
+     "f2f3",
+     "b8d7",
+     "a2a4",
+     "b5b4"
+    ],
+    "notes": {
+     "4": "Le fou d'abord.",
+     "8": "Les Noirs attaquent sur l'aile dame.",
+     "14": "Le cavalier doit choisir une case."
+    }
+   },
+   {
+    "nom": "Schéma classique",
+    "coups": [
+     "e2e4",
+     "g7g6",
+     "d2d4",
+     "f8g7",
+     "g1f3",
+     "d7d6",
+     "f1e2",
+     "g8f6",
+     "b1c3",
+     "e8g8",
+     "e1g1",
+     "c8g4",
+     "c1e3",
+     "b8c6"
+    ],
+    "notes": {
+     "8": "On rejoint la Pirc.",
+     "12": "Le fou échangera un défenseur de d4.",
+     "14": "Pression sur d4."
+    }
+   }
+  ],
+  "niveau": 4,
+  "origine": "Cousine de la Pirc, popularisée dans les années 1960.",
+  "erreurs": [
+   "Laisser les Blancs tout prendre sans réaction."
+  ],
+  "cases": [
+   "d4",
+   "e5",
+   "b5"
+  ],
+  "suite": "Souplesse maximale : l'ordre des coups change selon le plan blanc.",
+  "parties": []
+ },
+ {
+  "id": "alekhine",
+  "nom": "Défense Alekhine",
+  "famille": "Jeux semi-ouverts (1. e4)",
+  "camp": "noir",
+  "eco": "B02-B05",
+  "idee": "Provoquer les pions blancs, puis attaquer un centre trop avancé.",
+  "planBlancs": [
+   "Garder l'espace sans avancer trop de pions.",
+   "Développer derrière e5 et d4."
+  ],
+  "planNoirs": [
+   "Frapper e5 par d6.",
+   "Développer le fou en g4 ou en f5.",
+   "Attaquer d4."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante moderne",
+    "coups": [
+     "e2e4",
+     "g8f6",
+     "e4e5",
+     "f6d5",
+     "d2d4",
+     "d7d6",
+     "g1f3",
+     "c8g4",
+     "f1e2",
+     "e7e6",
+     "e1g1",
+     "f8e7",
+     "c2c4",
+     "d5b6",
+     "b1c3",
+     "e8g8"
+    ],
+    "notes": {
+     "2": "Une invitation : viens me chasser.",
+     "6": "On attaque aussitôt.",
+     "8": "Le fou vise le défenseur de e5."
+    }
+   },
+   {
+    "nom": "Variante d'échange",
+    "coups": [
+     "e2e4",
+     "g8f6",
+     "e4e5",
+     "f6d5",
+     "d2d4",
+     "d7d6",
+     "c2c4",
+     "d5b6",
+     "e5d6",
+     "c7d6",
+     "b1c3",
+     "g7g6",
+     "c1e3",
+     "f8g7",
+     "a1c1",
+     "e8g8",
+     "b2b3",
+     "b8c6"
+    ],
+    "notes": {
+     "9": "Les Blancs choisissent la solidité.",
+     "10": "Les Noirs gardent un pion central de plus.",
+     "18": "Pression sur d4."
+    }
+   }
+  ],
+  "niveau": 3,
+  "origine": "Jouée par Alexandre Alekhine à Budapest en 1921.",
+  "erreurs": [
+   "Laisser le centre blanc se consolider.",
+   "Avec les Blancs, pousser un pion de trop."
+  ],
+  "cases": [
+   "e5",
+   "d4"
+  ],
+  "suite": "Le centre avancé tient ou s'écroule : il n'y a pas de milieu.",
+  "parties": []
+ },
+ {
+  "id": "catalane",
+  "nom": "Ouverture catalane",
+  "famille": "Jeux fermés (1. d4 d5)",
+  "camp": "blanc",
+  "eco": "E00-E09",
+  "idee": "Un gambit dame avec le fou en g2 : pression durable sur la grande diagonale.",
+  "planBlancs": [
+   "Récupérer c4 tranquillement.",
+   "Préparer e4.",
+   "Presser sur b7 et c6 en finale."
+  ],
+  "planNoirs": [
+   "Prendre c4 et libérer le jeu par c5 ou b5.",
+   "Placer le fou c8 en b7 ou d7."
+  ],
+  "lignes": [
+   {
+    "nom": "Ouverte",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c2c4",
+     "e7e6",
+     "g2g3",
+     "d7d5",
+     "f1g2",
+     "d5c4",
+     "g1f3",
+     "f8e7",
+     "e1g1",
+     "e8g8",
+     "d1c2",
+     "a7a6",
+     "c2c4",
+     "b7b5",
+     "c4c2",
+     "c8b7"
+    ],
+    "notes": {
+     "8": "Les Noirs prennent : la diagonale s'ouvre.",
+     "15": "Le pion revient.",
+     "18": "Le fou s'oppose à celui de g2."
+    }
+   },
+   {
+    "nom": "Fermée",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c2c4",
+     "e7e6",
+     "g2g3",
+     "d7d5",
+     "f1g2",
+     "f8e7",
+     "g1f3",
+     "e8g8",
+     "e1g1",
+     "b8d7",
+     "d1c2",
+     "c7c6",
+     "b1d2",
+     "b7b6",
+     "e2e4"
+    ],
+    "notes": {
+     "8": "Les Noirs gardent d5.",
+     "17": "La poussée thématique."
+    }
+   }
+  ],
+  "niveau": 5,
+  "origine": "Imaginée par Savielly Tartakover pour le tournoi de Barcelone de 1929.",
+  "erreurs": [
+   "Courir après le pion c4 au mauvais moment."
+  ],
+  "cases": [
+   "e4",
+   "c6",
+   "b7"
+  ],
+  "suite": "Pression durable, même après l'échange des dames.",
+  "parties": []
+ },
+ {
+  "id": "benoni",
+  "nom": "Défense Benoni moderne",
+  "famille": "Défenses indiennes (1. d4 Cf6)",
+  "camp": "noir",
+  "eco": "A60-A79",
+  "idee": "Accepter moins d'espace en échange d'une majorité à l'aile dame et d'un fou puissant.",
+  "planBlancs": [
+   "Pousser e4 puis e5.",
+   "Installer un cavalier en c4 contre d6."
+  ],
+  "planNoirs": [
+   "Avancer b5 et c4.",
+   "Presser sur la colonne e.",
+   "Utiliser la grande diagonale du fou g7."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante classique",
+    "coups": [
+     "d2d4",
+     "g8f6",
+     "c2c4",
+     "c7c5",
+     "d4d5",
+     "e7e6",
+     "b1c3",
+     "e6d5",
+     "c4d5",
+     "d7d6",
+     "e2e4",
+     "g7g6",
+     "g1f3",
+     "f8g7",
+     "f1e2",
+     "e8g8",
+     "e1g1",
+     "f8e8",
+     "f3d2",
+     "b8d7"
+    ],
+    "notes": {
+     "5": "Les Blancs prennent l'espace.",
+     "8": "La structure est fixée : majorité centrale contre majorité à l'aile dame.",
+     "18": "Pression sur e4.",
+     "19": "Le cavalier vise c4."
+    }
+   }
+  ],
+  "niveau": 5,
+  "origine": "Son nom vient d'un manuscrit allemand de 1825 ; la forme moderne doit beaucoup à Mikhaïl Tal.",
+  "erreurs": [
+   "Attendre sans jouer b5.",
+   "Oublier le pion d6."
+  ],
+  "cases": [
+   "e5",
+   "c4",
+   "b5"
+  ],
+  "suite": "Majorité centrale contre majorité à l'aile dame : la plus rapide gagne.",
+  "parties": []
+ },
+ {
+  "id": "philidor",
+  "nom": "Défense Philidor",
+  "famille": "Jeux ouverts (1. e4 e5)",
+  "camp": "noir",
+  "eco": "C41",
+  "idee": "Soutenir e5 par d6. Modeste, solide, facile à comprendre.",
+  "planBlancs": [
+   "Prendre l'espace avec d4.",
+   "Viser f7 et l'aile roi."
+  ],
+  "planNoirs": [
+   "Tenir e5, ou échanger en d4 et presser sur e4.",
+   "Finir le développement avant toute rupture."
+  ],
+  "lignes": [
+   {
+    "nom": "Variante d'échange",
+    "coups": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "d7d6",
+     "d2d4",
+     "e5d4",
+     "f3d4",
+     "g8f6",
+     "b1c3",
+     "f8e7",
+     "f1e2",
+     "e8g8",
+     "e1g1",
+     "f8e8"
+    ],
+    "notes": {
+     "4": "Solide, mais le fou f8 est enfermé.",
+     "6": "Les Noirs cèdent le centre pour gagner des cases.",
+     "14": "La tour vise e4."
+    }
+   },
+   {
+    "nom": "Variante Hanham",
+    "coups": [
+     "e2e4",
+     "d7d6",
+     "d2d4",
+     "g8f6",
+     "b1c3",
+     "e7e5",
+     "g1f3",
+     "b8d7",
+     "f1c4",
+     "f8e7",
+     "e1g1",
+     "e8g8",
+     "a2a4",
+     "c7c6"
+    ],
+    "notes": {
+     "6": "Cet ordre évite les pièges sur f7.",
+     "13": "Les Blancs empêchent b5.",
+     "14": "Une position compacte."
+    }
+   }
+  ],
+  "niveau": 2,
+  "origine": "Recommandée par François-André Danican Philidor, le plus fort joueur du XVIIIe siècle.",
+  "erreurs": [
+   "Sortir le fou en g4 trop tôt.",
+   "Oublier la faiblesse de f7."
+  ],
+  "cases": [
+   "e5",
+   "f7",
+   "d4"
+  ],
+  "suite": "Position resserrée : les Noirs attendent le bon moment pour d5 ou b5.",
+  "parties": [
+   "opera",
+   "legal"
   ]
  }
 ]

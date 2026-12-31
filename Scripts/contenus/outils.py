@@ -99,11 +99,13 @@ def cases_attendues(fen, controle):
 
 _db = None
 _pris = set()
+_appels = []
 
 
 def PZ(n, classement, themes, consigne, explication, filtre=None, longueur=None, sans=()):
     """Choisit `n` puzzles Lichess (CC0) du thème, dans un ordre stable, jamais deux fois le même."""
     global _db
+    _appels.append((n, classement, themes, consigne, explication, filtre, longueur, sans))
     _db = _db or sqlite3.connect(BASE)
     themes = [themes] if isinstance(themes, str) else themes
     sql = "SELECT id, fen, coups, classement, n FROM puzzles p WHERE classement BETWEEN ? AND ?"
@@ -131,6 +133,20 @@ def PZ(n, classement, themes, consigne, explication, filtre=None, longueur=None,
             break
     assert len(r) == n, f"{len(r)}/{n} puzzles pour {themes} {classement} : {consigne}"
     return [e for _, e in sorted(r, key=lambda x: x[0])]
+
+
+def ajouter_tests(lecons, n=3):
+    """Test de validation de chaque leçon : puzzles jamais vus, sur les mêmes thèmes. Les leçons sans puzzle réutilisent leurs exercices dans l'app."""
+    for l in lecons:
+        a = l.pop("_appels")
+        if not a: continue
+        r, i = [], 0
+        while len(r) < n and i < 4 * len(a):
+            x = a[i % len(a)]; i += 1
+            # Un thème rare peut être épuisé : on passe au suivant.
+            try: r += PZ(1, *x[1:])
+            except AssertionError: pass
+        if len(r) == n: l["test"] = r
 
 
 def premiere(*types):
@@ -229,6 +245,7 @@ def LECON(id, niveau, titre, objectif, explication, demo, exercices, erreur, rec
     for e in exercices:
         plats += e if isinstance(e, list) else [e]
     assert len(plats) >= 5, (id, len(plats))
-    return dict(id=id, niveau=niveau, titre=titre, objectif=objectif, explication=explication,
+    appels = list(_appels); _appels.clear()
+    return dict(_appels=appels, id=id, niveau=niveau, titre=titre, objectif=objectif, explication=explication,
                 demonstration=dict(fen=fen or chess.STARTING_FEN, etapes=etapes), exercices=plats,
                 erreurFrequente=erreur, recapitulatif=recapitulatif, termes=list(termes))

@@ -16,6 +16,10 @@ for n in range(1, 7):
     try: lecons += importlib.import_module(f"niveau{n}").LECONS
     except ModuleNotFoundError as e:
         if e.name != f"niveau{n}": raise
+# Compléments : après le choix des puzzles des autres leçons, puis rangés à la fin de leur niveau.
+lecons = sorted(lecons + importlib.import_module("complements").LECONS, key=lambda l: l["niveau"])
+from outils import ajouter_tests
+ajouter_tests(lecons)
 ids = [l["id"] for l in lecons]
 assert len(ids) == len(set(ids)), "identifiants en double"
 ecrire("lecons.json", lecons)

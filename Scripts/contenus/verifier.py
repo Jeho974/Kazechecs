@@ -154,6 +154,7 @@ def main():
         if seul and l["id"] not in seul: continue
         t.append((demonstration, l["id"], l["demonstration"]))
         t += [(exercice, f"{l['id']}#{i+1}", e) for i, e in enumerate(l["exercices"])]
+        t += [(exercice, f"{l['id']}#test{i+1}", e) for i, e in enumerate(l.get("test", []))]
     if not seul or "finales" in seul: t += [(finale, f) for f in lire("finales.json")]
     if not seul or "ouvertures" in seul: t += [(ouverture, o) for o in lire("ouvertures.json")]
     if not seul or "celebres" in seul: t += [(celebre, p) for p in lire("celebres.json")]

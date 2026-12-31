@@ -204,5 +204,207 @@
   ],
   "coupsMax": 50,
   "theorique": true
+ },
+ {
+  "id": "cases-cles",
+  "nom": "Les cases clés",
+  "famille": "Finales de pions",
+  "fen": "8/8/2k5/8/8/3K4/3P4/8 w - - 0 1",
+  "objectif": "promotion",
+  "but": "Conquiers une case clé, puis fais une dame.",
+  "methode": [
+   "Pour un pion en d2, les cases clés sont c4, d4 et e4.",
+   "Ton roi y passe avant le pion.",
+   "Avance le pion seulement quand il faut reprendre l'opposition."
+  ],
+  "coupsMax": 35,
+  "lecon": "opposition"
+ },
+ {
+  "id": "triangulation",
+  "nom": "La triangulation",
+  "famille": "Finales de pions",
+  "fen": "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1",
+  "objectif": "promotion",
+  "but": "Rends le trait à l'adversaire, puis gagne.",
+  "methode": [
+   "Avancer tout de suite en d6 ne donne que la nulle.",
+   "Fais le tour par c4 et d4, puis reviens en d5.",
+   "Quand les Noirs doivent jouer, entre par c5 ou d6."
+  ],
+  "coupsMax": 35,
+  "lecon": "triangulation"
+ },
+ {
+  "id": "percee",
+  "nom": "La percée",
+  "famille": "Finales de pions",
+  "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+  "objectif": "promotion",
+  "but": "Trois pions contre trois : force le passage.",
+  "methode": [
+   "Le roi noir est loin : le temps compte plus que le matériel.",
+   "Commence par le pion du milieu.",
+   "Selon la prise, pousse le pion de l'autre côté : un pion passe toujours."
+  ],
+  "coupsMax": 15
+ },
+ {
+  "id": "pion-tour",
+  "nom": "Le pion de bord",
+  "famille": "Finales de pions",
+  "fen": "k7/8/8/8/P7/1K6/8/8 b - - 0 1",
+  "objectif": "nulle",
+  "but": "Tiens la nulle contre un pion de tour.",
+  "methode": [
+   "Reste dans le coin ou juste à côté.",
+   "Le roi blanc ne peut pas te chasser sans te mettre pat.",
+   "Ne t'éloigne jamais de a8 et b8."
+  ],
+  "coupsMax": 25
+ },
+ {
+  "id": "tour-pion-coupee",
+  "nom": "Le roi coupé",
+  "famille": "Finales de tours",
+  "fen": "2r5/4k3/8/8/1KP5/8/8/3R4 w - - 0 1",
+  "objectif": "promotion",
+  "but": "Le roi noir est coupé : avance.",
+  "methode": [
+   "Ta tour garde la colonne d et enferme le roi noir.",
+   "Soutiens le pion avec le roi.",
+   "Contre les échecs, approche-toi de la tour ou interpose la tienne."
+  ],
+  "coupsMax": 50,
+  "lecon": "lucena",
+  "theorique": true
+ },
+ {
+  "id": "tour-contre-pion",
+  "nom": "Tour contre pion",
+  "famille": "Finales de tours",
+  "fen": "8/8/8/8/2k5/2p5/8/K6R w - - 0 1",
+  "objectif": "gain",
+  "but": "Arrête le pion et garde la tour.",
+  "methode": [
+   "Attaque le pion par derrière ou donne des échecs.",
+   "Rapproche ton roi dès que possible.",
+   "Prends le pion quand le roi noir doit s'éloigner."
+  ],
+  "coupsMax": 30
+ },
+ {
+  "id": "fou-mauvais-coin",
+  "nom": "Le mauvais fou",
+  "famille": "Finales de fous",
+  "fen": "7k/8/8/7P/6K1/8/8/5B2 b - - 0 1",
+  "objectif": "nulle",
+  "but": "Un fou et un pion de moins : tiens quand même.",
+  "methode": [
+   "Le fou de cases claires ne contrôle pas h8.",
+   "Garde ton roi en h8, g8 ou g7.",
+   "Au pire, tu seras pat."
+  ],
+  "coupsMax": 25,
+  "lecon": "forteresse"
+ },
+ {
+  "id": "fou-pion",
+  "nom": "Le fou gagne la course",
+  "famille": "Finales de fous",
+  "fen": "8/8/1k6/8/2PK4/8/3B4/8 w - - 0 1",
+  "objectif": "promotion",
+  "but": "Escorte le pion avec le fou.",
+  "methode": [
+   "Le roi marche devant le pion.",
+   "Le fou contrôle les cases que le roi ne garde pas.",
+   "Méfie-toi du pat près du coin."
+  ],
+  "coupsMax": 35
+ },
+ {
+  "id": "cavalier-pion",
+  "nom": "Cavalier et pion",
+  "famille": "Finales de cavaliers",
+  "fen": "8/8/2k5/8/2PK4/8/3N4/8 w - - 0 1",
+  "objectif": "promotion",
+  "but": "Escorte le pion avec le cavalier.",
+  "methode": [
+   "Le cavalier défend le pion par derrière.",
+   "Le roi prend l'opposition et avance.",
+   "Le cavalier peut perdre un temps en faisant un détour."
+  ],
+  "coupsMax": 40
+ },
+ {
+  "id": "cavalier-contre-pion",
+  "nom": "Le cavalier arrête le pion",
+  "famille": "Finales de cavaliers",
+  "fen": "8/8/1P6/2K5/5n2/8/8/6k1 b - - 0 1",
+  "objectif": "nulle",
+  "but": "Seul ton cavalier peut arrêter le pion.",
+  "methode": [
+   "Cherche un échec ou une fourchette qui te rapproche.",
+   "Une case contrôlée devant le pion suffit.",
+   "Donne le cavalier contre le pion s'il le faut : le reste est nul."
+  ],
+  "coupsMax": 25
+ },
+ {
+  "id": "dame-contre-pion-fou",
+  "nom": "Dame contre pion c en septième",
+  "famille": "Finales de dames",
+  "fen": "8/8/8/8/8/1Q6/2p3K1/1k6 b - - 0 1",
+  "objectif": "nulle",
+  "but": "Tiens la nulle avec le pion c.",
+  "methode": [
+   "Ton roi se réfugie dans le coin a1.",
+   "Si la dame prend en c2, tu es pat.",
+   "Ce secours n'existe qu'avec les pions a, c, f et h."
+  ],
+  "coupsMax": 25,
+  "lecon": "dame-contre-pion"
+ },
+ {
+  "id": "deux-pions-tour",
+  "nom": "Tour contre deux pions liés",
+  "famille": "Matériel déséquilibré",
+  "fen": "8/8/8/1k6/pp6/8/8/K6R w - - 0 1",
+  "objectif": "gain",
+  "but": "Arrête les deux pions avec la tour et le roi.",
+  "methode": [
+   "Attaque les pions par derrière ou par le côté.",
+   "Ton roi bloque : il ne doit pas s'éloigner.",
+   "Prends-les l'un après l'autre."
+  ],
+  "coupsMax": 40
+ },
+ {
+  "id": "dame-contre-cavalier",
+  "nom": "Dame contre cavalier",
+  "famille": "Matériel déséquilibré",
+  "fen": "8/8/8/3kn3/8/8/8/Q3K3 w - - 0 1",
+  "objectif": "gain",
+  "but": "Gagne le cavalier ou mate.",
+  "methode": [
+   "Garde ta dame hors de portée des fourchettes.",
+   "Approche ton roi, puis cherche les échecs doubles.",
+   "Le cavalier isolé de son roi tombe vite."
+  ],
+  "coupsMax": 40
+ },
+ {
+  "id": "tour-contre-fou",
+  "nom": "Tour contre fou : le bon coin",
+  "famille": "Matériel déséquilibré",
+  "fen": "6k1/8/6K1/8/2b5/8/8/R7 b - - 0 1",
+  "objectif": "nulle",
+  "but": "Avec le fou, tiens la nulle dans le bon coin.",
+  "methode": [
+   "Le bon coin est de la couleur opposée à celle du fou.",
+   "Garde ton roi dans ce coin et le fou à distance.",
+   "Quand la tour donne échec, interpose le fou."
+  ],
+  "coupsMax": 30
  }
 ]
