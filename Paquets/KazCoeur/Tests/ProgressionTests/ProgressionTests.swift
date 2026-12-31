@@ -76,3 +76,29 @@ struct AdmissibiliteTests {
         #expect(NaturePartie.allCases.filter(\.compte) == [.classee])
     }
 }
+
+struct TestAdaptatifTests {
+    private struct Hasard: RandomNumberGenerator { var e: UInt64; mutating func next() -> UInt64 { e = e &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407; return e ^ (e >> 29) } }
+    /// Joueurs simulés : le test retrouve leur niveau, même mal annoncé.
+    @Test(arguments: [500.0, 900, 1300, 1700, 2100]) func retrouveLeNiveau(_ vrai: Double) {
+        var g = Hasard(e: UInt64(vrai)), ecarts: [Double] = [], questions = 0
+        for _ in 0..<200 {
+            var t = TestAdaptatif(attendu: 1000)
+            while !t.termine {
+                let d = t.cible
+                t.noter(difficulte: d, juste: Double.random(in: 0..<1, using: &g) < 1 / (1 + pow(10, (d - vrai) / 400)))
+            }
+            ecarts.append(t.niveau - vrai); questions += t.reponses
+            #expect((TestAdaptatif.minimum...TestAdaptatif.maximum).contains(t.reponses))
+        }
+        let biais = ecarts.reduce(0, +) / 200, typique = (ecarts.reduce(0) { $0 + $1 * $1 } / 200).squareRoot()
+        #expect(abs(biais) < 170 && typique < 260, "biais \(biais), écart \(typique), \(questions / 200) questions")
+    }
+    @Test func toujoursJusteOuToujoursFaux() {
+        var a = TestAdaptatif(), b = TestAdaptatif()
+        let depart = a.confiance
+        while !a.termine { a.noter(difficulte: a.cible, juste: true) }
+        while !b.termine { b.noter(difficulte: b.cible, juste: false) }
+        #expect(a.niveau > 1700 && b.niveau < 500 && a.confiance > depart && b.confiance > depart)
+    }
+}
