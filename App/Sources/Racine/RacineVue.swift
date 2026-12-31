@@ -4,6 +4,7 @@ struct RacineVue: View {
     @State private var nav = Navigateur()
     @Environment(\.scenePhase) private var phase
     @State private var bienvenue = !Profil.commun.d.accueilFait && !Essais.actifs
+    @Environment(\.accessibilityReduceMotion) private var animationsReduites
     var body: some View {
         @Bindable var badges = Badges.commun
         TabView(selection: $nav.onglet) {
@@ -24,7 +25,7 @@ struct RacineVue: View {
                 }
                 .padding(.horizontal, 18).padding(.vertical, 10).background(Palette.carte, in: .capsule).overlay { Capsule().strokeBorder(Palette.curcuma.opacity(0.6)) }
                 .shadow(color: .black.opacity(0.15), radius: 10, y: 4)
-                .transition(.move(edge: .top).combined(with: .opacity)).accessibilityElement(children: .combine)
+                .transition(animationsReduites ? .opacity : .move(edge: .top).combined(with: .opacity)).accessibilityElement(children: .combine)
                 .onTapGesture { badges.nouveau = nil }
                 .task(id: b.id) { try? await Task.sleep(for: .seconds(3)); badges.nouveau = nil }
             }

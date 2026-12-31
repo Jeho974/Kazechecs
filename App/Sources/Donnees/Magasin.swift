@@ -318,16 +318,19 @@ final class Magasin {
         return try e.encode(Sauvegarde(profil: Profil.commun.d, parties: parties, lecons: Array(lecons.values), puzzles: puzzles, cartes: Array(cartes.values),
                                        finales: Array(finales.values), jours: Array(jours.values)))
     }
-    /// Remplace toute la progression. Le fichier est entièrement décodé avant la moindre suppression.
+    /// Remplace toute la progression. Un fichier illisible ne change rien.
     func restaurer(_ data: Data) throws {
         let d = JSONDecoder()
         d.dateDecodingStrategy = .iso8601
         let s = try d.decode(Sauvegarde.self, from: data)
-        try contexte.delete(model: Fiche.self)
         let e = JSONEncoder()
-        func inserer<T: Stockable>(_ l: [T]) throws { for x in l { contexte.insert(Fiche(genre: T.genre, cle: x.id, date: x.date, donnees: try e.encode(x))) } }
+        func fiches<T: Stockable>(_ l: [T]) throws -> [Fiche] { try l.map { Fiche(genre: T.genre, cle: $0.id, date: $0.date, donnees: try e.encode($0)) } }
+        let nouvelles = try fiches(s.parties) + fiches(s.lecons) + fiches(s.puzzles) + fiches(s.cartes) + fiches(s.finales) + fiches(s.jours)
+        // Tout est décodé et prêt avant la moindre suppression.
         do {
-            try inserer(s.parties); try inserer(s.lecons); try inserer(s.puzzles); try inserer(s.cartes); try inserer(s.finales); try inserer(s.jours)
+            for f in try contexte.fetch(FetchDescriptor<Fiche>()) { contexte.delete(f) }
+            try contexte.save()
+            for f in nouvelles { contexte.insert(f) }
             try contexte.save()
         } catch { contexte.rollback(); throw error }
         Profil.commun.d = s.profil

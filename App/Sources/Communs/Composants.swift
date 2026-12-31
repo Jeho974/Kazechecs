@@ -39,7 +39,7 @@ struct RubanCoups: View {
                 .padding(.horizontal, 4)
             }
             .frame(minHeight: 38)
-            .onChange(of: indice, initial: true) { withAnimation(.easeOut(duration: 0.15)) { d.scrollTo(indice, anchor: .center) } }
+            .onChange(of: indice, initial: true) { withAnimation(UIAccessibility.isReduceMotionEnabled ? nil : .easeOut(duration: 0.15)) { d.scrollTo(indice, anchor: .center) } }
         }
         .accessibilityIdentifier("ruban")
     }
@@ -66,6 +66,7 @@ struct Navigation: View {
 /// Barre d'évaluation horizontale : part des Blancs à gauche, valeur écrite.
 struct BarreEvaluation: View {
     var evaluation: Evaluation?
+    @Environment(\.accessibilityReduceMotion) private var animationsReduites
     var body: some View {
         let g = evaluation?.probabiliteDeGain ?? 0.5
         HStack(spacing: 8) {
@@ -77,7 +78,7 @@ struct BarreEvaluation: View {
                 }
             }
             .frame(height: 12).clipShape(.capsule).overlay { Capsule().strokeBorder(Palette.trait) }
-            .animation(.easeOut(duration: 0.25), value: g)
+            .animation(animationsReduites ? nil : .easeOut(duration: 0.25), value: g)
             Text(verbatim: evaluation?.texte ?? "…").font(.subheadline.bold().monospacedDigit()).foregroundStyle(Palette.encre).frame(minWidth: 52, alignment: .trailing)
         }
         .accessibilityElement()

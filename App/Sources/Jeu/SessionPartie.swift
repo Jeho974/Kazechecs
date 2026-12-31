@@ -219,8 +219,9 @@ final class SessionPartie: Identifiable {
         let g = partie
         Task {
             let r = try? await Regie.commune.evaluer(g, limite: .noeuds(200_000))
+            // `suspendre` a pu annuler la demande entre-temps.
+            guard verifie, fin == nil, partie == g else { return }
             verifie = false
-            guard fin == nil, partie == g else { return }
             let pourLui = r?.premiere?.evaluation.inverse
             if g.position.numeroCoup >= 30, let e = pourLui, e.mat == nil, e.centipions <= 20 { terminer(FinDePartie(.nulle, .accord)) }
             else { message = String(localized: "\(adversaire?.nom ?? "") refuse la nulle.") }
@@ -304,7 +305,8 @@ final class SessionPartie: Identifiable {
                     texte = x.permet ?? String(localized: "Après \(Notation.san(c, dans: p, style: Reglages.commun.notation)), la suite \(Notation.suite(e.coups, depuis: h.position, style: Reglages.commun.notation, max: 3)) te pose problème.")
                 }
             }
-            guard fin == nil, partie == g else { verifie = false; return }
+            // Partie quittée pendant le contrôle : le coup n'est pas joué.
+            guard verifie, fin == nil, partie == g else { return }
             verifie = false
             if let texte {
                 pendule?.suspendre()
@@ -330,8 +332,9 @@ final class SessionPartie: Identifiable {
         let g = partie
         Task {
             let r = await analyseCourante()
+            guard verifie, partie == g else { return }
             verifie = false
-            guard partie == g, let l = r?.premiere else { indice = String(localized: "Le coach n'a pas pu analyser cette position."); return }
+            guard let l = r?.premiere else { indice = String(localized: "Le coach n'a pas pu analyser cette position."); return }
             palier = suivant
             indice = Explicateur.indice(suivant, position: g.position, ligne: l.coups, evaluation: l.evaluation)
             flecheIndice = suivant == .coup ? l.coups.first : nil

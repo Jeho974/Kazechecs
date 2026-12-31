@@ -115,7 +115,7 @@ struct PartieVue: View {
     private var statut: LocalizedStringKey {
         if let f = session.fin { return "Partie terminée : \(f.raison.texte)." }
         if !session.enDirect { return "Tu regardes une position passée." }
-        if session.verifie { return "Le coach regarde…" }
+        if session.verifie { return session.config.coach ? "Le coach regarde…" : "Ta proposition est étudiée…" }
         if session.aDeux { return session.partie.position.trait == .blanc ? "Aux Blancs de jouer." : "Aux Noirs de jouer." }
         return session.auJoueur ? "À toi de jouer." : "\(session.adversaire?.nom ?? "") réfléchit…"
     }

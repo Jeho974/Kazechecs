@@ -81,6 +81,7 @@ struct EchiquierVue: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Échiquier")
+        .accessibilityValue(Text(verbatim: fleches.map { "Flèche de \($0.depart.nom) à \($0.arrivee.nom)" }.joined(separator: ", ")))
     }
 
     // MARK: Géométrie
@@ -178,7 +179,8 @@ struct EchiquierVue: View {
     }
     private func descriptionVocale(_ c: Case) -> Text {
         var s = c.nom
-        if let p = position[c], !aveugle { s += ", " + p.nomComplet } else { s += ", vide" }
+        // À l'aveugle, VoiceOver ne révèle pas non plus les pièces.
+        if !aveugle { s += ", " + (position[c]?.nomComplet ?? "vide") }
         if let sel = selection, destinations(sel).contains(c) { s += ", destination possible" }
         if dernierCoup?.arrivee == c { s += ", dernier coup" }
         switch marques[c] {

@@ -145,6 +145,29 @@ final class ParcoursTests: XCTestCase {
         capturer("22-seance")
     }
 
+    /// Thème sombre et très grand texte : captures de contrôle, puis audit d'accessibilité d'Apple sur chaque onglet.
+    @MainActor func testSombreGrandTexteEtAudit() throws {
+        XCUIDevice.shared.appearance = .dark
+        defer { XCUIDevice.shared.appearance = .light }
+        let app = XCUIApplication()
+        app.launchArguments = ["-essais", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
+        app.launch()
+        var remarques: [String] = []
+        for (i, o) in ["Accueil", "Jouer", "Apprendre", "Puzzles", "Analyse"].enumerated() {
+            XCTAssertTrue(app.tabBars.buttons[o].waitForExistence(timeout: 30))
+            app.tabBars.buttons[o].tap()
+            sleep(1)
+            capturer("3\(i)-sombre-\(o.lowercased())")
+            try app.performAccessibilityAudit(for: [.sufficientElementDescription, .contrast, .textClipped, .hitRegion]) { p in
+                remarques.append("\(o) | \(p.compactDescription) | \(p.element?.label ?? "?")")
+                return p.auditType != .sufficientElementDescription
+            }
+        }
+        let t = XCTAttachment(string: remarques.joined(separator: "\n"))
+        t.name = "audit-accessibilite"; t.lifetime = .keepAlways
+        add(t)
+    }
+
     @MainActor func testLancement() {
         let app = XCUIApplication()
         app.launchArguments = ["-essais"]

@@ -68,7 +68,7 @@ struct ApprendreVue: View {
     private func niveau(_ n: NiveauParcours) -> some View {
         let ouvert = Parcours.ouvert(n), l = Contenus.lecons(n), a = Parcours.avancement(n)
         return Carte {
-            Button { withAnimation(.snappy) { deplie = deplie == n ? nil : n } } label: {
+            Button { withAnimation(UIAccessibility.isReduceMotionEnabled ? nil : .snappy) { deplie = deplie == n ? nil : n } } label: {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
                         Text(verbatim: "\(n.rawValue)").font(.title2.bold()).fontDesign(.serif).foregroundStyle(ouvert ? Palette.surLagon : Palette.encreDouce)
