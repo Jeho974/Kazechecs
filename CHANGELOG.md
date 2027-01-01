@@ -13,8 +13,9 @@
 
 ### Corrigé
 - Gambit du roi : une variante présentée comme une erreur était jouable. Elle est remplacée par une vraie faute, confirmée par Stockfish.
+- Test de placement entièrement raté ou réussi : l'app donne une limite, au lieu d'un chiffre faussement précis.
 
-## 1.2.0 (7), en préparation
+## 1.2.0 (7) — 1er janvier 2027
 
 ### Ajouté
 - « Mon profil » : dix-sept compétences notées de 0 à 100 à partir de tes parties et de tes puzzles, avec fiabilité, évolution et priorité. Sans données suffisantes, aucun score n'est affiché.
