@@ -43,6 +43,7 @@ public struct RappelPrevu: Sendable, Hashable, Identifiable {
     public var composants: DateComponents
     /// Révisions en attente à cette date, ou exercices qui manquent pour l'objectif.
     public var nombre: Int?
+    public init(type: TypeRappel, date: Date, composants: DateComponents, nombre: Int? = nil) { self.type = type; self.date = date; self.composants = composants; self.nombre = nombre }
     public var id: String { "rappel-\(type.rawValue)-\(composants.year!)-\(composants.month!)-\(composants.day!)" }
 }
 
