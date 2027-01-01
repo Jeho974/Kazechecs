@@ -28,6 +28,17 @@ import Testing
         #expect(m.cartes.values.first?.estCoherente == true)
         #expect(!SessionCoach.reviser(r, Coup(uci: "e2e5")!, dans: m))
     }
+    @Test func historiqueFacultatif() {
+        let avant = (HistoriqueCoach.fichier, HistoriqueCoach.actif)
+        HistoriqueCoach.fichier = .temporaryDirectory.appending(path: "conversation-\(UUID()).json")
+        defer { HistoriqueCoach.actif = false; HistoriqueCoach.fichier = avant.0; HistoriqueCoach.actif = avant.1 }
+        let r = ReponseConversation(texte: "a", source: .stockfish(profondeur: 12), depart: .initiale, variante: [Coup(uci: "e2e4")!])
+        HistoriqueCoach.actif = false; HistoriqueCoach.ajouter("q", r); #expect(!FileManager.default.fileExists(atPath: HistoriqueCoach.fichier.path), "rien sans accord")
+        HistoriqueCoach.actif = true
+        for i in 0..<60 { HistoriqueCoach.ajouter("q\(i)", r) }
+        #expect(HistoriqueCoach.lire().count == HistoriqueCoach.maximum && HistoriqueCoach.lire().last?.question == "q59" && HistoriqueCoach.lire().last?.reponse == r)
+        HistoriqueCoach.actif = false; #expect(!FileManager.default.fileExists(atPath: HistoriqueCoach.fichier.path), "effacé quand on y renonce")
+    }
     @Test func questionInconnueSansMoteur() async throws {
         let s = SessionCoach(.init()); s.demander("  "); #expect(s.messages.isEmpty)
         s.demander("Raconte-moi une blague"); try await attendre(s)

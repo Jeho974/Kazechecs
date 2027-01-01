@@ -66,6 +66,10 @@ import Testing
         #expect(v0.texte == "L'un des meilleurs coups est a8=D, qui transforme le pion en dame.", "\(v0.texte)")
         let manque = ContexteConversation(position: try p("6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1"))
         #expect(demander("Que vaut g3 ?", manque, .init(lignes: [ligne(1, 30000, "d1d8", mat: 1)], apres: ligne(1, -700, "g8f8"))).texte == "g3 laisse passer un mat : Td8#.")
+        var garde = r; garde.suites = []
+        #expect(try JSONDecoder().decode(ReponseConversation.self, from: JSONEncoder().encode(garde)) == garde)
+        var abimee = garde; abimee.variante = [Coup(uci: "a1a8")!]
+        #expect(try JSONDecoder().decode(ReponseConversation.self, from: JSONEncoder().encode(abimee)).variante.isEmpty, "coup illégal écarté")
         #expect(r.actions == [.reviser(Coup(uci: "e2e4")!)])
         let v = demander("Que vaut e4 ?", x, .init(lignes: [ligne(1, 30, "e2e4 e7e5")], apres: ligne(1, -30, "e7e5"))); #expect(v.texte.hasPrefix("e4 est le meilleur coup."))
     }

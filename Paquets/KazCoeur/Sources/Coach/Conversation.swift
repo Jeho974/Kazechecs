@@ -45,7 +45,7 @@ public struct FaitsMoteur: Sendable {
 }
 
 public struct ReponseConversation: Sendable, Hashable {
-    public enum Source: Sendable, Hashable {
+    public enum Source: Sendable, Hashable, Codable {
         case regles, stockfish(profondeur: Int), bilan, progression, glossaire, limite
         public var nom: String {
             switch self {
@@ -58,7 +58,7 @@ public struct ReponseConversation: Sendable, Hashable {
             }
         }
     }
-    public enum Action: Sendable, Hashable { case pratiquer(theme: String), finales, seance, profil, ouvertures, reviser(Coup) }
+    public enum Action: Sendable, Hashable, Codable { case pratiquer(theme: String), finales, seance, profil, ouvertures, reviser(Coup) }
     public var texte: String
     /// Suite de la réponse, montrée à la demande.
     public var detail: String?
@@ -73,6 +73,25 @@ public struct ReponseConversation: Sendable, Hashable {
     public var suites: [String] = []
     public init(texte: String, detail: String? = nil, source: Source, depart: Position, variante: [Coup] = [], fleches: [Coup] = [], cases: [Case] = [], actions: [Action] = [], suites: [String] = []) {
         self.texte = texte; self.detail = detail; self.source = source; self.depart = depart; self.variante = variante; self.fleches = fleches; self.cases = cases; self.actions = actions; self.suites = suites
+    }
+}
+
+/// Relecture d'une réponse gardée : la position et chaque coup repassent par les règles.
+extension ReponseConversation: Codable {
+    private enum Cle: String, CodingKey { case texte, detail, source, fen, variante, fleches, cases, actions }
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: Cle.self)
+        try c.encode(texte, forKey: .texte); try c.encodeIfPresent(detail, forKey: .detail); try c.encode(source, forKey: .source); try c.encode(depart.fen, forKey: .fen)
+        try c.encode(variante, forKey: .variante); try c.encode(fleches, forKey: .fleches); try c.encode(cases, forKey: .cases); try c.encode(actions, forKey: .actions)
+    }
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: Cle.self)
+        let p = try Position(fen: c.decode(String.self, forKey: .fen))
+        var suite: [Coup] = [], q = p
+        for k in try c.decode([Coup].self, forKey: .variante) { guard q.estLegal(k) else { break }; suite.append(k); q = q.apres(k) }
+        let actions = try c.decode([Action].self, forKey: .actions).filter { if case .reviser(let k) = $0 { p.estLegal(k) } else { true } }
+        try self.init(texte: c.decode(String.self, forKey: .texte), detail: c.decodeIfPresent(String.self, forKey: .detail), source: c.decode(Source.self, forKey: .source), depart: p,
+                      variante: suite, fleches: c.decode([Coup].self, forKey: .fleches), cases: c.decode([Case].self, forKey: .cases), actions: actions)
     }
 }
 

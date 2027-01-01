@@ -11,6 +11,8 @@ struct MonCoachVue: View {
     @State private var petit = false
     @State private var ajoutees: Set<UUID> = []
     @State private var reformuler = Reformulation.voulue
+    @State private var garder = HistoriqueCoach.actif
+    @State private var anciennes = HistoriqueCoach.lire()
     @FocusState private var saisie: Bool
     @Environment(Navigateur.self) private var nav
     init(_ c: CibleCoach) { _s = State(initialValue: SessionCoach(c)) }
@@ -18,8 +20,7 @@ struct MonCoachVue: View {
     private var orientation: Couleur { let c = s.camp ?? .blanc; return retourne ? c.adverse : c }
     var body: some View {
         EcranEchiquier(espace: 8) {
-            EchiquierVue(position: s.position, orientation: orientation, dernierCoup: s.dernier, fleches: s.rang == 0 ? (s.montre?.fleches ?? []).filter { s.position.estLegal($0) || s.montre?.depart == s.position }.map { Fleche($0) } : [],
-                         marques: s.rang == 0 ? Dictionary((s.montre?.cases ?? []).map { ($0, .attention) }) { a, _ in a } : [:], camps: s.enCours ? [] : [s.position.trait], surCoup: { s.jouer($0) })
+            EchiquierVue(position: s.position, orientation: orientation, dernierCoup: s.dernier, fleches: fleches, marques: marques, camps: s.enCours ? [] : [s.position.trait], surCoup: { s.jouer($0) })
                 // Le clavier ou un petit écran : l'échiquier laisse la place à la conversation.
                 .frame(maxWidth: saisie ? 200 : petit ? 280 : .infinity).cadreEchiquier()
             if s.longueur > 0 { Navigation(indice: .init(get: { s.rang }, set: { s.avancer(a: $0) }), total: s.longueur) }
@@ -35,10 +36,12 @@ struct MonCoachVue: View {
                 Picker("Niveau d'explication", selection: .init(get: { NiveauExplication.courant }, set: { NiveauExplication.courant = $0 })) { ForEach(NiveauExplication.allCases) { Text(verbatim: $0.nom).tag($0) } }
                 Button("Retourner l'échiquier", systemImage: "arrow.up.arrow.down") { retourne.toggle() }
                 if Reformulation.disponible { Toggle("Reformuler avec Apple Intelligence", systemImage: "text.quote", isOn: $reformuler) }
-                Button("Effacer la conversation", systemImage: "trash", role: .destructive) { s.effacer() }.disabled(s.messages.isEmpty)
+                Toggle("Garder l'historique sur cet iPhone", systemImage: "clock.arrow.circlepath", isOn: $garder)
+                Button("Effacer la conversation", systemImage: "trash", role: .destructive) { s.effacer(); HistoriqueCoach.effacer(); anciennes = [] }.disabled(s.messages.isEmpty && anciennes.isEmpty)
             } label: { Label("Options", systemImage: "ellipsis.circle") }
         }
         .onChange(of: reformuler) { Reformulation.voulue = reformuler }
+        .onChange(of: garder) { HistoriqueCoach.actif = garder; if !garder { anciennes = [] } }
         .task { await SuiviJoueur.commun.actualiser() }
         .onDisappear { s.arreter() }
     }
@@ -47,6 +50,20 @@ struct MonCoachVue: View {
         ScrollViewReader { d in
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
+                    if !anciennes.isEmpty {
+                        DisclosureGroup("Questions précédentes") {
+                            VStack(alignment: .leading, spacing: 10) {
+                                ForEach(anciennes.reversed()) { e in
+                                    Button { saisie = false; s.montrer(e.reponse, rang: 0) } label: {
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text(verbatim: e.question).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.encre)
+                                            Text(verbatim: e.reponse.texte).font(.footnote).foregroundStyle(Palette.encreDouce)
+                                        }.multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
+                                    }.buttonStyle(.plain)
+                                }
+                            }.padding(.top, 8)
+                        }.padding(12).background(Palette.carte, in: .rect(cornerRadius: 14)).accessibilityIdentifier("historique-coach")
+                    }
                     if s.messages.isEmpty {
                         Bulle(texte: Text("Pose une question sur la position, un coup ou tes progrès. Mes réponses viennent de Stockfish, des règles et de tes parties : quand je ne sais pas, je le dis."))
                     }
@@ -56,6 +73,13 @@ struct MonCoachVue: View {
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: s.messages.last?.reponse) { if let m = s.messages.last { withAnimation(UIAccessibility.isReduceMotionEnabled ? nil : .snappy) { d.scrollTo(m.id, anchor: .top) } } }
         }
+    }
+    /// Flèches et cases de la réponse, tant que sa variante n'est pas déroulée.
+    private var fleches: [Fleche] { s.rang == 0 ? (s.montre?.fleches ?? []).map { Fleche($0) } : [] }
+    private var marques: [Case: Marque] {
+        var m: [Case: Marque] = [:]
+        if s.rang == 0 { for c in s.montre?.cases ?? [] { m[c] = .attention } }
+        return m
     }
     private func message(_ m: SessionCoach.Message) -> some View {
         VStack(alignment: .leading, spacing: 8) {

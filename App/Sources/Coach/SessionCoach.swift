@@ -14,6 +14,24 @@ nonisolated struct CibleCoach: Hashable {
     var indice: Int?
 }
 
+/// Questions gardées sur l'iPhone, seulement si le joueur le demande. Elles ne font pas partie de la sauvegarde exportée.
+enum HistoriqueCoach {
+    struct Echange: Codable, Identifiable { var id = UUID(); var date = Date.now; var question: String; var reponse: ReponseConversation }
+    static let maximum = 50
+    static var fichier = URL.applicationSupportDirectory.appending(path: "conversation.json")
+    static var actif: Bool {
+        get { UserDefaults.standard.bool(forKey: "historiqueCoach") }
+        set { UserDefaults.standard.set(newValue, forKey: "historiqueCoach"); if !newValue { effacer() } }
+    }
+    static func lire() -> [Echange] { actif ? (try? JSONDecoder().decode([Echange].self, from: Data(contentsOf: fichier))) ?? [] : [] }
+    static func ajouter(_ q: String, _ r: ReponseConversation) {
+        guard actif else { return }
+        try? FileManager.default.createDirectory(at: fichier.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? JSONEncoder().encode(Array((lire() + [Echange(question: q, reponse: r)]).suffix(maximum))).write(to: fichier, options: [.atomic, .completeFileProtection])
+    }
+    static func effacer() { try? FileManager.default.removeItem(at: fichier) }
+}
+
 /// Conversation avec le coach. Aucun texte ne quitte l'iPhone.
 @Observable
 final class SessionCoach {
@@ -68,6 +86,7 @@ final class SessionCoach {
             guard !Task.isCancelled, let i = messages.firstIndex(where: { $0.id == id }) else { return }
             let r = Conversation.repondre(d, x, faits: f)
             messages[i].reponse = r
+            HistoriqueCoach.ajouter(q, r)
             montrer(r, rang: 0)
             if Reformulation.active, r.source != .limite, let t = await Reformulation.dire(r.texte, niveau: x.niveau), let i = messages.firstIndex(where: { $0.id == id }) { messages[i].reformule = t }
         }

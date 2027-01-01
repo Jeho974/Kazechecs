@@ -5,6 +5,7 @@
 ### Ajouté
 - « Mon Coach » : pose une question sur une position, un coup, une ouverture ou tes progrès. Chaque coup cité est légal, chaque variante se rejoue, et la source de la réponse est affichée.
 - « Montre-moi », « Fais-moi pratiquer », « Ajouter à mes révisions » et « Revenir à la position ».
+- Historique des questions, facultatif et gardé seulement sur l'iPhone.
 - Reformulation facultative par le modèle d'Apple, sur l'iPhone, désactivée par défaut.
 
 ### Reporté

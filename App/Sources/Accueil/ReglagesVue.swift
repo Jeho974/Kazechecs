@@ -242,6 +242,7 @@ struct ConfidentialiteVue: View {
             point("Ce qui est enregistré", "internaldrive", "Tes parties, leçons, puzzles, révisions, objectifs et réglages. Tout reste dans l'espace privé de l'app, sur ton iPhone, et sert seulement à ton entraînement.")
             point("Hors ligne", "airplane", "Jouer, apprendre, résoudre et analyser fonctionnent sans Internet : les moteurs sont dans l'app.")
             point("Services facultatifs", "network", "L'import de parties est désactivé au départ. Si tu l'actives, ton pseudo est envoyé à Lichess ou à Chess.com, au moment où tu lances l'import. Aucun mot de passe n'est demandé.")
+            point("Mon Coach", "bubble.left.and.text.bubble.right", "Il répond sur ton iPhone. Tes questions ne sont gardées que si tu actives l'historique ; elles ne sont ni envoyées ni exportées.")
             point("Exporter", "square.and.arrow.up", "La sauvegarde est un fichier lisible, non chiffré : elle contient tes parties et tes pseudos. Range-la où tu veux.")
             point("Supprimer", "trash", "« Effacer ma progression », dans Sauvegarde, supprime tout, copie de sécurité comprise. Supprimer l'app aussi.")
         }

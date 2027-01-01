@@ -464,6 +464,7 @@ final class Magasin {
         try remplacer(par: Sauvegarde(profil: .init(), parties: [], lecons: [], puzzles: [], cartes: [], finales: [], jours: []), illisibles: true)
         if FileManager.default.fileExists(atPath: fichierSecours.path) { try FileManager.default.removeItem(at: fichierSecours) }
         SessionPartie.effacerSauvegarde()
+        HistoriqueCoach.effacer()
     }
 
     private struct Cle: Hashable { var genre: String, cle: String }
