@@ -141,6 +141,10 @@ jobs:
             -destination "id=$SIMULATEUR" -only-testing:KazEchecsTestsUI/ParcoursTests/testSuitLeThemeDuSysteme \
             -resultBundlePath build/theme.xcresult CODE_SIGNING_ALLOWED=NO > theme.log 2>&1 || { grep -E 'error:' theme.log | sort -u | head; tail -20 theme.log; exit 1; }
           grep -E 'Test Case.*passed' theme.log
+          TEST_RUNNER_MESURE_FLUIDITE=1 xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
+            -destination "id=$SIMULATEUR" -only-testing:KazEchecsTests/FluiditeTests \
+            -resultBundlePath build/fluidite.xcresult CODE_SIGNING_ALLOWED=NO > fluidite.log 2>&1 || { grep -E 'error:|✘|MESURE' fluidite.log | sort -u | head; tail -20 fluidite.log; exit 1; }
+          grep 'MESURE blocage' fluidite.log
       - name: Petit iPhone
         if: ${{ !cancelled() && env.SIMULATEUR != '' }}
         run: |
@@ -171,10 +175,11 @@ jobs:
           echo "iPad : $type ($id)"
           xcrun simctl bootstatus "$id" -b > /dev/null
           xcrun simctl list devices | grep Tablette
-          xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
+          TEST_RUNNER_MESURE_FLUIDITE=1 xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
             -destination "id=$id" -destination-timeout 180 -only-testing:KazEchecsTests/FluiditeTests -only-testing:KazEchecsTestsUI/ParcoursTests/testIPad \
             -resultBundlePath build/ipad.xcresult CODE_SIGNING_ALLOWED=NO > ipad.log 2>&1 || { grep -E 'error:|✘|MESURE' ipad.log | sort -u | head; tail -20 ipad.log; exit 1; }
           grep -E 'Test Case.*passed|Test run with|MESURE' ipad.log
+          grep -q 'MESURE blocage' ipad.log
       - name: Captures et catalogue de chaînes
         if: always()
         run: |

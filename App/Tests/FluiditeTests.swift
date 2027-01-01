@@ -4,6 +4,7 @@ import UIKit
 @testable import KazEchecs
 
 /// L'écran doit rester vivant pendant que Stockfish calcule : mesuré dans l'app, sans l'outil d'interface.
+/// La CI le lance seul, sur iPhone puis sur iPad : en parallèle, il mesurerait le travail des autres tests.
 @Suite(.serialized) @MainActor struct FluiditeTests {
     /// Plus longue attente du fil principal, sondé toutes les 20 ms.
     private static func sonder() -> Task<Duration, Never> {
@@ -20,7 +21,7 @@ import UIKit
     }
     private func titres(_ v: UIView) -> [String] { ((v as? UINavigationBar)?.topItem?.title.map { [$0] } ?? []) + v.subviews.flatMap(titres) }
 
-    @Test(.timeLimit(.minutes(5))) func ouvertureDeLAnalyse() async throws {
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["MESURE_FLUIDITE"] != nil), .timeLimit(.minutes(5))) func ouvertureDeLAnalyse() async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let nav = Navigateur.commun, ipad = UIDevice.current.userInterfaceIdiom == .pad
         defer { nav.analyse = []; nav.onglet = .accueil; if ipad { scene.requestGeometryUpdate(.iOS(interfaceOrientations: .portrait)) } }
