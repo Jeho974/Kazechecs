@@ -1,6 +1,6 @@
 # Changements
 
-## 2.0.0 (10), en préparation
+## 2.0.0 (10) — 1er janvier 2027
 
 ### Ajouté
 - « Mon Coach » : pose une question sur une position, un coup, une ouverture ou tes progrès. Chaque coup cité est légal, chaque variante se rejoue, et la source de la réponse est affichée.
