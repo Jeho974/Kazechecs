@@ -141,6 +141,10 @@ jobs:
             -destination "id=$SIMULATEUR" -only-testing:KazEchecsTestsUI/ParcoursTests/testSuitLeThemeDuSysteme \
             -resultBundlePath build/theme.xcresult CODE_SIGNING_ALLOWED=NO > theme.log 2>&1 || { grep -E 'error:' theme.log | sort -u | head; tail -20 theme.log; exit 1; }
           grep -E 'Test Case.*passed' theme.log
+          TEST_RUNNER_MESURE_FLUIDITE=1 xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
+            -destination "id=$SIMULATEUR" -only-testing:KazEchecsTests/FluiditeTests \
+            -resultBundlePath build/fluidite.xcresult CODE_SIGNING_ALLOWED=NO > fluidite.log 2>&1 || { grep -E 'error:|✘|MESURE' fluidite.log | sort -u | head; tail -20 fluidite.log; exit 1; }
+          grep 'MESURE blocage' fluidite.log
       - name: Petit iPhone
         if: ${{ !cancelled() && env.SIMULATEUR != '' }}
         run: |
@@ -161,20 +165,6 @@ jobs:
           # Xcode met parfois du temps à voir un simulateur qui vient d'être créé : on ne réessaie que dans ce cas.
           essai || { grep -q 'Unable to find a device' petit.log && sleep 30 && xcrun simctl list devices | grep Petit && essai; } || { grep -E 'error:' petit.log | sort -u | head; tail -20 petit.log; exit 1; }
           grep -E 'Test Case.*passed' petit.log
-      - name: iPad
-        if: ${{ !cancelled() && env.SIMULATEUR != '' }}
-        run: |
-          systeme=$(xcrun simctl list devices -j | jq -r --arg s "$SIMULATEUR" '.devices | to_entries[] | select(any(.value[]; .udid == $s)) | .key')
-          xcrun simctl shutdown all || true
-          type=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[] | select(.name | test("^iPad (Pro|Air) 13-inch"))] | last | .identifier')
-          id=$(xcrun simctl create Tablette "$type" "$systeme")
-          echo "iPad : $type ($id)"
-          xcrun simctl bootstatus "$id" -b > /dev/null
-          xcrun simctl list devices | grep Tablette
-          xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
-            -destination "id=$id" -destination-timeout 180 -only-testing:KazEchecsTestsUI/ParcoursTests/testIPad \
-            -resultBundlePath build/ipad.xcresult CODE_SIGNING_ALLOWED=NO > ipad.log 2>&1 || { grep -E 'error:|MESURE' ipad.log | sort -u | head; tail -20 ipad.log; exit 1; }
-          grep -E 'Test Case.*passed|MESURE' ipad.log
       - name: Captures et catalogue de chaînes
         if: always()
         run: |
@@ -182,16 +172,52 @@ jobs:
           xcrun xcresulttool export attachments --path build/tests.xcresult --output-path build/captures || true
           xcrun xcresulttool export attachments --path build/theme.xcresult --output-path build/captures/theme || true
           xcrun xcresulttool export attachments --path build/petit.xcresult --output-path build/captures/petit || true
-          xcrun xcresulttool export attachments --path build/ipad.xcresult --output-path build/captures/ipad || true
           cp App/Ressources/Localizable.xcstrings build/captures/ || true
           find ~/Library/Developer/Xcode/DerivedData -path '*KazEchecs.build*' -name '*.stringsdata' -print0 | xargs -0 -n 500 xcrun xcstringstool sync build/captures/Localizable.xcstrings --stringsdata || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: captures, path: build/captures, if-no-files-found: ignore }
+  ipad:
+    name: Tests sur iPad
+    needs: maia
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: Reseaux, key: "reseaux-${{ hashFiles('Scripts/telecharger-reseaux.sh') }}" }
+      - run: Scripts/telecharger-reseaux.sh Reseaux
+      - uses: actions/download-artifact@v4
+        with: { name: maia, path: Maia }
+      - run: Scripts/compiler-maia.sh Maia Reseaux
+      - run: brew install xcodegen && xcodegen generate
+      # Machine à part : enchaîné après les tests iPhone, le simulateur iPad se figeait parfois 30 s.
+      - name: iPad
+        run: |
+          set -o pipefail
+          systeme=$(xcrun simctl list runtimes available -j | jq -r '[.runtimes[] | select(.platform == "iOS")] | sort_by(.version | split(".") | map(tonumber)) | last | .identifier')
+          type=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[] | select(.name | test("^iPad (Pro|Air) 13-inch"))] | last | .identifier')
+          id=$(xcrun simctl create Tablette "$type" "$systeme")
+          echo "iPad : $type ($id), $systeme"
+          xcodebuild build-for-testing -project KazEchecs.xcodeproj -scheme KazEchecs -destination "id=$id" CODE_SIGNING_ALLOWED=NO > build-tests.log 2>&1 \
+            || { grep -E 'error:' build-tests.log | sort -u | head -40; tail -20 build-tests.log; exit 1; }
+          xcrun simctl bootstatus "$id" -b > /dev/null
+          TEST_RUNNER_MESURE_FLUIDITE=1 xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
+            -destination "id=$id" -destination-timeout 180 -test-iterations 3 -only-testing:KazEchecsTests/FluiditeTests -only-testing:KazEchecsTestsUI/ParcoursTests/testIPad \
+            -resultBundlePath build/ipad.xcresult CODE_SIGNING_ALLOWED=NO > ipad.log 2>&1 \
+            || { grep -E 'Tests.swift.*error:|✘|MESURE|Test Case.*(passed|failed)' ipad.log | sort -u | head -40; tail -20 ipad.log; exit 1; }
+          grep -E 'Test Case.*passed|Test run with|MESURE' ipad.log
+          grep -q 'MESURE blocage' ipad.log
+      - name: Captures iPad
+        if: always()
+        run: xcrun xcresulttool export attachments --path build/ipad.xcresult --output-path build/captures || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: captures-ipad, path: build/captures, if-no-files-found: ignore }
   release:
     name: Release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [contenus, coeur, ipa, simulateur]
+    needs: [contenus, coeur, ipa, simulateur, ipad]
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:

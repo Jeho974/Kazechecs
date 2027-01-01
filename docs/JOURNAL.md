@@ -70,3 +70,24 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 - Trois essais pour l'iPad, tous dus au test : la barre latérale contient des cellules et non des boutons, et le simulateur met jusqu'à 25 s à ouvrir un onglet la première fois, puis 4 s. Les autres simulateurs sont maintenant éteints avant lui.
 - Captures relues. Corrigé en 1.4.0 : VoiceOver annonçait « 1 200 % » une fois l'objectif dépassé. Corrigé en 2.0.0 : deux lignes de Stockfish identiques pendant le calcul.
 - À vérifier sur **iPhone** : la sonnerie des rappels, Siri et les raccourcis.
+
+## 1er janvier 2027 — Version 2.0.0 (10), Mon Coach
+
+- Commit `3639891` : 48 tests de l'app, 18 parcours sur grand iPhone, petit iPhone, thème sombre et iPad 13 pouces (**simulateur**), CI entièrement verte au premier passage. Fusionnée par la PR n° 6.
+- Captures relues, « Mon Coach » compris, sur grand iPhone et sur iPad. Ses captures sur petit iPhone sont ajoutées après la livraison.
+- Après la livraison, l'iPad s'est figé 30 s dans deux exécutions, pendant que l'outil de test lisait l'écran par l'accessibilité. Les piles relevées ensuite montrent le fil principal en attente de fichiers du système (descriptions d'icônes, images), pas dans le code de l'app. Cause probable : la machine de CI, déjà chargée par une demi-heure de tests iPhone. Le gel lui-même n'a pas été capturé.
+- L'iPad a maintenant sa propre machine et trois passages par exécution. `FluiditeTests` mesure les blocages du fil principal sans cet outil. À confirmer sur un **iPad**, avec VoiceOver.
+
+### Critères de validation finale
+
+| Critère | État |
+|---|---|
+| Règles, pendules, sauvegarde et restauration, imports de fichiers | testés automatiquement |
+| Moteurs, explications et contenus | contrôlés en CI, avec Stockfish |
+| Aucune régression ni perte de progression connue | tests de non-régression réussis, **simulateur** |
+| Navigation, thèmes, petit écran, iPad | parcours réussis et captures relues, **simulateur** |
+| Compilation Release et IPA non signée | contrôlées à chaque version |
+| Hors ligne | moteurs et contenus dans l'app ; à confirmer en mode avion sur **iPhone** |
+| Accessibilité | libellés, grands textes et contrastes contrôlés ; VoiceOver à essayer sur **iPhone** |
+| Imports Lichess et Chess.com en ligne | **non testés** : services injoignables depuis l'environnement de développement |
+| Fluidité, chauffe, batterie, rappels, Siri, reformulation d'Apple | **à vérifier sur iPhone** |
