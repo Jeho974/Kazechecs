@@ -49,6 +49,6 @@ Seul l'utilisateur peut valider sur un iPhone : voir `TEST_IPHONE.md`.
 - Widgets, activités en direct, iCloud, Apple Watch : **reportés**, voir `ECOSYSTEME.md`
 
 ## 2.0.0 — Mon Coach
-- [ ] Coach conversationnel local, chaque coup validé par les règles
-- [ ] Reformulation par le modèle d'Apple, facultative, avec repli
-- [ ] Services Lichess officiels, facultatifs
+- [ ] *(écrit, à valider en CI)* Coach conversationnel local, chaque coup validé par les règles (voir `MON_COACH.md`)
+- [ ] *(écrit, à valider en CI et sur iPhone)* Reformulation par le modèle d'Apple, facultative, avec repli
+- Services Lichess connectés : **reportés**, compte et essais réels nécessaires
