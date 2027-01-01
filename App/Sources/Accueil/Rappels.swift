@@ -63,7 +63,7 @@ import UserNotifications
     }
 }
 
-nonisolated final class DelegueRappels: NSObject, UNUserNotificationCenterDelegate {
+nonisolated final class DelegueRappels: NSObject, UNUserNotificationCenterDelegate, Sendable {
     static let commun = DelegueRappels()
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         let id = response.notification.request.identifier
