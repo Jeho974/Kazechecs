@@ -75,6 +75,8 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 
 - Commit `3639891` : 48 tests de l'app, 18 parcours sur grand iPhone, petit iPhone, thème sombre et iPad 13 pouces (**simulateur**), CI entièrement verte au premier passage. Fusionnée par la PR n° 6.
 - Captures relues, « Mon Coach » compris, sur grand iPhone et sur iPad. Ses captures sur petit iPhone sont ajoutées après la livraison.
+- Après la livraison, l'iPad s'est figé 30 s dans deux exécutions, pendant que l'outil de test lisait l'écran par l'accessibilité. Les piles relevées ensuite montrent le fil principal en attente de fichiers du système (descriptions d'icônes, images), pas dans le code de l'app. Cause probable : la machine de CI, déjà chargée par une demi-heure de tests iPhone. Le gel lui-même n'a pas été capturé.
+- L'iPad a maintenant sa propre machine et trois passages par exécution. `FluiditeTests` mesure les blocages du fil principal sans cet outil. À confirmer sur un **iPad**, avec VoiceOver.
 
 ### Critères de validation finale
 

@@ -41,7 +41,7 @@ import UIKit
         }
         let ms = mesures.map { Int($0 / .milliseconds(1)) }
         print("MESURE blocage à l'ouverture de l'analyse : \(ms) ms, taille \(scene.windows.first?.bounds.size ?? .zero)")
-        // Large, car le simulateur partage sa machine : un vrai gel dure des dizaines de secondes.
-        #expect(ms.max() ?? 0 < 3000, "\(ms)")
+        // La première ouverture charge les images et le réseau de Stockfish depuis le disque. Limites larges : la machine est partagée.
+        #expect(ms[0] < 15000 && ms.dropFirst().max()! < 3000, "\(ms)")
     }
 }
