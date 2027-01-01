@@ -56,8 +56,14 @@ Tout le reste est testé en CI ou sur simulateur ; ces points ne peuvent l'être
 - [ ] App Raccourcis : « Puzzle du jour » ouvre le puzzle.
 - [ ] Sur iPad, si tu en as un : une partie en paysage.
 
+## Nouveautés de la 2.0.0
+- [ ] Mon Coach : « Que dois-je jouer ? », puis « Montre-moi » et « Revenir à la position ».
+- [ ] Depuis le bilan d'une partie, « En parler avec Mon Coach » sur une de tes fautes.
+- [ ] Une question hors sujet : il dit qu'il ne sait pas.
+- [ ] Si l'iPhone a Apple Intelligence : active la reformulation et compare avec le texte d'origine (« En détail »).
+
 ## Limites
 - Les niveaux affichés sont internes à l'app : ce ne sont pas des Elo officiels.
 - Les pourcentages « à ton niveau » viennent d'un modèle, pas de statistiques exactes.
-- Lc0, le jeu en ligne sur Lichess, les tables Syzygy et la reformulation par le modèle d'Apple ne sont pas inclus.
+- Lc0, le jeu en ligne sur Lichess, et les tables Syzygy ne sont pas inclus.
 - L'import depuis Lichess et Chess.com n'a pas pu être testé contre les vrais serveurs.

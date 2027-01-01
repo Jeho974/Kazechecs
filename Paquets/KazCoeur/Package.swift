@@ -50,7 +50,7 @@ let package = Package(
         .testTarget(name: "ProgressionTests", dependencies: ["Progression"]),
         .testTarget(name: "CoachTests", dependencies: ["Coach"]),
         .testTarget(name: "ReglesEchecsTests", dependencies: ["ReglesEchecs"], resources: [.copy("Ressources")]),
-        .testTarget(name: "MoteursTests", dependencies: ["Moteurs"], resources: [.copy("Ressources")]),
+        .testTarget(name: "MoteursTests", dependencies: ["Moteurs", "Coach"], resources: [.copy("Ressources")]),
     ],
     cxxLanguageStandard: .cxx20
 )

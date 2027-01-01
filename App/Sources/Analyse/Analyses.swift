@@ -96,18 +96,17 @@ final class AnalyseDirecte {
             do {
                 // Arrêt naturel au bout d'une minute : inutile de chauffer l'iPhone.
                 let flux = try await Regie.commune.analyser(g, limite: .duree(.seconds(60)), multiPV: n)
-                var recues: [Int: LigneAnalyse] = [:], dernier = ContinuousClock.now - .seconds(1)
+                var recues = LignesEnCours(), dernier = ContinuousClock.now - .seconds(1)
                 for await e in flux {
                     guard !Task.isCancelled else { return }
-                    guard case .ligne(let l) = e, l.estExacte || recues[l.rang] == nil else { continue }
-                    recues[l.rang] = l
+                    guard case .ligne(let l) = e, recues.recevoir(l) else { continue }
                     // Huit rafraîchissements par seconde suffisent : l'échiquier reste fluide.
                     if ContinuousClock.now - dernier > .milliseconds(120) || l.rang == n {
-                        self?.lignes = recues.values.sorted { $0.rang < $1.rang }
+                        self?.lignes = recues.lignes
                         dernier = .now
                     }
                 }
-                if !Task.isCancelled { self?.lignes = recues.values.sorted { $0.rang < $1.rang }; self?.enCours = false }
+                if !Task.isCancelled { self?.lignes = recues.lignes; self?.enCours = false }
             } catch is CancellationError {
             } catch { self?.erreur = error.localizedDescription; self?.enCours = false }
         }

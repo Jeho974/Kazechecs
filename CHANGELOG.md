@@ -1,6 +1,20 @@
 # Changements
 
-## 1.4.0 (9), en préparation
+## 2.0.0 (10), en préparation
+
+### Ajouté
+- « Mon Coach » : pose une question sur une position, un coup, une ouverture ou tes progrès. Chaque coup cité est légal, chaque variante se rejoue, et la source de la réponse est affichée.
+- « Montre-moi », « Fais-moi pratiquer », « Ajouter à mes révisions » et « Revenir à la position ».
+- Historique des questions, facultatif et gardé seulement sur l'iPhone.
+- Reformulation facultative par le modèle d'Apple, sur l'iPhone, désactivée par défaut.
+
+### Corrigé
+- Analyse : un même coup n'apparaît plus deux fois parmi les lignes de Stockfish pendant le calcul.
+
+### Reporté
+- Services Lichess en ligne : ils demandent une connexion à un compte, impossible à tester ici.
+
+## 1.4.0 (9) — 1er janvier 2027
 
 ### Ajouté
 - Rappels par type (séance, objectif, révisions, puzzle du jour…), avec les jours, l'heure et la fréquence. Aucun sans ton accord, aucun si rien n'est dû.

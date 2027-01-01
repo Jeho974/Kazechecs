@@ -87,3 +87,19 @@ struct EvaluationTests {
         #expect(Evaluation(centipions: 50, gain: 200, nulle: 700, perte: 100).inverse.gain == 100)
     }
 }
+
+@Suite struct LignesEnCoursTests {
+    private func ligne(_ rang: Int, _ coup: String, _ p: Int = 10, exacte: Bool = true) -> LigneAnalyse {
+        LigneAnalyse(rang: rang, profondeur: p, evaluation: Evaluation(centipions: 0), coups: [Coup(uci: coup)!], estExacte: exacte)
+    }
+    @Test func jamaisDeuxFoisLeMemeCoup() {
+        var s = LignesEnCours()
+        for (i, c) in ["e2e4", "d2d4", "g1f3"].enumerated() { s.recevoir(ligne(i + 1, c)) }
+        // d4 passe premier : e4 prend sa place en attendant le calcul suivant.
+        s.recevoir(ligne(1, "d2d4", 11))
+        #expect(s.lignes.map { $0.coups[0].uci } == ["d2d4", "e2e4", "g1f3"] && s.lignes.map(\.rang) == [1, 2, 3] && s.lignes.map(\.profondeur) == [11, 10, 10])
+        // Une borne ne remplace pas un score exact, mais comble un rang vide.
+        #expect(!s.recevoir(ligne(2, "c2c4", 11, exacte: false)) && s.lignes[1].coups[0].uci == "e2e4")
+        #expect(s.recevoir(ligne(4, "c2c4", 11, exacte: false)) && s.lignes.count == 4)
+    }
+}

@@ -63,3 +63,10 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 - Le compilateur d'Apple refusait une expression qui prenait six secondes ici : elle est découpée. Un contrôle local des expressions lentes évite de le découvrir en CI.
 - Captures relues. Corrigé en 1.4.0 : colonnes des statistiques, « Janv. », « Finales » pris pour un défaut alors que c'était un point fort, captures prises trop tôt.
 - Le lancement revient à 4,1 s en moyenne : la hausse de la 1.2.0 venait sans doute du Mac partagé.
+
+## 1er janvier 2027 — Version 1.4.0 (9), rappels, raccourcis et iPad
+
+- Commit `0729d78` : 44 tests de l'app, 17 parcours sur grand iPhone, petit iPhone, thème sombre et iPad 13 pouces (**simulateur**), CI entièrement verte. Fusionnée par la PR n° 5.
+- Trois essais pour l'iPad, tous dus au test : la barre latérale contient des cellules et non des boutons, et le simulateur met jusqu'à 25 s à ouvrir un onglet la première fois, puis 4 s. Les autres simulateurs sont maintenant éteints avant lui.
+- Captures relues. Corrigé en 1.4.0 : VoiceOver annonçait « 1 200 % » une fois l'objectif dépassé. Corrigé en 2.0.0 : deux lignes de Stockfish identiques pendant le calcul.
+- À vérifier sur **iPhone** : la sonnerie des rappels, Siri et les raccourcis.

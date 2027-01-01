@@ -177,18 +177,37 @@ public struct ResultatAnalyse: Sendable {
     public var premiere: LigneAnalyse? { lignes.first }
 }
 
+/// Lignes d'une recherche en cours, toutes différentes.
+/// Un coup qui monte d'un rang échange sa place avec l'ancien occupant, au lieu d'apparaître deux fois jusqu'à la profondeur suivante.
+public struct LignesEnCours: Sendable {
+    private var parRang: [Int: LigneAnalyse] = [:]
+    public init() {}
+    public var lignes: [LigneAnalyse] { parRang.values.sorted { $0.rang < $1.rang } }
+    /// Une simple borne ne remplace jamais un score exact. Renvoie faux si la ligne est ignorée.
+    @discardableResult public mutating func recevoir(_ l: LigneAnalyse) -> Bool {
+        let ancienne = parRang[l.rang]
+        guard l.estExacte || ancienne == nil else { return false }
+        if let c = l.coups.first, let j = parRang.first(where: { $0.key != l.rang && $0.value.coups.first == c })?.key {
+            parRang[j] = ancienne
+            parRang[j]?.rang = j
+        }
+        parRang[l.rang] = l
+        return true
+    }
+}
+
 extension MoteurEchecs {
     /// Analyse complète, jusqu'à la limite donnée.
     public func resultat(_ partie: Partie, limite: LimiteRecherche) async throws -> ResultatAnalyse {
-        var lignes: [Int: LigneAnalyse] = [:], meilleur: Coup?
+        var suivi = LignesEnCours(), meilleur: Coup?
         for await e in try await analyser(partie, limite: limite) {
             switch e {
-            case .ligne(let l): if l.estExacte || lignes[l.rang] == nil { lignes[l.rang] = l }
+            case .ligne(let l): suivi.recevoir(l)
             case .meilleurCoup(let c): meilleur = c
             }
         }
         try Task.checkCancellation()
-        return ResultatAnalyse(meilleur: meilleur, lignes: lignes.values.sorted { $0.rang < $1.rang })
+        return ResultatAnalyse(meilleur: meilleur, lignes: suivi.lignes)
     }
     public func resultat(_ p: Position, limite: LimiteRecherche) async throws -> ResultatAnalyse {
         try await resultat(Partie(depart: p), limite: limite)
