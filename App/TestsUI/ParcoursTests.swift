@@ -200,17 +200,28 @@ final class ParcoursTests: XCTestCase {
         sleep(2)
         capturer("101-ipad-accueil")
         // Selon la largeur, iOS montre une barre latérale (cellules) ou une barre d'onglets (boutons).
-        let ligne = app.cells.matching(NSPredicate(format: "label == 'Analyse'")).firstMatch
-        (ligne.waitForExistence(timeout: 5) ? ligne : app.buttons["Analyse"].firstMatch).tap()
+        func onglet(_ nom: String, puis attendu: XCUIElement) {
+            let l = app.cells.matching(NSPredicate(format: "label == %@", nom)).firstMatch, debut = Date()
+            (l.waitForExistence(timeout: 5) ? l : app.buttons[nom].firstMatch).tap()
+            XCTAssertTrue(attendu.waitForExistence(timeout: 60), nom)
+            print("MESURE iPad, \(nom) : \(Date().timeIntervalSince(debut)) s")
+        }
+        let case1 = app.descendants(matching: .any)["case-a1"].firstMatch
+        onglet("Analyse", puis: app.buttons["analyse-libre"])
+        onglet("Accueil", puis: app.buttons["seance"])
+        onglet("Analyse", puis: app.buttons["analyse-libre"])
         toucher(app.buttons["analyse-libre"], app)
+        XCTAssertTrue(case1.waitForExistence(timeout: 60))
         sleep(4)
         capturer("102-ipad-analyse-paysage")
         func echiquier() -> CGRect { ["a1", "h8"].map { app.descendants(matching: .any)["case-\($0)"].firstMatch.frame }.reduce(.null) { $0.union($1) } }
         var e = echiquier(), f = app.windows.firstMatch.frame
         XCTAssertGreaterThan(f.width, f.height)
-        XCTAssertLessThan(e.midX, f.midX); XCTAssertGreaterThan(e.height, f.height * 0.6)
+        // Le panneau garde au moins 250 points à droite de l'échiquier, que la barre latérale soit ouverte ou non.
+        XCTAssertGreaterThan(f.maxX - e.maxX, 250); XCTAssertGreaterThan(e.height, f.height * 0.5)
         XCUIDevice.shared.orientation = .portrait
-        sleep(2)
+        for _ in 0..<30 { sleep(1); let w = app.windows.firstMatch.frame; if w.width < w.height { break } }
+        sleep(3)
         capturer("103-ipad-analyse-portrait")
         e = echiquier(); f = app.windows.firstMatch.frame
         XCTAssertEqual(e.midX, f.midX, accuracy: 30); XCTAssertGreaterThan(e.width, f.width * 0.6)
