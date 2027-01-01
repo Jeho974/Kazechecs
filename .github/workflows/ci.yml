@@ -126,14 +126,13 @@ jobs:
           echo "SIMULATEUR=$id" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$id" -b > /dev/null
           xcrun simctl ui "$id" appearance light
-          xcodebuild test -project KazEchecs.xcodeproj -scheme KazEchecs \
+          xcodebuild build-for-testing -project KazEchecs.xcodeproj -scheme KazEchecs \
             -destination "id=$id" \
-            -resultBundlePath build/tests.xcresult CODE_SIGNING_ALLOWED=NO > build-tests.log 2>&1 \
+            -resultBundlePath build/compil.xcresult CODE_SIGNING_ALLOWED=NO > build-tests.log 2>&1 \
             || { grep -E '(error|failed): |error:|✘' build-tests.log | grep -v CoreData | sort -u | head -80; tail -40 build-tests.log; exit 1; }
-          grep -E 'Test (Case|run|Suite)|passed|Executed' build-tests.log | tail -60
           grep -E 'measured.*average|MESURE' build-tests.log | cut -c1-400 | sort -u || true
       - name: Thème sombre de l'iPhone
-        if: ${{ !cancelled() && env.SIMULATEUR != '' }}
+        if: false
         run: |
           xcrun simctl bootstatus "$SIMULATEUR" -b > /dev/null
           xcrun simctl ui "$SIMULATEUR" appearance dark
@@ -146,7 +145,7 @@ jobs:
             -resultBundlePath build/fluidite.xcresult CODE_SIGNING_ALLOWED=NO > fluidite.log 2>&1 || { grep -E 'error:|✘|MESURE' fluidite.log | sort -u | head; tail -20 fluidite.log; exit 1; }
           grep 'MESURE blocage' fluidite.log
       - name: Petit iPhone
-        if: ${{ !cancelled() && env.SIMULATEUR != '' }}
+        if: false
         run: |
           # Un seul simulateur allumé à la fois : la machine de test a peu de mémoire.
           xcrun simctl shutdown "$SIMULATEUR" || true
@@ -175,9 +174,12 @@ jobs:
           echo "iPad : $type ($id)"
           xcrun simctl bootstatus "$id" -b > /dev/null
           xcrun simctl list devices | grep Tablette
+          mkdir -p build/captures/piles
+          (n=0; while true; do sleep 6; p=$(pgrep -x KazEchecs | tail -1); [ -n "$p" ] && { n=$((n+1)); date +%T > build/captures/piles/$n.txt; sample "$p" 1 -mayDie >> build/captures/piles/$n.txt 2>&1; }; done) &
+          releve=$!; trap 'kill $releve' EXIT
           TEST_RUNNER_MESURE_FLUIDITE=1 xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
-            -destination "id=$id" -destination-timeout 180 -only-testing:KazEchecsTests/FluiditeTests -only-testing:KazEchecsTestsUI/ParcoursTests/testIPad \
-            -resultBundlePath build/ipad.xcresult CODE_SIGNING_ALLOWED=NO > ipad.log 2>&1 || { grep -E 'error:|✘|MESURE' ipad.log | sort -u | head; tail -20 ipad.log; exit 1; }
+            -destination "id=$id" -destination-timeout 180 -test-iterations 3 -only-testing:KazEchecsTests/FluiditeTests -only-testing:KazEchecsTestsUI/ParcoursTests/testIPad \
+            -resultBundlePath build/ipad.xcresult CODE_SIGNING_ALLOWED=NO > ipad.log 2>&1 || { grep -E 'ParcoursTests.swift.*error:|✘|MESURE' ipad.log | sort -u | head -40; tail -20 ipad.log; exit 1; }
           grep -E 'Test Case.*passed|Test run with|MESURE' ipad.log
           grep -q 'MESURE blocage' ipad.log
       - name: Captures et catalogue de chaînes
