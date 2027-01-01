@@ -58,6 +58,7 @@ struct ProgresVue: View {
                     if let s = sel ?? l.last { PointMark(x: .value("Jour", s.jour), y: .value("Niveau", s.valeur)).foregroundStyle(Palette.lagon).symbolSize(80)
                         .annotation(position: .top, overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart))) { Text(verbatim: "\(Int(s.valeur.rounded()))").font(.caption.bold()).foregroundStyle(Palette.encre) } }
                 }
+                .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisGridLine(); AxisValueLabel(format: .dateTime.day().month(.twoDigits), collisionResolution: .greedy) } }
                 .chartYScale(domain: .automatic(includesZero: false)).chartXSelection(value: $choisi).frame(height: 170)
             }
         }
@@ -75,7 +76,7 @@ struct ProgresVue: View {
                 Chart(l) { p in
                     BarMark(x: .value("Jour", p.jour, unit: .day), y: .value("Puzzles", p.valeur), width: .fixed(14)).foregroundStyle(Palette.lagon).clipShape(.rect(topLeadingRadius: 4, topTrailingRadius: 4))
                 }
-                .chartXAxis { AxisMarks(values: .stride(by: .day, count: 4)) { AxisValueLabel(format: .dateTime.day().month(.abbreviated)) } }
+                .chartXAxis { AxisMarks(values: .stride(by: .day, count: 4)) { AxisValueLabel(format: .dateTime.day().month(.twoDigits)) } }
                 .frame(height: 140)
             }
         }

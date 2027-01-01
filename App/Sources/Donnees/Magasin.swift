@@ -1,7 +1,9 @@
 import Coach
+import Contenus
 import Foundation
 import Moteurs
 import Observation
+import os
 import Progression
 import ReglesEchecs
 import SwiftData
@@ -13,6 +15,19 @@ enum Essais {
         guard actifs, let b = Bundle.main.bundleIdentifier else { return }
         UserDefaults.standard.removePersistentDomain(forName: b)
         SessionPartie.effacerSauvegarde()
+    }
+    /// Progression inventée pour les captures d'écran, en mémoire seulement.
+    static let exemple = actifs && ProcessInfo.processInfo.arguments.contains("-exemple")
+    static func remplir(_ m: Magasin) {
+        let p = Profil.commun
+        p.d.niveauOuvert = 4; p.d.jeu = Glicko2(classement: 1480, deviation: 70); p.d.puzzles = Glicko2(classement: 1530, deviation: 60)
+        for l in Contenus.lecons.prefix(18) { m.terminer(lecon: l.id, score: 0.9) }
+        let themes = ["fork", "pin", "mateIn2", "backRankMate", "skewer"]
+        for i in 0..<60 { m.enregistrer(PuzzleFait(puzzle: "exemple\(i)", date: .now.addingTimeInterval(Double(i - 60) * 40_000), classement: 1400 + i * 3, reussi: i % 5 == 1 ? i % 3 == 0 : i % 7 != 0, themes: [themes[i % 5]], mode: "adaptatif", classementApres: 1380 + Double(i) * 2.5)) }
+        for (i, g) in Contenus.celebres.prefix(6).enumerated() {
+            m.ajouter([PartieJouee(id: "exemple\(i)", date: .now.addingTimeInterval(Double(-i) * 90_000), blancs: i % 2 == 0 ? "Toi" : "Maéva", noirs: i % 2 == 0 ? "Maéva" : "Toi", camp: i % 2 == 0 ? .blanc : .noir, adversaire: "maeva", niveauAdverse: 1200,
+                                   coups: g.partie.coups.map(\.uci).joined(separator: " "), resultat: i % 3 == 0 ? .nulle : .blancs, raison: .abandon, cadence: "10 + 0", categorie: "rapide")])
+        }
     }
 }
 
@@ -29,7 +44,7 @@ enum Essais {
     }
 }
 
-nonisolated protocol Stockable: Codable, Identifiable where ID == String {
+nonisolated protocol Stockable: Codable, Identifiable, Sendable where ID == String {
     static var genre: String { get }
     var date: Date { get }
 }
@@ -206,20 +221,44 @@ extension Date {
     }
 }
 
+/// Décodage réparti sur tous les cœurs : un gros historique ne retarde presque pas l'ouverture.
+nonisolated enum LectureParallele {
+    static func decoder<T: Decodable & Sendable>(_ l: [Data], _ t: T.Type) -> [T] {
+        let lot = 64
+        guard l.count > lot else { let d = JSONDecoder(); return l.compactMap { try? d.decode(T.self, from: $0) } }
+        let n = (l.count + lot - 1) / lot, resultats = OSAllocatedUnfairLock(initialState: [[T]](repeating: [], count: n))
+        DispatchQueue.concurrentPerform(iterations: n) { i in
+            let d = JSONDecoder(), r = l[i * lot..<min(l.count, (i + 1) * lot)].compactMap { try? d.decode(T.self, from: $0) }
+            resultats.withLock { $0[i] = r }
+        }
+        return resultats.withLock { $0.flatMap(\.self) }
+    }
+}
+
 // MARK: Magasin
 
 /// Toute la progression, en mémoire et dans SwiftData.
 @Observable
 final class Magasin {
-    static let commun: Magasin = {
-        do { return Magasin(conteneur: try ModelContainer(for: Fiche.self, configurations: ModelConfiguration(isStoredInMemoryOnly: Essais.actifs))) } catch {
+    static let commun = ouvrir()
+    private static func ouvrir() -> Magasin {
+        let t = ContinuousClock.now, m = ouvrirBase()
+        Lancement.progression = Lancement.secondes(depuis: t)
+        return m
+    }
+    private static func ouvrirBase() -> Magasin {
+        do {
+            let m = Magasin(conteneur: try ModelContainer(for: Fiche.self, configurations: ModelConfiguration(isStoredInMemoryOnly: Essais.actifs)))
+            if Essais.exemple { Essais.remplir(m) }
+            return m
+        } catch {
             // La base reste intacte sur le disque : l'app s'ouvre, le signale et n'y touche pas.
             let m = Magasin(conteneur: try! ModelContainer(for: Fiche.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true)))
             m.inaccessible = true
             m.erreur = error.localizedDescription
             return m
         }
-    }()
+    }
 
     private let conteneur: ModelContainer
     @ObservationIgnored private var contexte: ModelContext
@@ -251,10 +290,10 @@ final class Magasin {
         appliquerProfilEnAttente()
         illisibles = 0
         func lire<T: Stockable>(_ t: T.Type) -> [T] {
-            let g = T.genre, d = JSONDecoder()
+            let g = T.genre
             do {
                 let l = try contexte.fetch(FetchDescriptor<Fiche>(predicate: #Predicate { $0.genre == g }))
-                let lus = l.compactMap { try? d.decode(T.self, from: $0.donnees) }
+                let lus = LectureParallele.decoder(l.map(\.donnees), T.self)
                 illisibles += l.count - lus.count
                 return lus
             } catch { erreur = error.localizedDescription; return [] }

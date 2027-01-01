@@ -107,3 +107,16 @@ struct AnalysteTests {
         #expect(a.explication?.permet?.hasPrefix(debut) == true, "\(a.explication?.permet ?? "aucune")")
     }
 }
+
+struct MenacesTests {
+    @Test func matEtPiecesEnPrise() throws {
+        // Mat du berger en vue : Dxf7 est la première menace, quel que soit le trait.
+        let p = pos("r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3")
+        let m = try #require(Menace.contre(.noir, dans: p))
+        #expect(m.first?.nature == .mat && m.first?.coup.uci == "h5f7")
+        #expect(Menace.contre(.noir, dans: pos("4k3/8/8/3n4/8/8/8/3RK3 b - - 0 1"))?.map(\.coup.uci) == ["d1d5"])
+        #expect(Menace.contre(.noir, dans: pos("4k3/8/4p3/3n4/8/8/8/3RK3 b - - 0 1")) == [])
+        #expect(Menace.contre(.noir, dans: pos("4k3/8/8/8/8/8/8/3KR3 b - - 0 1")) == nil, "roi en échec")
+        for t in m { #expect(!t.texte.isEmpty) }
+    }
+}

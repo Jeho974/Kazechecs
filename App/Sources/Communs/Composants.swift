@@ -73,11 +73,11 @@ struct BarreEvaluation: View {
             GeometryReader { r in
                 ZStack(alignment: .leading) {
                     Rectangle().fill(Color(hex: 0x3A3F42))
-                    Rectangle().fill(Color(hex: 0xF7F3E8)).frame(width: r.size.width * g)
+                    Rectangle().fill(.white).frame(width: r.size.width * g)
                     Rectangle().fill(Palette.letchi).frame(width: 1.5).offset(x: r.size.width / 2)
                 }
             }
-            .frame(height: 12).clipShape(.capsule).overlay { Capsule().strokeBorder(Palette.trait) }
+            .frame(height: 12).clipShape(.capsule).overlay { Capsule().strokeBorder(Palette.encreDouce.opacity(0.7)) }
             .animation(animationsReduites ? nil : .easeOut(duration: 0.25), value: g)
             Text(verbatim: evaluation?.texte ?? "…").font(.subheadline.bold().monospacedDigit()).foregroundStyle(Palette.encre).frame(minWidth: 52, alignment: .trailing)
         }
@@ -103,7 +103,8 @@ struct Captures: View {
             }
             if avance > 0 { Text(verbatim: "+\(avance)").font(.caption.bold()).foregroundStyle(Palette.encreDouce).padding(.leading, 9) }
         }
-        .frame(height: 18)
+        // Rien à montrer : le nom reste centré face au portrait.
+        .frame(height: prises.isEmpty && avance <= 0 ? 0 : 18)
         .accessibilityElement()
         .accessibilityLabel(avance > 0 ? Text("Avantage matériel : \(avance)") : Text(verbatim: ""))
         .accessibilityHidden(avance <= 0)

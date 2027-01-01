@@ -13,31 +13,43 @@ struct PartieVue: View {
     @Environment(\.scenePhase) private var phase
     @State private var confirmation: Confirmation?
     @State private var bilan: PartieJouee?
-    @State private var finMasquee = false
     @State private var retourne = false
     @State private var devoile = false
+    /// Échiquier et pendules seulement.
+    @State private var concentration = false
+    /// Petit iPhone : rangées resserrées, l'échiquier garde toute la largeur.
+    @State private var petit = false
 
     private enum Confirmation: Identifiable { case abandon, nulle; var id: Self { self } }
+    private var fleches: [Fleche] {
+        guard session.enDirect else { return [] }
+        return session.menaces?.map { Fleche($0.coup, .menace) } ?? session.flecheIndice.map { [Fleche($0)] } ?? []
+    }
     private var orientation: Couleur { retourne ? session.orientation.adverse : session.orientation }
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: petit ? 4 : 8) {
+            if concentration { Spacer(minLength: 0) }
             joueur(orientation.adverse)
             EchiquierVue(position: session.alerte.map { session.partie.position.apres($0.coup) } ?? session.position, orientation: orientation, dernierCoup: session.alerte?.coup ?? session.dernierCoup,
-                         fleches: session.enDirect ? session.flecheIndice.map { [Fleche($0)] } ?? [] : [], camps: session.camps,
+                         fleches: fleches, camps: session.camps,
                          precoupAutorise: !session.aDeux && !session.config.coach, precoup: session.precoup, aveugle: session.config.aveugle && !devoile && session.fin == nil,
                          surCoup: { session.jouer($0) }, surPrecoup: { session.precoup = $0 })
                 .cadreEchiquier()
             joueur(orientation)
-            RubanCoups(partie: session.partie, indice: session.vu ?? session.partie.coups.count) { n in session.vu = n == session.partie.coups.count ? nil : n }
+            if !concentration { RubanCoups(partie: session.partie, indice: session.vu ?? session.partie.coups.count) { n in session.vu = n == session.partie.coups.count ? nil : n } }
             ScrollView { messages.padding(.horizontal, 12) }.scrollBounceBehavior(.basedOnSize)
             Spacer(minLength: 0)
+            if session.fin != nil { suites }
             actions
         }
+        .onGeometryChange(for: Bool.self) { $0.size.height < 660 } action: { petit = $0 }
         .fondIle()
         .navigationTitle(session.adversaire?.nom ?? String(localized: "Partie à deux"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
+        .toolbar(concentration ? .hidden : .automatic, for: .navigationBar)
+        .onChange(of: session.fin == nil) { concentration = false }
         .onAppear { session.activer(); UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false; if session.fin == nil { session.suspendre() } }
         .onChange(of: phase) { _, p in
@@ -57,9 +69,10 @@ struct PartieVue: View {
 
     private func joueur(_ c: Couleur) -> some View {
         HStack(spacing: 10) {
-            if let a = session.adversaire, c != session.config.camp { Portrait(symbole: a.symbole, niveau: a.niveau, taille: 38) }
-            else { Portrait(symbole: c == .blanc ? "circle" : "circle.fill", niveau: 1400, taille: 38) }
-            VStack(alignment: .leading, spacing: 2) {
+            if let a = session.adversaire, c != session.config.camp { Portrait(symbole: a.symbole, niveau: a.niveau, taille: petit ? 28 : 38) }
+            else { Portrait(symbole: c == .blanc ? "circle" : "circle.fill", niveau: 1400, taille: petit ? 28 : 38) }
+            let pile = petit ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            pile {
                 HStack(spacing: 6) {
                     Text(verbatim: session.nom(c)).font(.headline).foregroundStyle(Palette.encre)
                     if let a = session.adversaire, c != session.config.camp, session.config.niveauStockfish == nil { Text(verbatim: "\(a.niveau)").font(.subheadline).foregroundStyle(Palette.encreDouce) }
@@ -71,7 +84,7 @@ struct PartieVue: View {
             if session.pendule != nil { penduleVue(c) }
         }
         .padding(.horizontal, 12)
-        .frame(minHeight: 46)
+        .frame(minHeight: petit ? 32 : 46)
     }
     private func penduleVue(_ c: Couleur) -> some View {
         TimelineView(.periodic(from: .now, by: 0.1)) { _ in
@@ -90,7 +103,7 @@ struct PartieVue: View {
 
     @ViewBuilder private var messages: some View {
         VStack(spacing: 8) {
-            if let f = session.fin, !finMasquee { resultat(f) }
+            if let f = session.fin { resultat(f) }
             if let a = session.alerte {
                 Bulle(texte: Text(verbatim: "\(a.titre). \(a.texte)"), ton: .attention)
                 HStack {
@@ -104,12 +117,13 @@ struct PartieVue: View {
             }
             if session.sauvegardeEnEchec { Bulle(texte: Text("Cette partie n'a pas pu être sauvegardée. Vérifie l'espace libre de ton iPhone."), ton: .attention) }
             if let i = session.indice { Bulle(texte: Text(verbatim: i)) }
+            if let l = session.menaces { ForEach(l) { Bulle(texte: Text(verbatim: $0.texte), ton: .attention) } }
             if let m = session.message { Bulle(texte: Text(verbatim: m)) }
             if let r = session.nulleReclamable {
                 Button("Réclamer la nulle (\(r.texte))") { session.reclamerNulle() }.buttonStyle(.secondaire)
             }
-            Text(statut).font(.subheadline).foregroundStyle(Palette.encreDouce).frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("statut")
-            if let o = session.ouverture {
+            if !concentration, session.fin == nil { Text(statut).font(.subheadline).foregroundStyle(Palette.encreDouce).frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("statut") }
+            if !concentration, let o = session.ouverture {
                 Text(verbatim: "\(o.eco) · \(o.nom)").font(.footnote).foregroundStyle(Palette.encreDouce).frame(maxWidth: .infinity, alignment: .leading)
             }
         }
@@ -123,7 +137,7 @@ struct PartieVue: View {
     }
 
     private func resultat(_ f: FinDePartie) -> some View {
-        Carte {
+        Carte(espacement: 6) {
             HStack(alignment: .firstTextBaseline) {
                 Text(titreFin(f)).font(.title2.bold()).fontDesign(.serif).foregroundStyle(Palette.encre).accessibilityIdentifier("resultat")
                 Spacer()
@@ -132,13 +146,19 @@ struct PartieVue: View {
             Text(verbatim: f.raison.texte.prefix(1).uppercased() + f.raison.texte.dropFirst() + ".").foregroundStyle(Palette.encreDouce)
             Label(session.nature.compte ? "Partie classée" : "\(session.nature.explication)", systemImage: session.nature.compte ? "chart.line.uptrend.xyaxis" : "info.circle")
                 .font(.footnote).foregroundStyle(Palette.encreDouce).accessibilityIdentifier("nature")
-            if let p = session.partieEnregistree { Button("Analyser la partie") { bilan = p }.buttonStyle(.principal) }
+        }
+    }
+    /// Après la partie : toujours visibles, sans faire défiler.
+    private var suites: some View {
+        HStack(spacing: 10) {
             Button("Rejouer") {
                 var c = session.config
                 if !session.aDeux, c.fen == nil { c.camp = c.camp.adverse }
                 rejouer(c)
             }.buttonStyle(.secondaire)
+            if let p = session.partieEnregistree { Button("Analyser la partie") { bilan = p }.buttonStyle(.principal) }
         }
+        .padding(.horizontal, 12)
     }
     private func titreFin(_ f: FinDePartie) -> LocalizedStringKey {
         guard let v = f.resultat.vainqueur else { return "Partie nulle" }
@@ -150,27 +170,45 @@ struct PartieVue: View {
 
     private var actions: some View {
         HStack(spacing: 0) {
-            action("arrow.up.arrow.down", "Retourner") { retourne.toggle() }
-            action("chevron.left", "Précédent", (session.vu ?? session.partie.coups.count) > 0) { session.vu = (session.vu ?? session.partie.coups.count) - 1 }
-            action("chevron.right", "Suivant", session.vu != nil) {
-                let n = (session.vu ?? 0) + 1
-                session.vu = n >= session.partie.coups.count ? nil : n
-            }
-            if session.config.coach, session.fin == nil {
-                action("lightbulb", session.palier == nil ? "Indice" : session.palier == .coup ? "Indice" : "Plus précis", session.auJoueur && session.enDirect && !session.verifie && session.alerte == nil) { session.demanderIndice() }
-                action("arrow.uturn.backward", "Reprendre", session.peutReprendre && session.alerte == nil) { session.reprendre() }
-            }
-            if session.config.aveugle, session.fin == nil { action(devoile ? "eye.slash" : "eye", devoile ? "Masquer" : "Montrer") { devoile.toggle() } }
-            if session.fin == nil {
-                Menu {
-                    Button("Proposer la nulle", systemImage: "equal.circle") { confirmation = .nulle }.disabled(!session.auJoueur)
-                    Button("Abandonner", systemImage: "flag", role: .destructive) { confirmation = .abandon }
-                } label: { etiquette("ellipsis.circle", "Options") }
-            }
+            // Gaucher : mêmes commandes, dans l'ordre inverse.
+            if Reglages.commun.gaucher { options; aides; navigation; retourner } else { retourner; navigation; aides; options }
         }
         .padding(.vertical, 4)
-        .background(Palette.carte.ignoresSafeArea())
+        .background(Palette.fond.ignoresSafeArea())
         .overlay(alignment: .top) { Divider() }
+    }
+    private var retourner: some View { action("arrow.up.arrow.down", "Retourner") { retourne.toggle() } }
+    private var precedent: some View {
+        action("chevron.left", "Précédent", (session.vu ?? session.partie.coups.count) > 0) { session.vu = (session.vu ?? session.partie.coups.count) - 1 }
+    }
+    private var suivant: some View {
+        action("chevron.right", "Suivant", session.vu != nil) {
+            let n = (session.vu ?? 0) + 1
+            session.vu = n >= session.partie.coups.count ? nil : n
+        }
+    }
+    /// « Précédent » reste toujours à gauche de « Suivant ».
+    @ViewBuilder private var navigation: some View { precedent; suivant }
+    @ViewBuilder private var aides: some View {
+        if session.config.coach, session.fin == nil {
+            action("lightbulb", session.palier == nil ? "Indice" : session.palier == .coup ? "Indice" : "Plus précis", session.auJoueur && session.enDirect && !session.verifie && session.alerte == nil) { session.demanderIndice() }
+            action("arrow.uturn.backward", "Reprendre", session.peutReprendre && session.alerte == nil) { session.reprendre() }
+        }
+        if session.config.aveugle, session.fin == nil { action(devoile ? "eye.slash" : "eye", devoile ? "Masquer" : "Montrer") { devoile.toggle() } }
+    }
+    @ViewBuilder private var options: some View {
+        if session.fin == nil {
+            Menu {
+                if session.config.coach {
+                    Button(session.menaces == nil ? "Voir les menaces" : "Masquer les menaces", systemImage: "exclamationmark.triangle") { session.montrerMenaces() }
+                        .disabled(!session.auJoueur || !session.enDirect || session.verifie || session.alerte != nil)
+                }
+                Button(concentration ? "Quitter la concentration" : "Mode concentration", systemImage: concentration ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right") { withAnimation(.snappy) { concentration.toggle() } }
+                Divider()
+                Button("Proposer la nulle", systemImage: "equal.circle") { confirmation = .nulle }.disabled(!session.auJoueur)
+                Button("Abandonner", systemImage: "flag", role: .destructive) { confirmation = .abandon }
+            } label: { etiquette("ellipsis.circle", "Options") }.accessibilityIdentifier("options-partie")
+        }
     }
     private func etiquette(_ s: String, _ t: LocalizedStringKey) -> some View {
         VStack(spacing: 3) {

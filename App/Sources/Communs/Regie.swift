@@ -25,11 +25,21 @@ actor Regie {
     var maia: MoteurMaia { Self.modeleMaia == .complet ? maiaComplet : maiaLeger }
     func maia(_ m: MoteurMaia.Modele) -> MoteurMaia { m == .complet ? maiaComplet : maiaLeger }
 
+    /// Profil de calcul ; `nil` si le joueur a fixé lui-même les cœurs et la mémoire.
+    nonisolated static var profilChoisi: ProfilCalcul? {
+        let d = UserDefaults.standard
+        if let s = d.string(forKey: "profilCalcul") { return ProfilCalcul(rawValue: s) }
+        // Réglages personnels de la version 1.0 : ils sont gardés.
+        return d.object(forKey: "threads") == nil && d.object(forKey: "hachage") == nil ? .equilibre : nil
+    }
+    nonisolated static var threadsChoisis: Int { UserDefaults.standard.object(forKey: "threads") as? Int ?? 2 }
+    nonisolated static var hachageChoisi: Int { UserDefaults.standard.object(forKey: "hachage") as? Int ?? 64 }
+
     /// Réglages demandés, réduits si l'iPhone chauffe ou économise sa batterie.
     nonisolated static func reglages(multiPV: Int = 1) -> ReglagesMoteur {
-        let d = UserDefaults.standard
-        let r = ReglagesMoteur(threads: d.object(forKey: "threads") as? Int ?? 2, hachage: d.object(forKey: "hachage") as? Int ?? 64, multiPV: multiPV)
         let p = ProcessInfo.processInfo
+        var r = profilChoisi?.reglages(coeurs: p.activeProcessorCount, memoire: p.physicalMemory) ?? ReglagesMoteur(threads: threadsChoisis, hachage: hachageChoisi)
+        r.multiPV = multiPV
         return r.adaptes(chaleur: p.chaleur, economie: p.isLowPowerModeEnabled)
     }
 

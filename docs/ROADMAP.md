@@ -6,7 +6,7 @@ Seul l'utilisateur peut valider sur un iPhone : voir `TEST_IPHONE.md`.
 ## Phase 0 — Organisation
 - [x] Audit du dépôt et du code (`AUDIT.md`)
 - [x] Documentation de base
-- [ ] Pull Request vers `main`, fusion après une CI verte
+- [x] Pull Request n° 1 fusionnée dans `main` après une CI verte
 
 ## 1.0.1 — Fiabilité (validée en CI et sur simulateur, à confirmer sur iPhone)
 - [x] Restauration en une transaction, copie de secours, retour en arrière
@@ -19,12 +19,12 @@ Seul l'utilisateur peut valider sur un iPhone : voir `TEST_IPHONE.md`.
 - [ ] Import depuis les vrais serveurs Lichess et Chess.com (bloqué ici : à essayer sur l'iPhone)
 
 ## 1.1.0 — Performance et design
-- [ ] Mesurer puis réduire le lancement
-- [ ] Trois profils de calcul, réglages avancés des moteurs
-- [ ] Audit visuel sur captures, petit et grand écran, clair, sombre, grand texte
-- [ ] Accueil adapté au niveau
-- [ ] Échiquier : menaces, flèches dessinées, couleurs, vitesse, mode concentration, mode gaucher
-- [ ] Rubrique « Confidentialité »
+- [ ] Lancement mesuré et réduit sur simulateur (3,1 s) ; objectif de 2 s à vérifier sur iPhone
+- [x] Trois profils de calcul, réglages avancés des moteurs
+- [x] Audit visuel sur captures, petit et grand écran, clair, sombre, grand texte
+- [x] Accueil adapté au niveau
+- [x] Échiquier : menaces, flèches dessinées, couleurs, vitesse, mode concentration, mode gaucher
+- [x] Rubrique « Confidentialité »
 
 ## 1.2.0 — Coach personnalisé
 - [ ] Test de niveau adaptatif (10 à 25 exercices) avec indice de confiance

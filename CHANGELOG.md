@@ -1,5 +1,27 @@
 # Changements
 
+## 1.1.0 (6) — 31 décembre 2026
+
+### Ajouté
+- Accueil adapté : premiers pas pour un débutant, outils directs pour un joueur confirmé, point faible et dernier bilan quand il y a des données.
+- Menaces adverses à la demande et mode concentration pendant une partie.
+- Profils de calcul Économique, Équilibré et Performance ; état réel des moteurs et de l'iPhone.
+- Couleurs « Volcan » et « Mes couleurs », vitesse des déplacements, commandes pour gaucher.
+- Page « Confidentialité ».
+
+### Amélioré
+- Ouverture d'un gros historique répartie sur tous les cœurs.
+- Fin de partie : « Rejouer » et « Analyser la partie » restent visibles sans faire défiler.
+- Petits iPhone : rangées resserrées, l'échiquier garde toute la largeur.
+- Nouvelle partie : « Commencer » reste visible en bas de l'écran, sans faire défiler.
+- Durée réelle du dernier lancement affichée dans Réglages › Moteurs.
+
+### Corrigé
+- Une gaffe portait « !! », le signe d'un coup brillant : elle porte « ?? ».
+- L'erreur de lecture d'un PGN donne le numéro du coup.
+- La barre d'évaluation paraissait vide quand les Blancs matent.
+- « O-O » pouvait être coupé en fin de ligne, et les dates des graphiques tronquées.
+
 ## 1.0.1 (5)
 
 ### Corrigé

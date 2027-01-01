@@ -2,7 +2,7 @@ import ReglesEchecs
 import SwiftUI
 
 enum ThemeEchiquier: String, CaseIterable, Identifiable, Codable {
-    case lagon, tamarin, basalte, vanille
+    case lagon, tamarin, basalte, vanille, volcan, personnel
     var id: String { rawValue }
     var nom: LocalizedStringKey {
         switch self {
@@ -10,6 +10,8 @@ enum ThemeEchiquier: String, CaseIterable, Identifiable, Codable {
         case .tamarin: "Tamarin"
         case .basalte: "Basalte"
         case .vanille: "Vanille"
+        case .volcan: "Volcan"
+        case .personnel: "Mes couleurs"
         }
     }
     var claire: Color {
@@ -18,6 +20,8 @@ enum ThemeEchiquier: String, CaseIterable, Identifiable, Codable {
         case .tamarin: Color(hex: 0xF0DDBC)
         case .basalte: Color(hex: 0xD3D8DA)
         case .vanille: Color(hex: 0xFBF3DC)
+        case .volcan: Color(hex: 0xEFE3DD)
+        case .personnel: Color(hex: Reglages.commun.caseClaire)
         }
     }
     var foncee: Color {
@@ -26,6 +30,8 @@ enum ThemeEchiquier: String, CaseIterable, Identifiable, Codable {
         case .tamarin: Color(hex: 0xB57C4A)
         case .basalte: Color(hex: 0x7A868D)
         case .vanille: Color(hex: 0xC9AE74)
+        case .volcan: Color(hex: 0xA9584C)
+        case .personnel: Color(hex: Reglages.commun.caseFoncee)
         }
     }
     var dernierCoup: Color { self == .vanille ? Color(hex: 0x4FA3A0) : Color(hex: 0xF2C230) }

@@ -200,13 +200,17 @@ struct ConfigurationVue: View {
                     }
                 }
                 .accessibilityElement(children: .combine).accessibilityIdentifier("nature")
-                Button("Commencer") {
-                    lancer(.init(adversaire: cible, niveauStockfish: cible == "stockfish" ? niveau : nil, camp: cible == nil ? .blanc : camp ?? Couleur.allCases.randomElement()!,
-                                 cadence: cadence, coach: cible != nil && coach, fen: fen, retournement: retournement, aveugle: cible != nil && aveugle))
-                }
-                .buttonStyle(.principal).accessibilityIdentifier("commencer")
             }
             .padding(16)
+        }
+        // Toujours visible, même sur un petit iPhone ou avec un très grand texte.
+        .safeAreaInset(edge: .bottom) {
+            Button("Commencer") {
+                lancer(.init(adversaire: cible, niveauStockfish: cible == "stockfish" ? niveau : nil, camp: cible == nil ? .blanc : camp ?? Couleur.allCases.randomElement()!,
+                             cadence: cadence, coach: cible != nil && coach, fen: fen, retournement: retournement, aveugle: cible != nil && aveugle))
+            }
+            .buttonStyle(.principal).accessibilityIdentifier("commencer")
+            .padding(.horizontal, 16).padding(.vertical, 8).background(Palette.fond)
         }
         .fondIle()
         .navigationTitle("Nouvelle partie").navigationBarTitleDisplayMode(.inline)

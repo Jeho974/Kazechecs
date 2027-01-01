@@ -19,43 +19,31 @@ struct AccueilVue: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("KazÉchecs").font(.largeTitle.bold()).fontDesign(.serif).foregroundStyle(Palette.encre).accessibilityAddTraits(.isHeader)
-                        Frise()
-                    }
+                    entete(d)
                     if let s = sauvegardee {
                         Button { nav.ouvrir(.reprise) } label: {
                             Carte { LigneAcces(symbole: "play.fill", titre: Text("Reprendre la partie"), detail: Text("\(SessionPartie.adversaire(s.config)?.nom ?? String(localized: "Deux joueurs")) · coup \(s.partie.position.numeroCoup)"), couleur: Palette.letchi) }
                         }.buttonStyle(.plain)
                     }
+                    if debute { premiersPas } else if experimente { outils }
                     carteSeance
+                    if !debute { carteJour(m, d, jour) }
+                    if !debute { conseils(m) }
                     Carte {
-                        // Très grand texte : une ligne par chiffre, sans rien réduire ni couper.
-                        let pile = taille.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout())
-                        pile {
-                            chiffre("\(m.serie)", m.serie > 1 ? "jours d'affilée" : "jour d'affilée", "flame")
-                            Divider()
-                            chiffre("\(jour?.puzzles ?? 0)/\(d.objectifPuzzles)", "puzzles aujourd'hui", "puzzlepiece")
-                            Divider()
-                            chiffre("\(m.cartesDues().count)", "à réviser", "arrow.counterclockwise")
-                        }
-                        BarreProgression(valeur: Double(jour?.puzzles ?? 0) / Double(max(1, d.objectifPuzzles)), couleur: Palette.fougere)
-                    }
-                    Carte {
-                        if let l = Parcours.prochaine {
+                        if !debute, let l = Parcours.prochaine {
                             Button { nav.ouvrir(.lecon(l.id)) } label: { LigneAcces(symbole: "graduationcap", titre: Text(verbatim: l.titre), detail: Text("Leçon suivante · \(l.niveau.nom)")) }
                             Divider()
                         }
                         Button { nav.ouvrir(.session(.jour)) } label: { LigneAcces(symbole: "calendar", titre: Text("Puzzle du jour"), detail: Text(d.dernierPuzzleDuJour == Date.now.numeroDeJour ? "Fait aujourd'hui" : "Une position par jour"), couleur: Palette.curcuma) }
-                        Divider()
-                        Button { nav.onglet = .jouer } label: { LigneAcces(symbole: "checkerboard.rectangle", titre: Text("Jouer une partie"), detail: Text("Douze adversaires, Stockfish ou à deux")) }
+                        if !experimente {
+                            Divider()
+                            Button { nav.onglet = .jouer } label: { LigneAcces(symbole: "checkerboard.rectangle", titre: Text("Jouer une partie"), detail: Text("Douze adversaires, Stockfish ou à deux")) }
+                        }
                     }.buttonStyle(.plain)
-                    if let p = m.parties.first(where: { $0.bilan == nil && $0.nombreDeCoups >= 8 && $0.camp != nil }) {
-                        Button { nav.ouvrir(.bilan(p.id)) } label: { Carte { LigneAcces(symbole: "chart.xyaxis.line", titre: Text("Analyser ta dernière partie"), detail: Text(verbatim: p.titre)) } }.buttonStyle(.plain)
-                    }
                 }
                 .padding(16)
             }
+            .scrollEdgeEffectStyle(.hard, for: .top)
             .fondIle()
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { Button("Progrès", systemImage: "chart.bar") { feuille = .progres }.accessibilityIdentifier("progres") }
@@ -69,6 +57,85 @@ struct AccueilVue: View {
                 }
             }
             .fullScreenCover(isPresented: .init(get: { seance != nil }, set: { if !$0 { seance = nil } })) { SeanceVue(etapes: seance ?? []) }
+        }
+    }
+
+    // MARK: Adapté au joueur
+
+    /// Rien n'a encore été fait : la première leçon passe devant.
+    private var debute: Bool { let m = Magasin.commun; return Profil.commun.d.niveauOuvert == 1 && m.lecons.isEmpty && m.parties.isEmpty && m.puzzles.isEmpty }
+    private var experimente: Bool { Profil.commun.d.niveauOuvert >= 4 || (Profil.commun.d.jeu.classement >= 1400 && !Profil.commun.d.jeu.estProvisoire) }
+
+    private func entete(_ d: Profil.Donnees) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("KazÉchecs").font(.largeTitle.bold()).fontDesign(.serif).foregroundStyle(Palette.encre).accessibilityAddTraits(.isHeader)
+            Frise()
+            VStack(alignment: .leading, spacing: 2) {
+                Text(salutation).font(.title3.weight(.semibold)).foregroundStyle(Palette.encre)
+                Text("Niveau \(NiveauParcours(rawValue: d.niveauOuvert)?.nom ?? "") · classement \(Int(d.jeu.classement))\(d.jeu.estProvisoire ? String(localized: ", encore provisoire") : "")").font(.subheadline).foregroundStyle(Palette.encreDouce)
+            }.accessibilityElement(children: .combine).accessibilityIdentifier("salutation")
+        }
+    }
+    private var salutation: LocalizedStringKey {
+        switch Calendar.current.component(.hour, from: .now) { case 5..<18: "Bonjour, prêt à t'entraîner ?"; default: "Bonsoir, une petite séance ?" }
+    }
+    private var premiersPas: some View {
+        Carte {
+            TitreSection("Tes premiers pas")
+            if let l = Parcours.prochaine {
+                Text("Commence par cette leçon : quelques minutes, puis tu joues.")
+                Button { nav.ouvrir(.lecon(l.id)) } label: { Text(verbatim: l.titre) }.buttonStyle(.principal).accessibilityIdentifier("premiere-lecon")
+            }
+            Button("Tu connais déjà les règles ? Passe le test") { nav.ouvrir(.placement) }.buttonStyle(.secondaire)
+        }
+    }
+    private var outils: some View {
+        let pile = taille.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+        return pile {
+            outil("checkerboard.rectangle", "Jouer") { nav.onglet = .jouer }
+            outil("magnifyingglass", "Analyser") { nav.ouvrir(.libre(nil)) }
+            outil("square.and.arrow.down", "Importer") { nav.ouvrir(.importer) }
+        }
+    }
+    private func outil(_ s: String, _ t: LocalizedStringKey, _ a: @escaping () -> Void) -> some View {
+        Button(action: a) {
+            VStack(spacing: 6) { Image(systemName: s).font(.title3).foregroundStyle(Palette.lagon); Text(t).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.encre) }
+                .frame(maxWidth: .infinity, minHeight: 68).background(Palette.carte, in: .rect(cornerRadius: 16)).overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Palette.trait) }
+        }.buttonStyle(.plain)
+    }
+    private func carteJour(_ m: Magasin, _ d: Profil.Donnees, _ jour: JourActif?) -> some View {
+        Carte {
+            // Très grand texte : une ligne par chiffre, sans rien réduire ni couper.
+            let pile = taille.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout())
+            pile {
+                chiffre("\(m.serie)", m.serie > 1 ? "jours d'affilée" : "jour d'affilée", "flame")
+                Divider()
+                let faits = jour?.puzzles ?? 0
+                // Objectif atteint : le nombre seul, « 12/5 » n'aurait pas de sens.
+                chiffre(faits >= d.objectifPuzzles ? "\(faits)" : "\(faits)/\(d.objectifPuzzles)", "puzzles aujourd'hui", faits >= d.objectifPuzzles ? "checkmark.circle" : "puzzlepiece")
+                Divider()
+                chiffre("\(m.cartesDues().count)", "à réviser", "arrow.counterclockwise")
+            }
+            BarreProgression(valeur: Double(jour?.puzzles ?? 0) / Double(max(1, d.objectifPuzzles)), couleur: Palette.fougere)
+        }
+    }
+    /// Point faible et parties à regarder : affichés seulement s'ils reposent sur des données.
+    @ViewBuilder private func conseils(_ m: Magasin) -> some View {
+        let faible = Planificateur.pointFaible(EtatJoueur.actuel.themes)
+        let aAnalyser = m.parties.first { $0.bilan == nil && $0.nombreDeCoups >= 8 && $0.camp != nil }, analysee = m.parties.first { $0.bilan != nil && $0.camp != nil }
+        if faible != nil || aAnalyser != nil || analysee != nil {
+            Carte {
+                if let f = faible, let nom = ThemesPuzzles.noms[f.theme] {
+                    Button { nav.ouvrir(.session(.theme(f.theme))) } label: { LigneAcces(symbole: "scope", titre: Text("À travailler : \(nom.lowercased())"), detail: Text("Réussis récemment : \(f.reussis) sur \(f.total)"), couleur: Palette.letchi) }
+                }
+                if let p = aAnalyser {
+                    if faible != nil { Divider() }
+                    Button { nav.ouvrir(.bilan(p.id)) } label: { LigneAcces(symbole: "chart.xyaxis.line", titre: Text("Analyser ta dernière partie"), detail: Text(verbatim: p.titre)) }
+                } else if let p = analysee {
+                    if faible != nil { Divider() }
+                    Button { nav.ouvrir(.bilan(p.id)) } label: { LigneAcces(symbole: "chart.xyaxis.line", titre: Text("Ton dernier bilan"), detail: Text(verbatim: p.titre)) }
+                }
+            }.buttonStyle(.plain)
         }
     }
     private func chiffre(_ v: String, _ t: LocalizedStringKey, _ s: String) -> some View {
@@ -91,7 +158,9 @@ struct AccueilVue: View {
                     Text(verbatim: e.titre)
                 }.font(.subheadline)
             }
-            Button("Commencer la séance") { seance = l }.buttonStyle(.principal).accessibilityIdentifier("seance")
+            // Débutant : une seule action mise en avant, la première leçon.
+            let lancer = Button("Commencer la séance") { seance = l }.accessibilityIdentifier("seance")
+            if debute { lancer.buttonStyle(.secondaire) } else { lancer.buttonStyle(.principal) }
         }
     }
 }

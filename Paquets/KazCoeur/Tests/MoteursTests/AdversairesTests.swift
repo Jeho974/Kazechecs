@@ -41,3 +41,14 @@ struct AdversairesTests {
         }
     }
 }
+
+struct ProfilsTests {
+    @Test func charge() {
+        for c in [1, 2, 4, 6, 8, 10] {
+            let l = ProfilCalcul.allCases.map { $0.reglages(coeurs: c, memoire: 8_000_000_000) }
+            #expect(l.allSatisfy { $0.threads >= 1 && $0.threads <= c } && l.map(\.threads) == l.map(\.threads).sorted() && l.map(\.hachage) == l.map(\.hachage).sorted())
+        }
+        #expect(ProfilCalcul.performance.reglages(coeurs: 6, memoire: 4_000_000_000).hachage == 96)
+        #expect(ProfilCalcul.performance.reglages(coeurs: 6, memoire: 8_000_000_000).adaptes(chaleur: .critique, economie: false).threads == 1)
+    }
+}

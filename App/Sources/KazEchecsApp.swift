@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct KazEchecsApp: App {
     init() {
+        Lancement.commencer()
         Essais.preparer()
         // Grands titres dans la même police à empattement que l'accueil.
         let base = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .largeTitle)

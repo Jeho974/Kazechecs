@@ -81,7 +81,8 @@ public enum Notation {
             else { mots.append(s) }
             p = p.apres(c)
         }
-        return mots.joined(separator: " ")
+        // Trait d'union insécable : « O-O » n'est jamais coupé en fin de ligne.
+        return mots.joined(separator: " ").replacing("-", with: "\u{2011}")
     }
 
     /// Lecture à voix haute : « cavalier f3 », « pion prend d5, échec ».

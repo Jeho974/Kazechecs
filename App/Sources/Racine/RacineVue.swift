@@ -15,6 +15,7 @@ struct RacineVue: View {
             Tab("Analyse", systemImage: "chart.xyaxis.line", value: Onglet.analyse) { AnalyseVue() }
         }
         .environment(nav)
+        .task { Lancement.afficher() }
         .tint(Palette.lagon)
         .preferredColorScheme(Reglages.commun.apparence.schema)
         .overlay(alignment: .top) {

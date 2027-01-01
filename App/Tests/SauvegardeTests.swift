@@ -175,3 +175,20 @@ extension Magasin {
         await #expect(throws: CancellationError.self) { try await t.value }
     }
 }
+
+/// Temps d'ouverture d'un historique de plusieurs années.
+@MainActor struct OuvertureTests {
+    @Test func ouvertureDUnGrosHistorique() throws {
+        let u = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).store"), config = ModelConfiguration(url: u)
+        do {
+            let m = try Magasin.essai(ModelContainer(for: Fiche.self, configurations: config))
+            m.ajouter((0..<3000).map { PartieJouee(id: "p\($0)", blancs: "Toi", noirs: "Zoé", camp: .blanc, coups: String(repeating: "g1f3 g8f6 f3g1 f6g8 ", count: 18), resultat: .nulle, cadence: "5 + 0", categorie: "blitz") })
+        }
+        let t = ContinuousClock.now
+        let m = try Magasin.essai(ModelContainer(for: Fiche.self, configurations: config))
+        let d = ContinuousClock.now - t
+        #expect(m.parties.count == 3000 && m.illisibles == 0)
+        print("MESURE ouverture de 3 000 parties : \(d)")
+        #expect(d < .seconds(5))
+    }
+}

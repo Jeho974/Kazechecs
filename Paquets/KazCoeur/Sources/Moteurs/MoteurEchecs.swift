@@ -97,6 +97,21 @@ public struct ReglagesMoteur: Sendable, Hashable, Codable {
     }
 }
 
+/// Charge demandée à l'iPhone. La profondeur des bilans ne change pas : seule la vitesse dépend du profil.
+public enum ProfilCalcul: String, Sendable, Codable, CaseIterable, Identifiable {
+    case economique, equilibre, performance
+    public var id: String { rawValue }
+    public func reglages(coeurs: Int, memoire: UInt64) -> ReglagesMoteur {
+        let grande = memoire >= 6_000_000_000
+        switch self {
+        case .economique: return ReglagesMoteur(threads: 1, hachage: 32)
+        case .equilibre: return ReglagesMoteur(threads: min(2, max(1, coeurs - 1)), hachage: 64)
+        // Deux cœurs restent libres pour l'affichage et le système.
+        case .performance: return ReglagesMoteur(threads: min(4, max(1, coeurs - 2)), hachage: grande ? 192 : 96)
+        }
+    }
+}
+
 extension ProcessInfo {
     public enum ThermalStateCompat: Sendable { case normale, elevee, critique }
     public var chaleur: ThermalStateCompat {

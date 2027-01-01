@@ -30,6 +30,12 @@ Tout le reste est testé en CI ou sur simulateur ; ces points ne peuvent l'être
 - [ ] Avec le coach, reprends tous tes coups et quitte : aucune partie n'est proposée à la reprise.
 - [ ] Importe tes parties Lichess ou Chess.com deux fois : la seconde n'ajoute rien.
 
+## Nouveautés de la 1.1.0
+- [ ] Installée par-dessus la version précédente, l'app garde ta progression.
+- [ ] Réglages › Moteurs : note la durée du dernier lancement, puis la vitesse de Stockfish dans chaque profil.
+- [ ] En partie, menu Options : « Voir les menaces », puis le mode concentration.
+- [ ] Commandes pour gaucher, vitesse des déplacements et couleurs « Volcan » te conviennent.
+
 ## Limites
 - Les niveaux affichés sont internes à l'app : ce ne sont pas des Elo officiels.
 - Les pourcentages « à ton niveau » viennent d'un modèle, pas de statistiques exactes.
