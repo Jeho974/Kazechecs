@@ -43,8 +43,10 @@ Seul l'utilisateur peut valider sur un iPhone : voir `TEST_IPHONE.md`.
 - Tables Syzygy : **reporté**, voir `SYZYGY.md`
 
 ## 1.4.0 — Écosystème Apple
-- [ ] Notifications locales, widgets, activités en direct : seulement si l'IPA non signée reste installable
-- [ ] iPad ; iCloud et Apple Watch à étudier (droits de signature nécessaires)
+- [ ] *(écrit, à valider en CI)* Rappels locaux par type, sans droit de signature
+- [ ] *(écrit, à valider en CI)* Raccourcis et Siri
+- [ ] *(écrit, à valider en CI)* iPad, paysage et clavier
+- Widgets, activités en direct, iCloud, Apple Watch : **reportés**, voir `ECOSYSTEME.md`
 
 ## 2.0.0 — Mon Coach
 - [ ] Coach conversationnel local, chaque coup validé par les règles

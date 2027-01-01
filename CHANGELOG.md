@@ -1,5 +1,15 @@
 # Changements
 
+## 1.4.0 (9), en préparation
+
+### Ajouté
+- Rappels par type (séance, objectif, révisions, puzzle du jour…), avec les jours, l'heure et la fréquence. Aucun sans ton accord, aucun si rien n'est dû.
+- Raccourcis et Siri : puzzle du jour, séance, échiquier d'analyse.
+- iPad : échiquier et panneau côte à côte en paysage, barre latérale, clavier.
+
+### Reporté
+- Widgets, activités en direct, iCloud et Apple Watch : ils demandent des droits de signature qui peuvent bloquer l'installation de l'IPA. Détails dans `docs/ECOSYSTEME.md`.
+
 ## 1.3.0 (8), en préparation
 
 ### Ajouté

@@ -49,6 +49,13 @@ Tout le reste est testé en CI ou sur simulateur ; ces points ne peuvent l'être
 - [ ] Une finale : les trois indices, puis « Autre couleur ».
 - [ ] Apprendre › progrès : statistiques, rapport de la semaine et partage du PDF.
 
+## Nouveautés de la 1.4.0
+- [ ] L'IPA s'installe toujours avec FlareStore (elle accepte maintenant aussi l'iPad).
+- [ ] Réglages › Rappels : active un rappel deux minutes plus tard, ferme l'app, et touche-le quand il arrive.
+- [ ] L'ancien rappel quotidien, s'il était actif, l'est toujours à la même heure.
+- [ ] App Raccourcis : « Puzzle du jour » ouvre le puzzle.
+- [ ] Sur iPad, si tu en as un : une partie en paysage.
+
 ## Limites
 - Les niveaux affichés sont internes à l'app : ce ne sont pas des Elo officiels.
 - Les pourcentages « à ton niveau » viennent d'un modèle, pas de statistiques exactes.
