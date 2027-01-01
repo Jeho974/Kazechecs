@@ -87,6 +87,38 @@
         }
       }
     },
+    "%lld fois, dans %lld parties sur %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld fois, dans %#@b@ sur %3$lld"
+          },
+          "substitutions": {
+            "b": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg partie"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg parties"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld gagnées, %lld nulles, %lld perdues": {
       "localizations": {
         "fr": {
@@ -152,6 +184,28 @@
                       "value": "%arg perdues"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld habitudes repérées": {
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld habitude repérée"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld habitudes repérées"
                 }
               }
             }
@@ -379,6 +433,28 @@
         }
       }
     },
+    "%lld positions à revoir maintenant.": {
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld position à revoir maintenant."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld positions à revoir maintenant."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld puzzles par jour": {
       "localizations": {
         "fr": {
@@ -394,6 +470,28 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld puzzles par jour"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld puzzles à revoir": {
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld puzzle à revoir"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld puzzles à revoir"
                 }
               }
             }
@@ -519,6 +617,28 @@
         }
       }
     },
+    "Calculé à partir de %lld parties analysées et de tes derniers puzzles.": {
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Calculé à partir de %lld partie analysée et de tes derniers puzzles."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Calculé à partir de %lld parties analysées et de tes derniers puzzles."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Cette fois, l'adversaire gagne : il a un mat forcé en %lld coups.": {
       "localizations": {
         "fr": {
@@ -585,6 +705,38 @@
         }
       }
     },
+    "Revient dans %lld parties sur %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revient dans %#@a@ sur %2$lld"
+          },
+          "substitutions": {
+            "a": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg partie"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg parties"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Revoir %lld puzzles": {
       "localizations": {
         "fr": {
@@ -622,6 +774,28 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Réviser %lld lignes d'ouverture"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Sur tes %lld dernières parties analysées.": {
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sur ta dernière partie analysée."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sur tes %lld dernières parties analysées."
                 }
               }
             }

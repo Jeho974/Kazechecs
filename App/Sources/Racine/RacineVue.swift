@@ -54,16 +54,13 @@ struct BienvenueVue: View {
                     TitreSection("Par où commencer ?")
                     choix("Je découvre les échecs", "Les règles, pas à pas", "sun.max") { partir(1, 700) }
                     choix("Je connais les règles", "Ne plus perdre de pièces, mater, débuter", "leaf") { partir(2, 1000) }
-                    choix("Je veux passer le test", "Quelques exercices pour trouver ton niveau", "checklist") { test = true }
+                    choix("Je veux passer le test", "De 10 à 25 exercices, adaptés à tes réponses", "checklist") { test = true }
                     Text("Tu pourras repasser le test à tout moment depuis les réglages.").font(.footnote).foregroundStyle(Palette.encreDouce)
                 }.padding(20)
             }
             .fondIle()
             .navigationDestination(isPresented: $test) {
-                PlacementVue {
-                    let n = Double(Profil.commun.d.niveauOuvert)
-                    partir(Int(n), 500 + n * 250)
-                }
+                PlacementVue(surFin: finir)
             }
         }
         .interactiveDismissDisabled()

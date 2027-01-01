@@ -1,3 +1,4 @@
+import Coach
 import Observation
 import ReglesEchecs
 import SwiftUI
@@ -9,8 +10,9 @@ nonisolated enum RouteJeu: Hashable {
 }
 nonisolated enum RouteApprendre: Hashable {
     case lecon(String), finale(String), finales, ouvertures, ouverture(String), repertoire, revisionOuvertures, celebres, celebre(String), vision, glossaire(String?), placement
+    case profil, competence(Competence), habitudes, faiblesse(Faiblesse)
 }
-nonisolated enum RoutePuzzles: Hashable { case session(ModePuzzles), themes }
+nonisolated enum RoutePuzzles: Hashable { case session(ModePuzzles), themes, mesErreurs, erreurs(FiltreErreurs) }
 nonisolated enum RouteAnalyse: Hashable { case bilan(String), libre(String?), pgn(String), editeur, importer, bibliotheque }
 
 /// Onglet affiché et pile de chaque onglet : permet à l'accueil d'ouvrir n'importe quel écran.

@@ -7,6 +7,7 @@ import SwiftUI
 
 struct ProgresVue: View {
     @Environment(\.dismiss) private var fermer
+    @Environment(Navigateur.self) private var nav
     @State private var choisi: Date?
     var body: some View {
         let m = Magasin.commun, d = Profil.commun.d
@@ -23,6 +24,7 @@ struct ProgresVue: View {
                         }
                         Text("Échelles internes à l'app : elles mesurent tes progrès, pas un Elo officiel.").font(.caption).foregroundStyle(Palette.encreDouce)
                     }
+                    Button { fermer(); nav.ouvrir(.profil) } label: { Carte { LigneAcces(symbole: "person.text.rectangle", titre: Text("Mon profil"), detail: Text("Dix-sept compétences, tes priorités")) } }.buttonStyle(.plain)
                     evolution
                     activite
                     themes

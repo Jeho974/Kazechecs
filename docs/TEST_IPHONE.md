@@ -36,6 +36,12 @@ Tout le reste est testé en CI ou sur simulateur ; ces points ne peuvent l'être
 - [ ] En partie, menu Options : « Voir les menaces », puis le mode concentration.
 - [ ] Commandes pour gaucher, vitesse des déplacements et couleurs « Volcan » te conviennent.
 
+## Nouveautés de la 1.2.0
+- [ ] Après trois parties analysées, « Mon profil » affiche des scores ; avant, il dit qu'il manque des données.
+- [ ] « Mes erreurs » : rejoue une de tes fautes et vérifie que l'explication te paraît juste.
+- [ ] Change le niveau du coach sur une faute : simple, détaillé, complet.
+- [ ] Refais le test de placement : le niveau proposé te correspond.
+
 ## Limites
 - Les niveaux affichés sont internes à l'app : ce ne sont pas des Elo officiels.
 - Les pourcentages « à ton niveau » viennent d'un modèle, pas de statistiques exactes.

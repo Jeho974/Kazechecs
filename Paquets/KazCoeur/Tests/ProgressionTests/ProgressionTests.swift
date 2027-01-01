@@ -34,7 +34,7 @@ struct RepetitionTests {
 }
 
 struct SeanceTests {
-    @Test(arguments: [10, 20, 30]) func tientDansLeTemps(_ m: Int) {
+    @Test(arguments: Planificateur.durees) func tientDansLeTemps(_ m: Int) {
         var e = EtatJoueur()
         e.erreursDues = 9; e.puzzlesDus = 12; e.ouverturesDues = 20; e.prochaineLecon = "clouage"; e.finale = "lucena"
         e.themes = [.init(theme: "fork", reussis: 1, rates: 7), .init(theme: "pin", reussis: 9, rates: 1)]
@@ -43,6 +43,33 @@ struct SeanceTests {
         #expect(!s.isEmpty && s.reduce(0) { $0 + $1.minutes } <= m)
         #expect(Set(s).count == s.count)
         if m == 30 { #expect(s.contains(.lecon(id: "fourchette")) && s.contains(.puzzles(nombre: 5, theme: "fork"))) }
+    }
+    @Test(arguments: Planificateur.durees) func remplitLeTemps(_ m: Int) {
+        // Joueur sans historique : la séance n'est ni vide ni trop courte.
+        var e = EtatJoueur(); e.prochaineLecon = "valeur"; e.finale = "lucena"
+        for o in [nil] + ObjectifJoueur.allCases {
+            e.objectif = o
+            let t = Planificateur.composer(minutes: m, etat: e).reduce(0) { $0 + $1.minutes }
+            #expect(t <= m && Double(t) >= 0.75 * Double(m), "\(m) min, \(String(describing: o)) : \(t)")
+        }
+    }
+    @Test func pointsFaiblesSeRelaient() {
+        var e = EtatJoueur()
+        e.cibles = [.init(theme: "fork", lecon: nil), .init(theme: "pin", lecon: nil), .init(theme: "skewer", lecon: nil)]
+        let t = (0..<3).map { j -> String? in e.jour = j; for case .puzzles(_, let t?) in Planificateur.composer(minutes: 20, etat: e) { return t }; return nil }
+        #expect(Set(t) == ["fork", "pin", "skewer"])
+        let l = Planificateur.composer(minutes: 60, etat: e).count { if case .puzzles(_, .some) = $0 { true } else { false } }
+        #expect(l == 2)
+    }
+    @Test func objectifTactiqueSansPartie() {
+        var e = EtatJoueur(); e.objectif = .tactique
+        #expect(!Planificateur.composer(minutes: 30, etat: e).contains { if case .partie = $0 { true } else { false } })
+    }
+    @Test func seanceAdaptee() {
+        let l: [EtapeSeance] = [.puzzles(nombre: 5, theme: "fork"), .partie(minutes: 10)]
+        let n = Planificateur.adapter(l, apres: 0, reussis: 1, rates: 4, lecon: "fourchette")
+        #expect(n == [l[0], .lecon(id: "fourchette"), l[1]] && Planificateur.adapter(n, apres: 0, reussis: 1, rates: 4, lecon: "fourchette") == n)
+        #expect(Planificateur.adapter(l, apres: 0, reussis: 4, rates: 1, lecon: "fourchette") == l && Planificateur.adapter(l, apres: 1, reussis: 0, rates: 5, lecon: "x") == l)
     }
     @Test func debutant() {
         var e = EtatJoueur(); e.prochaineLecon = "echiquier"

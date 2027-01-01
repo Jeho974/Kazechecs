@@ -1,3 +1,4 @@
+import Coach
 import ReglesEchecs
 import SwiftUI
 
@@ -31,6 +32,9 @@ final class Reglages {
     var caseClaire: UInt32 { didSet { d.set(Int(caseClaire), forKey: "caseClaire") } }
     var caseFoncee: UInt32 { didSet { d.set(Int(caseFoncee), forKey: "caseFoncee") } }
 
+    /// Niveau des explications du coach ; `nil` tant que le joueur n'a pas choisi.
+    var niveauExplication: NiveauExplication? { didSet { d.set(niveauExplication?.rawValue, forKey: "niveauExplication") } }
+
     /// Import de parties publiques ; aucune requête réseau tant que c'est désactivé.
     var enLigne: Bool { didSet { d.set(enLigne, forKey: "enLigne") } }
 
@@ -49,6 +53,7 @@ final class Reglages {
         coupsLegaux = lire("coupsLegaux", true)
         coordonnees = lire("coordonnees", true)
         enLigne = lire("enLigne", false)
+        niveauExplication = d.string(forKey: "niveauExplication").flatMap(NiveauExplication.init(rawValue:))
         vitesse = lire("vitesse", .normale)
         gaucher = lire("gaucher", false)
         caseClaire = (d.object(forKey: "caseClaire") as? Int).flatMap(UInt32.init(exactly:)) ?? 0xEDE6F2

@@ -49,14 +49,14 @@ final class Bilans {
     func annuler(_ id: String) { taches[id]?.cancel() }
 
     /// Les erreurs et gaffes du joueur deviennent des positions à rejouer.
-    private static func creerRevisions(_ p: PartieJouee) {
+    static func creerRevisions(_ p: PartieJouee, dans m: Magasin = .commun) {
         guard let camp = p.camp, let b = p.bilan else { return }
         let g = p.partie
         for c in b.coups where b.couleur(c) == camp && (c.qualite == .erreur || c.qualite == .gaffe) {
-            guard let m = c.meilleure.first else { continue }
-            let id = "erreur-\(p.id)-\(c.indice)"
-            guard Magasin.commun.cartes[id] == nil else { continue }
-            Magasin.commun.enregistrer(Revision(id: id, sujet: .erreur(fen: g.positions[c.indice].fen, solution: [m], theme: c.theme, partie: p.id), suivi: CarteRevision()))
+            guard let s = c.meilleure.first else { continue }
+            let id = FauteJoueur.id(p.id, c.indice)
+            guard m.cartes[id] == nil else { continue }
+            m.enregistrer(Revision(id: id, sujet: .erreur(fen: g.positions[c.indice].fen, solution: [s], theme: c.theme, partie: p.id), suivi: CarteRevision()))
         }
     }
 }

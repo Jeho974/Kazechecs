@@ -1,5 +1,19 @@
 # Changements
 
+## 1.2.0 (7), en préparation
+
+### Ajouté
+- « Mon profil » : dix-sept compétences notées de 0 à 100 à partir de tes parties et de tes puzzles, avec fiabilité, évolution et priorité. Sans données suffisantes, aucun score n'est affiché.
+- Erreurs récurrentes : seize types d'erreurs reconnus, avec une distinction entre habitude et accident.
+- « Mes erreurs » : tes positions à rejouer selon six exercices (meilleur coup, menace, sauver, convertir, mater, défendre). Stockfish accepte tous les bons coups.
+- Coach à trois niveaux : jusqu'à huit questions sur chaque faute, montrées sur l'échiquier, et comparaison de ton coup avec le meilleur.
+- Test de placement adaptatif de 10 à 25 exercices, avec niveau de confiance et résultat par domaine.
+- Séances de 5 à 60 minutes selon ton objectif et tes points faibles, qui se relaient d'un jour à l'autre.
+
+### Amélioré
+- La difficulté d'une série de puzzles suit tes réponses ; après un thème mal réussi, la séance ajoute la leçon correspondante.
+- « Revoir mes erreurs » est séparé en « Mes erreurs » (tes parties) et « Revoir mes puzzles ».
+
 ## 1.1.0 (6) — 31 décembre 2026
 
 ### Ajouté

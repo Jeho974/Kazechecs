@@ -34,6 +34,22 @@ struct ContenusTests {
             }
         }
     }
+    @Test func questionsDePlacement() {
+        for d in DomainePlacement.allCases {
+            #expect(d.lecons.allSatisfy { Contenus.lecon($0) != nil } && d.themes.allSatisfy { ThemesPuzzles.noms[$0] != nil }, "\(d)")
+            #expect(!d.lecons.isEmpty || !d.themes.isEmpty)
+            // De quoi répondre sans jamais revoir la même question pendant un test complet.
+            if d.themes.isEmpty { #expect(QuestionPlacement.lecons(d, autour: 1000, exclus: []).count >= 15, "\(d)") }
+        }
+        let l = QuestionPlacement.lecons(.strategie, autour: 1400, exclus: [])
+        #expect(l[0].difficulte == 1400 && Set(l.map(\.cle)).count == l.count && !QuestionPlacement.lecons(.strategie, autour: 1400, exclus: [l[0].cle]).contains { $0.cle == l[0].cle })
+        #expect(DomainePlacement.suite(debutant: true).contains(.regles) && !DomainePlacement.suite(debutant: false).contains(.regles))
+        // Chaque question est jouable : bonne réponse connue ou coup légal.
+        for q in DomainePlacement.allCases.flatMap({ QuestionPlacement.lecons($0, autour: 1000, exclus: []) }) {
+            if q.exercice.type == .qcm { #expect(q.exercice.bonne.map { (q.exercice.choix ?? []).indices.contains($0) } == true, "\(q.cle)") }
+            else { #expect(q.exercice.coups.first.map { q.exercice.position?.estLegal($0) == true } == true, "\(q.cle)") }
+        }
+    }
     @Test func finalesOuverturesCelebres() throws {
         for f in Contenus.finales {
             _ = try Position(fen: f.fen)

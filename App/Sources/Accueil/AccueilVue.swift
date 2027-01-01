@@ -50,6 +50,7 @@ struct AccueilVue: View {
                 ToolbarItem(placement: .topBarTrailing) { Button("Réglages", systemImage: "gearshape") { feuille = .reglages }.accessibilityIdentifier("reglages") }
             }
             .onAppear { sauvegardee = SessionPartie.sauvegardee() }
+            .task(id: SuiviJoueur.commun.signature) { await SuiviJoueur.commun.actualiser() }
             .sheet(item: $feuille) { f in
                 switch f {
                 case .progres: ProgresVue()
@@ -121,18 +122,21 @@ struct AccueilVue: View {
     }
     /// Point faible et parties à regarder : affichés seulement s'ils reposent sur des données.
     @ViewBuilder private func conseils(_ m: Magasin) -> some View {
-        let faible = Planificateur.pointFaible(EtatJoueur.actuel.themes)
+        let habitude = SuiviJoueur.commun.habitudes.first(where: \.estRecurrente), faible = habitude == nil ? Planificateur.pointFaible(EtatJoueur.actuel.themes) : nil
         let aAnalyser = m.parties.first { $0.bilan == nil && $0.nombreDeCoups >= 8 && $0.camp != nil }, analysee = m.parties.first { $0.bilan != nil && $0.camp != nil }
-        if faible != nil || aAnalyser != nil || analysee != nil {
+        if habitude != nil || faible != nil || aAnalyser != nil || analysee != nil {
             Carte {
+                if let h = habitude {
+                    Button { nav.ouvrir(.faiblesse(h.faiblesse)) } label: { LigneAcces(symbole: "scope", titre: Text(verbatim: h.faiblesse.nom), detail: Text("Revient dans \(h.parties) parties sur \(h.surParties)"), couleur: Palette.letchi) }
+                }
                 if let f = faible, let nom = ThemesPuzzles.noms[f.theme] {
                     Button { nav.ouvrir(.session(.theme(f.theme))) } label: { LigneAcces(symbole: "scope", titre: Text("À travailler : \(nom.lowercased())"), detail: Text("Réussis récemment : \(f.reussis) sur \(f.total)"), couleur: Palette.letchi) }
                 }
                 if let p = aAnalyser {
-                    if faible != nil { Divider() }
+                    if habitude != nil || faible != nil { Divider() }
                     Button { nav.ouvrir(.bilan(p.id)) } label: { LigneAcces(symbole: "chart.xyaxis.line", titre: Text("Analyser ta dernière partie"), detail: Text(verbatim: p.titre)) }
                 } else if let p = analysee {
-                    if faible != nil { Divider() }
+                    if habitude != nil || faible != nil { Divider() }
                     Button { nav.ouvrir(.bilan(p.id)) } label: { LigneAcces(symbole: "chart.xyaxis.line", titre: Text("Ton dernier bilan"), detail: Text(verbatim: p.titre)) }
                 }
             }.buttonStyle(.plain)
@@ -147,10 +151,10 @@ struct AccueilVue: View {
         }.frame(maxWidth: .infinity, alignment: grand ? .leading : .center).accessibilityElement(children: .combine)
     }
     private var carteSeance: some View {
-        let minutes = Profil.commun.d.dureeSeance, l = Planificateur.composer(minutes: minutes, etat: .actuel)
+        let brut = Profil.commun.d.dureeSeance, minutes = Planificateur.durees.min { abs($0 - brut) < abs($1 - brut) } ?? 20, l = Planificateur.composer(minutes: minutes, etat: .actuel)
         return Carte {
             HStack { TitreSection("Ta séance"); Spacer()
-                Picker("Durée", selection: .init(get: { minutes }, set: { Profil.commun.d.dureeSeance = $0 })) { ForEach([10, 20, 30], id: \.self) { Text("\($0) min").tag($0) } }.pickerStyle(.segmented).frame(maxWidth: 200)
+                Picker("Durée", selection: .init(get: { minutes }, set: { Profil.commun.d.dureeSeance = $0 })) { ForEach(Planificateur.durees, id: \.self) { Text("\($0) min").tag($0) } }.pickerStyle(.menu).labelsHidden().accessibilityIdentifier("duree-seance")
             }
             ForEach(l) { e in
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -183,6 +187,7 @@ extension EtatJoueur {
         let b = m.parties.prefix(20).compactMap { p in p.camp.flatMap { c in p.bilan.map { ($0.perteMoyenne(.finale, c), $0.perteMoyenne(.milieu, c)) } } }
         let f = b.compactMap(\.0), mi = b.compactMap(\.1)
         if f.count >= 3, !mi.isEmpty { e.finaleFaible = f.reduce(0, +) / Double(f.count) > 1.3 * mi.reduce(0, +) / Double(mi.count) }
+        e.cibles = SuiviJoueur.commun.cibles; e.objectif = Profil.commun.d.objectif; e.jour = Date.now.numeroDeJour
         return e
     }
 }
@@ -200,13 +205,13 @@ extension EtapeSeance {
         }
     }
     var symbole: String {
-        switch self { case .revision, .erreurs: "arrow.counterclockwise"; case .ouvertures: "book"; case .lecon: "graduationcap"; case .puzzles: "puzzlepiece"; case .finale: "flag.checkered"; case .partie: "checkerboard.rectangle" }
+        switch self { case .revision: "arrow.counterclockwise"; case .erreurs: "figure.walk.motion"; case .ouvertures: "book"; case .lecon: "graduationcap"; case .puzzles: "puzzlepiece"; case .finale: "flag.checkered"; case .partie: "checkerboard.rectangle" }
     }
 }
 
 /// Enchaîne les étapes de la séance.
 struct SeanceVue: View {
-    let etapes: [EtapeSeance]
+    @State var etapes: [EtapeSeance]
     @Environment(\.dismiss) private var fermer
     @Environment(Navigateur.self) private var nav
     @State private var rang = 0
@@ -233,10 +238,15 @@ struct SeanceVue: View {
     private func suivante() { rang += 1 }
     @ViewBuilder private func etape(_ e: EtapeSeance) -> some View {
         switch e {
-        case .revision(let n), .erreurs(let n): HotePuzzles(mode: .revision, objectif: n, surFin: suivante)
+        case .revision(let n): HotePuzzles(mode: .revision, objectif: n) { _, _ in suivante() }
+        case .erreurs(let n): ErreursVue(filtre: .init(dues: true), objectif: n) { _, _ in suivante() }
         case .ouvertures(let n): RevisionOuverturesVue(maximum: n, surFin: suivante)
         case .lecon(let id): if let l = Contenus.lecon(id) { LeconVue(lecon: l, surFin: suivante) }
-        case .puzzles(let n, let t): HotePuzzles(mode: t.map { .theme($0) } ?? .adaptatif, objectif: n, surFin: suivante)
+        case .puzzles(let n, let t): HotePuzzles(mode: t.map { .theme($0) } ?? .adaptatif, objectif: n) { ok, ko in
+                // Thème mal réussi : la leçon correspondante s'intercale.
+                etapes = Planificateur.adapter(etapes, apres: rang, reussis: ok, rates: ko, lecon: t.flatMap { ThemesPuzzles.lecons[$0] })
+                suivante()
+            }
         case .finale(let id): if let f = Contenus.finales.first(where: { $0.id == id }) { FinaleVue(finale: f, surFin: suivante) }
         case .partie: partie
         }

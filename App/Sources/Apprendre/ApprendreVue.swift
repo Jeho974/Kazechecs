@@ -38,9 +38,14 @@ struct ApprendreVue: View {
                             Button("Commencer la leçon") { nav.apprendre.append(.lecon(l.id)) }.buttonStyle(.principal).accessibilityIdentifier("lecon-suivante")
                         }
                     }
+                    Carte {
+                        acces("person.text.rectangle", "Mon profil", "Tes points forts et tes priorités", .profil).accessibilityIdentifier("profil")
+                        Divider()
+                        acces("repeat", "Erreurs récurrentes", "Ce qui revient dans tes parties", .habitudes)
+                    }
                     TitreSection("Le parcours")
                     ForEach(NiveauParcours.allCases) { niveau($0) }
-                    if Profil.commun.d.niveauOuvert < 6 { Button("Passer le test de placement") { nav.apprendre.append(.placement) }.buttonStyle(.secondaire) }
+                    Button(Profil.commun.d.placement == nil ? "Passer le test de placement" : "Repasser le test de placement") { nav.apprendre.append(.placement) }.buttonStyle(.secondaire).accessibilityIdentifier("placement")
                     TitreSection("S'entraîner")
                     Carte {
                         acces("flag.checkered", "Finales", "\(Contenus.finales.count) finales à jouer contre Stockfish", .finales)
@@ -118,6 +123,10 @@ struct ApprendreVue: View {
     case .vision: VisionVue()
     case .glossaire(let t): GlossaireVue(recherche: t ?? "")
     case .placement: PlacementVue()
+    case .profil: ProfilVue()
+    case .competence(let c): CompetenceVue(competence: c)
+    case .habitudes: HabitudesVue()
+    case .faiblesse(let f): FaiblesseVue(faiblesse: f)
     }
 }
 
@@ -255,6 +264,8 @@ struct ExerciceVue: View {
     var exercice: Exercice
     var numero: Int
     var total: Int
+    /// Domaine interrogé, pendant le test de placement : un seul essai compte.
+    var test: String?
     /// `true` si réussi du premier coup.
     var suivant: (Bool) -> Void
 
@@ -284,7 +295,7 @@ struct ExerciceVue: View {
     private var trouvees: Int { marques.values.count { $0 == .juste } }
     private var enonce: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Exercice \(numero) sur \(total)").font(.caption.bold()).foregroundStyle(Palette.encreDouce)
+            (test.map { Text("Question \(numero) · \($0)") } ?? Text("Exercice \(numero) sur \(total)")).font(.caption.bold()).foregroundStyle(Palette.encreDouce)
             Text(verbatim: exercice.consigne).font(.headline).foregroundStyle(Palette.encre).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("consigne")
             if exercice.type == .cases, !fini { Text("\(trouvees) cases trouvées sur \(exercice.casesAttendues.count)").font(.subheadline).foregroundStyle(Palette.encreDouce) }
             ForEach(Array((exercice.choix ?? []).enumerated()), id: \.offset) { i, t in choixVue(i, t) }
@@ -295,9 +306,9 @@ struct ExerciceVue: View {
         if let m = message { Bulle(texte: Text(verbatim: m.0), ton: m.1) }
         if fini {
             Bulle(texte: Text(verbatim: exercice.explication))
-            Button(numero == total ? "Terminer la leçon" : "Suivant") { suivant(!faute) }.buttonStyle(.principal).accessibilityIdentifier("suivant")
+            Button(numero == total && test == nil ? "Terminer la leçon" : "Suivant") { suivant(!faute) }.buttonStyle(.principal).accessibilityIdentifier("suivant")
         } else {
-            Button(exercice.type == .jouer ? "Passer cet exercice" : "Voir la réponse") { montrer() }.buttonStyle(.secondaire).disabled(bloque).accessibilityIdentifier("reponse")
+            Button(test != nil ? "Je ne sais pas" : exercice.type == .jouer ? "Passer cet exercice" : "Voir la réponse") { montrer() }.buttonStyle(.secondaire).disabled(bloque).accessibilityIdentifier("reponse")
         }
     }
 
