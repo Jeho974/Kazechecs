@@ -153,7 +153,7 @@ final class SessionErreurs {
     private func reussir(_ t: String) {
         marque = dernier.map { ($0.arrivee, .juste) }; message = t
         Retours.commun.jouer(.juste)
-        if !fautif { reussis += 1; noter(aide ? .hesitation : .facile) }
+        if !fautif { reussis += 1; planifier(aide ? .hesitation : .facile) }
         etat = .reussi
     }
     private func refuser(_ c: Coup, _ t: String) {
@@ -161,7 +161,7 @@ final class SessionErreurs {
         marque = (c.arrivee, .faux); message = t
         manquer()
     }
-    private func manquer() { if !fautif { fautif = true; rates += 1; noter(.oubli) } }
+    private func manquer() { if !fautif { fautif = true; rates += 1; planifier(.oubli) } }
 
     func demanderIndice() {
         guard etat == .resolution, let s = solution else { return }
@@ -178,7 +178,7 @@ final class SessionErreurs {
         marque = (s.arrivee, .juste)
         etat = .montre
     }
-    private func noter(_ r: CarteRevision.Reponse) {
+    private func planifier(_ r: CarteRevision.Reponse) {
         Magasin.commun.noter { $0.puzzles += 1 }
         // Une réussite en avance ne repousse pas la révision ; un oubli la rapproche toujours.
         if var c = carte, r == .oubli || c.suivi.estDue() { c.suivi = c.suivi.apres(r); Magasin.commun.enregistrer(c); carte = c }

@@ -42,7 +42,7 @@ struct Conseil {
     static func pour(_ c: Competence) -> Conseil {
         switch c {
         case .vision: pour(.pieceEnPrise)
-        case .developpement: pour(.developpement)
+        case .developpement: pour(Faiblesse.developpement)
         case .centre: .init(lecons: ["centre", "colonne-ouverte"], themes: ["opening"])
         case .roi: pour(.roiExpose)
         case .tactique: .init(lecons: ["fourchette", "clouage", "deviation"], themes: ["fork", "pin", "deflection"])
