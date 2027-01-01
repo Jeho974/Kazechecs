@@ -98,9 +98,10 @@ public struct Lecon: Sendable, Codable, Identifiable, Hashable {
         let l = exercices.filter { $0.type != .jouer } + (test ?? [])
         guard l.count > 3 else { return l }
         // Un pas premier avec la longueur parcourt tous les exercices avant de recommencer.
-        let pas = (2...l.count).first { p in !(2...p).contains { p % $0 == 0 && l.count % $0 == 0 } } ?? 1
-        return (0..<3).map { l[(tour * 3 + $0) * pas % l.count] }
+        let n = l.count, pas = (2...n).first { Self.pgcd($0, n) == 1 } ?? 1
+        return (0..<3).map { (i: Int) -> Exercice in l[((tour * 3 + i) * pas) % n] }
     }
+    private static func pgcd(_ a: Int, _ b: Int) -> Int { b == 0 ? a : pgcd(b, a % b) }
 }
 
 public struct Finale: Sendable, Codable, Identifiable, Hashable {
