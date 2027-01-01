@@ -45,3 +45,8 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 - L'étape « Petit iPhone » échouait avant de lancer l'app : Xcode ne voyait pas le simulateur tout juste créé. Elle précise maintenant la version d'iOS et ne réessaie que dans ce cas.
 - Lancée pour de bon, elle a trouvé un vrai défaut : sur un iPhone SE, « Commencer » était caché sous l'écran « Nouvelle partie ». Le bouton est maintenant fixé en bas.
 - Mesures dans `docs/PERFORMANCES.md`. Rien n'est encore mesuré sur l'**iPhone**.
+
+## 1er janvier 2027 — Livraison de la 1.1.0
+
+- Commit `f33cefc` : CI entièrement verte, dont le petit iPhone. Captures relues sur les deux tailles.
+- IPA 1.1.0 (6) contrôlée : 141 Mo, non signée, SHA-256 `8c09b513…21e3`. Fusionnée dans `main` par la PR n° 2.
