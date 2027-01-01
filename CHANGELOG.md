@@ -10,7 +10,7 @@
 ### Reporté
 - Widgets, activités en direct, iCloud et Apple Watch : ils demandent des droits de signature qui peuvent bloquer l'installation de l'IPA. Détails dans `docs/ECOSYSTEME.md`.
 
-## 1.3.0 (8), en préparation
+## 1.3.0 (8) — 1er janvier 2027
 
 ### Ajouté
 - Trente leçons, quatorze ouvertures, quatorze finales, quatre parties célèbres et quarante-six termes, contrôlés par Stockfish pour toutes les positions.

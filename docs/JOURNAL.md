@@ -56,3 +56,10 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 - Commit `5ba6753` : 33 tests de l'app et 14 parcours réussis (**simulateur**), CI entièrement verte. Fusionnée par la PR n° 3.
 - Captures relues. Deux défauts corrigés en 1.3.0 : marge trop optimiste quand tout le test est raté, et « Avantage non converti », devenu « Avantage laissé échapper » car la partie pouvait être gagnée quand même.
 - Lancement à 5,3 s en moyenne sur cette exécution, contre 2,8 s affichés par l'app elle-même. Écart dû au Mac partagé ou à la version : à surveiller, puis à mesurer sur l'**iPhone**.
+
+## 1er janvier 2027 — Version 1.3.0 (8), université des échecs
+
+- Commit `60ab87a` : 40 tests de l'app et 16 parcours réussis (**simulateur**), contenus vérifiés par Stockfish, CI entièrement verte. Fusionnée par la PR n° 4.
+- Le compilateur d'Apple refusait une expression qui prenait six secondes ici : elle est découpée. Un contrôle local des expressions lentes évite de le découvrir en CI.
+- Captures relues. Corrigé en 1.4.0 : colonnes des statistiques, « Janv. », « Finales » pris pour un défaut alors que c'était un point fort, captures prises trop tôt.
+- Le lancement revient à 4,1 s en moyenne : la hausse de la 1.2.0 venait sans doute du Mac partagé.
