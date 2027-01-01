@@ -215,6 +215,6 @@ struct BarreProgression: View {
         .frame(height: 8)
         // Barre fine à l'œil, zone confortable pour VoiceOver.
         .contentShape(.accessibility, Rectangle().inset(by: -18))
-        .accessibilityElement().accessibilityLabel("Progression").accessibilityValue(Text(valeur, format: .percent.precision(.fractionLength(0))))
+        .accessibilityElement().accessibilityLabel("Progression").accessibilityValue(Text(min(1, max(0, valeur)), format: .percent.precision(.fractionLength(0))))
     }
 }

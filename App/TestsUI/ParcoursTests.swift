@@ -199,7 +199,9 @@ final class ParcoursTests: XCTestCase {
         defer { XCUIDevice.shared.orientation = .portrait }
         sleep(2)
         capturer("101-ipad-accueil")
-        app.buttons["Analyse"].firstMatch.tap()
+        // Selon la largeur, iOS montre une barre latérale (cellules) ou une barre d'onglets (boutons).
+        let ligne = app.cells.matching(NSPredicate(format: "label == 'Analyse'")).firstMatch
+        (ligne.waitForExistence(timeout: 5) ? ligne : app.buttons["Analyse"].firstMatch).tap()
         toucher(app.buttons["analyse-libre"], app)
         sleep(4)
         capturer("102-ipad-analyse-paysage")

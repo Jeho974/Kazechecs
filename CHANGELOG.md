@@ -7,6 +7,9 @@
 - Raccourcis et Siri : puzzle du jour, séance, échiquier d'analyse.
 - iPad : échiquier et panneau côte à côte en paysage, barre latérale, clavier.
 
+### Corrigé
+- VoiceOver : la barre de progression ne dépasse plus 100 % quand l'objectif du jour est dépassé.
+
 ### Reporté
 - Widgets, activités en direct, iCloud et Apple Watch : ils demandent des droits de signature qui peuvent bloquer l'installation de l'IPA. Détails dans `docs/ECOSYSTEME.md`.
 
