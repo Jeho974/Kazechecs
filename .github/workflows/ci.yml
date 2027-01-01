@@ -172,9 +172,9 @@ jobs:
           xcrun simctl bootstatus "$id" -b > /dev/null
           xcrun simctl list devices | grep Tablette
           xcodebuild test-without-building -project KazEchecs.xcodeproj -scheme KazEchecs \
-            -destination "id=$id" -destination-timeout 180 -only-testing:KazEchecsTestsUI/ParcoursTests/testIPad \
-            -resultBundlePath build/ipad.xcresult CODE_SIGNING_ALLOWED=NO > ipad.log 2>&1 || { grep -E 'error:|MESURE' ipad.log | sort -u | head; tail -20 ipad.log; exit 1; }
-          grep -E 'Test Case.*passed|MESURE' ipad.log
+            -destination "id=$id" -destination-timeout 180 -only-testing:KazEchecsTests/FluiditeTests -only-testing:KazEchecsTestsUI/ParcoursTests/testIPad \
+            -resultBundlePath build/ipad.xcresult CODE_SIGNING_ALLOWED=NO > ipad.log 2>&1 || { grep -E 'error:|✘|MESURE' ipad.log | sort -u | head; tail -20 ipad.log; exit 1; }
+          grep -E 'Test Case.*passed|Test run with|MESURE' ipad.log
       - name: Captures et catalogue de chaînes
         if: always()
         run: |

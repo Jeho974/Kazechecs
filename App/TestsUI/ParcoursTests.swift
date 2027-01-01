@@ -211,6 +211,8 @@ final class ParcoursTests: XCTestCase {
         onglet("Accueil", puis: app.buttons["seance"])
         onglet("Analyse", puis: app.buttons["analyse-libre"])
         toucher(app.buttons["analyse-libre"], app)
+        // Une requête envoyée pendant la transition peut rester bloquée 30 s dans l'outil de test. Les gels de l'app sont mesurés par FluiditeTests.
+        sleep(6)
         XCTAssertTrue(case1.waitForExistence(timeout: 60))
         sleep(4)
         capturer("102-ipad-analyse-paysage")
