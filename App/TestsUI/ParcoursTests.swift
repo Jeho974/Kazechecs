@@ -8,7 +8,7 @@ final class ParcoursTests: XCTestCase {
         app.launchArguments = ["-essais"] + options
         app.launchEnvironment["EXEMPLE"] = Bundle(for: Self.self).path(forResource: "exemple", ofType: "json") ?? ""
         app.launch()
-        XCTAssertTrue(app.tabBars.buttons["Jouer"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.buttons["Jouer"].firstMatch.waitForExistence(timeout: 30))
         return app
     }
     @MainActor private func capturer(_ nom: String) {
@@ -153,7 +153,10 @@ final class ParcoursTests: XCTestCase {
         XCTAssertTrue(app.buttons["suite-f1c4"].waitForExistence(timeout: 5))
         app.navigationBars.buttons.firstMatch.tap()
         capturer("83-ouverture")
-        app.swipeUp()
+        // Glisser sur l'échiquier ne fait pas défiler la fiche.
+        let bas = app.windows.firstMatch
+        bas.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.95)).press(forDuration: 0.05, thenDragTo: bas.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.6)))
+        sleep(1)
         capturer("84-ouverture-fiche")
         toucher(app.buttons["varie"], app)
         sleep(1)
@@ -163,6 +166,7 @@ final class ParcoursTests: XCTestCase {
         while !app.tabBars.buttons["Apprendre"].exists, app.navigationBars.buttons.firstMatch.exists { app.navigationBars.buttons.firstMatch.tap(); sleep(1) }
         app.navigationBars.buttons.firstMatch.tap()
         toucher(app.buttons["acces-finales"], app)
+        sleep(1)
         capturer("86-finales")
         toucher(app.buttons["finale-lucena"], app)
         app.buttons["indice-finale"].tap()
@@ -185,6 +189,50 @@ final class ParcoursTests: XCTestCase {
         XCTAssertTrue(app.buttons["suivant"].waitForExistence(timeout: 5))
         app.buttons["suivant"].tap()
         attendre(app.staticTexts["bilan-trouver"], "0 sur 1", 10)
+    }
+
+    /// Grand écran : l'échiquier est à gauche en paysage, au-dessus en portrait.
+    @MainActor func testIPad() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "réservé à l'iPad")
+        let app = lancer(["-exemple"])
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        sleep(2)
+        capturer("101-ipad-accueil")
+        // Selon la largeur, iOS montre une barre latérale (cellules) ou une barre d'onglets (boutons).
+        func onglet(_ nom: String, puis attendu: XCUIElement) {
+            let l = app.cells.matching(NSPredicate(format: "label == %@", nom)).firstMatch, debut = Date()
+            (l.waitForExistence(timeout: 5) ? l : app.buttons[nom].firstMatch).tap()
+            XCTAssertTrue(attendu.waitForExistence(timeout: 60), nom)
+            print("MESURE iPad, \(nom) : \(Date().timeIntervalSince(debut)) s")
+        }
+        let case1 = app.descendants(matching: .any)["case-a1"].firstMatch
+        onglet("Analyse", puis: app.buttons["analyse-libre"])
+        onglet("Accueil", puis: app.buttons["seance"])
+        onglet("Analyse", puis: app.buttons["analyse-libre"])
+        toucher(app.buttons["analyse-libre"], app)
+        XCTAssertTrue(case1.waitForExistence(timeout: 60))
+        sleep(4)
+        capturer("102-ipad-analyse-paysage")
+        func echiquier() -> CGRect { ["a1", "h8"].map { app.descendants(matching: .any)["case-\($0)"].firstMatch.frame }.reduce(.null) { $0.union($1) } }
+        var e = echiquier(), f = app.windows.firstMatch.frame
+        XCTAssertGreaterThan(f.width, f.height)
+        // Le panneau garde au moins 250 points à droite de l'échiquier, que la barre latérale soit ouverte ou non.
+        XCTAssertGreaterThan(f.maxX - e.maxX, 250); XCTAssertGreaterThan(e.height, f.height * 0.5)
+        XCUIDevice.shared.orientation = .portrait
+        for _ in 0..<30 { sleep(1); let w = app.windows.firstMatch.frame; if w.width < w.height { break } }
+        sleep(3)
+        capturer("103-ipad-analyse-portrait")
+        e = echiquier(); f = app.windows.firstMatch.frame
+        XCTAssertEqual(e.midX, f.midX, accuracy: 30); XCTAssertGreaterThan(e.width, f.width * 0.6)
+    }
+
+    @MainActor func testRappels() {
+        let app = lancer(["-exemple"])
+        app.buttons["reglages"].tap()
+        toucher(app.buttons["rappels"], app)
+        XCTAssertTrue(app.switches["rappel-entrainement"].waitForExistence(timeout: 5))
+        capturer("100-rappels")
     }
 
     @MainActor func testStatistiquesEtRapport() {

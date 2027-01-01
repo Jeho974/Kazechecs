@@ -123,7 +123,7 @@ struct CavalierVue: View {
     @State private var minimum = 0
     @State private var fini = false
     var body: some View {
-        VStack(spacing: 14) {
+        EcranEchiquier(espace: 14) {
             Text("Amène le cavalier en \(arrivee.nom) en \(minimum) sauts.").font(.headline).padding(.horizontal)
             EchiquierVue(position: position, marques: marques, surCase: toucher).cadreEchiquier()
             if fini {

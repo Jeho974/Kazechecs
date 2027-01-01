@@ -88,7 +88,7 @@ struct StatistiquesVue: View {
         let jours = m.jours.values.filter { i.contains($0.date) }, puzzles = m.puzzles.filter { i.contains($0.date) }, lecons = m.lecons.values.count { i.contains($0.date) }
         let minutes = jours.reduce(0) { $0 + $1.minutes }
         return Carte {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: taille.isAccessibilitySize ? 240 : 100), spacing: 14, alignment: .top)], alignment: .leading, spacing: 16) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: taille.isAccessibilitySize ? 240 : 100), spacing: 14, alignment: .topLeading)], alignment: .leading, spacing: 16) {
                 valeur("\(s.total.parties)", "parties")
                 valeur(s.total.precision.map { "\(Int($0.rounded())) %" }, "précision")
                 valeur(s.erreursParPartie.map(Self.decimal), "erreurs par partie")
@@ -274,7 +274,7 @@ struct CompetencesGraphique: View {
                     PointMark(x: .value("Score", c.score!), y: .value("Compétence", c.competence.nom)).foregroundStyle(c.confiance < 0.4 ? Palette.encreDouce : Palette.lagon).symbolSize(70)
                         .annotation(position: .trailing) { Text(verbatim: "\(Int(c.score!.rounded()))").font(.caption.monospacedDigit()).foregroundStyle(Palette.encre) }
                 }
-                .chartXScale(domain: 0...108).chartXAxis(.hidden).chartYAxis { AxisMarks(preset: .aligned, position: .leading) { AxisValueLabel() } }
+                .chartXScale(domain: -3...108).chartXAxis(.hidden).chartYAxis { AxisMarks(preset: .aligned, position: .leading) { AxisValueLabel() } }
                 .frame(height: CGFloat(l.count) * 28)
                 Text("Tout l'historique, quelle que soit la période. Point gris : fiabilité faible.").font(.caption).foregroundStyle(Palette.encreDouce)
             }

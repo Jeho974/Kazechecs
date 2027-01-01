@@ -34,17 +34,19 @@ Seul l'utilisateur peut valider sur un iPhone : voir `TEST_IPHONE.md`.
 - [x] Séances de 5 à 60 minutes selon les faiblesses
 
 ## 1.3.0 — Université des échecs
-- [ ] *(écrit, à valider en CI)* 97 leçons, dont 77 avec test de validation, et révision des leçons
-- [ ] *(écrit, à valider en CI)* 30 ouvertures avec fiche, arbre, répertoire et réponses variées
-- [ ] *(écrit, à valider en CI)* 28 finales : indices, positions variées, maîtrise
-- [ ] *(écrit, à valider en CI)* 25 parties célèbres et « Trouve le coup »
-- [ ] *(écrit, à valider en CI)* Statistiques avancées, rapport hebdomadaire et export PDF
+- [x] 97 leçons, dont 77 avec test de validation, et révision des leçons
+- [x] 30 ouvertures avec fiche, arbre, répertoire et réponses variées
+- [x] 28 finales : indices, positions variées, maîtrise
+- [x] 25 parties célèbres et « Trouve le coup »
+- [x] Statistiques avancées, rapport hebdomadaire et export PDF
 - [ ] Quantités visées à terme (250 leçons, 1 500 exercices, 100 finales, 60 ouvertures, 100 parties, 400 termes) : par lots, sans remplissage
 - Tables Syzygy : **reporté**, voir `SYZYGY.md`
 
 ## 1.4.0 — Écosystème Apple
-- [ ] Notifications locales, widgets, activités en direct : seulement si l'IPA non signée reste installable
-- [ ] iPad ; iCloud et Apple Watch à étudier (droits de signature nécessaires)
+- [ ] *(écrit, à valider en CI)* Rappels locaux par type, sans droit de signature
+- [ ] *(écrit, à valider en CI)* Raccourcis et Siri
+- [ ] *(écrit, à valider en CI)* iPad, paysage et clavier
+- Widgets, activités en direct, iCloud, Apple Watch : **reportés**, voir `ECOSYSTEME.md`
 
 ## 2.0.0 — Mon Coach
 - [ ] Coach conversationnel local, chaque coup validé par les règles

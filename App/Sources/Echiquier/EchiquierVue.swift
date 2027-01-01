@@ -280,7 +280,7 @@ struct EchiquierVue: View {
 
 extension View {
     /// Échiquier d'un écran : presque toute la largeur, servi avant les textes défilants qui l'entourent.
-    func cadreEchiquier() -> some View { padding(.horizontal, 4).layoutPriority(1) }
+    func cadreEchiquier() -> some View { padding(.horizontal, 4).layoutPriority(1).layoutValue(key: EstEchiquier.self, value: true) }
 }
 
 /// Cases et coordonnées, dessinées une seule fois.

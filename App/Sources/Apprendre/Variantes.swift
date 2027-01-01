@@ -8,7 +8,7 @@ struct ArbreOuvertureVue: View {
     @State private var joues: [Coup] = []
     var body: some View {
         let a = ArbreVariantes(o.lignes), g = Partie(coupsUCI: joues.map(\.uci)) ?? Partie(), p = g.position, l = a.compatibles(joues), s = a.suites(apres: joues)
-        VStack(spacing: 8) {
+        EcranEchiquier(espace: 8) {
             EchiquierVue(position: p, orientation: o.couleur, dernierCoup: joues.last, fleches: s.map { Fleche($0.coup) },
                          camps: s.isEmpty ? [] : [p.trait], surCoup: { c in if s.contains(where: { $0.coup == c }) { avancer(c, p) } else { Retours.commun.jouer(.faux) } }).cadreEchiquier()
             HStack {
@@ -55,7 +55,7 @@ struct EntrainementVarieVue: View {
     private var arbre: ArbreVariantes { ArbreVariantes(lignes.map { $0.coups.compactMap { Coup(uci: $0) } }) }
     var body: some View {
         let a = arbre, p = (Partie(coupsUCI: joues.map(\.uci)) ?? Partie()).position, s = a.suites(apres: joues), l = a.compatibles(joues), fini = s.isEmpty
-        VStack(spacing: 10) {
+        EcranEchiquier(espace: 10) {
             EchiquierVue(position: p, orientation: camp, dernierCoup: joues.last, fleches: fleche.map { [Fleche($0)] } ?? [], camps: fini || bloque || p.trait != camp ? [] : [camp], surCoup: { jouer($0, p, s) }).cadreEchiquier()
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {

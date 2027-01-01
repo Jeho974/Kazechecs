@@ -3,11 +3,9 @@ import Moteurs
 import ReglesEchecs
 import SwiftUI
 import UniformTypeIdentifiers
-import UserNotifications
 
 struct ReglagesVue: View {
     @Environment(\.dismiss) private var fermer
-    @State private var refus = false
     var body: some View {
         @Bindable var r = Reglages.commun
         @Bindable var p = Profil.commun
@@ -34,11 +32,7 @@ struct ReglagesVue: View {
                 }
                 Section("Objectifs") {
                     Stepper("\(p.d.objectifPuzzles) puzzles par jour", value: $p.d.objectifPuzzles, in: 1...50)
-                    Toggle("Rappel quotidien", isOn: .init(get: { p.d.rappel }, set: { v in Task { refus = await !Rappels.regler(v) } }))
-                    if p.d.rappel {
-                        DatePicker("Heure", selection: .init(get: { Calendar.current.date(from: DateComponents(hour: p.d.rappelHeure, minute: p.d.rappelMinute)) ?? .now },
-                                                             set: { let c = Calendar.current.dateComponents([.hour, .minute], from: $0); p.d.rappelHeure = c.hour ?? 18; p.d.rappelMinute = c.minute ?? 0; Task { _ = await Rappels.regler(true) } }), displayedComponents: .hourAndMinute)
-                    }
+                    NavigationLink("Rappels") { RappelsVue() }.accessibilityIdentifier("rappels")
                 }
                 Section("Parcours") {
                     NavigationLink("Test de placement") { PlacementVue() }
@@ -56,31 +50,11 @@ struct ReglagesVue: View {
             }
             .scrollContentBackground(.hidden).fondIle()
             .navigationTitle("Réglages").navigationBarTitleDisplayMode(.inline).toolbar { Button("Fermer") { fermer() } }
-            .alert("Notifications refusées", isPresented: $refus) { Button("OK") {} } message: { Text("Autorise-les dans Réglages › Notifications › KazÉchecs.") }
         }
         .preferredColorScheme(r.apparence.schema)
     }
 }
 extension Apparence { var schema: ColorScheme? { switch self { case .systeme: nil; case .clair: .light; case .sombre: .dark } } }
-
-/// Rappel local quotidien ; aucune notification distante.
-enum Rappels {
-    /// Renvoie `false` si l'autorisation est refusée.
-    static func regler(_ actif: Bool) async -> Bool {
-        let c = UNUserNotificationCenter.current()
-        c.removePendingNotificationRequests(withIdentifiers: ["rappel"])
-        guard actif else { Profil.commun.d.rappel = false; return true }
-        guard (try? await c.requestAuthorization(options: [.alert, .sound])) == true else { Profil.commun.d.rappel = false; return false }
-        let n = UNMutableNotificationContent()
-        n.title = String(localized: "Ta séance d'échecs")
-        n.body = String(localized: "Dix minutes suffisent pour garder le rythme.")
-        n.sound = .default
-        let t = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: Profil.commun.d.rappelHeure, minute: Profil.commun.d.rappelMinute), repeats: true)
-        do { try await c.add(UNNotificationRequest(identifier: "rappel", content: n, trigger: t)) } catch { Profil.commun.d.rappel = false; return false }
-        Profil.commun.d.rappel = true
-        return true
-    }
-}
 
 // MARK: Moteurs
 

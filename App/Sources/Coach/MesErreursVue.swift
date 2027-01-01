@@ -79,7 +79,7 @@ struct ErreursVue: View {
     }
     private func exercice(_ s: SessionErreurs) -> some View {
         let a = s.faute?.analyse, montre = s.fini ? choix : nil
-        return VStack(spacing: 10) {
+        return EcranEchiquier(espace: 10) {
             HStack {
                 Image(systemName: s.camp == .blanc ? "circle" : "circle.fill").accessibilityHidden(true)
                 Text(verbatim: s.exercice.nom).font(.headline).accessibilityIdentifier("exercice-erreur")

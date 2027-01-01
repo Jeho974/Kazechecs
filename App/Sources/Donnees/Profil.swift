@@ -32,6 +32,8 @@ final class Profil {
         var placement: PlacementFait?
         /// Lundi de la dernière semaine dont le rapport a été ouvert.
         var dernierRapport = ""
+        /// Rappels choisis, par type. Remplace l'ancien rappel unique, encore lu dans les anciennes sauvegardes.
+        var rappels: [String: ReglageRappel] = [:]
     }
     var d: Donnees { didSet { if let j = try? JSONEncoder().encode(d) { reglages.set(j, forKey: "profil") } } }
 
@@ -82,6 +84,8 @@ nonisolated extension Profil.Donnees {
         lire(.pseudoLichess, &pseudoLichess)
         lire(.pseudoChesscom, &pseudoChesscom)
         lire(.dernierRapport, &dernierRapport)
+        if c.contains(.rappels) { lire(.rappels, &rappels); rappels = rappels.filter { TypeRappel(rawValue: $0.key) != nil && $0.value.estValide } }
+        else if rappel { rappels[TypeRappel.entrainement.rawValue] = .init(actif: true, heure: min(max(rappelHeure, 0), 23), minute: min(max(rappelMinute, 0), 59)) }
         objectif = try? c.decodeIfPresent(ObjectifJoueur.self, forKey: .objectif)
         placement = try? c.decodeIfPresent(PlacementFait.self, forKey: .placement)
         for k in [\Self.puzzles, \.jeu] where !self[keyPath: k].estValide { self[keyPath: k] = Glicko2(classement: 900) }

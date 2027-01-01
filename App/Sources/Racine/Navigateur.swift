@@ -18,6 +18,9 @@ nonisolated enum RouteAnalyse: Hashable { case bilan(String), libre(String?), pg
 /// Onglet affiché et pile de chaque onglet : permet à l'accueil d'ouvrir n'importe quel écran.
 @Observable
 final class Navigateur {
+    static let commun = Navigateur()
+    /// Séance demandée par un raccourci : l'accueil la lance dès qu'il est affiché.
+    var demandeSeance = false
     var onglet = Onglet.accueil
     var jouer: [RouteJeu] = []
     var apprendre: [RouteApprendre] = []

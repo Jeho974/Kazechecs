@@ -51,15 +51,15 @@ struct Navigation: View {
     var total: Int
     var body: some View {
         HStack(spacing: 0) {
-            bouton("backward.end.fill", "Début de la partie", indice > 0) { indice = 0 }
-            bouton("chevron.left", "Coup précédent", indice > 0) { indice -= 1 }
-            bouton("chevron.right", "Coup suivant", indice < total) { indice += 1 }
-            bouton("forward.end.fill", "Fin de la partie", indice < total) { indice = total }
+            bouton("backward.end.fill", "Début de la partie", .upArrow, indice > 0) { indice = 0 }
+            bouton("chevron.left", "Coup précédent", .leftArrow, indice > 0) { indice -= 1 }
+            bouton("chevron.right", "Coup suivant", .rightArrow, indice < total) { indice += 1 }
+            bouton("forward.end.fill", "Fin de la partie", .downArrow, indice < total) { indice = total }
         }
     }
-    private func bouton(_ s: String, _ l: LocalizedStringKey, _ actif: Bool, _ a: @escaping () -> Void) -> some View {
+    private func bouton(_ s: String, _ l: LocalizedStringKey, _ touche: KeyEquivalent, _ actif: Bool, _ a: @escaping () -> Void) -> some View {
         Button(action: a) { Image(systemName: s).font(.title3).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect) }
-            .disabled(!actif).accessibilityLabel(l)
+            .keyboardShortcut(touche, modifiers: []).disabled(!actif).accessibilityLabel(l)
     }
 }
 
@@ -215,6 +215,6 @@ struct BarreProgression: View {
         .frame(height: 8)
         // Barre fine à l'œil, zone confortable pour VoiceOver.
         .contentShape(.accessibility, Rectangle().inset(by: -18))
-        .accessibilityElement().accessibilityLabel("Progression").accessibilityValue(Text(valeur, format: .percent.precision(.fractionLength(0))))
+        .accessibilityElement().accessibilityLabel("Progression").accessibilityValue(Text(min(1, max(0, valeur)), format: .percent.precision(.fractionLength(0))))
     }
 }

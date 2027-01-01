@@ -20,6 +20,7 @@ PLURIELS = {
     "%lld parties analysées sur %lld.": None, "Précision et erreurs : %lld parties analysées sur %lld.": None, "%lld parties sur %lld": None, "%lld erreurs ou gaffes en %lld coups": None,
     "Cases où arrivent tes pièces, sur %lld coups.": "Case où arrive ta pièce, sur %lld coup.", "Cases d'arrivée de %lld erreurs et gaffes.": "Case d'arrivée de %lld erreur ou gaffe.",
     "%lld %% des points en %lld parties.": None, "%lld leçons à entretenir": "%lld leçon à entretenir", "%lld leçons revues.": "%lld leçon revue.", "Trouve le coup : %lld positions": "Trouve le coup : %lld position",
+    "%lld éléments à revoir.": "%lld élément à revoir.", "Encore %lld puzzles pour l'atteindre.": "Encore %lld puzzle pour l'atteindre.",
     "%lld exercices": "%lld exercice", "%lld leçons": "%lld leçon", "%lld parties": "%lld partie", "%lld réussis sur %lld, soit %lld %%.": None,
     "%lld exercices sur %lld réussis du premier coup.": None, "%lld réussis, %lld manqués.": None, "%lld gagnées, %lld nulles, %lld perdues": None, "%lld cases trouvées sur %lld": None,
 }

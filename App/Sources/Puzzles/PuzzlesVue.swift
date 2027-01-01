@@ -114,7 +114,7 @@ struct PuzzleVue: View {
     @Environment(Navigateur.self) private var nav
 
     var body: some View {
-        VStack(spacing: 10) {
+        EcranEchiquier(espace: 10) {
             entete
             EchiquierVue(position: s.position, orientation: s.camp, dernierCoup: s.dernier, fleches: s.fleche.map { [Fleche($0)] } ?? [],
                          marques: marques, camps: s.camps, surCoup: { s.jouer($0) }).cadreEchiquier()

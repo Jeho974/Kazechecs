@@ -28,7 +28,7 @@ struct PartieVue: View {
     private var orientation: Couleur { retourne ? session.orientation.adverse : session.orientation }
 
     var body: some View {
-        VStack(spacing: petit ? 4 : 8) {
+        EcranEchiquier(espace: petit ? 4 : 8) {
             if concentration { Spacer(minLength: 0) }
             joueur(orientation.adverse)
             EchiquierVue(position: session.alerte.map { session.partie.position.apres($0.coup) } ?? session.position, orientation: orientation, dernierCoup: session.alerte?.coup ?? session.dernierCoup,

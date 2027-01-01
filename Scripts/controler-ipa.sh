@@ -19,7 +19,7 @@ v=$(lire CFBundleShortVersionString)
 if [ -n "$version" ] && [ "$v" != "$version" ]; then echec "version $v au lieu de $version"; fi
 ok "version $v ($(lire CFBundleVersion))"
 famille=$(plutil -extract UIDeviceFamily json -o - "$app/Info.plist")
-[ "$famille" = "[1]" ] || echec "UIDeviceFamily vaut $famille au lieu de [1]"; ok "iPhone uniquement"
+[ "$famille" = "[1,2]" ] || echec "UIDeviceFamily vaut $famille au lieu de [1,2]"; ok "iPhone et iPad"
 lire MinimumOSVersion | grep -q '^26' || echec "version minimale d'iOS"; ok "iOS $(lire MinimumOSVersion) minimum"
 [ ! -e "$app/embedded.mobileprovision" ] || echec "profil de provisionnement présent"; ok "aucun profil"
 [ ! -d "$app/PlugIns" ] || echec "extension présente"; ok "aucune extension"

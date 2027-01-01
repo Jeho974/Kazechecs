@@ -146,7 +146,8 @@ struct SectionsRapport {
             Text("Programme conseillé").font(.headline).foregroundStyle(Palette.encre)
             ForEach(x.programme, id: \.jour) { j in
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(verbatim: j.jour.formatted(.dateTime.weekday(.wide).day().month()).capitalized(with: Locale(identifier: "fr"))).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.encre)
+                    let d = j.jour.formatted(.dateTime.weekday(.wide).day().month().locale(Locale(identifier: "fr")))
+                    Text(verbatim: d.prefix(1).uppercased() + d.dropFirst()).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.encre)
                     ForEach(j.etapes) { e in Label { Text(verbatim: e.titre).foregroundStyle(Palette.encre) } icon: { Image(systemName: e.symbole).foregroundStyle(Palette.lagon) }.font(.subheadline) }
                 }
             }

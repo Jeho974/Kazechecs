@@ -49,7 +49,7 @@ struct BilanVue: View {
 
     var body: some View {
         let g = p.partie, b = p.bilan, montre = coach.flatMap { c in faute(g, b).map { (c, $0) } }
-        VStack(spacing: 8) {
+        EcranEchiquier(espace: 8) {
             if let b { BarreEvaluation(evaluation: b.evaluations[min(indice, b.evaluations.count - 1)]).padding(.horizontal, 12) }
             Group {
                 if let (c, a) = montre { EchiquierVue(position: c.position(a), orientation: p.camp ?? .blanc, dernierCoup: c.vue == .apres ? a.coup : nil, fleches: c.flechesVue, marques: c.marques) }
@@ -321,7 +321,7 @@ struct RejouerMomentVue: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 14) {
+            EcranEchiquier(espace: 14) {
                 EchiquierVue(position: position, orientation: camp, dernierCoup: essai, fleches: montre ? [Fleche(solution)] : [], camps: essai == nil && !verifie ? [camp] : [], surCoup: jouer).cadreEchiquier()
                 VStack(spacing: 12) {
                     if let v = verdict { Bulle(texte: Text(verbatim: v.texte), ton: v.juste ? .juste : .faux) }
