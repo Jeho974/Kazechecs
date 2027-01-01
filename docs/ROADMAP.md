@@ -43,9 +43,9 @@ Seul l'utilisateur peut valider sur un iPhone : voir `TEST_IPHONE.md`.
 - Tables Syzygy : **reporté**, voir `SYZYGY.md`
 
 ## 1.4.0 — Écosystème Apple
-- [ ] *(écrit, à valider en CI)* Rappels locaux par type, sans droit de signature
-- [ ] *(écrit, à valider en CI)* Raccourcis et Siri
-- [ ] *(écrit, à valider en CI)* iPad, paysage et clavier
+- [x] Rappels locaux par type, sans droit de signature
+- [x] Raccourcis et Siri
+- [x] iPad, paysage et clavier
 - Widgets, activités en direct, iCloud, Apple Watch : **reportés**, voir `ECOSYSTEME.md`
 
 ## 2.0.0 — Mon Coach

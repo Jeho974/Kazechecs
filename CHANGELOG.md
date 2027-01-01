@@ -8,10 +8,13 @@
 - Historique des questions, facultatif et gardé seulement sur l'iPhone.
 - Reformulation facultative par le modèle d'Apple, sur l'iPhone, désactivée par défaut.
 
+### Corrigé
+- Analyse : un même coup n'apparaît plus deux fois parmi les lignes de Stockfish pendant le calcul.
+
 ### Reporté
 - Services Lichess en ligne : ils demandent une connexion à un compte, impossible à tester ici.
 
-## 1.4.0 (9), en préparation
+## 1.4.0 (9) — 1er janvier 2027
 
 ### Ajouté
 - Rappels par type (séance, objectif, révisions, puzzle du jour…), avec les jours, l'heure et la fréquence. Aucun sans ton accord, aucun si rien n'est dû.
