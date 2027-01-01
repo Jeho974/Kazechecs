@@ -25,11 +25,14 @@ struct ProgresVue: View {
                         Text("Échelles internes à l'app : elles mesurent tes progrès, pas un Elo officiel.").font(.caption).foregroundStyle(Palette.encreDouce)
                     }
                     Button { fermer(); nav.ouvrir(.profil) } label: { Carte { LigneAcces(symbole: "person.text.rectangle", titre: Text("Mon profil"), detail: Text("Dix-sept compétences, tes priorités")) } }.buttonStyle(.plain)
+                    Carte {
+                        NavigationLink { StatistiquesVue() } label: { LigneAcces(symbole: "chart.pie", titre: Text("Statistiques"), detail: Text("Résultats, précision, erreurs, ouvertures")) }.accessibilityIdentifier("statistiques")
+                        Divider()
+                        NavigationLink { RapportVue(decalage: 0) { fermer(); nav.ouvrir($0) } } label: { LigneAcces(symbole: "doc.text", titre: Text("Rapport de la semaine"), detail: Text("Bilan, objectif et programme, en PDF si tu veux")) }.accessibilityIdentifier("rapport")
+                    }.buttonStyle(.plain)
                     evolution
                     activite
                     themes
-                    parties
-                    phases
                     badges
                 }
                 .padding(16)
@@ -97,38 +100,6 @@ struct ProgresVue: View {
             HStack { Text(verbatim: t).font(.subheadline); Spacer(); Text(verbatim: "\(Int((v * 100).rounded())) % · \(n)").font(.caption.monospacedDigit()).foregroundStyle(Palette.encreDouce) }
             BarreProgression(valeur: v)
         }.accessibilityElement(children: .combine)
-    }
-    @ViewBuilder private var parties: some View {
-        let l = Magasin.commun.parties.filter { $0.score != nil }
-        Carte {
-            TitreSection("Tes parties")
-            if l.isEmpty { Text("Aucune partie terminée.").foregroundStyle(Palette.encreDouce) }
-            else {
-                Text("\(l.count { $0.score == 1 }) gagnées, \(l.count { $0.score == 0.5 }) nulles, \(l.count { $0.score == 0 }) perdues")
-                groupe("Par cadence", l) { Cadence.Categorie(rawValue: $0.categorie)?.nom }
-                groupe("Par ouverture", l) { $0.ouverture.map { String($0.split(separator: ":")[0]).trimmingCharacters(in: .whitespaces) } }
-            }
-        }
-    }
-    @ViewBuilder private func groupe(_ t: LocalizedStringKey, _ l: [PartieJouee], _ f: (PartieJouee) -> String?) -> some View {
-        let g = Dictionary(grouping: l.filter { f($0) != nil }) { f($0)! }.sorted { ($0.value.count, $1.key) > ($1.value.count, $0.key) }.prefix(5)
-        if !g.isEmpty {
-            Text(t).font(.headline).padding(.top, 6)
-            ForEach(Array(g), id: \.key) { k, v in barre(k, v.reduce(0) { $0 + ($1.score ?? 0) } / Double(v.count), "\(v.count)") }
-        }
-    }
-    @ViewBuilder private var phases: some View {
-        let b = Magasin.commun.parties.prefix(50).compactMap { p in p.camp.flatMap { c in p.bilan.map { (c, $0) } } }
-        if !b.isEmpty {
-            Carte {
-                TitreSection("Par phase de jeu")
-                ForEach(PhaseJeu.allCases, id: \.self) { f in
-                    let v = b.compactMap { $0.1.perteMoyenne(f, $0.0) }
-                    if !v.isEmpty { HStack { Text(verbatim: f.nom); Spacer(); Text(verbatim: String(format: "%.1f %%", locale: Locale(identifier: "fr"), v.reduce(0, +) / Double(v.count))).monospacedDigit() }.font(.subheadline) }
-                }
-                Text("Chances de gain perdues en moyenne à chaque coup, sur tes parties analysées.").font(.caption).foregroundStyle(Palette.encreDouce)
-            }
-        }
     }
     private var badges: some View {
         Carte {

@@ -47,7 +47,7 @@ struct PlacementVue: View {
             case .resultat: if let r = Profil.commun.d.placement { resultat(r) }
             }
         }
-        .fondIle().navigationTitle("Placement").navigationBarTitleDisplayMode(.inline)
+        .fondIle().compterLeTemps().navigationTitle("Placement").navigationBarTitleDisplayMode(.inline)
     }
 
     private var intro: some View {
@@ -135,8 +135,15 @@ struct PlacementVue: View {
                 Carte {
                     Text("Ton niveau : \(r.parcours.nom)").font(.title.bold()).fontDesign(.serif).accessibilityIdentifier("resultat-test")
                     Text(verbatim: r.parcours.resume)
-                    Text("Estimation : \(Int(r.niveau.rounded())), à \(Int(r.ecart.rounded())) points près.").font(.headline)
-                    HStack { Text("Confiance"); BarreProgression(valeur: r.confiance); Text(r.confiance, format: .percent.precision(.fractionLength(0))).monospacedDigit() }.font(.subheadline)
+                    // Tout raté ou tout réussi : le test ne donne qu'une borne.
+                    let v = r.domaines.values.filter { $0.count == 2 }, justes = v.reduce(0) { $0 + $1[0] }, posees = v.reduce(0) { $0 + $1[1] }
+                    if justes == 0 || justes == posees {
+                        Text(justes == 0 ? "Estimation : au plus \(Int((r.niveau + r.ecart).rounded()))." : "Estimation : au moins \(Int((r.niveau - r.ecart).rounded())).").font(.headline)
+                        Text("Toutes tes réponses vont dans le même sens : tes prochains puzzles préciseront ton niveau.").font(.subheadline)
+                    } else {
+                        Text("Estimation : \(Int(r.niveau.rounded())), à \(Int(r.ecart.rounded())) points près.").font(.headline)
+                        HStack { Text("Confiance"); BarreProgression(valeur: r.confiance); Text(r.confiance, format: .percent.precision(.fractionLength(0))).monospacedDigit() }.font(.subheadline)
+                    }
                     Text("Repère pédagogique propre à l'app. Ce n'est pas un classement Elo officiel.").font(.footnote).foregroundStyle(Palette.encreDouce)
                 }
                 Carte {

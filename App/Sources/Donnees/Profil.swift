@@ -30,6 +30,8 @@ final class Profil {
         var objectif: ObjectifJoueur?
         /// Dernier test de placement terminé.
         var placement: PlacementFait?
+        /// Lundi de la dernière semaine dont le rapport a été ouvert.
+        var dernierRapport = ""
     }
     var d: Donnees { didSet { if let j = try? JSONEncoder().encode(d) { reglages.set(j, forKey: "profil") } } }
 
@@ -79,6 +81,7 @@ nonisolated extension Profil.Donnees {
         lire(.dernierPuzzleDuJour, &dernierPuzzleDuJour)
         lire(.pseudoLichess, &pseudoLichess)
         lire(.pseudoChesscom, &pseudoChesscom)
+        lire(.dernierRapport, &dernierRapport)
         objectif = try? c.decodeIfPresent(ObjectifJoueur.self, forKey: .objectif)
         placement = try? c.decodeIfPresent(PlacementFait.self, forKey: .placement)
         for k in [\Self.puzzles, \.jeu] where !self[keyPath: k].estValide { self[keyPath: k] = Glicko2(classement: 900) }

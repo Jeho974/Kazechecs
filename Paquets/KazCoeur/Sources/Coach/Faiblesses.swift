@@ -23,7 +23,7 @@ public enum Faiblesse: String, Sendable, Codable, CaseIterable, Identifiable {
         case .dameSortie: "Dame sortie trop tôt"
         case .structure: "Pions affaiblis"
         case .finale: "Finales"
-        case .avantagePerdu: "Avantage non converti"
+        case .avantagePerdu: "Avantage laissé échapper"
         case .tempsPresse: "Erreurs à court de temps"
         case .prophylaxie: "Plan adverse non anticipé"
         }

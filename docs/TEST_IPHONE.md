@@ -42,6 +42,13 @@ Tout le reste est testé en CI ou sur simulateur ; ces points ne peuvent l'être
 - [ ] Change le niveau du coach sur une faute : simple, détaillé, complet.
 - [ ] Refais le test de placement : le niveau proposé te correspond.
 
+## Nouveautés de la 1.3.0
+- [ ] Les leçons déjà faites et les niveaux déjà ouverts le sont toujours.
+- [ ] Une leçon, son test, puis sa révision le lendemain.
+- [ ] Une ouverture : l'arbre, puis l'entraînement contre des réponses variées.
+- [ ] Une finale : les trois indices, puis « Autre couleur ».
+- [ ] Apprendre › progrès : statistiques, rapport de la semaine et partage du PDF.
+
 ## Limites
 - Les niveaux affichés sont internes à l'app : ce ne sont pas des Elo officiels.
 - Les pourcentages « à ton niveau » viennent d'un modèle, pas de statistiques exactes.

@@ -10,10 +10,18 @@ enum Parcours {
         let l = Contenus.lecons(n)
         return Double(l.count(where: faite)) / Double(max(1, l.count))
     }
-    /// Un niveau s'ouvre par le test de placement ou quand 70 % du précédent est terminé.
+    /// Un niveau s'ouvre par le test de placement ou quand assez de leçons du précédent sont terminées.
     static func ouvert(_ n: NiveauParcours) -> Bool {
-        n.rawValue <= Profil.commun.d.niveauOuvert || NiveauParcours(rawValue: n.rawValue - 1).map { avancement($0) >= 0.7 && ouvert($0) } ?? true
+        n.rawValue <= Profil.commun.d.niveauOuvert || NiveauParcours(rawValue: n.rawValue - 1).map { restantes($0) == 0 && ouvert($0) } ?? true
     }
+    /// Leçons encore à terminer pour ouvrir la suite : 70 % des leçons d'origine. Celles ajoutées par une mise à jour ne referment jamais un niveau.
+    static func restantes(_ n: NiveauParcours) -> Int {
+        let l = Contenus.lecons(n), voulues = Double(l.count { !$0.estComplement }) * 0.7
+        return max(0, Int(voulues.rounded(.up)) - l.count(where: faite))
+    }
+    static func validee(_ l: Lecon) -> Bool { Magasin.commun.lecons[l.id]?.valide != nil }
+    /// Leçons validées dont la révision est due.
+    static var dues: [Lecon] { Magasin.commun.cartesDues().compactMap { if case .lecon(let id) = $0.sujet { Contenus.lecon(id) } else { nil } } }
     static var prochaine: Lecon? {
         let ouverts = NiveauParcours.allCases.filter(ouvert)
         // Le niveau en cours d'abord, puis ce qui reste avant lui.
@@ -43,18 +51,20 @@ struct ApprendreVue: View {
                         Divider()
                         acces("repeat", "Erreurs récurrentes", "Ce qui revient dans tes parties", .habitudes)
                     }
+                    let dues = Parcours.dues
+                    if !dues.isEmpty { Carte { acces("checkmark.seal", "Leçons à revoir", "\(dues.count) leçons à entretenir", .revisionLecons).accessibilityIdentifier("revision-lecons") } }
                     TitreSection("Le parcours")
                     ForEach(NiveauParcours.allCases) { niveau($0) }
                     Button(Profil.commun.d.placement == nil ? "Passer le test de placement" : "Repasser le test de placement") { nav.apprendre.append(.placement) }.buttonStyle(.secondaire).accessibilityIdentifier("placement")
                     TitreSection("S'entraîner")
                     Carte {
-                        acces("flag.checkered", "Finales", "\(Contenus.finales.count) finales à jouer contre Stockfish", .finales)
+                        acces("flag.checkered", "Finales", "\(Contenus.finales.count) finales à jouer contre Stockfish", .finales).accessibilityIdentifier("acces-finales")
                         Divider()
-                        acces("book", "Ouvertures", "\(Contenus.ouvertures.count) familles, pièges et répertoire", .ouvertures)
+                        acces("book", "Ouvertures", "\(Contenus.ouvertures.count) familles, pièges et répertoire", .ouvertures).accessibilityIdentifier("acces-ouvertures")
                         Divider()
                         acces("eye", "Vision", "Cases, couleurs, cavalier, à l'aveugle", .vision)
                         Divider()
-                        acces("trophy", "Parties célèbres", "\(Contenus.celebres.count) chefs-d'œuvre commentés", .celebres)
+                        acces("trophy", "Parties célèbres", "\(Contenus.celebres.count) chefs-d'œuvre commentés", .celebres).accessibilityIdentifier("acces-celebres")
                         Divider()
                         acces("character.book.closed", "Glossaire", "\(Contenus.glossaire.count) termes expliqués", .glossaire(nil))
                     }
@@ -90,12 +100,13 @@ struct ApprendreVue: View {
             }
             .buttonStyle(.plain)
             if deplie == n {
-                if !ouvert { Text("Termine 70 % du niveau précédent ou passe le test de placement pour l'ouvrir.").font(.footnote).foregroundStyle(Palette.encreDouce) }
+                if !ouvert { Text("Termine encore des leçons du niveau précédent, ou passe le test de placement pour l'ouvrir.").font(.footnote).foregroundStyle(Palette.encreDouce) }
                 ForEach(l) { c in
                     Divider()
                     Button { nav.apprendre.append(.lecon(c.id)) } label: {
                         HStack {
-                            Image(systemName: Parcours.faite(c) ? "checkmark.circle.fill" : "circle").foregroundStyle(Parcours.faite(c) ? Palette.fougere : Palette.encreDouce).accessibilityLabel(Parcours.faite(c) ? "Terminée" : "À faire")
+                            let valide = Parcours.validee(c)
+                            Image(systemName: valide ? "checkmark.seal.fill" : Parcours.faite(c) ? "checkmark.circle.fill" : "circle").foregroundStyle(Parcours.faite(c) ? Palette.fougere : Palette.encreDouce).accessibilityLabel(valide ? "Validée" : Parcours.faite(c) ? "Terminée" : "À faire")
                             Text(verbatim: c.titre).foregroundStyle(ouvert ? Palette.encre : Palette.encreDouce).multilineTextAlignment(.leading)
                             Spacer()
                             if let s = Magasin.commun.lecons[c.id]?.score { Text(s, format: .percent.precision(.fractionLength(0))).font(.footnote.monospacedDigit()).foregroundStyle(Palette.encreDouce) }
@@ -112,14 +123,18 @@ struct ApprendreVue: View {
 @ViewBuilder func destinationApprendre(_ r: RouteApprendre) -> some View {
     switch r {
     case .lecon(let id): if let l = Contenus.lecon(id) { LeconVue(lecon: l) }
+    case .validation(let id): if let l = Contenus.lecon(id) { ValidationVue(lecon: l) }
+    case .revisionLecons: RevisionLeconsVue()
     case .finales: FinalesVue()
     case .finale(let id): if let f = Contenus.finales.first(where: { $0.id == id }) { FinaleVue(finale: f) }
     case .ouvertures: OuverturesVue()
     case .ouverture(let id): if let o = Contenus.ouvertures.first(where: { $0.id == id }) { OuvertureVue(o: o) }
+    case .arbre(let id): if let o = Contenus.ouvertures.first(where: { $0.id == id }) { ArbreOuvertureVue(o: o) }
     case .repertoire: RepertoireVue()
     case .revisionOuvertures: RevisionOuverturesVue()
     case .celebres: CelebresVue()
     case .celebre(let id): if let p = Contenus.celebres.first(where: { $0.id == id }) { CelebreVue(p: p) }
+    case .trouver(let id): if let p = Contenus.celebres.first(where: { $0.id == id }) { TrouverVue(p: p) }
     case .vision: VisionVue()
     case .glossaire(let t): GlossaireVue(recherche: t ?? "")
     case .placement: PlacementVue()
@@ -138,7 +153,7 @@ struct LeconVue: View {
     @Environment(\.dismiss) private var fermer
     @Environment(Navigateur.self) private var nav
     @Environment(\.accessibilityReduceMotion) private var animationsReduites
-    private enum Etape: Hashable { case intro, demo, exercice(Int), fin }
+    private enum Etape: Hashable { case intro, demo, exercice(Int), fin, test }
     @State private var etape = Etape.intro
     @State private var rangDemo = 0
     @State private var lecture = false
@@ -146,7 +161,7 @@ struct LeconVue: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            BarreProgression(valeur: avancement).padding(.horizontal, 16).padding(.vertical, 8)
+            if etape != .test { BarreProgression(valeur: avancement).padding(.horizontal, 16).padding(.vertical, 8) }
             switch etape {
             case .intro: intro
             case .demo: demo
@@ -156,15 +171,16 @@ struct LeconVue: View {
                     if i + 1 < lecon.exercices.count { etape = .exercice(i + 1) } else { terminer() }
                 }.id(i)
             case .fin: fin
+            case .test: ValidationVue(lecon: lecon, surFin: surFin, integree: true)
             }
         }
-        .fondIle()
+        .fondIle().compterLeTemps()
         .navigationTitle(lecon.titre).navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
     }
     private var avancement: Double {
         let n = Double(lecon.exercices.count + 2)
-        return switch etape { case .intro: 0; case .demo: 1 / n; case .exercice(let i): Double(i + 2) / n; case .fin: 1 }
+        return switch etape { case .intro: 0; case .demo: 1 / n; case .exercice(let i): Double(i + 2) / n; case .fin, .test: 1 }
     }
     private func terminer() {
         Magasin.commun.terminer(lecon: lecon.id, score: Double(justes.count) / Double(lecon.exercices.count))
@@ -184,6 +200,7 @@ struct LeconVue: View {
                     Enroulement { ForEach(lecon.termes, id: \.self) { TermeBouton(terme: $0) } }
                 }
                 Button("Voir la démonstration") { etape = .demo }.buttonStyle(.principal).accessibilityIdentifier("continuer")
+                if Parcours.faite(lecon) { Button("Aller directement au test") { etape = .test }.buttonStyle(.secondaire).accessibilityIdentifier("test-direct") }
             }
             .padding(16)
         }
@@ -234,9 +251,14 @@ struct LeconVue: View {
                     TitreSection("À retenir")
                     ForEach(lecon.recapitulatif, id: \.self) { t in Label { Text(verbatim: t) } icon: { Image(systemName: "checkmark").foregroundStyle(Palette.fougere) } }
                 }
-                if let surFin { Button("Continuer la séance") { surFin() }.buttonStyle(.principal) }
+                Carte {
+                    Label(Parcours.validee(lecon) ? "Leçon déjà validée" : "Valide ta leçon", systemImage: "checkmark.seal").font(.headline).foregroundStyle(Palette.lagon)
+                    Text(lecon.testInedit ? "Trois positions que tu n'as pas encore vues. Ensuite, la leçon reviendra au bon moment pour ne pas l'oublier." : "Trois questions de la leçon, sans aide. Ensuite, elle reviendra au bon moment pour ne pas l'oublier.").font(.subheadline)
+                    Button("Passer le test") { etape = .test }.buttonStyle(.principal).accessibilityIdentifier("valider-lecon")
+                }
+                if let surFin { Button("Continuer la séance") { surFin() }.buttonStyle(.secondaire) }
                 else {
-                    if let n = Parcours.prochaine { Button("Leçon suivante : \(n.titre)") { nav.apprendre = [.lecon(n.id)] }.buttonStyle(.principal) }
+                    if let n = Parcours.prochaine { Button("Leçon suivante : \(n.titre)") { nav.apprendre = [.lecon(n.id)] }.buttonStyle(.secondaire) }
                     Button("Retour au parcours") { fermer() }.buttonStyle(.secondaire).accessibilityIdentifier("retour-parcours")
                 }
             }
@@ -264,7 +286,7 @@ struct ExerciceVue: View {
     var exercice: Exercice
     var numero: Int
     var total: Int
-    /// Domaine interrogé, pendant le test de placement : un seul essai compte.
+    /// Nom du test en cours : un seul essai compte, et la leçon ne se termine pas ici.
     var test: String?
     /// `true` si réussi du premier coup.
     var suivant: (Bool) -> Void

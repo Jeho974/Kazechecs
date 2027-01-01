@@ -14,6 +14,8 @@ public struct BilanTheme: Sendable, Hashable, Codable {
 public enum EtapeSeance: Sendable, Hashable, Codable, Identifiable {
     case revision(nombre: Int)
     case lecon(id: String)
+    /// Trois questions sur une leçon déjà validée.
+    case revoirLecon(id: String)
     case puzzles(nombre: Int, theme: String?)
     case erreurs(nombre: Int)
     case ouvertures(nombre: Int)
@@ -25,6 +27,7 @@ public enum EtapeSeance: Sendable, Hashable, Codable, Identifiable {
         switch self {
         case .revision(let n), .erreurs(let n): max(2, n / 2 + 1)
         case .lecon: 7
+        case .revoirLecon: 2
         case .puzzles(let n, _): max(2, n)
         case .ouvertures(let n): max(2, n / 3 + 1)
         case .finale: 5
@@ -60,6 +63,8 @@ public struct EtatJoueur: Sendable {
     public var erreursDues = 0
     public var puzzlesDus = 0
     public var ouverturesDues = 0
+    /// Leçons validées à revoir, la plus en retard d'abord.
+    public var leconsDues: [String] = []
     public var prochaineLecon: String?
     /// Leçon liée à chaque thème, si elle n'est pas encore terminée.
     public var leconsDesThemes: [String: String] = [:]
@@ -98,6 +103,7 @@ public enum Planificateur {
         if e.erreursDues > 0 { ajouter(.erreurs(nombre: min(e.erreursDues, max(1, minutes / 5)))) }
         if e.puzzlesDus > 0 { ajouter(.revision(nombre: min(e.puzzlesDus, max(1, minutes / 4)))) }
         if e.ouverturesDues > 0, minutes >= 10 { ajouter(.ouvertures(nombre: min(e.ouverturesDues, minutes / 3))) }
+        for s in e.leconsDues.prefix(minutes >= 30 ? 3 : minutes >= 10 ? 1 : 0) { ajouter(.revoirLecon(id: s)) }
         // Les trois premiers points faibles se relaient ; une longue séance en travaille deux.
         let c = cibles(e), tete = Array(c.prefix(3)), r = tete.isEmpty ? [] : (0..<tete.count).map { tete[(e.jour + $0) % tete.count] }
         for x in r.prefix(minutes >= 45 ? 2 : 1) {

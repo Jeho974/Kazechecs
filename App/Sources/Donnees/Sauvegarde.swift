@@ -68,7 +68,7 @@ nonisolated struct Sauvegarde: Codable {
         c.sauvegarde.lecons = garder(b.lecons) { $0.score.isFinite && (0...1).contains($0.score) && $0.fois >= 0 }
         c.sauvegarde.puzzles = garder(b.puzzles) { !$0.puzzle.isEmpty && (0...4000).contains($0.classement) && $0.classementApres?.isFinite != false }
         c.sauvegarde.cartes = garder(b.cartes) { $0.estCoherente }
-        c.sauvegarde.finales = garder(b.finales) { $0.reussites >= 0 && $0.essais >= $0.reussites }
+        c.sauvegarde.finales = garder(b.finales) { $0.reussites >= 0 && $0.essais >= $0.reussites && ($0.suite ?? 0) >= 0 }
         // Après un changement de fuseau, la version 1.0.0 pouvait écrire deux fois le même jour.
         c.sauvegarde.jours = garder(b.jours, { Int($0.id) != nil && $0.minutes.isFinite && $0.minutes >= 0 && min($0.puzzles, $0.lecons, $0.parties) >= 0 }) { a, b in
             JourActif(id: a.id, date: max(a.date, b.date), minutes: max(a.minutes, b.minutes), puzzles: max(a.puzzles, b.puzzles), lecons: max(a.lecons, b.lecons), parties: max(a.parties, b.parties))
@@ -115,6 +115,7 @@ nonisolated extension Revision {
         case .erreur(let fen, let solution, _, _):
             guard let p = try? Position(fen: fen) else { return false }
             return !solution.isEmpty && Partie(depart: p, coupsUCI: solution) != nil
+        case .lecon(let id): return !id.isEmpty
         case .ouverture(let l): return !l.coups.isEmpty && Partie(coupsUCI: l.coups) != nil
         }
     }

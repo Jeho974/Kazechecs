@@ -1,3 +1,4 @@
+import Coach
 import Contenus
 import Moteurs
 import Progression
@@ -12,7 +13,7 @@ struct AccueilVue: View {
     @State private var seance: [EtapeSeance]?
     @State private var sauvegardee: SessionPartie.Sauvegarde?
     @State private var feuille: Feuille?
-    private enum Feuille: String, Identifiable { case progres, reglages; var id: String { rawValue } }
+    private enum Feuille: String, Identifiable { case progres, reglages, rapport; var id: String { rawValue } }
 
     var body: some View {
         let m = Magasin.commun, d = Profil.commun.d, jour = m.jours[Date.now.numeroDeJour]
@@ -28,6 +29,9 @@ struct AccueilVue: View {
                     if debute { premiersPas } else if experimente { outils }
                     carteSeance
                     if !debute { carteJour(m, d, jour) }
+                    if rapportPret(m, d) {
+                        Button { Profil.commun.d.dernierRapport = lundiDernier; feuille = .rapport } label: { Carte { LigneAcces(symbole: "doc.text", titre: Text("Ton rapport de la semaine"), detail: Text("Bilan, objectif et programme"), couleur: Palette.curcuma) } }.buttonStyle(.plain).accessibilityIdentifier("rapport-accueil")
+                    }
                     if !debute { conseils(m) }
                     Carte {
                         if !debute, let l = Parcours.prochaine {
@@ -55,6 +59,7 @@ struct AccueilVue: View {
                 switch f {
                 case .progres: ProgresVue()
                 case .reglages: ReglagesVue()
+                case .rapport: NavigationStack { RapportVue(decalage: -1) { feuille = nil; nav.ouvrir($0) }.toolbar { Button("Fermer") { feuille = nil } } }
                 }
             }
             .fullScreenCover(isPresented: .init(get: { seance != nil }, set: { if !$0 { seance = nil } })) { SeanceVue(etapes: seance ?? []) }
@@ -76,6 +81,13 @@ struct AccueilVue: View {
                 Text("Niveau \(NiveauParcours(rawValue: d.niveauOuvert)?.nom ?? "") · classement \(Int(d.jeu.classement))\(d.jeu.estProvisoire ? String(localized: ", encore provisoire") : "")").font(.subheadline).foregroundStyle(Palette.encreDouce)
             }.accessibilityElement(children: .combine).accessibilityIdentifier("salutation")
         }
+    }
+    private var lundiDernier: String { RapportHebdo.semaine(.now, decalage: -1).lowerBound.jourISO }
+    /// La semaine écoulée contient de l'activité, et son rapport n'a pas encore été ouvert.
+    private func rapportPret(_ m: Magasin, _ d: Profil.Donnees) -> Bool {
+        guard d.dernierRapport != lundiDernier else { return false }
+        let s = RapportHebdo.semaine(.now, decalage: -1)
+        return m.jours.values.contains { s.contains($0.date) && $0.puzzles + $0.lecons + $0.parties > 0 }
     }
     private var salutation: LocalizedStringKey {
         switch Calendar.current.component(.hour, from: .now) { case 5..<18: "Bonjour, prêt à t'entraîner ?"; default: "Bonsoir, une petite séance ?" }
@@ -176,13 +188,13 @@ extension EtatJoueur {
         var e = EtatJoueur()
         e.themes = m.bilansThemes.filter { ThemesPuzzles.noms[$0.theme] != nil && !["opening", "middlegame", "endgame"].contains($0.theme) }
         for c in m.cartesDues() {
-            switch c.sujet { case .puzzle: e.puzzlesDus += 1; case .erreur: e.erreursDues += 1; case .ouverture: e.ouverturesDues += 1 }
+            switch c.sujet { case .puzzle: e.puzzlesDus += 1; case .erreur: e.erreursDues += 1; case .ouverture: e.ouverturesDues += 1; case .lecon(let id): if Contenus.lecon(id) != nil { e.leconsDues.append(id) } }
         }
         e.prochaineLecon = Parcours.prochaine?.id
         e.leconsDesThemes = ThemesPuzzles.lecons.filter { m.lecons[$0.value] == nil && Contenus.lecon($0.value).map { Parcours.ouvert($0.niveau) } == true }
         e.finale = Contenus.finales.min { a, b in
             let x = m.finales[a.id], y = m.finales[b.id]
-            return (x?.reussites ?? 0, x?.essais ?? 0) < (y?.reussites ?? 0, y?.essais ?? 0)
+            return (x?.suite ?? 0, x?.reussites ?? 0, x?.essais ?? 0) < (y?.suite ?? 0, y?.reussites ?? 0, y?.essais ?? 0)
         }?.id
         let b = m.parties.prefix(20).compactMap { p in p.camp.flatMap { c in p.bilan.map { ($0.perteMoyenne(.finale, c), $0.perteMoyenne(.milieu, c)) } } }
         let f = b.compactMap(\.0), mi = b.compactMap(\.1)
@@ -199,13 +211,14 @@ extension EtapeSeance {
         case .erreurs(let n): String(localized: "Rejouer \(n) erreurs de tes parties")
         case .ouvertures(let n): String(localized: "Réviser \(n) lignes d'ouverture")
         case .lecon(let id): String(localized: "Leçon : \(Contenus.lecon(id)?.titre ?? "")")
+        case .revoirLecon(let id): String(localized: "Revoir la leçon : \(Contenus.lecon(id)?.titre ?? "")")
         case .puzzles(let n, let t): t.flatMap { ThemesPuzzles.noms[$0] }.map { String(localized: "\(n) puzzles : \($0.lowercased())") } ?? String(localized: "\(n) puzzles à ton niveau")
         case .finale(let id): String(localized: "Finale : \(Contenus.finales.first { $0.id == id }?.nom ?? "")")
         case .partie(let m): String(localized: "Une partie rapide (\(m) min)")
         }
     }
     var symbole: String {
-        switch self { case .revision: "arrow.counterclockwise"; case .erreurs: "figure.walk.motion"; case .ouvertures: "book"; case .lecon: "graduationcap"; case .puzzles: "puzzlepiece"; case .finale: "flag.checkered"; case .partie: "checkerboard.rectangle" }
+        switch self { case .revision: "arrow.counterclockwise"; case .erreurs: "figure.walk.motion"; case .ouvertures: "book"; case .lecon: "graduationcap"; case .revoirLecon: "checkmark.seal"; case .puzzles: "puzzlepiece"; case .finale: "flag.checkered"; case .partie: "checkerboard.rectangle" }
     }
 }
 
@@ -215,7 +228,6 @@ struct SeanceVue: View {
     @Environment(\.dismiss) private var fermer
     @Environment(Navigateur.self) private var nav
     @State private var rang = 0
-    @State private var debut = Date.now
     var body: some View {
         NavigationStack {
             Group {
@@ -233,7 +245,7 @@ struct SeanceVue: View {
                 }
             }
         }
-        .onDisappear { let m = min(120, Date.now.timeIntervalSince(debut) / 60); Magasin.commun.noter { $0.minutes += m } }
+        .compterLeTemps()
     }
     private func suivante() { rang += 1 }
     @ViewBuilder private func etape(_ e: EtapeSeance) -> some View {
@@ -242,6 +254,7 @@ struct SeanceVue: View {
         case .erreurs(let n): ErreursVue(filtre: .init(dues: true), objectif: n) { _, _ in suivante() }
         case .ouvertures(let n): RevisionOuverturesVue(maximum: n, surFin: suivante)
         case .lecon(let id): if let l = Contenus.lecon(id) { LeconVue(lecon: l, surFin: suivante) }
+        case .revoirLecon(let id): if let l = Contenus.lecon(id) { ValidationVue(lecon: l, revision: true, surFin: suivante) }
         case .puzzles(let n, let t): HotePuzzles(mode: t.map { .theme($0) } ?? .adaptatif, objectif: n) { ok, ko in
                 // Thème mal réussi : la leçon correspondante s'intercale.
                 etapes = Planificateur.adapter(etapes, apres: rang, reussis: ok, rates: ko, lecon: t.flatMap { ThemesPuzzles.lecons[$0] })

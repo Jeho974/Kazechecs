@@ -781,6 +781,38 @@
   "termes": [
    "Mat",
    "Mat du berger"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "4k3/1p4RR/p2B4/2p4p/3p3P/3r3P/KPn5/4r3 w - - 11 41",
+    "consigne": "Trait aux Blancs : donne mat en un coup.",
+    "solution": [
+     "g7g8"
+    ],
+    "source": "XxdDD",
+    "explication": "Tg8# : le roi n'a plus aucune parade."
+   },
+   {
+    "type": "coup",
+    "fen": "r2q1rk1/p1pp2pp/np2pb2/6N1/2PP4/1P4P1/PBQ1RPbP/R5K1 w - - 0 17",
+    "consigne": "Trait aux Blancs : donne mat en un coup.",
+    "solution": [
+     "c2h7"
+    ],
+    "source": "XBmri",
+    "explication": "Dxh7# : le roi n'a plus aucune parade."
+   },
+   {
+    "type": "coup",
+    "fen": "2r3k1/5ppp/3pb3/1Q2p1b1/P3P3/3B1P2/1P4PP/1KR5 b - - 0 22",
+    "consigne": "Trait aux Noirs : donne mat en un coup.",
+    "solution": [
+     "c8c1"
+    ],
+    "source": "qIp71",
+    "explication": "Txc1# : le roi n'a plus aucune parade."
+   }
   ]
  },
  {
@@ -1265,6 +1297,44 @@
    "Qualité",
    "Pièce mineure",
    "Pièce lourde"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/8/5k2/6pp/5p2/2K4P/p1N3r1/6R1 w - - 0 44",
+    "consigne": "Trait aux Blancs : gagne du matériel.",
+    "solution": [
+     "g1g2",
+     "a2a1r",
+     "c2a1"
+    ],
+    "source": "FVhhI",
+    "explication": "44. Txg2 a1=T 45. Cxa1. Le compte des points est clairement bon."
+   },
+   {
+    "type": "coup",
+    "fen": "3Rn1k1/1pB2ppp/8/2q5/6P1/7P/p4R2/6K1 w - - 0 33",
+    "consigne": "Trait aux Blancs : gagne du matériel.",
+    "solution": [
+     "d8e8",
+     "c5f8",
+     "e8f8"
+    ],
+    "source": "YBozy",
+    "explication": "33. Txe8+ Df8 34. Txf8+. Le compte des points est clairement bon."
+   },
+   {
+    "type": "coup",
+    "fen": "Rr5k/1P4rp/6p1/1Nn2p2/4p3/4P3/5PPP/6K1 w - - 0 28",
+    "consigne": "Trait aux Blancs : gagne du matériel.",
+    "solution": [
+     "a8b8",
+     "g7g8",
+     "b8g8"
+    ],
+    "source": "xVWo8",
+    "explication": "28. Txb8+ Tg8 29. Txg8+. Le compte des points est clairement bon."
+   }
   ]
  },
  {
@@ -1381,6 +1451,44 @@
   "termes": [
    "Pièce en prise",
    "Défenseur"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r1bq1rk1/1p1nbppB/p1n1p3/2ppN3/3P1B2/2P1P3/PP1N1PPP/R2Q1RK1 b - - 0 10",
+    "consigne": "Trait aux Noirs : une pièce adverse est mal défendue. Prends-la.",
+    "solution": [
+     "g8h7",
+     "e5c6",
+     "b7c6"
+    ],
+    "source": "pkSoC",
+    "explication": "Rxh7 : la pièce n'était pas suffisamment défendue."
+   },
+   {
+    "type": "coup",
+    "fen": "r4rk1/pp2bppp/3p4/3qnN2/6n1/8/PPP3PP/R1B1QR1K w - - 0 17",
+    "consigne": "Trait aux Blancs : une pièce adverse est mal défendue. Prends-la.",
+    "solution": [
+     "f5e7",
+     "g8h8",
+     "e7d5"
+    ],
+    "source": "M48SL",
+    "explication": "Cxe7+ : la pièce n'était pas suffisamment défendue."
+   },
+   {
+    "type": "coup",
+    "fen": "5r1k/1pp5/3p3p/3P4/p1PbqPbP/P3p3/1P4Q1/6RK w - - 0 38",
+    "consigne": "Trait aux Blancs : une pièce adverse est mal défendue. Prends-la.",
+    "solution": [
+     "g2e4",
+     "g4f3",
+     "e4f3"
+    ],
+    "source": "doSAD",
+    "explication": "Dxe4 : la pièce n'était pas suffisamment défendue."
+   }
   ]
  },
  {
@@ -1498,6 +1606,44 @@
   "termes": [
    "Défenseur",
    "Batterie"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "1r2qbk1/p1p2ppp/2ppr3/3P4/5B2/1PN2Q1P/P1P2PP1/3RR1K1 b - - 0 17",
+    "consigne": "Trait aux Noirs : le compte est bon. Gagne du matériel.",
+    "solution": [
+     "e6e1",
+     "d1e1",
+     "e8e1"
+    ],
+    "source": "X2jW8",
+    "explication": "17… Txe1+ 18. Txe1 Dxe1+."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/p1P1p1kp/3nB3/8/7P/4p1P1/2R2rK1 w - - 2 38",
+    "consigne": "Trait aux Blancs : le compte est bon. Gagne du matériel.",
+    "solution": [
+     "c1f1",
+     "e2f1q",
+     "g1f1"
+    ],
+    "source": "osUTz",
+    "explication": "38. Txf1 exf1=D+ 39. Rxf1."
+   },
+   {
+    "type": "coup",
+    "fen": "3rQ2k/p2r1Pp1/1p4b1/2p4B/4P2P/PPP5/8/2K5 b - - 2 31",
+    "consigne": "Trait aux Noirs : le compte est bon. Gagne du matériel.",
+    "solution": [
+     "d8e8",
+     "f7e8q",
+     "g6e8"
+    ],
+    "source": "5cCt4",
+    "explication": "31… Txe8 32. fxe8=D+ Fxe8."
+   }
   ]
  },
  {
@@ -1603,6 +1749,44 @@
   "termes": [
    "Simplification",
    "Qualité"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "3r1k2/1p3pp1/8/p1PP3p/5p2/P4P2/1P1R2rP/2K1R3 b - - 2 27",
+    "consigne": "Trait aux Noirs : force un échange favorable.",
+    "solution": [
+     "g2d2",
+     "c1d2",
+     "d8d5"
+    ],
+    "source": "Hz4oD",
+    "explication": "27… Txd2 28. Rxd2 Txd5+."
+   },
+   {
+    "type": "coup",
+    "fen": "5r2/5pkp/p1q1p1p1/3r4/1P2R3/P5P1/2PRQP1P/6K1 b - - 3 24",
+    "consigne": "Trait aux Noirs : force un échange favorable.",
+    "solution": [
+     "d5d2",
+     "e2d2",
+     "c6e4"
+    ],
+    "source": "LA2Z6",
+    "explication": "24… Txd2 25. Dxd2 Dxe4."
+   },
+   {
+    "type": "coup",
+    "fen": "2k3r1/1b6/8/p7/2Q5/1P1P4/P1q2PP1/5RK1 b - - 2 41",
+    "consigne": "Trait aux Noirs : force un échange favorable.",
+    "solution": [
+     "c2c4",
+     "d3c4",
+     "g8g2"
+    ],
+    "source": "zAdVf",
+    "explication": "41… Dxc4 42. dxc4 Txg2+."
+   }
   ]
  },
  {
@@ -1715,6 +1899,42 @@
   "termes": [
    "Mat du couloir",
    "Donner de l'air"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "R7/6kp/p2p4/4RrP1/1p5P/8/PPP5/1K6 b - - 0 34",
+    "consigne": "Trait aux Noirs : exploite la dernière rangée.",
+    "solution": [
+     "f5f1",
+     "e5e1",
+     "f1e1"
+    ],
+    "source": "5Q811",
+    "explication": "34… Tf1+ 35. Te1 Txe1# : le roi est enfermé derrière ses pions."
+   },
+   {
+    "type": "coup",
+    "fen": "4Rnk1/5ppp/3p4/1r3NP1/3p1K2/7P/8/8 w - - 0 35",
+    "consigne": "Trait aux Blancs : exploite la dernière rangée.",
+    "solution": [
+     "f5e7",
+     "g8h8",
+     "e8f8"
+    ],
+    "source": "QckYr",
+    "explication": "35. Ce7+ Rh8 36. Txf8# : le roi est enfermé derrière ses pions."
+   },
+   {
+    "type": "coup",
+    "fen": "r5k1/1b1pbrB1/p3p3/3nP3/4p1Q1/6R1/1P4PP/5R1K b - - 0 25",
+    "consigne": "Trait aux Noirs : exploite la dernière rangée.",
+    "solution": [
+     "f7f1"
+    ],
+    "source": "iNppz",
+    "explication": "25… Txf1# : le roi est enfermé derrière ses pions."
+   }
   ]
  },
  {
@@ -2315,6 +2535,48 @@
   "termes": [
    "Temps",
    "Développement"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "rn2k1nr/p4pbp/6p1/q2B1b2/4N3/5Q2/PPPB1PPP/R3K1NR b KQkq - 0 13",
+    "consigne": "Trait aux Noirs : l'adversaire a négligé son développement. Punis-le.",
+    "solution": [
+     "a5d5",
+     "e4d6",
+     "d5d6"
+    ],
+    "source": "oHM7s",
+    "explication": "13… Dxd5 14. Cd6+ Dxd6."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b1k2r/ppp2pp1/2p2n2/7p/1b1qP3/2NPQ2P/PPP2PP1/R1B1KB1R b KQkq - 4 9",
+    "consigne": "Trait aux Noirs : l'adversaire a négligé son développement. Punis-le.",
+    "solution": [
+     "b4c3",
+     "b2c3",
+     "d4c3",
+     "e3d2",
+     "c3a1"
+    ],
+    "source": "KM1Q0",
+    "explication": "9… Fxc3+ 10. bxc3 Dxc3+ 11. Dd2 Dxa1."
+   },
+   {
+    "type": "coup",
+    "fen": "rn1qkb1r/ppp3pp/5p2/3pNp2/3PnB2/4P3/PPP2PPP/RN1QK2R w KQkq - 0 8",
+    "consigne": "Trait aux Blancs : l'adversaire a négligé son développement. Punis-le.",
+    "solution": [
+     "d1h5",
+     "g7g6",
+     "e5g6",
+     "h7g6",
+     "h5h8"
+    ],
+    "source": "gcYrn",
+    "explication": "8. Dh5+ g6 9. Cxg6 hxg6 10. Dxh8."
+   }
   ]
  },
  {
@@ -2436,6 +2698,38 @@
   "termes": [
    "Mat du berger",
    "Temps"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "1r1qkb1r/1p1b1p1p/p5p1/3pN3/2pP4/4PQ2/PP3PPP/RN2K2R w KQk - 0 13",
+    "consigne": "Trait aux Blancs : attaque le point faible.",
+    "solution": [
+     "f3f7"
+    ],
+    "source": "athEQ",
+    "explication": "13. Dxf7#."
+   },
+   {
+    "type": "coup",
+    "fen": "r2qkb1r/p1pnpppp/5n2/4P3/2BP4/1Q6/PP3PbP/RNB1K1NR w KQkq - 0 9",
+    "consigne": "Trait aux Blancs : attaque le point faible.",
+    "solution": [
+     "c4f7"
+    ],
+    "source": "63BpY",
+    "explication": "9. Fxf7#."
+   },
+   {
+    "type": "coup",
+    "fen": "3rkb1r/2qp1ppp/p3p1n1/2p3N1/1pP5/1P1P1Q2/PB3PPP/R3K2R w KQk - 1 15",
+    "consigne": "Trait aux Blancs : attaque le point faible.",
+    "solution": [
+     "f3f7"
+    ],
+    "source": "eWtKW",
+    "explication": "15. Dxf7#."
+   }
   ]
  },
  {
@@ -2540,6 +2834,513 @@
   "termes": [
    "Menace",
    "Gaffe"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r2q1b1r/1ppkp1p1/p4p1p/3pBQ2/3P4/2P1PP2/PP4PP/R3K2R b KQ - 3 14",
+    "consigne": "Trait aux Noirs : l'adversaire menace. Trouve la bonne défense.",
+    "solution": [
+     "e7e6",
+     "f5c2",
+     "f6e5"
+    ],
+    "source": "4ghGf",
+    "explication": "14… e6 15. Dc2 fxe5."
+   },
+   {
+    "type": "coup",
+    "fen": "8/p7/4r3/1p2K3/1P1P4/k7/8/8 w - - 0 55",
+    "consigne": "Trait aux Blancs : l'adversaire menace. Trouve la bonne défense.",
+    "solution": [
+     "e5e6",
+     "a3b4",
+     "d4d5"
+    ],
+    "source": "UscOU",
+    "explication": "55. Rxe6 Rxb4 56. d5."
+   },
+   {
+    "type": "coup",
+    "fen": "8/3k4/8/p2p1PBp/P2P3P/1PK5/8/2b5 b - - 2 42",
+    "consigne": "Trait aux Noirs : l'adversaire menace. Trouve la bonne défense.",
+    "solution": [
+     "c1g5",
+     "h4g5",
+     "h5h4"
+    ],
+    "source": "PDWSY",
+    "explication": "42… Fxg5 43. hxg5 h4."
+   }
+  ]
+ },
+ {
+  "id": "repondre-attaque",
+  "niveau": 2,
+  "titre": "Cinq réponses à une attaque",
+  "objectif": "Ne plus paniquer quand une pièce est attaquée.",
+  "explication": [
+   "Quand une de tes pièces est attaquée, tu as cinq réponses : prendre l'attaquant, déplacer la pièce, la défendre, interposer quelque chose, ou contre-attaquer.",
+   "Commence par la prise : si l'attaquant est mal défendu, c'est souvent la meilleure. Défendre suffit seulement si ta pièce vaut autant ou moins que celle qui l'attaque.",
+   "La contre-attaque est la plus délicate. Elle marche si ta menace vaut au moins celle de l'adversaire, et s'il ne peut pas se sauver avec échec."
+  ],
+  "demonstration": {
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+   "etapes": [
+    {
+     "coup": "f1b5",
+     "texte": "Le fou menace de prendre le cavalier, défenseur de e5."
+    },
+    {
+     "coup": "a7a6",
+     "texte": "Les Noirs questionnent le fou."
+    },
+    {
+     "coup": "b5a4",
+     "texte": "Le fou se déplace en gardant sa cible."
+    },
+    {
+     "coup": "g8f6",
+     "texte": "Contre-attaque : le pion e4 est visé."
+    },
+    {
+     "coup": "e1g1",
+     "texte": "Les Blancs roquent : e4 se reprend par Te1."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Ta dame est attaquée par un cavalier que tu ne peux pas prendre. La défendre suffit-il ?",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "explication": "Non : échanger une dame contre un cavalier te coûte six points, même si tu reprends."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Une tour attaque ta dame à distance, sur une colonne. Quelle réponse est impossible contre un cavalier, mais possible ici ?",
+    "choix": [
+     "Interposer une pièce",
+     "Bouger la dame",
+     "Prendre l'attaquant"
+    ],
+    "bonne": 0,
+    "explication": "Le cavalier saute : on n'interpose rien. Contre une tour, un fou ou une dame, c'est possible."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/1p6/p1p2p2/P1P5/1P3Pk1/4K3/8 w - - 2 39",
+    "consigne": "Trait aux Blancs : une seule réponse tient. Trouve-la.",
+    "solution": [
+     "e2e3",
+     "f5f4",
+     "e3e4"
+    ],
+    "source": "UBYN3",
+    "explication": "39. Re3 f4+ 40. Re4."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/2k5/p3rp1p/R4K1P/2P5/2P5/8 b - - 1 56",
+    "consigne": "Trait aux Noirs : une seule réponse tient. Trouve-la.",
+    "solution": [
+     "e5e4",
+     "a4e4",
+     "f5e4",
+     "f4e4",
+     "a5a4"
+    ],
+    "source": "YQ7XR",
+    "explication": "56… Te4+ 57. Txe4 fxe4 58. Rxe4 a4."
+   },
+   {
+    "type": "coup",
+    "fen": "r2qkb1r/ppp2pp1/7p/1QnpP3/8/4B2P/PPP1NPP1/R3K2R b KQkq - 4 13",
+    "consigne": "Trait aux Noirs : une seule réponse tient. Trouve-la.",
+    "solution": [
+     "c7c6",
+     "b5c5",
+     "f8c5"
+    ],
+    "source": "7zNkE",
+    "explication": "13… c6 14. Dxc5 Fxc5."
+   },
+   {
+    "type": "coup",
+    "fen": "8/R7/8/7P/8/3K1p2/3r4/4k3 w - - 3 49",
+    "consigne": "Trait aux Blancs : une seule réponse tient. Trouve-la.",
+    "solution": [
+     "d3e3",
+     "d2e2",
+     "e3f3"
+    ],
+    "source": "eVhwt",
+    "explication": "49. Re3 Te2+ 50. Rxf3."
+   },
+   {
+    "type": "coup",
+    "fen": "6k1/p2n1p1p/1p6/1Pp5/2Pp4/P2P1N1n/5K2/4N3 w - - 0 32",
+    "consigne": "Trait aux Blancs : une seule réponse tient. Trouve-la.",
+    "solution": [
+     "f2g3",
+     "f7f6",
+     "g3h3"
+    ],
+    "source": "cIU8J",
+    "explication": "32. Rg3 f6 33. Rxh3."
+   }
+  ],
+  "erreurFrequente": "Défendre par réflexe. Regarde d'abord si tu peux prendre l'attaquant.",
+  "recapitulatif": [
+   "Prendre, bouger, défendre, interposer, contre-attaquer.",
+   "Défendre ne suffit pas pour une pièce plus chère.",
+   "Contre un cavalier, on n'interpose rien."
+  ],
+  "termes": [
+   "Menace",
+   "Interposition",
+   "En prise"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/8/3Q3p/2Bq2p1/1P3p2/3kp2P/6P1/6K1 b - - 7 52",
+    "consigne": "Trait aux Noirs : une seule réponse tient. Trouve-la.",
+    "solution": [
+     "d5d6",
+     "c5d6",
+     "e3e2",
+     "g1f2",
+     "d3d2"
+    ],
+    "source": "oQdoS",
+    "explication": "52… Dxd6 53. Fxd6 e2 54. Rf2 Rd2."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/6p1/p7/6P1/1k1bN2P/1P3P2/6K1 b - - 6 45",
+    "consigne": "Trait aux Noirs : une seule réponse tient. Trouve-la.",
+    "solution": [
+     "b3b2",
+     "e3d5",
+     "a5a4"
+    ],
+    "source": "0pGyB",
+    "explication": "45… Rxb2 46. Cd5 a4."
+   },
+   {
+    "type": "coup",
+    "fen": "3r1r2/p4p1k/bp1q3p/3B1QnR/1P2p3/4P3/P4PPP/3RN1K1 b - - 9 31",
+    "consigne": "Trait aux Noirs : une seule réponse tient. Trouve-la.",
+    "solution": [
+     "d6g6",
+     "f5g5",
+     "g6g5",
+     "h5g5",
+     "h6g5"
+    ],
+    "source": "f93bZ",
+    "explication": "31… Dg6 32. Dxg5 Dxg5 33. Txg5 hxg5."
+   }
+  ]
+ },
+ {
+  "id": "piece-enfermee",
+  "niveau": 2,
+  "titre": "La pièce enfermée",
+  "objectif": "Prendre une pièce qui n'a plus de sortie.",
+  "explication": [
+   "Une pièce est enfermée quand toutes ses cases de fuite sont prises ou contrôlées. Il suffit alors de l'attaquer pour la gagner.",
+   "Les victimes habituelles : un fou parti chercher un pion au bord, une dame sortie trop tôt, un cavalier dans un coin.",
+   "Avant d'envoyer une pièce loin de ton camp, repère son chemin de retour. Un pion adverse suffit souvent à fermer la porte."
+  ],
+  "demonstration": {
+   "fen": "rnbqkbnr/pp3ppp/4p3/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 4",
+   "etapes": [
+    {
+     "coup": "d8b6",
+     "texte": "La dame vise b2."
+    },
+    {
+     "coup": "b1c3",
+     "texte": "Les Blancs laissent le pion et préparent un piège."
+    },
+    {
+     "coup": "b6b2",
+     "texte": "La dame prend le pion, loin de son camp.",
+     "faute": true
+    },
+    {
+     "coup": "c3b5",
+     "texte": "Le cavalier menace Cc7+, et la dame se retrouve à l'écart."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "r1b1k2r/2p2ppp/1ppp4/8/4P3/2PBnP2/PP4PP/RN3RK1 w kq - 1 15",
+    "consigne": "Trait aux Blancs : une pièce adverse n'a plus de sortie. Gagne-la.",
+    "solution": [
+     "f1e1",
+     "e3g2",
+     "g1g2"
+    ],
+    "source": "f7LGJ",
+    "explication": "15. Te1 Cxg2 16. Rxg2."
+   },
+   {
+    "type": "coup",
+    "fen": "b4k2/5pp1/1bP1p2p/1PNpP3/5P2/7P/6PK/8 w - - 3 44",
+    "consigne": "Trait aux Blancs : une pièce adverse n'a plus de sortie. Gagne-la.",
+    "solution": [
+     "c5d7",
+     "f8e8",
+     "d7b6",
+     "a8c6",
+     "b5c6"
+    ],
+    "source": "0i6i4",
+    "explication": "44. Cd7+ Re8 45. Cxb6 Fxc6 46. bxc6."
+   },
+   {
+    "type": "coup",
+    "fen": "rnbqkbnr/1p3ppp/p3p3/4P3/3p4/5N2/PP1PBPPP/RNBQ1RK1 b kq - 1 7",
+    "consigne": "Trait aux Noirs : une pièce adverse n'a plus de sortie. Gagne-la.",
+    "solution": [
+     "d4d3",
+     "e2d3",
+     "d8d3"
+    ],
+    "source": "sJd9T",
+    "explication": "7… d3 8. Fxd3 Dxd3."
+   },
+   {
+    "type": "coup",
+    "fen": "5rk1/Qb2qppp/1pp1p3/3n4/4N3/2P3P1/PP2PP1P/R4RK1 b - - 0 16",
+    "consigne": "Trait aux Noirs : une pièce adverse n'a plus de sortie. Gagne-la.",
+    "solution": [
+     "f8a8",
+     "a7a8",
+     "b7a8"
+    ],
+    "source": "dSPJV",
+    "explication": "16… Ta8 17. Dxa8+ Fxa8."
+   },
+   {
+    "type": "coup",
+    "fen": "r5k1/1pp2p2/1p1p3p/4r1p1/2P1P2q/P2P1QpP/5P1K/R4R2 w - - 0 29",
+    "consigne": "Trait aux Blancs : une pièce adverse n'a plus de sortie. Gagne-la.",
+    "solution": [
+     "f2g3",
+     "h4h3",
+     "h2h3"
+    ],
+    "source": "gQ1JU",
+    "explication": "29. fxg3 Dxh3+ 30. Rxh3."
+   },
+   {
+    "type": "coup",
+    "fen": "r7/p1p3p1/2pk1rP1/3pbP1p/8/3P3P/P3N3/1R3R1K w - - 2 26",
+    "consigne": "Trait aux Blancs : une pièce adverse n'a plus de sortie. Gagne-la.",
+    "solution": [
+     "d3d4",
+     "e5d4",
+     "e2d4"
+    ],
+    "source": "OdUbE",
+    "explication": "26. d4 Fxd4 27. Cxd4."
+   }
+  ],
+  "erreurFrequente": "Prendre un pion au bord avec le fou sans regarder si un pion referme la diagonale.",
+  "recapitulatif": [
+   "Pas de sortie : une attaque suffit.",
+   "Repère toujours le chemin du retour.",
+   "Fou au bord, dame trop tôt : les victimes préférées."
+  ],
+  "termes": [
+   "Pion empoisonné",
+   "Domination"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r1bqr1k1/p1pn1pbp/1p3np1/8/1P1Np3/2P1P2P/P1QNBPPB/R3K2R w KQ - 1 14",
+    "consigne": "Trait aux Blancs : une pièce adverse n'a plus de sortie. Gagne-la.",
+    "solution": [
+     "d4c6",
+     "c8b7",
+     "c6d8"
+    ],
+    "source": "kZXmk",
+    "explication": "14. Cc6 Fb7 15. Cxd8."
+   },
+   {
+    "type": "coup",
+    "fen": "3r4/5ppp/1k1bp3/Rp6/1P1P4/4BP2/P4P1P/6K1 b - - 0 23",
+    "consigne": "Trait aux Noirs : une pièce adverse n'a plus de sortie. Gagne-la.",
+    "solution": [
+     "d6b4",
+     "a5b5",
+     "b6b5"
+    ],
+    "source": "wxlr4",
+    "explication": "23… Fxb4 24. Txb5+ Rxb5."
+   },
+   {
+    "type": "coup",
+    "fen": "r1bq2r1/1pp3pk/p3p2p/2PpPp1Q/1P3PPb/P1N1P3/7P/RB3RK1 b - - 0 19",
+    "consigne": "Trait aux Noirs : une pièce adverse n'a plus de sortie. Gagne-la.",
+    "solution": [
+     "g7g6",
+     "h5h4",
+     "d8h4"
+    ],
+    "source": "IyGlA",
+    "explication": "19… g6 20. Dxh4 Dxh4."
+   }
+  ]
+ },
+ {
+  "id": "convertir-simple",
+  "niveau": 2,
+  "titre": "Gagner avec une pièce de plus",
+  "objectif": "Finir une partie gagnée sans se faire peur.",
+  "explication": [
+   "Tu as une pièce de plus : la partie n'est pas finie, mais le plan est simple. Échange des pièces, garde tes pions, évite les complications.",
+   "Chaque échange augmente ton avantage : trois pièces contre deux, c'est mieux ; une contre zéro, c'est gagné.",
+   "Ensuite, fabrique un pion passé et pousse-le avec l'aide du roi. Avant chaque coup, vérifie que rien n'est en prise et qu'il n'y a pas de pat."
+  ],
+  "demonstration": {
+   "fen": "6k1/5ppp/8/3r4/8/2N5/5PPP/3R2K1 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "c3d5",
+     "texte": "Avec une pièce de plus, prends ce qui est gratuit."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Tu as un cavalier de plus. L'adversaire propose l'échange des dames. Que fais-tu ?",
+    "choix": [
+     "J'accepte",
+     "Je refuse"
+    ],
+    "bonne": 0,
+    "explication": "Sans dames, il a beaucoup moins de chances de te surprendre, et ton cavalier pèse davantage."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Avec une pièce de plus en finale, quels échanges faut-il éviter ?",
+    "choix": [
+     "Ceux des pièces",
+     "Ceux des derniers pions"
+    ],
+    "bonne": 1,
+    "explication": "Un cavalier ou un fou seul ne mate pas : il te faut un pion à promouvoir."
+   },
+   {
+    "type": "jouer",
+    "fen": "4k3/ppp2ppp/8/8/8/2N5/PPP2PPP/4K3 w - - 0 1",
+    "consigne": "Tu as un cavalier de plus. Amène un pion à la promotion.",
+    "objectif": "promotion",
+    "coupsMax": 60,
+    "explication": "Le roi et le cavalier avancent ensemble, puis un pion passe."
+   },
+   {
+    "type": "coup",
+    "fen": "rnbq1rk1/1Bppp1bp/5np1/p4p2/3P4/2P3PN/PP2PP1P/RNBQ1RK1 b - - 0 7",
+    "consigne": "Trait aux Noirs : augmente ton avantage sans risque.",
+    "solution": [
+     "c8b7",
+     "d1b3",
+     "b7d5"
+    ],
+    "source": "wqYzo",
+    "explication": "7… Fxb7 8. Db3+ Fd5."
+   },
+   {
+    "type": "coup",
+    "fen": "rr4k1/1Q1bbp1p/p1np2p1/2q1p3/4B3/4PNB1/P1P2PPP/1R1R2K1 w - - 1 17",
+    "consigne": "Trait aux Blancs : augmente ton avantage sans risque.",
+    "solution": [
+     "b7d7",
+     "b8b1",
+     "d1b1"
+    ],
+    "source": "AcmSa",
+    "explication": "17. Dxd7 Txb1 18. Txb1."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b2bkr/pppp2pp/5q2/6N1/3Q1P2/5n2/PPP3PP/RNB1K2R w KQ - 1 11",
+    "consigne": "Trait aux Blancs : augmente ton avantage sans risque.",
+    "solution": [
+     "g5f3",
+     "f6d4",
+     "f3d4"
+    ],
+    "source": "oZ52H",
+    "explication": "11. Cxf3 Dxd4 12. Cxd4."
+   }
+  ],
+  "erreurFrequente": "Chercher le mat à tout prix quand un échange simple suffit.",
+  "recapitulatif": [
+   "Échange les pièces, garde les pions.",
+   "Crée un pion passé.",
+   "Méfie-toi du pat jusqu'au bout."
+  ],
+  "termes": [
+   "Conversion",
+   "Simplification",
+   "Pat"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r2q1r1k/pb1n1ppB/4pn1R/1p1p2N1/2pP4/2P1P1P1/PPQN1PP1/2KR4 b - - 0 15",
+    "consigne": "Trait aux Noirs : augmente ton avantage sans risque.",
+    "solution": [
+     "g7h6",
+     "g5f7",
+     "f8f7"
+    ],
+    "source": "kjw76",
+    "explication": "15… gxh6 16. Cxf7+ Txf7."
+   },
+   {
+    "type": "coup",
+    "fen": "r1bkr3/1p1p2pp/p7/5p2/2Q2b2/7P/PPPR2P1/1K2R3 b - - 0 30",
+    "consigne": "Trait aux Noirs : augmente ton avantage sans risque.",
+    "solution": [
+     "e8e1",
+     "d2d1",
+     "e1d1"
+    ],
+    "source": "0Hxu5",
+    "explication": "30… Txe1+ 31. Td1 Txd1#."
+   },
+   {
+    "type": "coup",
+    "fen": "r7/pp4k1/1qp3B1/2bpn2Q/8/2N1B3/PPP3PP/5RK1 b - - 0 22",
+    "consigne": "Trait aux Noirs : augmente ton avantage sans risque.",
+    "solution": [
+     "c5e3",
+     "g1h1",
+     "e5g6"
+    ],
+    "source": "ZBwZC",
+    "explication": "22… Fxe3+ 23. Rh1 Cxg6."
+   }
   ]
  },
  {
@@ -2652,6 +3453,44 @@
   "termes": [
    "Fourchette",
    "Attaque double"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "1rb3k1/p3b1pp/2p1p3/2pq1r2/2P1N3/3P1P2/P1P4P/R1BQ1RK1 b - - 0 15",
+    "consigne": "Trait aux Noirs : trouve l'attaque double.",
+    "solution": [
+     "d5d4",
+     "c1e3",
+     "d4e3"
+    ],
+    "source": "MO7OS",
+    "explication": "15… Dd4+ 16. Fe3 Dxe3+ : une pièce, deux cibles."
+   },
+   {
+    "type": "coup",
+    "fen": "r1bq1rk1/pppp1ppp/1b3n2/4p3/2BNP3/2NPB3/PPP2PPP/R2Q1RK1 b - - 0 8",
+    "consigne": "Trait aux Noirs : même un pion sait faire une fourchette.",
+    "solution": [
+     "e5d4",
+     "e3g5",
+     "d4c3"
+    ],
+    "source": "KyZUb",
+    "explication": "8… exd4 9. Fg5 dxc3 : le pion attaque deux pièces à la fois."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b2qk1/ppp3p1/3b4/3p2B1/3Pn3/1Q6/PP3PPP/R4RK1 w - - 4 21",
+    "consigne": "Trait aux Blancs : trouve l'attaque double.",
+    "solution": [
+     "b3d5",
+     "f8f7",
+     "d5e4"
+    ],
+    "source": "Huc5e",
+    "explication": "21. Dxd5+ Df7 22. Dxe4 : une pièce, deux cibles."
+   }
   ]
  },
  {
@@ -2770,6 +3609,44 @@
   "termes": [
    "Fourchette",
    "Cavalier"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r4rk1/1p3pp1/p1n1qn1p/1N6/8/P2B3P/1P4P1/R2Q1R1K w - - 0 18",
+    "consigne": "Trait aux Blancs : fais sauter ton cavalier.",
+    "solution": [
+     "b5c7",
+     "e6e5",
+     "c7a8"
+    ],
+    "source": "vzCDw",
+    "explication": "18. Cc7 De5 19. Cxa8."
+   },
+   {
+    "type": "coup",
+    "fen": "r1bq1rk1/pp1nn1p1/4p2p/3pPpN1/5P2/R1NB3Q/2PP2PP/4K2R w K f6 0 14",
+    "consigne": "Trait aux Blancs : fais sauter ton cavalier.",
+    "solution": [
+     "g5e6",
+     "d8b6",
+     "e6f8"
+    ],
+    "source": "JO7hJ",
+    "explication": "14. Cxe6 Db6 15. Cxf8."
+   },
+   {
+    "type": "coup",
+    "fen": "r2k3r/pp1bbQpp/2p2n2/2q1ppN1/8/n1N1P1P1/P4PBP/3RK2R w K - 4 16",
+    "consigne": "Trait aux Blancs : fais sauter ton cavalier.",
+    "solution": [
+     "g5e6",
+     "d8c8",
+     "e6c5"
+    ],
+    "source": "hllJm",
+    "explication": "16. Ce6+ Rc8 17. Cxc5."
+   }
   ]
  },
  {
@@ -2893,6 +3770,44 @@
    "Clouage",
    "Clouage absolu",
    "Clouage relatif"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "2r2k2/1p3p2/p1q1p1p1/2p1B1P1/P2p1N1r/1P1Pn3/2P2R1P/4Q1K1 w - - 9 34",
+    "consigne": "Trait aux Blancs : utilise le clouage.",
+    "solution": [
+     "f4g6",
+     "f8e8",
+     "g6h4"
+    ],
+    "source": "7alw2",
+    "explication": "34. Cxg6+ Re8 35. Cxh4."
+   },
+   {
+    "type": "coup",
+    "fen": "r4rk1/p2qbppp/1pp2n2/3P1P2/3QPB2/2N4P/PP4P1/R2R2K1 b - - 0 16",
+    "consigne": "Trait aux Noirs : utilise le clouage.",
+    "solution": [
+     "e7c5",
+     "d4c5",
+     "b6c5"
+    ],
+    "source": "C6zNF",
+    "explication": "16… Fc5 17. Dxc5 bxc5."
+   },
+   {
+    "type": "coup",
+    "fen": "r1bqk1nr/2p2pp1/p1n1p2p/1p1PP3/QbB5/2N2N2/PP3PPP/R1B1K2R w KQkq - 0 10",
+    "consigne": "Trait aux Blancs : utilise le clouage.",
+    "solution": [
+     "c4b5",
+     "a6b5",
+     "a4a8"
+    ],
+    "source": "oxJRM",
+    "explication": "10. Fxb5 axb5 11. Dxa8."
+   }
   ]
  },
  {
@@ -3017,6 +3932,46 @@
   "termes": [
    "Clouage",
    "Batterie"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "5rk1/3q1rpp/3p4/3bp1R1/6Q1/2P3RP/2N2PPK/8 w - - 0 33",
+    "consigne": "Trait aux Blancs : la pièce clouée ne peut pas s'échapper.",
+    "solution": [
+     "g5g7",
+     "f7g7",
+     "g4d7"
+    ],
+    "source": "k9qV0",
+    "explication": "33. Txg7+ Txg7 34. Dxd7."
+   },
+   {
+    "type": "coup",
+    "fen": "R7/p2r1pk1/1pn1pqpp/4Q3/3P3P/P4NP1/1P3P2/6K1 w - - 3 29",
+    "consigne": "Trait aux Blancs : la pièce clouée ne peut pas s'échapper.",
+    "solution": [
+     "a8g8",
+     "g7g8",
+     "e5f6"
+    ],
+    "source": "yWSQg",
+    "explication": "29. Tg8+ Rxg8 30. Dxf6."
+   },
+   {
+    "type": "coup",
+    "fen": "1r3rk1/3p1pb1/1Q1Pp1p1/2B1P2P/5P2/7P/PK6/3R4 b - - 0 28",
+    "consigne": "Trait aux Noirs : la pièce clouée ne peut pas s'échapper.",
+    "solution": [
+     "b8b6",
+     "c5b6",
+     "f8b8",
+     "b2c3",
+     "b8b6"
+    ],
+    "source": "fZgAM",
+    "explication": "28… Txb6+ 29. Fxb6 Tb8 30. Rc3 Txb6."
+   }
   ]
  },
  {
@@ -3133,6 +4088,46 @@
   "termes": [
    "Enfilade",
    "Rayon X"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r1bq1rk1/pp2ppbp/5np1/2PP2B1/8/2N1PQ2/PP3PPP/3RKB1R b K - 2 10",
+    "consigne": "Trait aux Noirs : vise la pièce précieuse, prends celle de derrière.",
+    "solution": [
+     "c8g4",
+     "f3f4",
+     "g4d1"
+    ],
+    "source": "KfUS1",
+    "explication": "10… Fg4 11. Df4 Fxd1."
+   },
+   {
+    "type": "coup",
+    "fen": "6k1/p6p/4p1p1/4Pr1n/1P4P1/4K2P/4Q3/8 b - - 0 39",
+    "consigne": "Trait aux Noirs : vise la pièce précieuse, prends celle de derrière.",
+    "solution": [
+     "f5e5",
+     "e3f2",
+     "e5e2"
+    ],
+    "source": "H0Gsi",
+    "explication": "39… Txe5+ 40. Rf2 Txe2+."
+   },
+   {
+    "type": "coup",
+    "fen": "5r2/pp2k1pp/2b1p3/4K3/4N3/P5PP/1PP3P1/3R4 b - - 0 26",
+    "consigne": "Trait aux Noirs : vise la pièce précieuse, prends celle de derrière.",
+    "solution": [
+     "f8f5",
+     "e5d4",
+     "f5d5",
+     "d4e3",
+     "d5d1"
+    ],
+    "source": "E2d7V",
+    "explication": "26… Tf5+ 27. Rd4 Td5+ 28. Re3 Txd1."
+   }
   ]
  },
  {
@@ -3251,6 +4246,44 @@
    "Découverte",
    "Échec à la découverte",
    "Batterie"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "5r2/3nk3/pq1p1b2/3Pp3/1p6/3B1QN1/PPPK1P2/7R b - - 3 26",
+    "consigne": "Trait aux Noirs : bouge une pièce, libère l'autre.",
+    "solution": [
+     "f6g5",
+     "d2e2",
+     "f8f3"
+    ],
+    "source": "ZgEIu",
+    "explication": "26… Fg5+ 27. Re2 Txf3."
+   },
+   {
+    "type": "coup",
+    "fen": "2k4r/3b4/pp6/2p1P1P1/5Prp/6PK/1BR5/6R1 w - - 6 39",
+    "consigne": "Trait aux Blancs : bouge une pièce, libère l'autre.",
+    "solution": [
+     "e5e6",
+     "d7e6",
+     "b2h8"
+    ],
+    "source": "ycxnz",
+    "explication": "39. e6 Fxe6 40. Fxh8."
+   },
+   {
+    "type": "coup",
+    "fen": "r1r3k1/1q3ppp/1b1p4/1Q1Pp1PP/1p2N3/pP2BP2/P1P5/K1RR4 b - - 0 26",
+    "consigne": "Trait aux Noirs : bouge une pièce, libère l'autre.",
+    "solution": [
+     "b6d4",
+     "d1d4",
+     "b7b5"
+    ],
+    "source": "E4WVU",
+    "explication": "26… Fd4+ 27. Txd4 Dxb5."
+   }
   ]
  },
  {
@@ -3373,6 +4406,46 @@
   "termes": [
    "Échec double",
    "Sacrifice"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "2kr2nQ/p4p1p/bqp5/8/4N3/2Np1P2/PPP2bPP/R1BK3R b - - 1 16",
+    "consigne": "Trait aux Noirs : prépare ou donne l'échec double.",
+    "solution": [
+     "d3c2",
+     "d1c2",
+     "a6d3",
+     "c2d1",
+     "d3e4"
+    ],
+    "source": "l7PC8",
+    "explication": "16… dxc2+ 17. Rxc2 Fd3+ 18. Rd1 Fxe4+."
+   },
+   {
+    "type": "coup",
+    "fen": "rr6/7p/3Q2pk/8/8/4P2P/p1bP2P1/K1R4R b - - 1 35",
+    "consigne": "Trait aux Noirs : prépare ou donne l'échec double.",
+    "solution": [
+     "b8b1",
+     "c1b1",
+     "a2b1q"
+    ],
+    "source": "bMBF1",
+    "explication": "35… Tb1+ 36. Txb1 axb1=D#."
+   },
+   {
+    "type": "coup",
+    "fen": "2k4r/1p3p2/pq1p2p1/8/3PN3/3Bn2b/PP3QP1/1R2R2K b - - 0 24",
+    "consigne": "Trait aux Noirs : prépare ou donne l'échec double.",
+    "solution": [
+     "h3g2",
+     "h1g1",
+     "h8h1"
+    ],
+    "source": "W5CuI",
+    "explication": "24… Fxg2+ 25. Rg1 Th1#."
+   }
   ]
  },
  {
@@ -3489,6 +4562,46 @@
   "termes": [
    "Déviation",
    "Défenseur"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/7k/6pp/5R1P/5P2/5K2/8/7r w - - 0 47",
+    "consigne": "Trait aux Blancs : éloigne le défenseur.",
+    "solution": [
+     "f5f7",
+     "h7h8",
+     "h5g6"
+    ],
+    "source": "rPaAd",
+    "explication": "47. Tf7+ Rh8 48. hxg6."
+   },
+   {
+    "type": "coup",
+    "fen": "5r2/2pk2p1/3b4/6qp/8/4Q3/PP4PP/R3R2K b - - 0 34",
+    "consigne": "Trait aux Noirs : éloigne le défenseur.",
+    "solution": [
+     "f8f1",
+     "e1f1",
+     "g5e3"
+    ],
+    "source": "htLRz",
+    "explication": "34… Tf1+ 35. Txf1 Dxe3."
+   },
+   {
+    "type": "coup",
+    "fen": "5k2/5p1p/q3rPp1/2PQ4/1P6/4B3/7P/6K1 w - - 0 36",
+    "consigne": "Trait aux Blancs : éloigne le défenseur.",
+    "solution": [
+     "d5d8",
+     "e6e8",
+     "e3h6",
+     "f8g8",
+     "d8e8"
+    ],
+    "source": "a5mpO",
+    "explication": "36. Dd8+ Te8 37. Fh6+ Rg8 38. Dxe8#."
+   }
   ]
  },
  {
@@ -3610,6 +4723,50 @@
    "Attraction",
    "Sacrifice",
    "Mat à l'étouffée"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "3q1r2/5p1k/p3p1pp/3p4/1p2nP1Q/1P3R2/PBr3PP/1R5K w - - 4 30",
+    "consigne": "Trait aux Blancs : attire une pièce sur la mauvaise case.",
+    "solution": [
+     "h4h6",
+     "h7h6",
+     "f3h3",
+     "d8h4",
+     "h3h4"
+    ],
+    "source": "OuFaG",
+    "explication": "30. Dxh6+ Rxh6 31. Th3+ Dh4 32. Txh4#."
+   },
+   {
+    "type": "coup",
+    "fen": "6rk/pp3p1p/2r1pPpQ/3p4/3P1R2/2P3KP/PPq5/8 w - - 4 34",
+    "consigne": "Trait aux Blancs : attire une pièce sur la mauvaise case.",
+    "solution": [
+     "h6h7",
+     "h8h7",
+     "f4h4"
+    ],
+    "source": "G9q0o",
+    "explication": "34. Dxh7+ Rxh7 35. Th4#."
+   },
+   {
+    "type": "coup",
+    "fen": "6k1/7p/R3pp2/2Pb2p1/3P2q1/4P3/5QPP/6K1 b - - 2 35",
+    "consigne": "Trait aux Noirs : attire une pièce sur la mauvaise case.",
+    "solution": [
+     "g4d1",
+     "f2f1",
+     "d1f1",
+     "g1f1",
+     "d5c4",
+     "f1f2",
+     "c4a6"
+    ],
+    "source": "D96tN",
+    "explication": "35… Dd1+ 36. Df1 Dxf1+ 37. Rxf1 Fc4+ 38. Rf2 Fxa6."
+   }
   ]
  },
  {
@@ -3722,6 +4879,44 @@
   "termes": [
    "Surcharge",
    "Défenseur"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "2r2rk1/5pbp/pp2p1p1/3nN1q1/P2P4/1P3Q2/1B3PPP/2RR2K1 w - - 7 22",
+    "consigne": "Trait aux Blancs : un défenseur a deux tâches. Trouve-le.",
+    "solution": [
+     "c1c8",
+     "f8c8",
+     "f3f7"
+    ],
+    "source": "ubdQw",
+    "explication": "22. Txc8 Txc8 23. Dxf7+ : le défenseur ne pouvait pas tout garder."
+   },
+   {
+    "type": "coup",
+    "fen": "3rr2k/1p2q1b1/p1p1NQpp/8/P1P5/4P2P/4R1P1/5RK1 w - - 5 30",
+    "consigne": "Trait aux Blancs : un défenseur a deux tâches. Trouve-le.",
+    "solution": [
+     "f6e7",
+     "e8e7",
+     "e6d8"
+    ],
+    "source": "jArsl",
+    "explication": "30. Dxe7 Txe7 31. Cxd8 : le défenseur ne pouvait pas tout garder."
+   },
+   {
+    "type": "coup",
+    "fen": "1n2kb1r/2q2ppp/2p1p3/p3Nb2/3P4/1R3Q2/P1P2PPP/4K2R w Kk - 2 17",
+    "consigne": "Trait aux Blancs : un défenseur a deux tâches. Trouve-le.",
+    "solution": [
+     "b3b8",
+     "c7b8",
+     "f3c6"
+    ],
+    "source": "DTti0",
+    "explication": "17. Txb8+ Dxb8 18. Dxc6+ : le défenseur ne pouvait pas tout garder."
+   }
   ]
  },
  {
@@ -3834,6 +5029,44 @@
   "termes": [
    "Coup intermédiaire",
    "Zwischenzug"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r4rk1/ppp3b1/3p3p/5qp1/4Q3/P1N1P1B1/1PP2PPP/R3K2R b KQ - 0 15",
+    "consigne": "Trait aux Noirs : ne joue pas la reprise automatique.",
+    "solution": [
+     "g7c3",
+     "b2c3",
+     "f5e4"
+    ],
+    "source": "O2F0f",
+    "explication": "15… Fxc3+ 16. bxc3 Dxe4."
+   },
+   {
+    "type": "coup",
+    "fen": "r4rk1/1b2bppp/p1N1pn2/1p2p1B1/5P2/1BNq4/PPP3PP/R4RK1 w - - 0 14",
+    "consigne": "Trait aux Blancs : ne joue pas la reprise automatique.",
+    "solution": [
+     "c6e7",
+     "g8h8",
+     "c2d3"
+    ],
+    "source": "vBGty",
+    "explication": "14. Cxe7+ Rh8 15. cxd3."
+   },
+   {
+    "type": "coup",
+    "fen": "8/4k3/3n4/2pP1p1p/1NN1pP1P/1P2K1P1/8/8 b - - 0 45",
+    "consigne": "Trait aux Noirs : ne joue pas la reprise automatique.",
+    "solution": [
+     "d6c4",
+     "b3c4",
+     "c5b4"
+    ],
+    "source": "s7JT3",
+    "explication": "45… Cxc4+ 46. bxc4 cxb4."
+   }
   ]
  },
  {
@@ -3953,6 +5186,1316 @@
    "Coup candidat",
    "Variante",
    "Calcul"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "1r6/8/2k2p1P/K1P5/2P5/2R3N1/2b2P2/8 b - - 2 45",
+    "consigne": "Trait aux Noirs : mat en deux. Commence par les échecs.",
+    "solution": [
+     "b8a8",
+     "a5b4",
+     "a8a4"
+    ],
+    "source": "4Ft04",
+    "explication": "45… Ta8+ 46. Rb4 Ta4#."
+   },
+   {
+    "type": "coup",
+    "fen": "8/1p1Qb3/p2p1kp1/3Rp3/1q2P3/1Pr5/r1P2P2/N2R2K1 w - - 2 35",
+    "consigne": "Trait aux Blancs : trouve la suite forcée.",
+    "solution": [
+     "d5d6",
+     "e7d6",
+     "d1d6",
+     "b4d6",
+     "d7d6"
+    ],
+    "source": "6toKc",
+    "explication": "35. Txd6+ Fxd6 36. Txd6+ Dxd6 37. Dxd6+."
+   },
+   {
+    "type": "coup",
+    "fen": "8/5k1p/2R2pp1/1Nb5/2n3P1/5P2/PB1r3P/4K3 b - - 6 34",
+    "consigne": "Trait aux Noirs : mat en deux. Commence par les échecs.",
+    "solution": [
+     "c5f2",
+     "e1f1",
+     "c4e3"
+    ],
+    "source": "1O6VQ",
+    "explication": "34… Ff2+ 35. Rf1 Ce3#."
+   }
+  ]
+ },
+ {
+  "id": "attaque-double",
+  "niveau": 3,
+  "titre": "L'attaque double de la dame",
+  "objectif": "Créer deux menaces différentes à la fois.",
+  "explication": [
+   "Une attaque double ne vise pas toujours deux pièces. Menacer un mat et une pièce, ou un mat et une promotion, revient au même : l'adversaire n'a qu'un coup.",
+   "La dame excelle ici, car elle regarde dans huit directions. Cherche ses cases d'où elle donne échec tout en touchant une pièce sans défense.",
+   "Dame et fou, ou dame et cavalier, forment des duos redoutables : l'un menace le mat, l'autre le gain de matériel."
+  ],
+  "demonstration": {
+   "fen": "6k1/5ppp/8/r2p2n1/8/6P1/5PKP/3Q4 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "d1d2",
+     "texte": "La dame vise à la fois la tour a5 et le cavalier g5."
+    },
+    {
+     "coup": "a5a8",
+     "texte": "Les Noirs sauvent la tour."
+    },
+    {
+     "coup": "d2g5",
+     "texte": "Le cavalier tombe : une seule pièce pouvait s'enfuir."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "8/1p3rpk/2p1pq1p/2Pp2P1/pQ4P1/P3P2P/1P2K1R1/2R5 b - - 0 42",
+    "consigne": "Trait aux Noirs : la dame crée deux menaces.",
+    "solution": [
+     "f6f3",
+     "e2d3",
+     "f3g2"
+    ],
+    "source": "fZunQ",
+    "explication": "42… Df3+ 43. Rd3 Dxg2."
+   },
+   {
+    "type": "coup",
+    "fen": "4r3/3bpk2/3q1bpB/1R6/r7/4Q2P/P4PP1/4R1K1 w - - 1 31",
+    "consigne": "Trait aux Blancs : la dame crée deux menaces.",
+    "solution": [
+     "e3b3",
+     "e7e6",
+     "b3a4",
+     "d7b5",
+     "a4b5"
+    ],
+    "source": "tKLBl",
+    "explication": "31. Db3+ e6 32. Dxa4 Fxb5 33. Dxb5."
+   },
+   {
+    "type": "coup",
+    "fen": "r3r1k1/pp4p1/6Qp/8/4q3/1bPN3P/1P2p1P1/R3R2K w - - 2 31",
+    "consigne": "Trait aux Blancs : la dame crée deux menaces.",
+    "solution": [
+     "g6e4",
+     "e8e4",
+     "d3c5",
+     "e4e5",
+     "c5b3"
+    ],
+    "source": "eWPrU",
+    "explication": "31. Dxe4 Txe4 32. Cc5 Te5 33. Cxb3."
+   },
+   {
+    "type": "coup",
+    "fen": "5rk1/1R3pp1/2Q4p/p4q2/8/7P/PP1r1PP1/4R1K1 b - - 3 26",
+    "consigne": "Trait aux Noirs : la dame crée deux menaces.",
+    "solution": [
+     "f5f2",
+     "g1h2",
+     "f2e1"
+    ],
+    "source": "RYy4e",
+    "explication": "26… Dxf2+ 27. Rh2 Dxe1."
+   },
+   {
+    "type": "coup",
+    "fen": "6k1/pp3pp1/4P3/4P1Pp/5P1N/P2Q4/1P3RK1/q6r b - - 0 31",
+    "consigne": "Trait aux Noirs : la dame crée deux menaces.",
+    "solution": [
+     "a1g1",
+     "g2f3",
+     "h1h3",
+     "f3e4",
+     "h3d3"
+    ],
+    "source": "w0RAm",
+    "explication": "31… Dg1+ 32. Rf3 Th3+ 33. Re4 Txd3."
+   },
+   {
+    "type": "coup",
+    "fen": "5rk1/pp4pp/5q2/1PPp4/5p2/P4P2/3BQP1P/1R4K1 b - - 1 25",
+    "consigne": "Trait aux Noirs : la dame crée deux menaces.",
+    "solution": [
+     "f6g6",
+     "g1h1",
+     "g6b1"
+    ],
+    "source": "4ha0g",
+    "explication": "25… Dg6+ 26. Rh1 Dxb1+."
+   }
+  ],
+  "erreurFrequente": "Oublier que l'adversaire peut parer les deux menaces d'un seul coup, souvent par un échec.",
+  "recapitulatif": [
+   "Deux menaces, un seul coup pour répondre.",
+   "Mat et pièce : le duo classique.",
+   "Vérifie les échecs adverses."
+  ],
+  "termes": [
+   "Attaque double",
+   "Menace"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r4rk1/p1p2ppp/2p2nb1/2Np4/4q1P1/1P2P2P/PBP2P2/R2QKR2 b Q - 1 15",
+    "consigne": "Trait aux Noirs : la dame crée deux menaces.",
+    "solution": [
+     "e4b4",
+     "d1d2",
+     "b4c5"
+    ],
+    "source": "464LD",
+    "explication": "15… Db4+ 16. Dd2 Dxc5."
+   },
+   {
+    "type": "coup",
+    "fen": "5rk1/1pR2ppp/8/p7/8/2P5/2qBQ1PP/6K1 b - - 1 27",
+    "consigne": "Trait aux Noirs : la dame crée deux menaces.",
+    "solution": [
+     "c2b1",
+     "d2e1",
+     "b1b6",
+     "e1f2",
+     "b6c7"
+    ],
+    "source": "aLk3m",
+    "explication": "27… Db1+ 28. Fe1 Db6+ 29. Ff2 Dxc7."
+   },
+   {
+    "type": "coup",
+    "fen": "3Q4/5qk1/p5p1/1p3p1p/8/1PPp1N2/P4PPP/3RK2R b K - 0 34",
+    "consigne": "Trait aux Noirs : la dame crée deux menaces.",
+    "solution": [
+     "f7e6",
+     "e1f1",
+     "e6e2",
+     "f1g1",
+     "e2d1",
+     "f3e1",
+     "d1e1"
+    ],
+    "source": "4THDD",
+    "explication": "34… De6+ 35. Rf1 De2+ 36. Rg1 Dxd1+ 37. Ce1 Dxe1#."
+   }
+  ]
+ },
+ {
+  "id": "eliminer-defenseur",
+  "niveau": 3,
+  "titre": "Éliminer le défenseur",
+  "objectif": "Prendre la pièce qui tient tout.",
+  "explication": [
+   "Une pièce ou une case importante n'est souvent gardée que par un seul défenseur. Le supprimer fait tomber le reste.",
+   "La méthode directe est de le prendre, même au prix d'un petit sacrifice. On peut aussi l'échanger ou l'attaquer pour le chasser.",
+   "Demande-toi : « Qui protège cette case ? » puis « Que se passe-t-il si cette pièce disparaît ? »"
+  ],
+  "demonstration": {
+   "fen": "r2qk2r/ppp2ppp/2n5/3pp3/8/2P2B2/PP3PPP/R2QK2R w KQkq - 0 1",
+   "etapes": [
+    {
+     "coup": "f3d5",
+     "texte": "Le fou prend le pion et vise le cavalier c6."
+    },
+    {
+     "coup": "e8g8",
+     "texte": "Les Noirs mettent leur roi à l'abri."
+    },
+    {
+     "coup": "d5c6",
+     "texte": "Le cavalier gardait e5 : le voilà éliminé."
+    },
+    {
+     "coup": "b7c6",
+     "texte": "Les Noirs reprennent, avec une structure abîmée."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "2kr1r2/pp2b2p/1q1p1np1/2pPp1B1/4N3/5Q2/PPP2PPP/1K1R3R b - - 4 20",
+    "consigne": "Trait aux Noirs : supprime la pièce qui défend.",
+    "solution": [
+     "f6e4",
+     "f3e4",
+     "e7g5"
+    ],
+    "source": "dnnE4",
+    "explication": "20… Cxe4 21. Dxe4 Fxg5."
+   },
+   {
+    "type": "coup",
+    "fen": "r3r1k1/1p3ppp/p1qb1n2/2p5/3p1P2/P2P1Q1P/1PPBN1P1/R4RK1 b - - 1 19",
+    "consigne": "Trait aux Noirs : supprime la pièce qui défend.",
+    "solution": [
+     "c6f3",
+     "f1f3",
+     "e8e2"
+    ],
+    "source": "jFynC",
+    "explication": "19… Dxf3 20. Txf3 Txe2."
+   },
+   {
+    "type": "coup",
+    "fen": "4r3/1p3k2/2pp1pn1/pPb5/P3PB2/2q2Q2/3R1PP1/3R2K1 b - - 3 34",
+    "consigne": "Trait aux Noirs : supprime la pièce qui défend.",
+    "solution": [
+     "c3f3",
+     "g2f3",
+     "g6f4"
+    ],
+    "source": "9PRCB",
+    "explication": "34… Dxf3 35. gxf3 Cxf4."
+   },
+   {
+    "type": "coup",
+    "fen": "r6k/1bp4p/p2p2p1/P1p2rq1/5R2/1B4QP/RPP1N1P1/7K b - - 2 23",
+    "consigne": "Trait aux Noirs : supprime la pièce qui défend.",
+    "solution": [
+     "g5g3",
+     "e2g3",
+     "f5f4"
+    ],
+    "source": "JnwbM",
+    "explication": "23… Dxg3 24. Cxg3 Txf4."
+   },
+   {
+    "type": "coup",
+    "fen": "r2q2nk/pp1b1R1p/3p2p1/1N1Pp2n/B3P3/2Q4P/PP3PP1/6K1 w - - 5 25",
+    "consigne": "Trait aux Blancs : supprime la pièce qui défend.",
+    "solution": [
+     "b5d6",
+     "d7a4",
+     "c3e5"
+    ],
+    "source": "nFynh",
+    "explication": "25. Cxd6 Fxa4 26. Dxe5+."
+   },
+   {
+    "type": "coup",
+    "fen": "r1bq2k1/pp4bp/1n1p2p1/3P1pN1/2P1rB2/1P6/P3B1PP/2RQ1RK1 b - - 1 17",
+    "consigne": "Trait aux Noirs : supprime la pièce qui défend.",
+    "solution": [
+     "e4f4",
+     "f1f4",
+     "d8g5"
+    ],
+    "source": "BjTbw",
+    "explication": "17… Txf4 18. Txf4 Dxg5."
+   }
+  ],
+  "erreurFrequente": "Prendre le défenseur sans compter : vérifie que ce que tu gagnes ensuite dépasse ce que tu donnes.",
+  "recapitulatif": [
+   "Cherche l'unique défenseur.",
+   "Prends-le, échange-le ou chasse-le.",
+   "Compte jusqu'au bout."
+  ],
+  "termes": [
+   "Défenseur",
+   "Surcharge"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r5k1/ppp1b1pp/2N1p3/3n4/5r2/2N4P/PP3PP1/R2R2K1 w - - 0 17",
+    "consigne": "Trait aux Blancs : supprime la pièce qui défend.",
+    "solution": [
+     "c3d5",
+     "e6d5",
+     "c6e7"
+    ],
+    "source": "IE8gd",
+    "explication": "17. Cxd5 exd5 18. Cxe7+."
+   },
+   {
+    "type": "coup",
+    "fen": "3r3r/pp2k1pp/1bp1p3/4n3/4N3/PP2P3/2PB2PP/R4RK1 b - - 0 17",
+    "consigne": "Trait aux Noirs : supprime la pièce qui défend.",
+    "solution": [
+     "d8d2",
+     "e4d2",
+     "b6e3",
+     "g1h1",
+     "e3d2"
+    ],
+    "source": "Z6tMU",
+    "explication": "17… Txd2 18. Cxd2 Fxe3+ 19. Rh1 Fxd2."
+   },
+   {
+    "type": "coup",
+    "fen": "r3kb1r/ppp2ppp/4p3/1N1nN3/8/4B3/PPP3bP/2KRR3 w kq - 2 14",
+    "consigne": "Trait aux Blancs : supprime la pièce qui défend.",
+    "solution": [
+     "d1d5",
+     "g2d5",
+     "b5c7"
+    ],
+    "source": "kOZgb",
+    "explication": "14. Txd5 Fxd5 15. Cxc7+."
+   }
+  ]
+ },
+ {
+  "id": "rayon-x",
+  "niveau": 3,
+  "titre": "Le rayon X",
+  "objectif": "Agir à travers une pièce.",
+  "explication": [
+   "Une tour, un fou ou une dame garde son influence derrière la première pièce rencontrée. On parle de rayon X : la case derrière sera touchée dès que la ligne s'ouvrira.",
+   "C'est utile en attaque : deux tours sur la même colonne valent mieux qu'une, même si une pièce adverse les sépare. C'est aussi une défense : ta tour peut protéger une case à travers une tour adverse.",
+   "Quand tu comptes les attaquants d'une case, ajoute toujours les pièces placées derrière."
+  ],
+  "demonstration": {
+   "fen": "3r2k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "d2d8",
+     "texte": "La première tour prend : la seconde regarde à travers elle, mat."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "8/2p1Q2p/p5pk/1p4q1/2nP3b/P7/1PP5/1K5R w - - 7 37",
+    "consigne": "Trait aux Blancs : compte aussi les pièces placées derrière.",
+    "solution": [
+     "h1h4",
+     "g5h4",
+     "e7h4"
+    ],
+    "source": "1kJK0",
+    "explication": "37. Txh4+ Dxh4 38. Dxh4+."
+   },
+   {
+    "type": "coup",
+    "fen": "Q1q3k1/5pp1/7p/8/8/1n5P/2r2PP1/3R2K1 w - - 1 40",
+    "consigne": "Trait aux Blancs : compte aussi les pièces placées derrière.",
+    "solution": [
+     "d1d8",
+     "c8d8",
+     "a8d8"
+    ],
+    "source": "u82vF",
+    "explication": "40. Td8+ Dxd8 41. Dxd8+."
+   },
+   {
+    "type": "coup",
+    "fen": "5r1k/1p4pp/p1pQP1p1/8/2p3P1/3Pqr1P/PPP2RK1/1R6 w - - 0 28",
+    "consigne": "Trait aux Blancs : compte aussi les pièces placées derrière.",
+    "solution": [
+     "d6f8",
+     "f3f8",
+     "f2f8"
+    ],
+    "source": "677LL",
+    "explication": "28. Dxf8+ Txf8 29. Txf8#."
+   },
+   {
+    "type": "coup",
+    "fen": "r1r3k1/1p4pp/1qbQP3/4P3/Pp1N4/8/1P4PP/R4RK1 b - - 6 25",
+    "consigne": "Trait aux Noirs : compte aussi les pièces placées derrière.",
+    "solution": [
+     "c8d8",
+     "a4a5",
+     "b6d4",
+     "d6d4",
+     "d8d4"
+    ],
+    "source": "baJZG",
+    "explication": "25… Td8 26. a5 Dxd4+ 27. Dxd4 Txd4."
+   },
+   {
+    "type": "coup",
+    "fen": "8/6rk/8/2pb3p/p2P2q1/2P5/1P2Q2R/5K2 w - - 0 41",
+    "consigne": "Trait aux Blancs : compte aussi les pièces placées derrière.",
+    "solution": [
+     "h2h5",
+     "g4h5",
+     "e2h5"
+    ],
+    "source": "ZVHYr",
+    "explication": "41. Txh5+ Dxh5 42. Dxh5+."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Sur une colonne, dans l'ordre : ta tour, une tour adverse, ton pion. Ton pion est-il défendu par ta tour ?",
+    "choix": [
+     "Oui, à travers la tour adverse",
+     "Non, la ligne est bouchée"
+    ],
+    "bonne": 0,
+    "explication": "Si la tour adverse prend le pion, ta tour reprend : elle défendait à travers."
+   }
+  ],
+  "erreurFrequente": "Compter seulement les attaquants visibles et mal juger un échange.",
+  "recapitulatif": [
+   "L'influence continue derrière la première pièce.",
+   "Double tes pièces sur la même ligne.",
+   "Compte attaquants et défenseurs cachés."
+  ],
+  "termes": [
+   "Rayon X",
+   "Batterie",
+   "Doubler les tours"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "6k1/5ppp/b3p3/p7/2rq4/1Q5P/P4PP1/2R3K1 w - - 0 26",
+    "consigne": "Trait aux Blancs : compte aussi les pièces placées derrière.",
+    "solution": [
+     "b3b8",
+     "a6c8",
+     "b8c8",
+     "c4c8",
+     "c1c8",
+     "d4d8",
+     "c8d8"
+    ],
+    "source": "ET2H1",
+    "explication": "26. Db8+ Fc8 27. Dxc8+ Txc8 28. Txc8+ Dd8 29. Txd8#."
+   },
+   {
+    "type": "coup",
+    "fen": "4r1k1/2Q2p1p/p1p1b1p1/1p6/8/4R3/P4PPP/2q1NK1R b - - 0 23",
+    "consigne": "Trait aux Noirs : compte aussi les pièces placées derrière.",
+    "solution": [
+     "e6c4",
+     "f1g1",
+     "c1e1",
+     "e3e1",
+     "e8e1"
+    ],
+    "source": "aEeza",
+    "explication": "23… Fc4+ 24. Rg1 Dxe1+ 25. Txe1 Txe1#."
+   },
+   {
+    "type": "coup",
+    "fen": "5r1k/R6p/3Q2p1/8/4q3/8/5rPP/5RK1 w - - 0 28",
+    "consigne": "Trait aux Blancs : compte aussi les pièces placées derrière.",
+    "solution": [
+     "d6f8",
+     "f2f8",
+     "f1f8"
+    ],
+    "source": "NE2iJ",
+    "explication": "28. Dxf8+ Txf8 29. Txf8#."
+   }
+  ]
+ },
+ {
+  "id": "interference",
+  "niveau": 3,
+  "titre": "L'interférence",
+  "objectif": "Couper la ligne d'un défenseur.",
+  "explication": [
+   "Tours, fous et dames défendent à distance. Pose une pièce sur leur ligne, et la défense disparaît : c'est l'interférence.",
+   "Le coup est souvent un sacrifice : l'adversaire doit choisir entre prendre la pièce et garder son défenseur.",
+   "Repère les pièces adverses qui défendent de loin, puis les cases entre elles et ce qu'elles gardent."
+  ],
+  "demonstration": {
+   "fen": "3r2k1/5ppp/8/8/3B4/8/r4PPP/1Q4K1 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "b1a2",
+     "texte": "La tour a2 n'était pas défendue : vérifie toujours le plus simple d'abord."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "5R2/p2R2p1/5r1k/5P2/P7/5K2/8/6r1 w - - 12 50",
+    "consigne": "Trait aux Blancs : coupe la ligne du défenseur.",
+    "solution": [
+     "f8h8",
+     "h6g5",
+     "d7g7",
+     "g5f5",
+     "g7g1"
+    ],
+    "source": "dcPI5",
+    "explication": "50. Th8+ Rg5 51. Txg7+ Rxf5 52. Txg1."
+   },
+   {
+    "type": "coup",
+    "fen": "rnbqr1k1/ppp4p/3b1ppQ/3pN1B1/3P4/2PB4/P1P2PPP/R3K2R w KQ - 0 11",
+    "consigne": "Trait aux Blancs : coupe la ligne du défenseur.",
+    "solution": [
+     "d3g6",
+     "e8e7",
+     "g5f6"
+    ],
+    "source": "MF5Nm",
+    "explication": "11. Fxg6 Te7 12. Fxf6."
+   },
+   {
+    "type": "coup",
+    "fen": "6k1/5pp1/2n2n1p/p2q4/4p3/3PB3/r1PQ1PPP/4NRK1 w - - 0 24",
+    "consigne": "Trait aux Blancs : coupe la ligne du défenseur.",
+    "solution": [
+     "c2c4",
+     "d5d6",
+     "d2a2"
+    ],
+    "source": "vX9ew",
+    "explication": "24. c4 Dd6 25. Dxa2."
+   },
+   {
+    "type": "coup",
+    "fen": "rnb1k2r/pp3ppp/1q2pn2/1Nb5/N3P3/8/PPP2PPP/R1BQKB1R b KQkq - 3 8",
+    "consigne": "Trait aux Noirs : coupe la ligne du défenseur.",
+    "solution": [
+     "c5f2",
+     "e1e2",
+     "b6b5"
+    ],
+    "source": "Iyec7",
+    "explication": "8… Fxf2+ 9. Re2 Dxb5+."
+   },
+   {
+    "type": "coup",
+    "fen": "r7/6k1/p1pN2n1/2Bnr1R1/2B2p2/2P5/P6K/6R1 b - - 1 35",
+    "consigne": "Trait aux Noirs : coupe la ligne du défenseur.",
+    "solution": [
+     "a8h8",
+     "h2g2",
+     "e5g5"
+    ],
+    "source": "4BNF8",
+    "explication": "35… Th8+ 36. Rg2 Txg5+."
+   },
+   {
+    "type": "coup",
+    "fen": "5k2/1q3pr1/4pP1P/p2p3R/2nP2p1/8/P1P5/4K3 w - - 0 37",
+    "consigne": "Trait aux Blancs : coupe la ligne du défenseur.",
+    "solution": [
+     "h6g7",
+     "f8e8",
+     "g7g8q",
+     "e8d7",
+     "g8f7"
+    ],
+    "source": "FOty4",
+    "explication": "37. hxg7+ Re8 38. g8=D+ Rd7 39. Dxf7+."
+   }
+  ],
+  "erreurFrequente": "Chercher une interférence compliquée alors qu'une prise simple gagne déjà.",
+  "recapitulatif": [
+   "Défense à distance : elle se coupe.",
+   "La pièce interposée est souvent un sacrifice.",
+   "Commence toujours par les coups simples."
+  ],
+  "termes": [
+   "Interférence",
+   "Sacrifice"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r2q1rk1/1b2bppp/pn2p3/1p6/3PPB2/3B1P2/2Q1N1PP/R4RK1 w - - 5 18",
+    "consigne": "Trait aux Blancs : coupe la ligne du défenseur.",
+    "solution": [
+     "f4c7",
+     "d8d7",
+     "c7b6"
+    ],
+    "source": "FvtWG",
+    "explication": "18. Fc7 Dd7 19. Fxb6."
+   },
+   {
+    "type": "coup",
+    "fen": "Qn1qkb1r/p3pp1p/1p4p1/1b2P3/8/8/PPP2PPP/R1B1K1NR b KQk - 0 11",
+    "consigne": "Trait aux Noirs : coupe la ligne du défenseur.",
+    "solution": [
+     "b5c6",
+     "a8a7",
+     "c6g2"
+    ],
+    "source": "yhszh",
+    "explication": "11… Fc6 12. Dxa7 Fxg2."
+   },
+   {
+    "type": "coup",
+    "fen": "8/pp3pNp/3r4/4B3/4kP2/P5K1/1P5P/8 b - - 6 33",
+    "consigne": "Trait aux Noirs : coupe la ligne du défenseur.",
+    "solution": [
+     "d6g6",
+     "g3h4",
+     "f7f6",
+     "e5c3",
+     "g6g7"
+    ],
+    "source": "N7sj8",
+    "explication": "33… Tg6+ 34. Rh4 f6 35. Fc3 Txg7."
+   }
+  ]
+ },
+ {
+  "id": "coup-calme",
+  "niveau": 3,
+  "titre": "Le coup calme",
+  "objectif": "Trouver le coup fort qui ne prend rien.",
+  "explication": [
+   "Au milieu d'une combinaison, le meilleur coup n'est pas toujours un échec ou une prise. Un coup calme prépare une menace que l'adversaire ne peut plus parer.",
+   "On le trouve en se demandant : « Que se passerait-il si j'avais deux coups de suite ? » Si le second gagne, cherche comment le menacer.",
+   "Avant de le jouer, vérifie que l'adversaire n'a pas d'échec gênant : ton coup calme lui laisse un temps."
+  ],
+  "demonstration": {
+   "fen": "6k1/5ppp/8/8/8/8/1R3PPP/6K1 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "g2g3",
+     "texte": "Un coup d'apparence modeste : le roi a une case, plus de mat du couloir."
+    },
+    {
+     "coup": "g7g6",
+     "texte": "Les Noirs font de même."
+    },
+    {
+     "coup": "b2b8",
+     "texte": "La tour entre maintenant sans danger pour son propre roi."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "8/8/5pK1/2k1pP2/4B3/8/1p6/8 b - - 2 46",
+    "consigne": "Trait aux Noirs : ni échec, ni prise. Trouve le coup fort.",
+    "solution": [
+     "c5d4",
+     "e4b1",
+     "e5e4",
+     "g6f6",
+     "e4e3",
+     "f6g7",
+     "e3e2",
+     "f5f6",
+     "e2e1q"
+    ],
+    "source": "RPrQZ",
+    "explication": "46… Rd4 47. Fb1 e4 48. Rxf6 e3 49. Rg7 e2 50. f6 e1=D."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/8/2p5/P1N3K1/1k2b3/8/8 w - - 0 55",
+    "consigne": "Trait aux Blancs : ni échec, ni prise. Trouve le coup fort.",
+    "solution": [
+     "a4a5",
+     "b3c4",
+     "a5a6",
+     "c4b3",
+     "a6a7",
+     "c5c4",
+     "a7a8q"
+    ],
+    "source": "JbfC5",
+    "explication": "55. a5 Rxc4 56. a6 Rb3 57. a7 c4 58. a8=D."
+   },
+   {
+    "type": "coup",
+    "fen": "1Q6/6pk/7p/2Np1p1b/P1pPpP2/4P1PP/3Q3K/5q2 b - - 0 45",
+    "consigne": "Trait aux Noirs : ni échec, ni prise. Trouve le coup fort.",
+    "solution": [
+     "h5f3",
+     "b8b1",
+     "f1b1"
+    ],
+    "source": "oOtn1",
+    "explication": "45… Ff3 46. Db1 Dxb1."
+   },
+   {
+    "type": "coup",
+    "fen": "1k4r1/1p3q1p/p2RQp2/5P2/8/8/1PP4P/7K b - - 5 37",
+    "consigne": "Trait aux Noirs : ni échec, ni prise. Trouve le coup fort.",
+    "solution": [
+     "f7g7",
+     "e6g8",
+     "g7g8"
+    ],
+    "source": "I5zep",
+    "explication": "37… Dg7 38. Dxg8+ Dxg8."
+   },
+   {
+    "type": "coup",
+    "fen": "2r1br1k/7P/4p3/3pP3/5P2/1q1B2Q1/1PP5/2KR4 w - - 0 30",
+    "consigne": "Trait aux Blancs : ni échec, ni prise. Trouve le coup fort.",
+    "solution": [
+     "d1g1",
+     "c8c2",
+     "d3c2",
+     "b3g3",
+     "g1g3"
+    ],
+    "source": "fcSbE",
+    "explication": "30. Tg1 Txc2+ 31. Fxc2 Dxg3 32. Txg3."
+   },
+   {
+    "type": "coup",
+    "fen": "4rrk1/ppp5/3b1n1Q/4p3/3pP1q1/3P1N2/PPP3PP/R4R1K w - - 5 21",
+    "consigne": "Trait aux Blancs : ni échec, ni prise. Trouve le coup fort.",
+    "solution": [
+     "f3g5",
+     "g4h5",
+     "f1f6",
+     "h5h6",
+     "f6h6"
+    ],
+    "source": "1Jz8f",
+    "explication": "21. Cg5 Dh5 22. Txf6 Dxh6 23. Txh6."
+   }
+  ],
+  "erreurFrequente": "Ne calculer que les échecs et les prises.",
+  "recapitulatif": [
+   "Deux coups de suite : lequel gagnerait ?",
+   "Prépare la menace imparable.",
+   "Vérifie les échecs adverses."
+  ],
+  "termes": [
+   "Coup calme",
+   "Menace"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "5k2/p5p1/1p2p1K1/3pP3/7P/1P4P1/3P4/8 b - - 0 45",
+    "consigne": "Trait aux Noirs : ni échec, ni prise. Trouve le coup fort.",
+    "solution": [
+     "a7a5",
+     "h4h5",
+     "b6b5",
+     "h5h6",
+     "g7h6"
+    ],
+    "source": "atbCt",
+    "explication": "45… a5 46. h5 b5 47. h6 gxh6."
+   },
+   {
+    "type": "coup",
+    "fen": "8/1r3pk1/3RpR1p/3p2pP/p2P2N1/4P1P1/6PK/r7 b - - 3 36",
+    "consigne": "Trait aux Noirs : ni échec, ni prise. Trouve le coup fort.",
+    "solution": [
+     "b7b1",
+     "f6f7",
+     "g7f7"
+    ],
+    "source": "toRX7",
+    "explication": "36… Tbb1 37. Txf7+ Rxf7."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/8/p7/5pP1/1k1K4/8/8 w - - 0 66",
+    "consigne": "Trait aux Blancs : ni échec, ni prise. Trouve le coup fort.",
+    "solution": [
+     "g4g5",
+     "f4f3",
+     "g5g6",
+     "f3f2",
+     "d3e2",
+     "a5a4",
+     "g6g7",
+     "a4a3",
+     "g7g8q"
+    ],
+    "source": "lQVXP",
+    "explication": "66. g5 f3 67. g6 f2 68. Re2 a4 69. g7 a3 70. g8=D+."
+   }
+  ]
+ },
+ {
+  "id": "combinaison",
+  "niveau": 3,
+  "titre": "Construire une combinaison",
+  "objectif": "Enchaîner plusieurs motifs.",
+  "explication": [
+   "Une combinaison est une suite forcée, souvent ouverte par un sacrifice, qui assemble des motifs connus : attirer, dévier, clouer, puis mater ou gagner.",
+   "Pars du but. Imagine la position gagnante, puis cherche ce qui empêche d'y arriver et comment le retirer.",
+   "Chaque coup doit forcer la réponse : échecs, prises, menaces directes. Dès que l'adversaire a le choix, calcule chaque branche."
+  ],
+  "demonstration": {
+   "fen": "6k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "e2e8",
+     "texte": "La dame entre sur la dernière rangée, soutenue par la tour : mat."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "Q4bk1/5p2/2Q2Pp1/7p/1p6/1P5P/3q2PK/2q5 w - - 0 47",
+    "consigne": "Trait aux Blancs : un sacrifice ouvre la combinaison.",
+    "solution": [
+     "a8f8",
+     "g8f8",
+     "c6a8",
+     "c1c8",
+     "a8c8",
+     "d2d8",
+     "c8d8"
+    ],
+    "source": "rFsA7",
+    "explication": "47. Dxf8+ Rxf8 48. Da8+ Dc8 49. Dxc8+ Dd8 50. Dxd8#."
+   },
+   {
+    "type": "coup",
+    "fen": "1b6/3k1p2/8/3p2Pp/2p1rP2/2P1BK1P/8/6R1 b - - 0 30",
+    "consigne": "Trait aux Noirs : un sacrifice ouvre la combinaison.",
+    "solution": [
+     "e4e3",
+     "f3e3",
+     "b8a7",
+     "e3d2",
+     "a7g1"
+    ],
+    "source": "8YXYc",
+    "explication": "30… Txe3+ 31. Rxe3 Fa7+ 32. Rd2 Fxg1."
+   },
+   {
+    "type": "coup",
+    "fen": "2Q5/5rkp/2Pp2p1/q1r1p1P1/4P3/1K3P2/1R6/7R w - - 9 40",
+    "consigne": "Trait aux Blancs : un sacrifice ouvre la combinaison.",
+    "solution": [
+     "h1h7",
+     "g7h7",
+     "b2h2",
+     "h7g7",
+     "c8h8"
+    ],
+    "source": "S3ztt",
+    "explication": "40. Txh7+ Rxh7 41. Th2+ Rg7 42. Dh8#."
+   },
+   {
+    "type": "coup",
+    "fen": "4r1k1/2p2p2/1p2q1p1/p2b3p/4N2P/1P3PP1/P4K2/2RQ4 w - - 0 26",
+    "consigne": "Trait aux Blancs : un sacrifice ouvre la combinaison.",
+    "solution": [
+     "d1d5",
+     "e6d5",
+     "e4f6",
+     "g8g7",
+     "f6d5"
+    ],
+    "source": "nCjZa",
+    "explication": "26. Dxd5 Dxd5 27. Cf6+ Rg7 28. Cxd5."
+   },
+   {
+    "type": "coup",
+    "fen": "r7/1pkrQ1p1/p1p1p3/4P1p1/2P5/1q1B1P1P/3R1KP1/8 w - - 8 34",
+    "consigne": "Trait aux Blancs : un sacrifice ouvre la combinaison.",
+    "solution": [
+     "e7d7",
+     "c7d7",
+     "d3c2",
+     "d7c7",
+     "c2b3"
+    ],
+    "source": "NT0hb",
+    "explication": "34. Dxd7+ Rxd7 35. Fc2+ Rc7 36. Fxb3."
+   },
+   {
+    "type": "coup",
+    "fen": "r4r1k/ppp2Bpp/2n1b3/2b1p2Q/3qP3/2N5/PPPB2P1/R3KR2 w Q - 5 14",
+    "consigne": "Trait aux Blancs : un sacrifice ouvre la combinaison.",
+    "solution": [
+     "h5h7",
+     "h8h7",
+     "f1h1",
+     "e6h3",
+     "h1h3"
+    ],
+    "source": "X5l7u",
+    "explication": "14. Dxh7+ Rxh7 15. Th1+ Fh3 16. Txh3#."
+   }
+  ],
+  "erreurFrequente": "Jouer le sacrifice parce qu'il est beau, sans avoir vu la fin.",
+  "recapitulatif": [
+   "Pars de la position finale.",
+   "Des coups forcés seulement.",
+   "Calcule toutes les réponses."
+  ],
+  "termes": [
+   "Combinaison",
+   "Sacrifice",
+   "Calcul"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "3r2k1/1QR2p1p/5rp1/p7/1P1q4/8/5PPP/5RK1 b - - 0 31",
+    "consigne": "Trait aux Noirs : un sacrifice ouvre la combinaison.",
+    "solution": [
+     "d4f2",
+     "f1f2",
+     "d8d1",
+     "f2f1",
+     "d1f1"
+    ],
+    "source": "w2J7m",
+    "explication": "31… Dxf2+ 32. Txf2 Td1+ 33. Tf1 Tdxf1#."
+   },
+   {
+    "type": "coup",
+    "fen": "4r2r/1kpp1p1p/1p6/p7/P3q3/1R6/2P2QPP/1R5K w - - 0 26",
+    "consigne": "Trait aux Blancs : un sacrifice ouvre la combinaison.",
+    "solution": [
+     "b3b6",
+     "c7b6",
+     "f2b6",
+     "b7c8",
+     "b6b8"
+    ],
+    "source": "8t5Dv",
+    "explication": "26. Txb6+ cxb6 27. Dxb6+ Rc8 28. Db8#."
+   },
+   {
+    "type": "coup",
+    "fen": "2r3rk/2q3p1/p3pp1p/1p1bP3/3p1Q1R/2bB3P/2P2PP1/5RK1 w - - 0 32",
+    "consigne": "Trait aux Blancs : un sacrifice ouvre la combinaison.",
+    "solution": [
+     "h4h6",
+     "g7h6",
+     "f4h6",
+     "c7h7",
+     "h6h7"
+    ],
+    "source": "52VfV",
+    "explication": "32. Txh6+ gxh6 33. Dxh6+ Dh7 34. Dxh7#."
+   }
+  ]
+ },
+ {
+  "id": "point-f7",
+  "niveau": 3,
+  "titre": "Le point f7",
+  "objectif": "Exploiter la case la plus fragile du début de partie.",
+  "explication": [
+   "Au départ, f7 et f2 ne sont défendus que par le roi. C'est la cible naturelle des attaques rapides.",
+   "Fou en c4, cavalier en g5, dame en h5 ou b3 : dès que deux pièces visent f7, cherche un sacrifice ou une fourchette.",
+   "Pour te protéger : développe le cavalier en f6, roque vite, et ne laisse pas l'attaquant s'installer en g5 sans réponse."
+  ],
+  "demonstration": {
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+   "etapes": [
+    {
+     "coup": "d7d5",
+     "texte": "La meilleure défense : le fou c4 est coupé de f7."
+    },
+    {
+     "coup": "e4d5",
+     "texte": "Les Blancs prennent."
+    },
+    {
+     "coup": "c6a5",
+     "texte": "Les Noirs attaquent le fou, au lieu de reprendre en d5."
+    },
+    {
+     "coup": "c4b5",
+     "texte": "Échec : les Blancs gardent leur pion."
+    },
+    {
+     "coup": "c7c6",
+     "texte": "Les Noirs gagnent du temps pour l'initiative."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "r1b1kb1r/ppqp1ppp/7B/4p2Q/2B1P3/3P4/PP1K1PPP/n5NR w kq - 0 10",
+    "consigne": "Trait aux Blancs : la case à côté du roi est fragile.",
+    "solution": [
+     "h5f7",
+     "e8d8",
+     "h6g5",
+     "f8e7",
+     "g5e7"
+    ],
+    "source": "1pFRg",
+    "explication": "10. Dxf7+ Rd8 11. Fg5+ Fe7 12. Fxe7#."
+   },
+   {
+    "type": "coup",
+    "fen": "6k1/p4pp1/2P4p/3P4/2Q3nq/8/5PP1/2R1K3 b - - 0 36",
+    "consigne": "Trait aux Noirs : la case à côté du roi est fragile.",
+    "solution": [
+     "h4f2",
+     "e1d1",
+     "g4e3"
+    ],
+    "source": "pHFE5",
+    "explication": "36… Dxf2+ 37. Rd1 Ce3#."
+   },
+   {
+    "type": "coup",
+    "fen": "4k3/1p3pp1/p2q2bp/2pB4/P7/2P4P/6P1/3Q3K w - - 0 34",
+    "consigne": "Trait aux Blancs : la case à côté du roi est fragile.",
+    "solution": [
+     "d5f7",
+     "e8e7",
+     "d1d6",
+     "e7d6",
+     "f7g6"
+    ],
+    "source": "F1wXA",
+    "explication": "34. Fxf7+ Re7 35. Dxd6+ Rxd6 36. Fxg6."
+   },
+   {
+    "type": "coup",
+    "fen": "rnbqk1nr/pp2ppbp/6p1/3B4/4P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 7",
+    "consigne": "Trait aux Blancs : la case à côté du roi est fragile.",
+    "solution": [
+     "d5f7",
+     "e8f7",
+     "d1d8"
+    ],
+    "source": "blyH9",
+    "explication": "7. Fxf7+ Rxf7 8. Dxd8."
+   },
+   {
+    "type": "coup",
+    "fen": "r2qkb1r/ppp2ppp/3p4/3BN3/3pP3/8/PPP2PPP/R1Bb1RK1 w kq - 0 10",
+    "consigne": "Trait aux Blancs : la case à côté du roi est fragile.",
+    "solution": [
+     "d5f7",
+     "e8e7",
+     "c1g5"
+    ],
+    "source": "Wwpn8",
+    "explication": "10. Fxf7+ Re7 11. Fg5#."
+   },
+   {
+    "type": "coup",
+    "fen": "r2qkbnr/ppp2ppp/6b1/6N1/2BPp3/1QN5/PP3PPP/R1n2K1R w kq - 0 11",
+    "consigne": "Trait aux Blancs : la case à côté du roi est fragile.",
+    "solution": [
+     "c4f7",
+     "g6f7",
+     "b3f7"
+    ],
+    "source": "81YKT",
+    "explication": "11. Fxf7+ Fxf7 12. Dxf7#."
+   }
+  ],
+  "erreurFrequente": "Échanger deux pièces en f7 contre la tour et le pion : au début, deux pièces valent mieux.",
+  "recapitulatif": [
+   "f2 et f7 : gardés par le seul roi.",
+   "Deux attaquants : cherche le sacrifice.",
+   "Roque vite pour t'en protéger."
+  ],
+  "termes": [
+   "Sacrifice",
+   "Développement"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "rnbqk2r/pp3ppp/4p3/2b5/8/2P3P1/P3PPBP/R1BQK1NR b KQkq - 0 8",
+    "consigne": "Trait aux Noirs : la case à côté du roi est fragile.",
+    "solution": [
+     "c5f2",
+     "e1f2",
+     "d8d1"
+    ],
+    "source": "mVbT7",
+    "explication": "8… Fxf2+ 9. Rxf2 Dxd1."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b1k3/pp3p1Q/1qn1p3/1B1pB3/8/2N5/PPP2NrP/R3K2R b KQq - 0 13",
+    "consigne": "Trait aux Noirs : la case à côté du roi est fragile.",
+    "solution": [
+     "b6f2",
+     "e1d1",
+     "f2d2"
+    ],
+    "source": "cEAYt",
+    "explication": "13… Dxf2+ 14. Rd1 Dd2#."
+   },
+   {
+    "type": "coup",
+    "fen": "rnb2k2/ppp2B1Q/3p1qp1/2b1p3/4P3/8/PPPP1PPP/R1B1K2R b KQ - 0 11",
+    "consigne": "Trait aux Noirs : la case à côté du roi est fragile.",
+    "solution": [
+     "f6f2",
+     "e1d1",
+     "c8g4"
+    ],
+    "source": "3aATK",
+    "explication": "11… Dxf2+ 12. Rd1 Fg4#."
+   }
+  ]
+ },
+ {
+  "id": "sous-promotion",
+  "niveau": 3,
+  "titre": "La sous-promotion",
+  "objectif": "Choisir autre chose qu'une dame.",
+  "explication": [
+   "Un pion peut devenir tour, fou ou cavalier. Presque toujours, la dame est le bon choix, mais pas toujours.",
+   "Le cavalier est la raison principale : il donne des échecs et des fourchettes impossibles à la dame. La tour ou le fou servent surtout à éviter le pat.",
+   "Avant chaque promotion, pose deux questions : « Est-ce pat ? » et « Un cavalier ferait-il échec ? »"
+  ],
+  "demonstration": {
+   "fen": "8/2P1k3/1q6/8/8/8/5PPP/7K w - - 0 1",
+   "etapes": [
+    {
+     "coup": "c7c8n",
+     "texte": "Un cavalier, et non une dame : échec au roi, et attaque de la dame."
+    },
+    {
+     "coup": "e7d7",
+     "texte": "Le roi doit bouger."
+    },
+    {
+     "coup": "c8b6",
+     "texte": "Avec une dame en c8, les Noirs auraient gardé la leur."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "3Qr1k1/1b2Pp1p/p2p2p1/1p1Pp1q1/1P2P3/8/P5B1/6K1 w - - 0 42",
+    "consigne": "Trait aux Blancs : la dame n'est pas le meilleur choix.",
+    "solution": [
+     "d8e8",
+     "g8g7",
+     "e8f8",
+     "g7f6",
+     "e7e8n"
+    ],
+    "source": "hoN8b",
+    "explication": "42. Dxe8+ Rg7 43. Df8+ Rf6 44. e8=C#."
+   },
+   {
+    "type": "coup",
+    "fen": "6k1/7p/4N1p1/8/2P5/1P3QPK/P2qp3/8 b - - 0 35",
+    "consigne": "Trait aux Noirs : la dame n'est pas le meilleur choix.",
+    "solution": [
+     "d2h6",
+     "h3g2",
+     "e2e1n",
+     "g2f2",
+     "e1f3"
+    ],
+    "source": "uL1BA",
+    "explication": "35… Dh6+ 36. Rg2 e1=C+ 37. Rf2 Cxf3."
+   },
+   {
+    "type": "coup",
+    "fen": "1k4r1/p1RR1p2/7q/8/8/5Qp1/PP3PK1/8 b - - 0 30",
+    "consigne": "Trait aux Noirs : la dame n'est pas le meilleur choix.",
+    "solution": [
+     "h6h2",
+     "g2f1",
+     "g3g2",
+     "f1e2",
+     "g2g1n"
+    ],
+    "source": "VWKmA",
+    "explication": "30… Dh2+ 31. Rf1 g2+ 32. Re2 g1=C+."
+   },
+   {
+    "type": "coup",
+    "fen": "8/pp3PR1/2p5/3b2Pk/5K1P/1r6/8/8 w - - 1 55",
+    "consigne": "Trait aux Blancs : la dame n'est pas le meilleur choix.",
+    "solution": [
+     "g7h7",
+     "h5g6",
+     "f7f8n"
+    ],
+    "source": "7WeQP",
+    "explication": "55. Th7+ Rg6 56. f8=C#."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Quelle pièce promue peut donner un échec que la dame ne donnerait pas ?",
+    "choix": [
+     "La tour",
+     "Le fou",
+     "Le cavalier"
+    ],
+    "bonne": 2,
+    "explication": "La dame a tous les coups de la tour et du fou, mais pas ceux du cavalier."
+   }
+  ],
+  "erreurFrequente": "Toucher la dame par automatisme et donner pat.",
+  "recapitulatif": [
+   "Est-ce pat ?",
+   "Un cavalier fait-il échec ou fourchette ?",
+   "Sinon, une dame."
+  ],
+  "termes": [
+   "Sous-promotion",
+   "Promotion",
+   "Pat"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/pp2P1kp/2p2r2/2b1Q1p1/4b3/5qP1/PPP3NP/R6K w - - 3 32",
+    "consigne": "Trait aux Blancs : la dame n'est pas le meilleur choix.",
+    "solution": [
+     "e7e8n",
+     "g7f7",
+     "e5f6",
+     "f3f6",
+     "e8f6"
+    ],
+    "source": "jn5Dl",
+    "explication": "32. e8=C+ Rf7 33. Dxf6+ Dxf6 34. Cxf6."
+   },
+   {
+    "type": "coup",
+    "fen": "3r4/1pR1QPqk/6p1/6r1/7P/pP6/P2p4/3K4 w - - 0 47",
+    "consigne": "Trait aux Blancs : la dame n'est pas le meilleur choix.",
+    "solution": [
+     "f7f8n",
+     "d8f8",
+     "e7g7"
+    ],
+    "source": "cRJz7",
+    "explication": "47. f8=C+ Txf8 48. Dxg7#."
+   },
+   {
+    "type": "coup",
+    "fen": "5r1k/prp1Npp1/3p2P1/B3p2p/1Pq4P/P4b2/3Q1P2/K5R1 w - - 1 32",
+    "consigne": "Trait aux Blancs : la dame n'est pas le meilleur choix.",
+    "solution": [
+     "d2h6",
+     "g7h6",
+     "g6g7",
+     "h8h7",
+     "g7f8n",
+     "h7h8",
+     "g1g8"
+    ],
+    "source": "AjUyX",
+    "explication": "32. Dh6+ gxh6 33. g7+ Rh7 34. gxf8=C+ Rh8 35. Tg8#."
+   }
   ]
  },
  {
@@ -4069,6 +6612,46 @@
    "Pion isolé",
    "Blocage",
    "Rupture"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r3r1k1/2qnbppp/p7/3pP3/3B2Q1/5N1P/1P2BPP1/5RK1 w - - 2 23",
+    "consigne": "Trait aux Blancs : la rupture centrale ouvre le jeu.",
+    "solution": [
+     "e5e6",
+     "e7f6",
+     "e6d7"
+    ],
+    "source": "8wWmW",
+    "explication": "23. e6 Ff6 24. exd7."
+   },
+   {
+    "type": "coup",
+    "fen": "r4rk1/1b2bppp/pq1ppn2/1p4B1/4PP2/P1NP1N2/1P2Q1PP/R4R1K w - - 3 16",
+    "consigne": "Trait aux Blancs : la rupture centrale ouvre le jeu.",
+    "solution": [
+     "e4e5",
+     "d6e5",
+     "f4e5",
+     "b6d8",
+     "e5f6"
+    ],
+    "source": "BoxNl",
+    "explication": "16. e5 dxe5 17. fxe5 Dd8 18. exf6."
+   },
+   {
+    "type": "coup",
+    "fen": "r2q1rk1/1b1pbppp/p1p2n2/4p3/2B1P3/2N1BP2/PPPQ2PP/R4RK1 b - - 7 11",
+    "consigne": "Trait aux Noirs : la rupture centrale ouvre le jeu.",
+    "solution": [
+     "d7d5",
+     "c4e2",
+     "d5d4"
+    ],
+    "source": "Wb2i9",
+    "explication": "11… d5 12. Fe2 d4."
+   }
   ]
  },
  {
@@ -4187,6 +6770,46 @@
    "Pions doublés",
    "Paire de fous",
    "Majorité"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/8/1p1p4/p1pP1K2/2P5/PPk5/8/8 w - - 5 58",
+    "consigne": "Trait aux Blancs : finale de pions. Trouve le coup juste.",
+    "solution": [
+     "f5e6",
+     "c3b3",
+     "e6d6"
+    ],
+    "source": "QWKjN",
+    "explication": "58. Re6 Rxb3 59. Rxd6."
+   },
+   {
+    "type": "coup",
+    "fen": "8/1p6/8/p1p5/P4k1p/1P3P1P/4K3/8 b - - 0 35",
+    "consigne": "Trait aux Noirs : finale de pions. Trouve le coup juste.",
+    "solution": [
+     "f4g3",
+     "f3f4",
+     "g3f4"
+    ],
+    "source": "EPgld",
+    "explication": "35… Rg3 36. f4 Rxf4."
+   },
+   {
+    "type": "coup",
+    "fen": "8/2k3p1/P4p1p/P4P2/6P1/3Kp3/2p4P/8 w - - 0 40",
+    "consigne": "Trait aux Blancs : finale de pions. Trouve le coup juste.",
+    "solution": [
+     "d3c2",
+     "e3e2",
+     "c2d2",
+     "e2e1q",
+     "d2e1"
+    ],
+    "source": "J28AC",
+    "explication": "40. Rxc2 e2 41. Rd2 e1=D+ 42. Rxe1."
+   }
   ]
  },
  {
@@ -4306,6 +6929,50 @@
    "Pion arriéré",
    "Case faible",
    "Avant-poste"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r2q1rk1/bbpp1pnN/p5pB/1p2P3/3P4/7Q/PP1N1PPP/n4RK1 w - - 0 19",
+    "consigne": "Trait aux Blancs : installe un cavalier sur une case forte.",
+    "solution": [
+     "h7f6",
+     "d8f6",
+     "e5f6"
+    ],
+    "source": "MHrM4",
+    "explication": "19. Cf6+ Dxf6 20. exf6. Aucun pion ne peut chasser le cavalier."
+   },
+   {
+    "type": "coup",
+    "fen": "1rb1k1nr/5ppp/1qnbp3/1N2P3/8/1Q3N2/PP3PPP/2KR3R w k - 1 13",
+    "consigne": "Trait aux Blancs : installe un cavalier sur une case forte.",
+    "solution": [
+     "b5d6",
+     "e8f8",
+     "b3b6",
+     "b8b6",
+     "d6c8",
+     "b6b8",
+     "c8d6"
+    ],
+    "source": "iztxj",
+    "explication": "13. Cxd6+ Rf8 14. Dxb6 Txb6 15. Cxc8 Tb8 16. Cd6. Aucun pion ne peut chasser le cavalier."
+   },
+   {
+    "type": "coup",
+    "fen": "2kr2n1/pp4q1/4Nn2/3p4/2pP4/2P1B3/PP1QBK2/7R b - - 0 22",
+    "consigne": "Trait aux Noirs : installe un cavalier sur une case forte.",
+    "solution": [
+     "f6e4",
+     "f2e1",
+     "g7g3",
+     "e1d1",
+     "e4d2"
+    ],
+    "source": "t4JsG",
+    "explication": "22… Ce4+ 23. Re1 Dg3+ 24. Rd1 Cxd2. Aucun pion ne peut chasser le cavalier."
+   }
   ]
  },
  {
@@ -4434,6 +7101,48 @@
   "termes": [
    "Pion passé",
    "Blocage"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r5nk/5B2/2p3P1/4pNK1/1p2P3/5P2/pnP2P2/8 w - - 0 38",
+    "consigne": "Trait aux Blancs : le pion passé décide.",
+    "solution": [
+     "g6g7",
+     "h8h7",
+     "f7g6"
+    ],
+    "source": "f12HI",
+    "explication": "38. g7+ Rh7 39. Fg6#."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/2k5/5p2/P1P1pP2/1p6/3K1N2/8 b - - 1 61",
+    "consigne": "Trait aux Noirs : le pion passé décide.",
+    "solution": [
+     "e4e3",
+     "d2e3",
+     "b3b2",
+     "f2d3",
+     "b2b1q"
+    ],
+    "source": "w1TSO",
+    "explication": "61… e3+ 62. Rxe3 b2 63. Cd3 b1=D."
+   },
+   {
+    "type": "coup",
+    "fen": "8/pp2Pbpk/7p/P1P5/8/8/7P/4K3 w - - 1 45",
+    "consigne": "Trait aux Blancs : le pion passé décide.",
+    "solution": [
+     "a5a6",
+     "b7a6",
+     "c5c6",
+     "f7e8",
+     "c6c7"
+    ],
+    "source": "dMENY",
+    "explication": "45. a6 bxa6 46. c6 Fe8 47. c7."
+   }
   ]
  },
  {
@@ -4552,6 +7261,48 @@
    "Case faible",
    "Avant-poste",
    "Trou"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "2r5/5p2/bk2p1p1/p1npP2p/3N1P1P/1PR5/3K4/2R2B2 b - - 9 41",
+    "consigne": "Trait aux Noirs : trouve la case forte de ton cavalier.",
+    "solution": [
+     "c5e4",
+     "d2e3",
+     "c8c3",
+     "c1c3",
+     "e4c3",
+     "f1a6",
+     "b6a6"
+    ],
+    "source": "Rgc5y",
+    "explication": "41… Ce4+ 42. Re3 Txc3+ 43. Txc3 Cxc3 44. Fxa6 Rxa6."
+   },
+   {
+    "type": "coup",
+    "fen": "r6k/r2q1ppp/2pp4/1p2p2n/4P3/1B1P1PNP/5P1K/1R1Q2R1 b - - 3 25",
+    "consigne": "Trait aux Noirs : trouve la case forte de ton cavalier.",
+    "solution": [
+     "h5f4",
+     "g3f5",
+     "g7g6"
+    ],
+    "source": "lsQNn",
+    "explication": "25… Cf4 26. Cf5 g6."
+   },
+   {
+    "type": "coup",
+    "fen": "1r4k1/pp1b2pp/3bp3/3p3r/3PpP1n/1PN1P1P1/PQ1B4/2R1NR1K b - - 0 23",
+    "consigne": "Trait aux Noirs : trouve la case forte de ton cavalier.",
+    "solution": [
+     "h4f3",
+     "h1g2",
+     "h5h2"
+    ],
+    "source": "7vEcz",
+    "explication": "23… Cf3+ 24. Rg2 Th2#."
+   }
   ]
  },
  {
@@ -4667,6 +7418,48 @@
    "Colonne ouverte",
    "Colonne semi-ouverte",
    "Doubler les tours"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "1k1r1r2/p1p5/1pPpB1Q1/3P4/3B3q/P1R2p2/5P2/5RK1 b - - 2 32",
+    "consigne": "Trait aux Noirs : active ta tour sur une colonne libre.",
+    "solution": [
+     "f8h8",
+     "d4h8",
+     "d8h8",
+     "g6e8",
+     "h8e8"
+    ],
+    "source": "rU71D",
+    "explication": "32… Th8 33. Fxh8 Txh8 34. De8+ Txe8."
+   },
+   {
+    "type": "coup",
+    "fen": "r4rk1/1p4q1/1pn4p/8/3P3Q/pP2P2b/P1P2P1K/R4R2 w - - 0 29",
+    "consigne": "Trait aux Blancs : active ta tour sur une colonne libre.",
+    "solution": [
+     "f1g1",
+     "h3f5",
+     "g1g7"
+    ],
+    "source": "fI10c",
+    "explication": "29. Tg1 Ff5 30. Txg7+."
+   },
+   {
+    "type": "coup",
+    "fen": "6rk/ppp2p1p/8/b2pP3/3n3q/2N1QB2/PP3P2/5KR1 w - - 0 22",
+    "consigne": "Trait aux Blancs : active ta tour sur une colonne libre.",
+    "solution": [
+     "g1h1",
+     "d4f5",
+     "h1h4",
+     "f5e3",
+     "f2e3"
+    ],
+    "source": "oxIx7",
+    "explication": "22. Th1 Cf5 23. Txh4 Cxe3+ 24. fxe3."
+   }
   ]
  },
  {
@@ -4769,6 +7562,44 @@
   "termes": [
    "Septième rangée",
    "Tour active"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "4r3/p4pbk/bpn3pp/2qp3P/4r3/2P2NP1/PP1Q1PBN/R3R1K1 b - - 0 21",
+    "consigne": "Trait aux Noirs : entre avec la tour.",
+    "solution": [
+     "e4e2",
+     "e1e2",
+     "e8e2"
+    ],
+    "source": "mtBMo",
+    "explication": "21… Te2 22. Txe2 Txe2."
+   },
+   {
+    "type": "coup",
+    "fen": "5R2/5rpk/4R2p/3nP3/3P4/1p3PK1/3r2PP/8 w - - 0 34",
+    "consigne": "Trait aux Blancs : entre avec la tour.",
+    "solution": [
+     "f8f7",
+     "b3b2",
+     "f7b7"
+    ],
+    "source": "Z93PL",
+    "explication": "34. Txf7 b2 35. Tb7."
+   },
+   {
+    "type": "coup",
+    "fen": "8/pp6/2p5/P2p2k1/1P1Prp2/2P2K2/4RP2/8 b - - 1 42",
+    "consigne": "Trait aux Noirs : entre avec la tour.",
+    "solution": [
+     "e4e2",
+     "f3e2",
+     "g5g4"
+    ],
+    "source": "QRCPw",
+    "explication": "42… Txe2 43. Rxe2 Rg4."
+   }
   ]
  },
  {
@@ -4888,6 +7719,46 @@
    "Mauvais fou",
    "Bon fou",
    "Chaîne de pions"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "1k6/p7/Kp1bP3/1P6/6p1/4B3/8/8 w - - 1 48",
+    "consigne": "Trait aux Blancs : utilise la bonne couleur de cases.",
+    "solution": [
+     "e3f4",
+     "b8c7",
+     "e6e7"
+    ],
+    "source": "ueRg5",
+    "explication": "48. Ff4 Rc7 49. e7."
+   },
+   {
+    "type": "coup",
+    "fen": "8/3k4/p4B2/2P4P/4pp2/P3p1b1/6P1/5K2 b - - 0 40",
+    "consigne": "Trait aux Noirs : utilise la bonne couleur de cases.",
+    "solution": [
+     "f4f3",
+     "g2f3",
+     "e4f3"
+    ],
+    "source": "LqY2P",
+    "explication": "40… f3 41. gxf3 exf3."
+   },
+   {
+    "type": "coup",
+    "fen": "5b2/8/1p5p/P6K/1k5P/8/8/8 w - - 0 45",
+    "consigne": "Trait aux Blancs : utilise la bonne couleur de cases.",
+    "solution": [
+     "a5a6",
+     "f8c5",
+     "a6a7",
+     "b6b5",
+     "a7a8q"
+    ],
+    "source": "aIPHO",
+    "explication": "45. a6 Fc5 46. a7 b5 47. a8=D."
+   }
   ]
  },
  {
@@ -4986,6 +7857,42 @@
   "termes": [
    "Paire de fous",
    "Position ouverte"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "6k1/1b1r2pN/p1q2pQ1/4p3/8/1P1BbPP1/R1P4P/5R1K b - - 0 37",
+    "consigne": "Trait aux Noirs : les deux fous frappent ensemble.",
+    "solution": [
+     "c6f3",
+     "f1f3",
+     "b7f3"
+    ],
+    "source": "awSlv",
+    "explication": "37… Dxf3+ 38. Txf3 Fxf3#."
+   },
+   {
+    "type": "coup",
+    "fen": "5k2/p1p5/b7/2p1p3/P1Pb4/2pB2P1/7P/R6K b - - 0 28",
+    "consigne": "Trait aux Noirs : les deux fous frappent ensemble.",
+    "solution": [
+     "a6b7",
+     "d3e4",
+     "b7e4"
+    ],
+    "source": "jVTrZ",
+    "explication": "28… Fb7+ 29. Fe4 Fxe4#."
+   },
+   {
+    "type": "coup",
+    "fen": "rnb1kb1r/1p1n4/pq2p1p1/1N1p2B1/3N4/3B4/PP3PPP/R4RK1 w kq - 0 16",
+    "consigne": "Trait aux Blancs : les deux fous frappent ensemble.",
+    "solution": [
+     "d3g6"
+    ],
+    "source": "ptYRi",
+    "explication": "16. Fxg6#."
+   }
   ]
  },
  {
@@ -5112,6 +8019,52 @@
    "Majorité",
    "Attaque de minorité",
    "Pion candidat"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/7p/8/5p2/4kPP1/1K5P/8/8 b - - 0 46",
+    "consigne": "Trait aux Noirs : crée ou fais avancer un pion passé.",
+    "solution": [
+     "f5g4",
+     "h3g4",
+     "e4f4",
+     "g4g5",
+     "f4g5"
+    ],
+    "source": "jBqCs",
+    "explication": "46… fxg4 47. hxg4 Rxf4 48. g5 Rxg5."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/1P1k4/3P2p1/p3K1P1/8/8/8 b - - 0 45",
+    "consigne": "Trait aux Noirs : crée ou fais avancer un pion passé.",
+    "solution": [
+     "a4a3",
+     "b6b7",
+     "d6c7",
+     "d5d6",
+     "c7b7",
+     "d6d7",
+     "b7c7",
+     "d7d8q",
+     "c7d8"
+    ],
+    "source": "lsXgu",
+    "explication": "45… a3 46. b7 Rc7 47. d6+ Rxb7 48. d7 Rc7 49. d8=D+ Rxd8."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/8/8/1pkpp2P/8/P2K1P2/8 w - - 2 52",
+    "consigne": "Trait aux Blancs : crée ou fais avancer un pion passé.",
+    "solution": [
+     "h4h5",
+     "b4b3",
+     "a2b3"
+    ],
+    "source": "PcSNk",
+    "explication": "52. h5 b3 53. axb3+."
+   }
   ]
  },
  {
@@ -5246,6 +8199,1025 @@
    "Plan",
    "Prophylaxie",
    "Coup calme"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/5pk1/1p2r3/p2Rp1p1/4q3/2P3P1/PP1Q1P2/6K1 b - - 2 40",
+    "consigne": "Trait aux Noirs : le bon coup est calme.",
+    "solution": [
+     "e6h6",
+     "d2g5",
+     "g7h7",
+     "g5h6",
+     "h7h6"
+    ],
+    "source": "fcbBr",
+    "explication": "40… Th6 41. Dxg5+ Rh7 42. Dxh6+ Rxh6."
+   },
+   {
+    "type": "coup",
+    "fen": "7k/p7/8/2P4p/3P2r1/4K3/PP4p1/6R1 b - - 3 47",
+    "consigne": "Trait aux Noirs : le bon coup est calme.",
+    "solution": [
+     "h5h4",
+     "e3f3",
+     "h4h3",
+     "f3g4",
+     "h3h2",
+     "g1g2",
+     "h2h1q"
+    ],
+    "source": "UlUtA",
+    "explication": "47… h4 48. Rf3 h3 49. Rxg4 h2 50. Txg2 h1=D."
+   },
+   {
+    "type": "coup",
+    "fen": "8/2p5/2pp4/p7/P1P1k3/1P6/4K3/8 w - - 1 55",
+    "consigne": "Trait aux Blancs : le bon coup est calme.",
+    "solution": [
+     "b3b4",
+     "a5b4",
+     "a4a5",
+     "e4d4",
+     "a5a6"
+    ],
+    "source": "tcCDs",
+    "explication": "55. b4 axb4 56. a5 Rd4 57. a6."
+   }
+  ]
+ },
+ {
+  "id": "bons-echanges",
+  "niveau": 4,
+  "titre": "Bons et mauvais échanges",
+  "objectif": "Échanger avec une raison.",
+  "explication": [
+   "Un échange n'est jamais neutre : il change les pièces qui restent. Demande-toi laquelle travaillait le mieux.",
+   "Échange ta mauvaise pièce contre la bonne pièce adverse. Échange quand tu es à l'étroit, quand tu es en avance de matériel, ou pour supprimer un défenseur clé.",
+   "Évite l'échange si tu attaques, si tu as plus d'espace, ou s'il développe une pièce adverse."
+  ],
+  "demonstration": {
+   "fen": "r2q1rk1/pp1bbppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+   "etapes": [
+    {
+     "coup": "f3e5",
+     "texte": "Le cavalier s'installe. Un échange en e5 ouvrirait la voie au pion."
+    },
+    {
+     "coup": "c6e5",
+     "texte": "Les Noirs échangent."
+    },
+    {
+     "coup": "d4e5",
+     "texte": "Le pion chasse le cavalier f6, défenseur du roi."
+    },
+    {
+     "coup": "f6e8",
+     "texte": "Les Noirs reculent : l'échange a profité aux Blancs."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Tu manques d'espace et tes pièces se gênent. Que valent les échanges ?",
+    "choix": [
+     "Ils t'aident",
+     "Ils te gênent"
+    ],
+    "bonne": 0,
+    "explication": "Moins de pièces, plus de place : le camp à l'étroit cherche les échanges."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Ton fou est bloqué par tes propres pions. Contre quoi aimerais-tu l'échanger ?",
+    "choix": [
+     "Un fou adverse actif",
+     "Rien, il est utile"
+    ],
+    "bonne": 0,
+    "explication": "Ta mauvaise pièce contre sa bonne : c'est l'échange idéal."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Tu attaques le roi adverse. Faut-il échanger les dames ?",
+    "choix": [
+     "Oui, pour simplifier",
+     "Non, sauf gain net"
+    ],
+    "bonne": 1,
+    "explication": "La dame est ta meilleure attaquante. Sans elle, l'attaque s'éteint."
+   },
+   {
+    "type": "coup",
+    "fen": "2kr3r/ppp2ppp/4b3/2b5/3q4/6N1/PPQ2PPP/R1B1R1K1 w - - 2 15",
+    "consigne": "Trait aux Blancs : l'échange juste au bon moment.",
+    "solution": [
+     "c1e3",
+     "d4c4",
+     "c2c4",
+     "e6c4",
+     "e3c5"
+    ],
+    "source": "V24l0",
+    "explication": "15. Fe3 Dc4 16. Dxc4 Fxc4 17. Fxc5."
+   },
+   {
+    "type": "coup",
+    "fen": "r3n3/3k1pn1/1pp1p3/p2pP1b1/Nq1P2P1/1NQ2P2/PPP5/3K3R w - - 2 27",
+    "consigne": "Trait aux Blancs : l'échange juste au bon moment.",
+    "solution": [
+     "c3b4",
+     "a5b4",
+     "a4b6",
+     "d7c7",
+     "b6a8"
+    ],
+    "source": "S0TuS",
+    "explication": "27. Dxb4 axb4 28. Cxb6+ Rc7 29. Cxa8+."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b3r1/pp3k2/3bp3/3p4/3P1qP1/2P2Q2/PP1N4/2KR2R1 w - - 0 25",
+    "consigne": "Trait aux Blancs : l'échange juste au bon moment.",
+    "solution": [
+     "f3f4",
+     "d6f4",
+     "d1f1",
+     "e6e5",
+     "d4e5",
+     "f7e6",
+     "f1f4"
+    ],
+    "source": "N0Sem",
+    "explication": "25. Dxf4+ Fxf4 26. Tdf1 e5 27. dxe5 Re6 28. Txf4."
+   }
+  ],
+  "erreurFrequente": "Échanger pour simplifier alors que ta position est plus active.",
+  "recapitulatif": [
+   "Ta mauvaise pièce contre sa bonne.",
+   "À l'étroit ou en avance : échange.",
+   "À l'attaque ou avec plus d'espace : garde."
+  ],
+  "termes": [
+   "Échange",
+   "Mauvais fou",
+   "Espace"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "2r3k1/1prbbppp/1q6/p2pPp2/Pn1P1N2/1P3N1P/3B1PP1/R2Q1RK1 w - - 6 18",
+    "consigne": "Trait aux Blancs : l'échange juste au bon moment.",
+    "solution": [
+     "d2b4",
+     "e7b4",
+     "f4d5"
+    ],
+    "source": "h1z5D",
+    "explication": "18. Fxb4 Fxb4 19. Cxd5."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b1k2r/ppppnppp/4n3/3N4/2B5/7P/PPP2KP1/R1B1R3 w kq - 4 16",
+    "consigne": "Trait aux Blancs : l'échange juste au bon moment.",
+    "solution": [
+     "e1e6",
+     "f7e6",
+     "d5c7",
+     "e8d8",
+     "c7a8"
+    ],
+    "source": "A9JLU",
+    "explication": "16. Txe6 fxe6 17. Cxc7+ Rd8 18. Cxa8."
+   },
+   {
+    "type": "coup",
+    "fen": "4r1k1/6pp/3B1pb1/qp2N3/2p5/P7/1Pn2QPP/3R2K1 w - - 0 25",
+    "consigne": "Trait aux Blancs : l'échange juste au bon moment.",
+    "solution": [
+     "e5g6",
+     "h7g6",
+     "f2c2",
+     "e8e1",
+     "g1f2",
+     "e1d1",
+     "c2d1"
+    ],
+    "source": "mBCm4",
+    "explication": "25. Cxg6 hxg6 26. Dxc2 Te1+ 27. Rf2 Txd1 28. Dxd1."
+   }
+  ]
+ },
+ {
+  "id": "coordination",
+  "niveau": 4,
+  "titre": "Faire travailler les pièces ensemble",
+  "objectif": "Améliorer sa pire pièce.",
+  "explication": [
+   "Une bonne position n'est pas une somme de belles pièces : elles doivent viser les mêmes cases et se défendre entre elles.",
+   "Quand rien ne presse, cherche ta pièce la plus inactive et améliore-la. Ce seul principe suffit à trouver un bon coup dans beaucoup de positions calmes.",
+   "Les tours se coordonnent en se reliant, sur la première rangée puis sur une colonne. Les cavaliers se gênent s'ils se défendent mutuellement."
+  ],
+  "demonstration": {
+   "fen": "r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPN2/PP1N1PPP/R1BQ1RK1 w - - 0 8",
+   "etapes": [
+    {
+     "coup": "d4c5",
+     "texte": "Les Blancs libèrent le centre."
+    },
+    {
+     "coup": "d6c5",
+     "texte": "Le fou reprend."
+    },
+    {
+     "coup": "e3e4",
+     "texte": "La diagonale du fou c1 s'ouvre : la pire pièce se réveille."
+    },
+    {
+     "coup": "d8c7",
+     "texte": "Les Noirs surveillent e5."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Position calme, aucune menace. Quelle question te poser d'abord ?",
+    "choix": [
+     "Quelle est ma pièce la moins active ?",
+     "Quel pion puis-je pousser ?",
+     "Où est ma dame ?"
+    ],
+    "bonne": 0,
+    "explication": "Améliorer la pire pièce est rarement une erreur."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Deux cavaliers qui se défendent mutuellement sont…",
+    "choix": [
+     "bien coordonnés",
+     "souvent maladroits"
+    ],
+    "bonne": 1,
+    "explication": "Ils se bloquent : si l'un bouge, l'autre perd sa protection."
+   },
+   {
+    "type": "coup",
+    "fen": "6k1/r2b1ppp/P2np3/3p4/1bpP1P2/4P1P1/2K3BP/R6R w - - 3 23",
+    "consigne": "Trait aux Blancs : une tour rejoint une ligne utile.",
+    "solution": [
+     "h1b1",
+     "d6b5",
+     "b1b4"
+    ],
+    "source": "7ZLMo",
+    "explication": "23. Thb1 Cb5 24. Txb4."
+   },
+   {
+    "type": "coup",
+    "fen": "r5n1/p1p5/1kp2p2/3b3q/3N4/1P2Q3/P1P2R1P/R3K3 b Q - 6 27",
+    "consigne": "Trait aux Noirs : une tour rejoint une ligne utile.",
+    "solution": [
+     "a8e8",
+     "d4e6",
+     "b6b7"
+    ],
+    "source": "1QHmc",
+    "explication": "27… Te8 28. Ce6+ Rb7."
+   },
+   {
+    "type": "coup",
+    "fen": "1k5r/p5pr/2p5/4P1p1/P2b4/1nB3P1/5PKP/5R1R w - - 2 33",
+    "consigne": "Trait aux Blancs : une tour rejoint une ligne utile.",
+    "solution": [
+     "f1b1",
+     "d4c3",
+     "b1b3",
+     "b8c7",
+     "b3c3"
+    ],
+    "source": "0ocpw",
+    "explication": "33. Tb1 Fxc3 34. Txb3+ Rc7 35. Txc3."
+   },
+   {
+    "type": "coup",
+    "fen": "3b2k1/1rq2pp1/QNp1bnnp/4p3/N1P1P1P1/4B2P/1P3PB1/R5K1 b - - 0 25",
+    "consigne": "Trait aux Noirs : une tour rejoint une ligne utile.",
+    "solution": [
+     "b7a7",
+     "a4c5",
+     "a7a6"
+    ],
+    "source": "c8av0",
+    "explication": "25… Ta7 26. Cc5 Txa6."
+   }
+  ],
+  "erreurFrequente": "Attaquer avec deux pièces pendant que trois autres dorment.",
+  "recapitulatif": [
+   "Améliore ta pire pièce.",
+   "Vise les mêmes cases.",
+   "Relie les tours."
+  ],
+  "termes": [
+   "Coordination",
+   "Manœuvre",
+   "Pièce active"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "2k1r3/Q1p2qp1/1p3n1p/6r1/3Np3/6P1/P1PP1P1P/1R3RK1 b - - 2 22",
+    "consigne": "Trait aux Noirs : une tour rejoint une ligne utile.",
+    "solution": [
+     "g5a5",
+     "a7a5",
+     "b6a5"
+    ],
+    "source": "2PS4C",
+    "explication": "22… Ta5 23. Dxa5 bxa5."
+   },
+   {
+    "type": "coup",
+    "fen": "2r2rk1/p4ppp/5q2/3Q4/6b1/2P1RNP1/PP3P2/3R2K1 b - - 2 26",
+    "consigne": "Trait aux Noirs : une tour rejoint une ligne utile.",
+    "solution": [
+     "c8d8",
+     "d5d8",
+     "f8d8"
+    ],
+    "source": "MYG4m",
+    "explication": "26… Tcd8 27. Dxd8 Txd8."
+   },
+   {
+    "type": "coup",
+    "fen": "r4r2/5pkp/p3pNp1/1p2n3/8/P5Q1/4qPPP/1R1R2K1 w - - 2 21",
+    "consigne": "Trait aux Blancs : une tour rejoint une ligne utile.",
+    "solution": [
+     "d1e1",
+     "e5f3",
+     "g2f3"
+    ],
+    "source": "pbVOr",
+    "explication": "21. Te1 Cf3+ 22. gxf3."
+   }
+  ]
+ },
+ {
+  "id": "cavalier-ou-fou",
+  "niveau": 4,
+  "titre": "Cavalier ou fou ?",
+  "objectif": "Choisir la bonne pièce selon les pions.",
+  "explication": [
+   "Le fou aime les positions ouvertes, les longues diagonales et les pions des deux côtés de l'échiquier. Le cavalier aime les positions fermées et les avant-postes.",
+   "Tu décides en partie du sort de ces pièces : avec un fou, ouvre le jeu et place tes pions sur l'autre couleur. Avec un cavalier, bloque et cherche une case soutenue.",
+   "En finale, avec des pions d'un seul côté, le cavalier est à l'aise. Avec des pions des deux côtés, le fou est plus rapide."
+  ],
+  "demonstration": {
+   "fen": "8/3bk3/2p1p1p1/2PpPp1p/3N1P1P/4K1P1/8/8 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "d4f3",
+     "texte": "Tous les pions noirs sont sur la couleur du fou. Le cavalier, lui, choisit sa route."
+    },
+    {
+     "coup": "d7e8",
+     "texte": "Le fou, enfermé par ses propres pions, ne peut qu'attendre."
+    },
+    {
+     "coup": "f3g5",
+     "texte": "En g5, le cavalier s'installe : aucune pièce noire ne peut l'attaquer."
+    },
+    {
+     "coup": "e8d7",
+     "texte": "Le fou revient garder e6 : il est condamné à la défense."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Position bloquée, pions emboîtés au centre. Que préfères-tu ?",
+    "choix": [
+     "Un fou",
+     "Un cavalier"
+    ],
+    "bonne": 1,
+    "explication": "Le cavalier saute par-dessus les chaînes de pions."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Finale avec des pions sur les deux ailes. Que préfères-tu en général ?",
+    "choix": [
+     "Un fou",
+     "Un cavalier"
+    ],
+    "bonne": 0,
+    "explication": "Le fou agit sur les deux ailes à la fois ; le cavalier met trois ou quatre coups à traverser."
+   },
+   {
+    "type": "coup",
+    "fen": "7n/5p2/2p5/7P/1pkNK1P1/8/8/8 w - - 1 46",
+    "consigne": "Trait aux Blancs : finale de cavaliers, vise juste.",
+    "solution": [
+     "d4c6",
+     "b4b3",
+     "c6a5",
+     "c4c5",
+     "a5b3"
+    ],
+    "source": "z4TOG",
+    "explication": "46. Cxc6 b3 47. Ca5+ Rc5 48. Cxb3+."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/5p2/4k3/6P1/n1N2P1P/1p3K2/8 b - - 0 41",
+    "consigne": "Trait aux Noirs : finale de cavaliers, vise juste.",
+    "solution": [
+     "e5d4",
+     "c3b1",
+     "a3b1"
+    ],
+    "source": "HdPqd",
+    "explication": "41… Rd4 42. Cb1 Cxb1."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/pp1p1k2/2P1p1p1/1P3p2/6Pb/P1B2K2/8 w - - 0 36",
+    "consigne": "Trait aux Blancs : le fou montre sa portée.",
+    "solution": [
+     "c5b6",
+     "h3c8",
+     "c2e4"
+    ],
+    "source": "eo9yO",
+    "explication": "36. cxb6 Fc8 37. Fe4."
+   },
+   {
+    "type": "coup",
+    "fen": "8/2p5/1p1k2p1/p3p1Pp/2PbP2P/1P2BK2/P7/8 b - - 11 38",
+    "consigne": "Trait aux Noirs : le fou montre sa portée.",
+    "solution": [
+     "d4e3",
+     "f3e3",
+     "d6c5",
+     "e3d3",
+     "c5b4"
+    ],
+    "source": "DdFeB",
+    "explication": "38… Fxe3 39. Rxe3 Rc5 40. Rd3 Rb4."
+   }
+  ],
+  "erreurFrequente": "Croire que le fou vaut toujours mieux, ou l'inverse. Les pions décident.",
+  "recapitulatif": [
+   "Ouvert et deux ailes : le fou.",
+   "Fermé et avant-poste : le cavalier.",
+   "Tes pions sur la couleur opposée à ton fou."
+  ],
+  "termes": [
+   "Bon fou",
+   "Avant-poste",
+   "Position fermée"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/8/8/8/8/pK2p3/2Nk4/8 b - - 2 61",
+    "consigne": "Trait aux Noirs : finale de cavaliers, vise juste.",
+    "solution": [
+     "a3a2",
+     "c2e3",
+     "a2a1q"
+    ],
+    "source": "gn2m4",
+    "explication": "61… a2 62. Cxe3 a1=D."
+   },
+   {
+    "type": "coup",
+    "fen": "8/1p2kp2/p2p2p1/P2P4/1b4P1/1P5P/3BK3/8 b - - 5 35",
+    "consigne": "Trait aux Noirs : le fou montre sa portée.",
+    "solution": [
+     "b4d2",
+     "e2d2",
+     "e7f6",
+     "d2e3",
+     "f6e5",
+     "h3h4",
+     "e5d5"
+    ],
+    "source": "skdT0",
+    "explication": "35… Fxd2 36. Rxd2 Rf6 37. Re3 Re5 38. h4 Rxd5."
+   },
+   {
+    "type": "coup",
+    "fen": "1n6/KP6/3k2p1/3N1p2/5PpP/8/8/8 b - - 14 54",
+    "consigne": "Trait aux Noirs : finale de cavaliers, vise juste.",
+    "solution": [
+     "b8c6",
+     "a7a8",
+     "d6d5",
+     "b7b8q",
+     "c6b8"
+    ],
+    "source": "5arxK",
+    "explication": "54… Cc6+ 55. Ra8 Rxd5 56. b8=D Cxb8."
+   }
+  ]
+ },
+ {
+  "id": "chaine-pions",
+  "niveau": 4,
+  "titre": "La chaîne de pions",
+  "objectif": "Attaquer à la base.",
+  "explication": [
+   "Des pions qui se soutiennent en diagonale forment une chaîne. Le pion de tête gêne l'adversaire ; le pion de base porte tout l'édifice.",
+   "La chaîne indique où jouer : vise l'aile vers laquelle pointent tes pions. Avec une chaîne d4-e5, les Blancs regardent l'aile roi, les Noirs l'aile dame.",
+   "Pour la détruire, attaque sa base. Contre d4-e5, c'est …c5. Attaquer la tête par …f6 vient en second."
+  ],
+  "demonstration": {
+   "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+   "etapes": [
+    {
+     "coup": "c7c5",
+     "texte": "Les Noirs frappent la base de la chaîne."
+    },
+    {
+     "coup": "c2c3",
+     "texte": "Les Blancs la soutiennent."
+    },
+    {
+     "coup": "b8c6",
+     "texte": "Nouvelle pression sur d4."
+    },
+    {
+     "coup": "g1f3",
+     "texte": "Nouvelle défense."
+    },
+    {
+     "coup": "d8b6",
+     "texte": "La dame s'ajoute : d4 et b2 sont visés."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "cases",
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+    "consigne": "Touche la base de la chaîne blanche.",
+    "cases": [
+     "d4"
+    ],
+    "controle": "case:d4",
+    "explication": "Le pion d4 porte e5 : c'est lui qu'il faut attaquer."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Avec les pions blancs en d4 et e5, où les Blancs attaquent-ils naturellement ?",
+    "choix": [
+     "À l'aile roi",
+     "À l'aile dame"
+    ],
+    "bonne": 0,
+    "explication": "La chaîne pointe vers f6 et g7 : l'espace est de ce côté."
+   },
+   {
+    "type": "coup",
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+    "consigne": "Aux Noirs : attaque la base de la chaîne.",
+    "solution": [
+     "c7c5"
+    ],
+    "explication": "…c5 frappe d4. C'est le plan principal de la Française d'avance.",
+    "strategique": true
+   },
+   {
+    "type": "coup",
+    "fen": "2kr2nr/1pp1q1p1/p1p2p2/7p/4N1PR/1P2PP2/PQPP1P2/R3K3 b Q - 0 16",
+    "consigne": "Trait aux Noirs : une poussée de pion fait craquer la structure.",
+    "solution": [
+     "f6f5",
+     "h4h5",
+     "h8h5",
+     "g4h5",
+     "f5e4"
+    ],
+    "source": "cNi0t",
+    "explication": "16… f5 17. Txh5 Txh5 18. gxh5 fxe4."
+   },
+   {
+    "type": "coup",
+    "fen": "2r2rk1/1p1qbp1p/p4Rp1/4P3/8/1p4Q1/PB4PP/5R1K w - - 0 26",
+    "consigne": "Trait aux Blancs : une poussée de pion fait craquer la structure.",
+    "solution": [
+     "e5e6",
+     "d7e6",
+     "f6e6"
+    ],
+    "source": "KlWGq",
+    "explication": "26. e6 Dxe6 27. Txe6."
+   },
+   {
+    "type": "coup",
+    "fen": "r1bq1rk1/3nbp1p/p2p2pQ/Pp2p1P1/3n3P/2NB4/1PPB1P2/R3K1NR w KQ b6 0 17",
+    "consigne": "Trait aux Blancs : une poussée de pion fait craquer la structure.",
+    "solution": [
+     "h4h5",
+     "d4f5",
+     "d3f5"
+    ],
+    "source": "zV3Bu",
+    "explication": "17. h5 Cf5 18. Fxf5."
+   }
+  ],
+  "erreurFrequente": "Attaquer la tête de la chaîne, bien défendue, au lieu de sa base.",
+  "recapitulatif": [
+   "La base porte la chaîne.",
+   "Elle indique ton aile.",
+   "Frappe la base en premier."
+  ],
+  "termes": [
+   "Chaîne de pions",
+   "Rupture",
+   "Espace"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r4rk1/1b2qppp/p1pp4/1p3P2/3pP1Q1/P1P5/1P4PP/R1B2RK1 w - - 0 16",
+    "consigne": "Trait aux Blancs : une poussée de pion fait craquer la structure.",
+    "solution": [
+     "f5f6",
+     "e7f6",
+     "f1f6"
+    ],
+    "source": "3keiJ",
+    "explication": "16. f6 Dxf6 17. Txf6."
+   },
+   {
+    "type": "coup",
+    "fen": "r2r2k1/5p2/b1q1p1p1/2p3Rp/1p5R/1B1P1P1P/1PP3P1/3Q1K2 b - - 3 25",
+    "consigne": "Trait aux Noirs : une poussée de pion fait craquer la structure.",
+    "solution": [
+     "c5c4",
+     "b3c4",
+     "a6c4"
+    ],
+    "source": "t996z",
+    "explication": "25… c4 26. Fxc4 Fxc4."
+   },
+   {
+    "type": "coup",
+    "fen": "3rr1k1/5ppp/p2p4/5PQ1/5B2/3n4/PP2q1PP/R4RK1 w - - 3 20",
+    "consigne": "Trait aux Blancs : une poussée de pion fait craquer la structure.",
+    "solution": [
+     "f5f6",
+     "e2g4",
+     "g5g4"
+    ],
+    "source": "1N2gr",
+    "explication": "20. f6 Dg4 21. Dxg4."
+   }
+  ]
+ },
+ {
+  "id": "espace",
+  "niveau": 4,
+  "titre": "L'avantage d'espace",
+  "objectif": "Profiter de la place sans s'étendre trop.",
+  "explication": [
+   "Tes pions avancés te donnent de l'espace : tes pièces circulent, celles de l'adversaire se gênent. On le mesure au nombre de cases contrôlées au-delà du milieu.",
+   "Avec plus d'espace, évite les échanges et prépare tranquillement une rupture. L'adversaire souffre, rien ne presse.",
+   "Avec moins d'espace, échange une ou deux pièces et cherche une rupture qui libère. Attention, trop d'espace laisse des cases faibles derrière les pions."
+  ],
+  "demonstration": {
+   "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+   "etapes": [
+    {
+     "coup": "g1f3",
+     "texte": "Les Blancs développent derrière un large centre."
+    },
+    {
+     "coup": "e8g8",
+     "texte": "Les Noirs se mettent à l'abri."
+    },
+    {
+     "coup": "f1e2",
+     "texte": "Encore une pièce."
+    },
+    {
+     "coup": "e7e5",
+     "texte": "La rupture : il faut contester le centre à temps."
+    },
+    {
+     "coup": "e1g1",
+     "texte": "Les Blancs gardent la tension."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Tu as plus d'espace. Que fais-tu des échanges ?",
+    "choix": [
+     "Je les cherche",
+     "Je les évite"
+    ],
+    "bonne": 1,
+    "explication": "Chaque échange soulage l'adversaire qui manque de place."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Quel est le revers d'un centre très avancé ?",
+    "choix": [
+     "Les cases laissées derrière",
+     "Rien"
+    ],
+    "bonne": 0,
+    "explication": "Les pions ne reculent pas : chaque avance abandonne le contrôle de cases."
+   },
+   {
+    "type": "coup",
+    "fen": "r4rk1/2p2ppp/p1pp1q1b/6Nn/3PPNbP/P2Q4/1PP2KP1/R1B4R w - - 1 17",
+    "consigne": "Trait aux Blancs : la rupture au bon moment.",
+    "solution": [
+     "e4e5",
+     "f6f5",
+     "d3f5",
+     "g4f5",
+     "f4h5"
+    ],
+    "source": "jxpaA",
+    "explication": "17. e5 Df5 18. Dxf5 Fxf5 19. Cxh5."
+   },
+   {
+    "type": "coup",
+    "fen": "r3k2r/ppp2p1p/2nqp1p1/8/3P4/2Q1P3/PP3PB1/2KR2R1 w kq - 2 16",
+    "consigne": "Trait aux Blancs : la rupture au bon moment.",
+    "solution": [
+     "d4d5",
+     "d6e5",
+     "d5c6",
+     "e5c3",
+     "b2c3"
+    ],
+    "source": "AaggL",
+    "explication": "16. d5 De5 17. dxc6 Dxc3+ 18. bxc3."
+   },
+   {
+    "type": "coup",
+    "fen": "r4rk1/1pp2pp1/2n2q1p/3PpP2/8/pPPPPQ1P/P1B5/1K1R3R b - - 0 21",
+    "consigne": "Trait aux Noirs : la rupture au bon moment.",
+    "solution": [
+     "e5e4",
+     "f3e4",
+     "f6c3",
+     "b1c1",
+     "c6b4",
+     "e4b4",
+     "c3b4"
+    ],
+    "source": "3xwlk",
+    "explication": "21… e4 22. Dxe4 Dxc3 23. Rc1 Cb4 24. Dxb4 Dxb4."
+   },
+   {
+    "type": "coup",
+    "fen": "2r1r1k1/5pp1/pq1bp2p/1p1b3P/1P1N2Q1/2PP4/1BR2PP1/4R1K1 w - - 4 29",
+    "consigne": "Trait aux Blancs : la rupture au bon moment.",
+    "solution": [
+     "c3c4",
+     "d6f8",
+     "c4d5",
+     "c8c2",
+     "d4c2"
+    ],
+    "source": "LRumA",
+    "explication": "29. c4 Ff8 30. cxd5 Txc2 31. Cxc2."
+   }
+  ],
+  "erreurFrequente": "Avancer tous ses pions, puis ne plus pouvoir défendre les cases derrière eux.",
+  "recapitulatif": [
+   "Plus d'espace : garde les pièces.",
+   "Moins d'espace : échange et romps.",
+   "Un pion avancé ne recule jamais."
+  ],
+  "termes": [
+   "Espace",
+   "Rupture",
+   "Case faible"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r1q5/p7/1p1p1bk1/1PpPp2n/P1P1P1pP/4Qp1P/R4P2/6RK b - - 0 32",
+    "consigne": "Trait aux Noirs : la rupture au bon moment.",
+    "solution": [
+     "g4g3",
+     "g1g3",
+     "h5g3",
+     "f2g3",
+     "c8h3"
+    ],
+    "source": "j62KL",
+    "explication": "32… g3 33. Txg3+ Cxg3+ 34. fxg3 Dxh3+."
+   },
+   {
+    "type": "coup",
+    "fen": "2kN3r/pp6/3p4/4qp1p/2P5/6P1/4Bp1K/R2Q1R2 b - - 0 25",
+    "consigne": "Trait aux Noirs : la rupture au bon moment.",
+    "solution": [
+     "h5h4",
+     "d1d3",
+     "h4g3",
+     "h2g2",
+     "h8h2"
+    ],
+    "source": "DKRVo",
+    "explication": "25… h4 26. Dd3 hxg3+ 27. Rg2 Th2+."
+   },
+   {
+    "type": "coup",
+    "fen": "2r2rk1/pb2n1bp/3pp1q1/6Pp/1pp1PP2/2P4N/PP1NQ1B1/2KR1R2 w - - 0 24",
+    "consigne": "Trait aux Blancs : la rupture au bon moment.",
+    "solution": [
+     "f4f5",
+     "e6f5",
+     "e4f5",
+     "e7f5",
+     "g2b7"
+    ],
+    "source": "NYuYG",
+    "explication": "24. f5 exf5 25. exf5 Cxf5 26. Fxb7."
+   }
+  ]
+ },
+ {
+  "id": "attaque-roque",
+  "niveau": 4,
+  "titre": "Attaquer le roque",
+  "objectif": "Réunir assez de pièces.",
+  "explication": [
+   "Une attaque réussit si tu as plus d'attaquants que l'adversaire n'a de défenseurs près de son roi. Compte-les avant de commencer.",
+   "Trois pièces suffisent souvent : la dame, plus deux autres. Ouvre ensuite une ligne, par une prise, un sacrifice ou une avance de pion.",
+   "Assure ton centre d'abord : la réponse classique à une attaque sur l'aile est une contre-attaque au centre."
+  ],
+  "demonstration": {
+   "fen": "r1bq1rk1/ppp1bppp/2n1pn2/3p4/3P4/2PBPN2/PP1N1PPP/R1BQ1RK1 w - - 0 7",
+   "etapes": [
+    {
+     "coup": "e3e4",
+     "texte": "Le centre s'ouvre, et le fou d3 regarde h7."
+    },
+    {
+     "coup": "d5e4",
+     "texte": "Les Noirs prennent."
+    },
+    {
+     "coup": "d2e4",
+     "texte": "Le cavalier se rapproche du roi."
+    },
+    {
+     "coup": "f6e4",
+     "texte": "Échange."
+    },
+    {
+     "coup": "d3e4",
+     "texte": "Le fou garde la diagonale."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Quand lancer une attaque sur l'aile roi ?",
+    "choix": [
+     "Quand mon centre est stable",
+     "Le plus tôt possible"
+    ],
+    "bonne": 0,
+    "explication": "Un centre instable laisse à l'adversaire une contre-attaque plus rapide que la tienne."
+   },
+   {
+    "type": "coup",
+    "fen": "6rk/7p/3bp1q1/3p1pN1/p1pP1P1Q/PpP1P2R/1P5P/7K w - - 0 31",
+    "consigne": "Trait aux Blancs : l'attaque est prête, frappe.",
+    "solution": [
+     "h4h7",
+     "g6h7",
+     "h3h7"
+    ],
+    "source": "gaDvL",
+    "explication": "31. Dxh7+ Dxh7 32. Txh7#."
+   },
+   {
+    "type": "coup",
+    "fen": "2r2r1k/pb6/3pR2p/5pp1/2pq4/1P3P2/P5PP/R1Q4K w - - 0 28",
+    "consigne": "Trait aux Blancs : l'attaque est prête, frappe.",
+    "solution": [
+     "e6h6",
+     "h8g8",
+     "c1g5",
+     "d4g7",
+     "h6g6"
+    ],
+    "source": "RAfpF",
+    "explication": "28. Txh6+ Rg8 29. Dxg5+ Dg7 30. Tg6."
+   },
+   {
+    "type": "coup",
+    "fen": "rnb2rk1/pp4pp/1np1p3/4q3/2P5/1P1B4/P2N2PP/R2Q1R1K w - - 0 15",
+    "consigne": "Trait aux Blancs : l'attaque est prête, frappe.",
+    "solution": [
+     "d3h7",
+     "g8h7",
+     "f1f8"
+    ],
+    "source": "pwNdp",
+    "explication": "15. Fxh7+ Rxh7 16. Txf8."
+   },
+   {
+    "type": "coup",
+    "fen": "5r1k/pp5p/2ppB1p1/4p3/6Q1/P2P3R/1PP3RK/4qr2 w - - 6 28",
+    "consigne": "Trait aux Blancs : l'attaque est prête, frappe.",
+    "solution": [
+     "h3h7",
+     "h8h7",
+     "g4g6",
+     "h7h8",
+     "g6g7"
+    ],
+    "source": "7m9pQ",
+    "explication": "28. Txh7+ Rxh7 29. Dxg6+ Rh8 30. Dg7#."
+   },
+   {
+    "type": "coup",
+    "fen": "2r1r1k1/Q1p4p/2Nb2p1/1p1n4/8/2NP2Bq/PPP2P2/R3R1K1 b - - 0 22",
+    "consigne": "Trait aux Noirs : l'attaque est prête, frappe.",
+    "solution": [
+     "d6g3",
+     "f2g3",
+     "h3g3"
+    ],
+    "source": "Rnjr3",
+    "explication": "22… Fxg3 23. fxg3 Dxg3+."
+   }
+  ],
+  "erreurFrequente": "Attaquer avec la dame et un seul cavalier : deux pièces suffisent rarement.",
+  "recapitulatif": [
+   "Compte attaquants et défenseurs.",
+   "Stabilise le centre.",
+   "Ouvre une ligne vers le roi."
+  ],
+  "termes": [
+   "Attaque",
+   "Sacrifice",
+   "Batterie"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "4r1k1/1b2qpp1/p3p2p/1p2P3/3n1Pn1/P2Q1NPP/1P1N4/1Br2R1K w - - 0 23",
+    "consigne": "Trait aux Blancs : l'attaque est prête, frappe.",
+    "solution": [
+     "d3h7",
+     "g8f8",
+     "h7h8"
+    ],
+    "source": "tnJEL",
+    "explication": "23. Dh7+ Rf8 24. Dh8#."
+   },
+   {
+    "type": "coup",
+    "fen": "1k1r1r2/p3R1pp/np6/1p6/P7/8/BP3qPP/R1B3QK b - - 3 22",
+    "consigne": "Trait aux Noirs : l'attaque est prête, frappe.",
+    "solution": [
+     "f2g1",
+     "h1g1",
+     "d8d1",
+     "e7e1",
+     "d1e1"
+    ],
+    "source": "FgV6m",
+    "explication": "22… Dxg1+ 23. Rxg1 Td1+ 24. Te1 Txe1#."
+   },
+   {
+    "type": "coup",
+    "fen": "4r1k1/1b2r1b1/p4p1p/1p1qN3/3n1P2/1P1Q4/P2R2PP/1B2R1K1 w - - 0 33",
+    "consigne": "Trait aux Blancs : l'attaque est prête, frappe.",
+    "solution": [
+     "d3h7",
+     "g8f8",
+     "e5g6"
+    ],
+    "source": "o5TsH",
+    "explication": "33. Dh7+ Rf8 34. Cg6+."
+   }
   ]
  },
  {
@@ -5369,6 +9341,48 @@
    "Attaque",
    "Développement",
    "Initiative"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "rn1Rqrk1/ppQ2pnp/6p1/8/2B1P3/2N5/PPP2PPP/4K2R b K - 1 15",
+    "consigne": "Trait aux Noirs : le roi adverse n'a pas roqué. Attaque.",
+    "solution": [
+     "e8d8",
+     "c4f7",
+     "g8h8",
+     "c7d8",
+     "f8d8"
+    ],
+    "source": "yQSO4",
+    "explication": "15… Dxd8 16. Fxf7+ Rh8 17. Dxd8 Txd8."
+   },
+   {
+    "type": "coup",
+    "fen": "2r1k2r/1p2bpp1/p3pn2/3pqb1p/8/2P1BBP1/PP1N1P1P/R1Q2RK1 w k - 0 18",
+    "consigne": "Trait aux Blancs : le roi adverse n'a pas roqué. Attaque.",
+    "solution": [
+     "e3f4",
+     "e5f4",
+     "g3f4"
+    ],
+    "source": "eQF35",
+    "explication": "18. Ff4 Dxf4 19. gxf4."
+   },
+   {
+    "type": "coup",
+    "fen": "r2q1rk1/p1pnppbp/1p6/3QNp2/3P1P2/2P4P/PP1N1PP1/R3K2R b KQ - 0 13",
+    "consigne": "Trait aux Noirs : le roi adverse n'a pas roqué. Attaque.",
+    "solution": [
+     "d7e5",
+     "d5d8",
+     "e5d3",
+     "e1e2",
+     "d3f4"
+    ],
+    "source": "27z0w",
+    "explication": "13… Cxe5 14. Dxd8 Cd3+ 15. Re2 Cxf4+."
+   }
   ]
  },
  {
@@ -5491,6 +9505,46 @@
    "Roque",
    "Batterie",
    "Fianchetto"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r5k1/p3ppbp/2pR2p1/4q3/2Q1Pn2/2N1BP2/PPP2P1P/5RK1 b - - 0 17",
+    "consigne": "Trait aux Noirs : exploite les failles du roque.",
+    "solution": [
+     "e5g5",
+     "g1h1",
+     "g5g2"
+    ],
+    "source": "86Pa6",
+    "explication": "17… Dg5+ 18. Rh1 Dg2#."
+   },
+   {
+    "type": "coup",
+    "fen": "5rk1/pp1q2np/4p1p1/2p1p1P1/4P1NP/1P1P4/P1P5/R4QK1 w - - 2 25",
+    "consigne": "Trait aux Blancs : exploite les failles du roque.",
+    "solution": [
+     "g4h6",
+     "g8h8",
+     "f1f8"
+    ],
+    "source": "Klm6R",
+    "explication": "25. Ch6+ Rh8 26. Dxf8#."
+   },
+   {
+    "type": "coup",
+    "fen": "r5k1/p1p1q1b1/1p4pp/2np3r/7N/1PN1P2Q/PBPP4/2K4R w - - 2 22",
+    "consigne": "Trait aux Blancs : exploite les failles du roque.",
+    "solution": [
+     "h4g6",
+     "h5h3",
+     "g6e7",
+     "g8f7",
+     "h1h3"
+    ],
+    "source": "plJ0B",
+    "explication": "22. Cxg6 Txh3 23. Cxe7+ Rf7 24. Txh3."
+   }
   ]
  },
  {
@@ -5609,6 +9663,46 @@
   "termes": [
    "Cadeau grec",
    "Sacrifice"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r2q1rk1/pp4pp/2nbR3/3p4/4n3/1NN5/PPP2PPP/R1BQ2K1 b - - 2 13",
+    "consigne": "Trait aux Noirs : le roque est mûr. Frappe.",
+    "solution": [
+     "d6h2",
+     "g1h2",
+     "d8h4"
+    ],
+    "source": "42dzz",
+    "explication": "13… Fxh2+ 14. Rxh2 Dh4+."
+   },
+   {
+    "type": "coup",
+    "fen": "r1bq1rk1/1p1n1ppp/p3pb2/1N1p4/5P2/3B1R2/PPPBQ1PP/R5K1 w - - 0 15",
+    "consigne": "Trait aux Blancs : le roque est mûr. Frappe.",
+    "solution": [
+     "d3h7",
+     "g8h7",
+     "f3h3",
+     "h7g8",
+     "e2h5"
+    ],
+    "source": "nBfFz",
+    "explication": "15. Fxh7+ Rxh7 16. Th3+ Rg8 17. Dh5."
+   },
+   {
+    "type": "coup",
+    "fen": "r1bq1rk1/1p1nbppp/p1n1p3/2ppP3/3P1P1P/2NBBN2/PPP3P1/R2QK2R w KQ - 0 10",
+    "consigne": "Trait aux Blancs : le roque est mûr. Frappe.",
+    "solution": [
+     "d3h7",
+     "g8h7",
+     "f3g5"
+    ],
+    "source": "jqpXj",
+    "explication": "10. Fxh7+ Rxh7 11. Cg5+."
+   }
   ]
  },
  {
@@ -5728,6 +9822,46 @@
    "Roques opposés",
    "Initiative",
    "Rupture"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "2kr3r/ppp3pp/3B4/5p1q/3P2n1/2P5/PP2BPP1/RN1Q1RK1 b - - 0 13",
+    "consigne": "Trait aux Noirs : rois opposés, sois le plus rapide.",
+    "solution": [
+     "d8d6",
+     "e2g4",
+     "f5g4"
+    ],
+    "source": "gigwA",
+    "explication": "13… Txd6 14. Fxg4 fxg4."
+   },
+   {
+    "type": "coup",
+    "fen": "2r3k1/3n1p1p/p2p1P2/8/2r1B2Q/Pp4PP/1P1q4/1K3R2 w - - 1 32",
+    "consigne": "Trait aux Blancs : rois opposés, sois le plus rapide.",
+    "solution": [
+     "h4h7",
+     "g8f8",
+     "h7h8"
+    ],
+    "source": "DoJ1V",
+    "explication": "32. Dxh7+ Rf8 33. Dh8#."
+   },
+   {
+    "type": "coup",
+    "fen": "r2q1rk1/7p/3p2p1/p1pP2R1/1p6/3P1n2/PPPQNP2/2K3R1 w - - 2 25",
+    "consigne": "Trait aux Blancs : rois opposés, sois le plus rapide.",
+    "solution": [
+     "g5g6",
+     "h7g6",
+     "g1g6",
+     "g8f7",
+     "d2h6"
+    ],
+    "source": "i6Y2s",
+    "explication": "25. Txg6+ hxg6 26. Txg6+ Rf7 27. Dh6."
+   }
   ]
  },
  {
@@ -5844,6 +9978,50 @@
   "termes": [
    "Qualité",
    "Sacrifice positionnel"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r1q1r1k1/pp3ppp/2b2b2/2Pn4/1P6/5N2/P1PQNPPP/1RBR2K1 b - - 8 17",
+    "consigne": "Trait aux Noirs : la tour vaut moins que ce défenseur.",
+    "solution": [
+     "e8e2",
+     "d2e2",
+     "d5c3"
+    ],
+    "source": "mOEKC",
+    "explication": "17… Txe2 18. Dxe2 Cc3."
+   },
+   {
+    "type": "coup",
+    "fen": "2r3k1/5pb1/b3p1p1/3pP1Qp/q1rN1P1P/2P2R2/3B2P1/2R3K1 b - - 4 33",
+    "consigne": "Trait aux Noirs : la tour vaut moins que ce défenseur.",
+    "solution": [
+     "c4d4",
+     "c3d4",
+     "c8c1",
+     "d2c1",
+     "a4d1",
+     "g1h2",
+     "d1c1"
+    ],
+    "source": "377uq",
+    "explication": "33… Txd4 34. cxd4 Txc1+ 35. Fxc1 Dd1+ 36. Rh2 Dxc1."
+   },
+   {
+    "type": "coup",
+    "fen": "r4rk1/2p4p/1p1n2p1/p2P4/3n1BP1/P7/BP3R1P/R5K1 b - - 2 29",
+    "consigne": "Trait aux Noirs : la tour vaut moins que ce défenseur.",
+    "solution": [
+     "f8f4",
+     "f2f4",
+     "d4e2",
+     "g1h1",
+     "e2f4"
+    ],
+    "source": "9kGK1",
+    "explication": "29… Txf4 30. Txf4 Ce2+ 31. Rh1 Cxf4."
+   }
   ]
  },
  {
@@ -5960,6 +10138,40 @@
   "termes": [
    "Mat à l'étouffée",
    "Échec double"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r1bqkb1r/pp1npp1p/2p2np1/8/4N3/5N1P/PPPPQPP1/R1B1KB1R w KQkq - 0 7",
+    "consigne": "Trait aux Blancs : étouffe le roi.",
+    "solution": [
+     "e4d6"
+    ],
+    "source": "y2vNH",
+    "explication": "7. Cd6#."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b1k2r/p1q1ppb1/3p1np1/1pn1P2p/7P/P3BP1N/1PPQ2P1/1NKR1B1R b kq - 0 13",
+    "consigne": "Trait aux Noirs : étouffe le roi.",
+    "solution": [
+     "c5b3"
+    ],
+    "source": "nsBq5",
+    "explication": "13… Cb3#."
+   },
+   {
+    "type": "coup",
+    "fen": "5r1k/6pn/2pr3N/p7/3q4/1Q4P1/P4P1P/5RK1 w - - 4 37",
+    "consigne": "Trait aux Blancs : étouffe le roi.",
+    "solution": [
+     "b3g8",
+     "f8g8",
+     "h6f7"
+    ],
+    "source": "HR9I1",
+    "explication": "37. Dg8+ Txg8 38. Cf7#."
+   }
   ]
  },
  {
@@ -6088,6 +10300,44 @@
    "Mat d'Anastasie",
    "Mat de Boden",
    "Mat de Morphy"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/8/5Q2/2K1N1pk/5p2/8/7P/1q2n3 w - - 10 50",
+    "consigne": "Trait aux Blancs : le mat d'Anastasie.",
+    "solution": [
+     "f6h8",
+     "b1h7",
+     "h8h7"
+    ],
+    "source": "YZD7o",
+    "explication": "50. Dh8+ Dh7 51. Dxh7#."
+   },
+   {
+    "type": "coup",
+    "fen": "5bk1/1RR4N/6pp/4pp2/2K5/6r1/7r/8 w - - 0 46",
+    "consigne": "Trait aux Blancs : le mat arabe, tour et cavalier.",
+    "solution": [
+     "h7f6",
+     "g8h8",
+     "c7h7"
+    ],
+    "source": "KtS2l",
+    "explication": "46. Cf6+ Rh8 47. Th7#."
+   },
+   {
+    "type": "coup",
+    "fen": "2kr3r/1pp1bppb/p1n1p2p/q7/3P1PPP/1BP2N2/PP1NQ3/2KR3R b - - 5 21",
+    "consigne": "Trait aux Noirs : le mat de Boden, deux fous croisés.",
+    "solution": [
+     "a5c3",
+     "b2c3",
+     "e7a3"
+    ],
+    "source": "rPPuO",
+    "explication": "21… Dxc3+ 22. bxc3 Fa3#."
+   }
   ]
  },
  {
@@ -6215,6 +10465,46 @@
   "termes": [
    "Prophylaxie",
    "Coup calme"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "6r1/5R1k/7p/4b3/6Q1/6NP/6PK/4q3 b - - 8 38",
+    "consigne": "Trait aux Noirs : coupe court aux intentions adverses.",
+    "solution": [
+     "h7h8",
+     "f7f3",
+     "g8g4"
+    ],
+    "source": "y2fQK",
+    "explication": "38… Rh8 39. Tf3 Txg4."
+   },
+   {
+    "type": "coup",
+    "fen": "5rk1/3q1p2/6pK/4P1Qp/6P1/7P/8/8 w - - 1 51",
+    "consigne": "Trait aux Blancs : coupe court aux intentions adverses.",
+    "solution": [
+     "g5f6",
+     "d7d2",
+     "g4g5"
+    ],
+    "source": "02qLW",
+    "explication": "51. Df6 Dd2+ 52. g5."
+   },
+   {
+    "type": "coup",
+    "fen": "2R5/1n6/p1P3p1/8/7P/2k1p2K/8/8 b - - 0 61",
+    "consigne": "Trait aux Noirs : coupe court aux intentions adverses.",
+    "solution": [
+     "b7d6",
+     "c8c7",
+     "e3e2",
+     "c7e7",
+     "c3d2"
+    ],
+    "source": "HhK4V",
+    "explication": "61… Cd6 62. Tc7 e2 63. Te7 Rd2."
+   }
   ]
  },
  {
@@ -6338,6 +10628,46 @@
    "Échec perpétuel",
    "Forteresse",
    "Contre-jeu"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/8/8/p1k3p1/2n2pP1/1K3P2/8/5B2 w - - 0 54",
+    "consigne": "Trait aux Blancs : une seule défense tient.",
+    "solution": [
+     "f1c4",
+     "a5a4",
+     "b3c3"
+    ],
+    "source": "dNQ9D",
+    "explication": "54. Fxc4 a4+ 55. Rc3."
+   },
+   {
+    "type": "coup",
+    "fen": "5k2/5pp1/7p/2p5/1pP4P/1Pr1R1P1/5P2/5K2 b - - 5 32",
+    "consigne": "Trait aux Noirs : une seule défense tient.",
+    "solution": [
+     "c3e3",
+     "f2e3",
+     "f8e7"
+    ],
+    "source": "9VlOJ",
+    "explication": "32… Txe3 33. fxe3 Re7."
+   },
+   {
+    "type": "coup",
+    "fen": "5R2/1r4K1/4pp2/k2nP1P1/8/6P1/P7/8 w - - 0 45",
+    "consigne": "Trait aux Blancs : une seule défense tient.",
+    "solution": [
+     "f8f7",
+     "b7f7",
+     "g7f7",
+     "f6g5",
+     "f7e6"
+    ],
+    "source": "Zrpn1",
+    "explication": "45. Tf7 Txf7+ 46. Rxf7 fxg5 47. Rxe6."
+   }
   ]
  },
  {
@@ -6451,6 +10781,1041 @@
    "Contre-jeu",
    "Règle des deux faiblesses",
    "Conversion"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "2r3k1/6p1/4pp1p/1p1p4/pNnP4/Pq2PP2/1PR1Q1PP/6K1 w - - 0 34",
+    "consigne": "Trait aux Blancs : convertis proprement.",
+    "solution": [
+     "c2c3",
+     "b3c3",
+     "b2c3"
+    ],
+    "source": "rvYYh",
+    "explication": "34. Tc3 Dxc3 35. bxc3."
+   },
+   {
+    "type": "coup",
+    "fen": "r5k1/4Qpbp/3B2p1/1P1q4/8/7P/5PP1/5RK1 b - - 0 28",
+    "consigne": "Trait aux Noirs : convertis proprement.",
+    "solution": [
+     "g7f8",
+     "e7f8",
+     "a8f8",
+     "d6f8",
+     "g8f8"
+    ],
+    "source": "7iyyl",
+    "explication": "28… Ff8 29. Dxf8+ Txf8 30. Fxf8 Rxf8."
+   },
+   {
+    "type": "coup",
+    "fen": "6k1/pp5p/2P1pbp1/Pr6/R7/3p4/3N1KPP/8 w - - 0 36",
+    "consigne": "Trait aux Blancs : convertis proprement.",
+    "solution": [
+     "c6c7",
+     "b5c5",
+     "a4c4",
+     "c5c7",
+     "c4c7"
+    ],
+    "source": "ll7Lh",
+    "explication": "36. c7 Tc5 37. Tc4 Txc7 38. Txc7."
+   }
+  ]
+ },
+ {
+  "id": "initiative",
+  "niveau": 5,
+  "titre": "L'initiative",
+  "objectif": "Garder l'adversaire occupé.",
+  "explication": [
+   "Avoir l'initiative, c'est créer des menaces auxquelles l'adversaire doit répondre. Tant qu'il répond, il ne joue pas son plan.",
+   "Elle est passagère : elle disparaît si tu joues un coup lent. Transforme-la en quelque chose de durable : matériel, structure, roi exposé.",
+   "Un pion pour l'initiative est un prix courant. Demande-toi : « Ai-je encore une menace dans trois coups ? »"
+  ],
+  "demonstration": {
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 5",
+   "etapes": [
+    {
+     "coup": "d2d4",
+     "texte": "Les Blancs ouvrent le centre avec gain de temps."
+    },
+    {
+     "coup": "e5d4",
+     "texte": "Les Noirs prennent."
+    },
+    {
+     "coup": "e4e5",
+     "texte": "Nouvelle menace sur le cavalier."
+    },
+    {
+     "coup": "d7d5",
+     "texte": "La bonne réponse : une contre-menace, au lieu de fuir."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Tu as l'initiative, mais aucune menace claire dans les prochains coups. Que faire ?",
+    "choix": [
+     "Continuer à donner des échecs",
+     "La convertir en avantage durable"
+    ],
+    "bonne": 1,
+    "explication": "Des échecs sans but aident l'adversaire à se regrouper."
+   },
+   {
+    "type": "coup",
+    "fen": "3r1rk1/pp2b1p1/1q2p2p/4Pp2/3PP1b1/P1BB4/1P4PP/R3QRK1 b - - 0 19",
+    "consigne": "Trait aux Noirs : chaque coup doit menacer.",
+    "solution": [
+     "d8d4",
+     "c3d4",
+     "b6d4",
+     "g1h1",
+     "d4d3"
+    ],
+    "source": "6cPxp",
+    "explication": "19… Txd4 20. Fxd4 Dxd4+ 21. Rh1 Dxd3."
+   },
+   {
+    "type": "coup",
+    "fen": "r5k1/1pn1qpbp/2p3p1/2P1p3/1P2P3/r1N1Q1P1/5PBP/R4RK1 w - - 5 23",
+    "consigne": "Trait aux Blancs : chaque coup doit menacer.",
+    "solution": [
+     "a1a3",
+     "a8a3",
+     "c3d5",
+     "c6d5",
+     "e3a3"
+    ],
+    "source": "1S4AC",
+    "explication": "23. Txa3 Txa3 24. Cd5 cxd5 25. Dxa3."
+   },
+   {
+    "type": "coup",
+    "fen": "r4q2/2p3pk/pp4p1/4Q1p1/3NP1Pb/2P2r1P/PPB1R1K1/R7 b - - 4 24",
+    "consigne": "Trait aux Noirs : chaque coup doit menacer.",
+    "solution": [
+     "f3f2",
+     "e2f2",
+     "f8f2",
+     "g2h1",
+     "h4g3",
+     "e5g3",
+     "f2g3"
+    ],
+    "source": "UrG1w",
+    "explication": "24… Tf2+ 25. Txf2 Dxf2+ 26. Rh1 Fg3 27. Dxg3 Dxg3."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b1k2r/ppp4p/4p3/2PnN1q1/3P2Q1/6P1/P6P/R3KB1R b KQkq - 0 20",
+    "consigne": "Trait aux Noirs : chaque coup doit menacer.",
+    "solution": [
+     "g5e3",
+     "f1e2",
+     "e3c3",
+     "e1f2",
+     "h8f8"
+    ],
+    "source": "fxcJL",
+    "explication": "20… De3+ 21. Fe2 Dc3+ 22. Rf2 Tf8+."
+   },
+   {
+    "type": "coup",
+    "fen": "1k1n3r/p1p1p1b1/Qp3p2/P2p4/q2Pb1pN/1NP1P1B1/1P3PP1/2KR4 w - - 1 21",
+    "consigne": "Trait aux Blancs : chaque coup doit menacer.",
+    "solution": [
+     "g3c7",
+     "b8c7",
+     "a5b6",
+     "a7b6",
+     "a6a4"
+    ],
+    "source": "M6G6p",
+    "explication": "21. Fxc7+ Rxc7 22. axb6+ axb6 23. Dxa4."
+   }
+  ],
+  "erreurFrequente": "Reprendre le pion sacrifié trop tôt et laisser l'adversaire souffler.",
+  "recapitulatif": [
+   "Menacer, encore menacer.",
+   "Elle s'éteint vite : convertis-la.",
+   "Contre elle : rends du matériel ou contre-attaque."
+  ],
+  "termes": [
+   "Initiative",
+   "Temps",
+   "Compensation"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "4rrk1/1n5p/1Np2qp1/2P3Nn/4p3/4Q1PP/5PB1/1R4K1 w - - 2 30",
+    "consigne": "Trait aux Blancs : chaque coup doit menacer.",
+    "solution": [
+     "b6d7",
+     "f6f2",
+     "e3f2",
+     "f8f2",
+     "g1f2"
+    ],
+    "source": "MYFYk",
+    "explication": "30. Cd7 Dxf2+ 31. Dxf2 Txf2 32. Rxf2."
+   },
+   {
+    "type": "coup",
+    "fen": "3k2q1/pp6/3r1b1p/3b3B/4pQ2/P7/1P3P1P/3RRK2 b - - 3 32",
+    "consigne": "Trait aux Noirs : chaque coup doit menacer.",
+    "solution": [
+     "d5c4",
+     "h5e2",
+     "c4e2",
+     "e1e2",
+     "d6d1"
+    ],
+    "source": "efpOh",
+    "explication": "32… Fc4+ 33. Fe2 Fxe2+ 34. Txe2 Txd1+."
+   },
+   {
+    "type": "coup",
+    "fen": "r4n2/4R3/p1pP1k2/1p3q2/3P4/5p2/PPPQ2rP/2K4R w - - 0 32",
+    "consigne": "Trait aux Blancs : chaque coup doit menacer.",
+    "solution": [
+     "d2h6",
+     "f8g6",
+     "h6g7",
+     "f6g5",
+     "e7e5"
+    ],
+    "source": "2nfT5",
+    "explication": "32. Dh6+ Cg6 33. Dg7+ Rg5 34. Te5."
+   }
+  ]
+ },
+ {
+  "id": "pions-pendants",
+  "niveau": 5,
+  "titre": "Les pions pendants",
+  "objectif": "Jouer pour ou contre deux pions au centre.",
+  "explication": [
+   "Deux pions voisins, en c et d, sans pion ami autour, sont dits pendants. Ils contrôlent beaucoup de cases, mais réclament une défense constante.",
+   "Avec eux, garde les pièces et prépare la poussée d4-d5 ou …d5-d4, qui ouvre le jeu au bon moment.",
+   "Contre eux, échange les pièces mineures, mets la pression avec les tours, et force l'un des pions à avancer : l'autre devient faible, et la case devant eux est à toi."
+  ],
+  "demonstration": {
+   "fen": "r2q1rk1/pb3ppp/1p2pn2/8/2PP4/5N2/P2QBPPP/R4RK1 w - - 0 14",
+   "etapes": [
+    {
+     "coup": "a1d1",
+     "texte": "La tour soutient la poussée d5."
+    },
+    {
+     "coup": "a8c8",
+     "texte": "Les Noirs visent c4."
+    },
+    {
+     "coup": "f1e1",
+     "texte": "Toutes les pièces accompagnent les pions."
+    },
+    {
+     "coup": "f8e8",
+     "texte": "Les Noirs attendent et surveillent d5."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "cases",
+    "fen": "r2q1rk1/pb3ppp/1p2pn2/8/2PP4/5N2/P2QBPPP/R4RK1 w - - 0 14",
+    "consigne": "Touche les deux pions pendants.",
+    "cases": [
+     "c4",
+     "d4"
+    ],
+    "controle": "case:c4,d4",
+    "explication": "Aucun pion blanc en b ni en e pour les soutenir."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Tu joues contre des pions pendants. Quel est ton but ?",
+    "choix": [
+     "Les forcer à avancer",
+     "Les laisser côte à côte"
+    ],
+    "bonne": 0,
+    "explication": "Côte à côte, ils sont forts. Dès que l'un avance, l'autre perd son voisin et une case se libère."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Avec des pions pendants, les échanges de pièces mineures sont…",
+    "choix": [
+     "souhaitables",
+     "à éviter"
+    ],
+    "bonne": 1,
+    "explication": "Sans pièces, il ne reste que deux pions à défendre."
+   },
+   {
+    "type": "coup",
+    "fen": "r4rk1/1bp1qpbp/pp1ppnp1/6B1/3PPQ2/2N5/PPP1NPPP/R4RK1 w - - 2 13",
+    "consigne": "Trait aux Blancs : la poussée centrale.",
+    "solution": [
+     "e4e5",
+     "d6e5",
+     "d4e5",
+     "f6h5",
+     "g5e7"
+    ],
+    "source": "aM2vp",
+    "explication": "13. e5 dxe5 14. dxe5 Ch5 15. Fxe7."
+   },
+   {
+    "type": "coup",
+    "fen": "2r2b1r/p1k1p1p1/1q1pQ2p/8/2P5/8/P4PPP/3RR1K1 w - - 1 22",
+    "consigne": "Trait aux Blancs : la poussée centrale.",
+    "solution": [
+     "c4c5",
+     "b6c5",
+     "d1c1",
+     "c7d8",
+     "c1c5"
+    ],
+    "source": "3NLHf",
+    "explication": "22. c5 Dxc5 23. Tc1 Rd8 24. Txc5."
+   },
+   {
+    "type": "coup",
+    "fen": "r4rk1/pp3ppp/2pp1n2/8/3PPQb1/2PB2N1/qP4PP/2KR3R w - - 1 17",
+    "consigne": "Trait aux Blancs : la poussée centrale.",
+    "solution": [
+     "e4e5",
+     "d6e5",
+     "d4e5"
+    ],
+    "source": "C4Nxs",
+    "explication": "17. e5 dxe5 18. dxe5."
+   }
+  ],
+  "erreurFrequente": "Avancer un des deux sans raison : la case abandonnée devient un avant-poste adverse.",
+  "recapitulatif": [
+   "Côte à côte, ils dominent.",
+   "Avec : activité et poussée.",
+   "Contre : échange, pression, provocation."
+  ],
+  "termes": [
+   "Pions pendants",
+   "Rupture",
+   "Avant-poste"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "1r4k1/1r4p1/p4np1/3p4/q1pPp2R/B3P3/PP3QPP/5RK1 b - - 7 31",
+    "consigne": "Trait aux Noirs : la poussée centrale.",
+    "solution": [
+     "c4c3",
+     "f2g3",
+     "c3b2",
+     "a3b2",
+     "b7b2"
+    ],
+    "source": "s2xjr",
+    "explication": "31… c3 32. Dg3 cxb2 33. Fxb2 Txb2."
+   },
+   {
+    "type": "coup",
+    "fen": "r4r2/3qppk1/p1pp1np1/7b/4P2P/2N5/PPPQB3/2K3RR w - - 4 18",
+    "consigne": "Trait aux Blancs : la poussée centrale.",
+    "solution": [
+     "e4e5",
+     "d6e5",
+     "d2d7",
+     "f6d7",
+     "e2h5"
+    ],
+    "source": "Q2IJZ",
+    "explication": "18. e5 dxe5 19. Dxd7 Cxd7 20. Fxh5."
+   },
+   {
+    "type": "coup",
+    "fen": "2rq1rk1/1b1nbp1n/p2pp2Q/1p6/3PP3/2NB1N1P/PP3PP1/2R1R1K1 w - - 1 17",
+    "consigne": "Trait aux Blancs : la poussée centrale.",
+    "solution": [
+     "e4e5",
+     "f7f5",
+     "e5f6"
+    ],
+    "source": "IYwLH",
+    "explication": "17. e5 f5 18. exf6."
+   }
+  ]
+ },
+ {
+  "id": "sacrifice-positionnel",
+  "niveau": 5,
+  "titre": "Le sacrifice positionnel",
+  "objectif": "Donner du matériel pour un avantage durable.",
+  "explication": [
+   "Un sacrifice positionnel ne gagne rien tout de suite. Il achète quelque chose de durable : une case, une structure brisée, un roi exposé, une paire de fous.",
+   "Les plus fréquents : un pion pour ouvrir une ligne, et la qualité pour un avant-poste ou contre un fou dominant.",
+   "Avant de sacrifier, nomme ce que tu obtiens. Si tu ne trouves pas deux avantages concrets, attends."
+  ],
+  "demonstration": {
+   "fen": "rnbqkbnr/pp1ppppp/8/2p5/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+   "etapes": [
+    {
+     "coup": "d4d5",
+     "texte": "Les Blancs prennent de l'espace."
+    },
+    {
+     "coup": "g8f6",
+     "texte": "Développement."
+    },
+    {
+     "coup": "c2c4",
+     "texte": "Le centre se fixe."
+    },
+    {
+     "coup": "b7b5",
+     "texte": "Le gambit Benko : un pion contre deux colonnes ouvertes et une pression durable."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Que cherche-t-on dans le gambit Benko ?",
+    "choix": [
+     "Un mat rapide",
+     "Une pression durable sur les colonnes a et b"
+    ],
+    "bonne": 1,
+    "explication": "Les Noirs jouent sans dame aussi bien qu'avec : la compensation ne s'éteint pas."
+   },
+   {
+    "type": "coup",
+    "fen": "8/p5pk/1pbQnqp1/5p2/4p3/7P/P3BPP1/5RK1 b - - 1 32",
+    "consigne": "Trait aux Noirs : donne pour mieux dominer.",
+    "solution": [
+     "e6d4",
+     "d6f6",
+     "d4e2",
+     "g1h2",
+     "g7f6"
+    ],
+    "source": "hLcBp",
+    "explication": "32… Cd4 33. Dxf6 Cxe2+ 34. Rh2 gxf6."
+   },
+   {
+    "type": "coup",
+    "fen": "r7/pp3p1R/3p2k1/2q2b2/2P5/4b3/PPQ3P1/1K3R2 w - - 7 27",
+    "consigne": "Trait aux Blancs : donne pour mieux dominer.",
+    "solution": [
+     "f1f5",
+     "c5f5",
+     "h7g7",
+     "g6g7",
+     "c2f5"
+    ],
+    "source": "aLcyT",
+    "explication": "27. Txf5 Dxf5 28. Tg7+ Rxg7 29. Dxf5."
+   },
+   {
+    "type": "coup",
+    "fen": "r4r2/1p3p1k/p1qp2p1/7b/8/P2pQ3/1P3P1R/1K4R1 w - - 0 28",
+    "consigne": "Trait aux Blancs : donne pour mieux dominer.",
+    "solution": [
+     "h2h5",
+     "g6h5",
+     "e3g5",
+     "c6c2",
+     "b1a1"
+    ],
+    "source": "uEkkg",
+    "explication": "28. Txh5+ gxh5 29. Dg5 Dc2+ 30. Ra1."
+   },
+   {
+    "type": "coup",
+    "fen": "r1q2b1k/2pb2rp/5p2/1p3P1B/3p3R/3n1N1Q/6PP/5RK1 w - - 2 31",
+    "consigne": "Trait aux Blancs : donne pour mieux dominer.",
+    "solution": [
+     "h5g6",
+     "g7g6",
+     "h4h7",
+     "h8g8",
+     "h7h8",
+     "g8f7",
+     "f5g6"
+    ],
+    "source": "dSb28",
+    "explication": "31. Fg6 Txg6 32. Txh7+ Rg8 33. Th8+ Rf7 34. fxg6+."
+   },
+   {
+    "type": "coup",
+    "fen": "2kr4/ppqb2pp/3b4/3B4/4Q3/4B2P/PPP3P1/5RK1 b - - 0 18",
+    "consigne": "Trait aux Noirs : donne pour mieux dominer.",
+    "solution": [
+     "d8e8",
+     "e4f3",
+     "e8e3",
+     "f3e3",
+     "d6c5",
+     "g1h1",
+     "c5e3"
+    ],
+    "source": "HGSzj",
+    "explication": "18… Te8 19. Df3 Txe3 20. Dxe3 Fc5 21. Rh1 Fxe3."
+   }
+  ],
+  "erreurFrequente": "Appeler « positionnel » un sacrifice qui n'a simplement pas de suite.",
+  "recapitulatif": [
+   "Un avantage durable, pas un gain immédiat.",
+   "Nomme deux compensations.",
+   "Tour contre fou dominant : pense-y."
+  ],
+  "termes": [
+   "Sacrifice positionnel",
+   "Compensation",
+   "Qualité"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "3r2k1/1p1q2pp/5r2/pN2Q3/P2n4/8/5PPP/3R1RK1 b - - 0 24",
+    "consigne": "Trait aux Noirs : donne pour mieux dominer.",
+    "solution": [
+     "d4f3",
+     "g2f3",
+     "f6g6",
+     "g1h1",
+     "d7d1"
+    ],
+    "source": "NOBvt",
+    "explication": "24… Cf3+ 25. gxf3 Tg6+ 26. Rh1 Dxd1."
+   },
+   {
+    "type": "coup",
+    "fen": "r5k1/5qp1/8/3pBp1p/1Pp1n2P/2P3R1/1K1Q4/8 w - - 2 41",
+    "consigne": "Trait aux Blancs : donne pour mieux dominer.",
+    "solution": [
+     "g3g7",
+     "f7g7",
+     "d2d5",
+     "g7f7",
+     "d5a8"
+    ],
+    "source": "0HhE2",
+    "explication": "41. Txg7+ Dxg7 42. Dxd5+ Df7 43. Dxa8+."
+   },
+   {
+    "type": "coup",
+    "fen": "4rk2/ppp2pRp/2n5/8/3p1P2/1P1P1N1q/PBP2K1P/R7 w - - 0 20",
+    "consigne": "Trait aux Blancs : donne pour mieux dominer.",
+    "solution": [
+     "g7f7",
+     "f8f7",
+     "f3g5",
+     "f7f6",
+     "g5h3"
+    ],
+    "source": "LXfh7",
+    "explication": "20. Txf7+ Rxf7 21. Cg5+ Rf6 22. Cxh3."
+   }
+  ]
+ },
+ {
+  "id": "transition-finale",
+  "niveau": 5,
+  "titre": "Passer en finale",
+  "objectif": "Savoir quand échanger les dernières pièces.",
+  "explication": [
+   "La finale commence avant le dernier échange. Imagine la position sans dames, puis sans tours : qui est mieux, et pourquoi ?",
+   "Avec un pion de plus, échange les pièces mais garde des pions. Avec un pion de moins, échange les pions et garde les tours : ces finales sont souvent nulles.",
+   "Avant d'entrer dans une finale de pions, calcule jusqu'au bout : c'est la seule où un temps décide de tout."
+  ],
+  "demonstration": {
+   "fen": "8/5pk1/6p1/8/8/3R2P1/r4PK1/8 b - - 0 1",
+   "etapes": [
+    {
+     "coup": "g7f6",
+     "texte": "Le roi s'active : en finale, il combat."
+    },
+    {
+     "coup": "d3d7",
+     "texte": "La tour vise f7."
+    },
+    {
+     "coup": "f6e6",
+     "texte": "Le roi défend en attaquant la tour."
+    },
+    {
+     "coup": "d7b7",
+     "texte": "La tour garde ses distances."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Tu as un pion de moins, avec tours et pions d'un seul côté. Que préfères-tu échanger ?",
+    "choix": [
+     "Les tours",
+     "Les pions"
+    ],
+    "bonne": 1,
+    "explication": "Moins il reste de pions, plus la nulle est proche. La finale de pions, elle, serait perdue."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Quelle finale demande le calcul le plus exact ?",
+    "choix": [
+     "De pions",
+     "De tours",
+     "De dames"
+    ],
+    "bonne": 0,
+    "explication": "Un seul temps y change le résultat, et rien ne se rattrape."
+   },
+   {
+    "type": "coup",
+    "fen": "8/2pRr3/2Pp1k2/6pp/3KP3/8/6PP/8 b - - 1 43",
+    "consigne": "Trait aux Noirs : finale de tours, trouve le bon coup.",
+    "solution": [
+     "e7d7",
+     "c6d7",
+     "f6e7",
+     "d7d8b",
+     "e7d8"
+    ],
+    "source": "q4Z1V",
+    "explication": "43… Txd7 44. cxd7 Re7 45. d8=F+ Rxd8."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/4kp2/1r4p1/2R1p1P1/1p1r4/1R2KP2/8 w - - 2 47",
+    "consigne": "Trait aux Blancs : finale de tours, trouve le bon coup.",
+    "solution": [
+     "c4e4",
+     "e6d6",
+     "e2d3"
+    ],
+    "source": "AQzEe",
+    "explication": "47. Txe4+ Rd6 48. Rxd3."
+   },
+   {
+    "type": "coup",
+    "fen": "8/r4P2/8/8/6K1/8/pk6/R7 w - - 1 73",
+    "consigne": "Trait aux Blancs : finale de tours, trouve le bon coup.",
+    "solution": [
+     "a1a2",
+     "b2a2",
+     "f7f8q"
+    ],
+    "source": "VqbQ8",
+    "explication": "73. Txa2+ Rxa2 74. f8=D."
+   },
+   {
+    "type": "coup",
+    "fen": "1r6/8/2P2p1p/K3k1pP/4P1P1/5P2/1p6/1R6 b - - 2 47",
+    "consigne": "Trait aux Noirs : finale de tours, trouve le bon coup.",
+    "solution": [
+     "e5d6",
+     "c6c7",
+     "d6c7"
+    ],
+    "source": "3xaQZ",
+    "explication": "47… Rd6 48. c7 Rxc7."
+   }
+  ],
+  "erreurFrequente": "Échanger les dernières pièces par soulagement, sans compter les temps de la finale de pions.",
+  "recapitulatif": [
+   "Imagine la finale avant l'échange.",
+   "En avance : échange les pièces.",
+   "En retard : échange les pions."
+  ],
+  "termes": [
+   "Finale",
+   "Simplification",
+   "Finale de tours"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/1pr3R1/p4kpR/7p/P6P/1P4P1/6PK/8 b - - 0 56",
+    "consigne": "Trait aux Noirs : finale de tours, trouve le bon coup.",
+    "solution": [
+     "f6g7",
+     "h6h5",
+     "g6h5"
+    ],
+    "source": "NTsas",
+    "explication": "56… Rxg7 57. Txh5 gxh5."
+   },
+   {
+    "type": "coup",
+    "fen": "4R3/8/1p1r4/1P6/5kp1/8/2P3PK/8 b - - 4 40",
+    "consigne": "Trait aux Noirs : finale de tours, trouve le bon coup.",
+    "solution": [
+     "g4g3",
+     "h2g1",
+     "d6d1",
+     "e8e1",
+     "d1e1"
+    ],
+    "source": "LYMG4",
+    "explication": "40… g3+ 41. Rg1 Td1+ 42. Te1 Txe1#."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/3p1kp1/p2P4/R3P2r/4K3/8/8 w - - 2 40",
+    "consigne": "Trait aux Blancs : finale de tours, trouve le bon coup.",
+    "solution": [
+     "e4e5",
+     "f6e5",
+     "a4h4"
+    ],
+    "source": "JqnrU",
+    "explication": "40. e5+ Rxe5 41. Txh4."
+   }
+  ]
+ },
+ {
+  "id": "defense-active",
+  "niveau": 5,
+  "titre": "La défense active",
+  "objectif": "Rendre les coups en étant moins bien.",
+  "explication": [
+   "Défendre ne veut pas dire attendre. Une position passive s'écroule tôt ou tard ; une position active crée des soucis à l'attaquant.",
+   "Trois outils : la contre-attaque au centre, l'échange d'un attaquant important, et le matériel rendu pour casser l'attaque.",
+   "Si la partie est perdue sur le papier, complique : choisis la suite où l'adversaire doit trouver plusieurs coups difficiles."
+  ],
+  "demonstration": {
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b3N1/2B1P3/8/PPP2PPP/RNBQK2R b KQkq - 0 1",
+   "etapes": [
+    {
+     "coup": "d7d5",
+     "texte": "Au lieu de défendre f7 passivement, les Noirs frappent au centre."
+    },
+    {
+     "coup": "e4d5",
+     "texte": "Les Blancs prennent."
+    },
+    {
+     "coup": "d8e7",
+     "texte": "Échec : les Noirs reprennent la parole."
+    },
+    {
+     "coup": "c4e2",
+     "texte": "Les Blancs doivent interposer et abandonner leur attaque sur f7."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Tu subis une attaque avec une pièce de plus. Quelle ressource vérifier en premier ?",
+    "choix": [
+     "Rendre la pièce pour stopper l'attaque",
+     "Bouger le roi à chaque coup"
+    ],
+    "bonne": 0,
+    "explication": "Rendre du matériel au bon moment laisse souvent une finale saine."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/8/p1kB4/2P5/1K6/8/7r w - - 6 50",
+    "consigne": "Trait aux Blancs : défends-toi sans subir.",
+    "solution": [
+     "d5h1",
+     "a5a4",
+     "b3c3",
+     "a4a3",
+     "h1d5"
+    ],
+    "source": "GMUcH",
+    "explication": "50. Fxh1 a4+ 51. Rc3 a3 52. Fd5."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/k5r1/p5R1/5K2/P7/8/8 b - - 1 51",
+    "consigne": "Trait aux Noirs : défends-toi sans subir.",
+    "solution": [
+     "g6g5",
+     "f4g5",
+     "a6b5",
+     "g5f4",
+     "b5a4",
+     "f4e3",
+     "a4a3",
+     "e3d2",
+     "a3b2"
+    ],
+    "source": "THM7J",
+    "explication": "51… Txg5 52. Rxg5 Rb5 53. Rf4 Ra4 54. Re3 Rxa3 55. Rd2 Rb2."
+   },
+   {
+    "type": "coup",
+    "fen": "4rrk1/6pp/p7/1p6/1PpP3q/P1B1bN2/2Q1p1P1/4R2K w - - 4 33",
+    "consigne": "Trait aux Blancs : défends-toi sans subir.",
+    "solution": [
+     "f3h4",
+     "f8f1",
+     "h1h2",
+     "e3g1",
+     "h2h3"
+    ],
+    "source": "7GqKS",
+    "explication": "33. Cxh4 Tf1+ 34. Rh2 Fg1+ 35. Rh3."
+   },
+   {
+    "type": "coup",
+    "fen": "r7/pp2kprp/2bp4/4p3/2B1PP2/N1P5/PP3R1P/5R1K b - - 0 19",
+    "consigne": "Trait aux Noirs : défends-toi sans subir.",
+    "solution": [
+     "c6e4",
+     "f2f3",
+     "a8g8"
+    ],
+    "source": "7e87T",
+    "explication": "19… Fxe4+ 20. Tf3 Tag8."
+   },
+   {
+    "type": "coup",
+    "fen": "r4q2/pp4kp/2n1R1p1/2p2N2/2B2QP1/P1bP3P/2P2P2/6K1 b - - 8 25",
+    "consigne": "Trait aux Noirs : défends-toi sans subir.",
+    "solution": [
+     "g6f5",
+     "f4c7",
+     "g7h8"
+    ],
+    "source": "7vjuM",
+    "explication": "25… gxf5 26. Dc7+ Rh8."
+   }
+  ],
+  "erreurFrequente": "Reculer toutes ses pièces près du roi, où elles se gênent.",
+  "recapitulatif": [
+   "Contre-attaque au centre.",
+   "Échange un attaquant.",
+   "Rends du matériel si besoin."
+  ],
+  "termes": [
+   "Défense",
+   "Contre-jeu"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "rqb1kb1r/pp1ppppp/2nN4/2p1P3/6n1/5N2/PPPPQPPP/R1B1KB1R b KQkq - 6 7",
+    "consigne": "Trait aux Noirs : défends-toi sans subir.",
+    "solution": [
+     "e7d6",
+     "e5d6",
+     "e8d8"
+    ],
+    "source": "d4TWm",
+    "explication": "7… exd6 8. exd6+ Rd8."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/8/1p1p3r/p1kPp2P/2P5/3K4/7R w - - 0 46",
+    "consigne": "Trait aux Blancs : défends-toi sans subir.",
+    "solution": [
+     "h1b1",
+     "e4e3",
+     "d2c2",
+     "e3e2",
+     "b1b4"
+    ],
+    "source": "KS4NY",
+    "explication": "46. Tb1 e3+ 47. Rc2 e2 48. Tb4#."
+   },
+   {
+    "type": "coup",
+    "fen": "5r2/2p2p1k/r3pQ1p/p7/q1P1P2P/5PR1/2n1B3/4K3 w - - 3 27",
+    "consigne": "Trait aux Blancs : défends-toi sans subir.",
+    "solution": [
+     "e1f2",
+     "a4a1",
+     "g3g7",
+     "h7h8",
+     "f6h6"
+    ],
+    "source": "nIR12",
+    "explication": "27. Rf2 Da1 28. Tg7+ Rh8 29. Dxh6#."
+   }
+  ]
+ },
+ {
+  "id": "tour-active",
+  "niveau": 5,
+  "titre": "La tour active en finale",
+  "objectif": "Préférer l'activité à un pion.",
+  "explication": [
+   "Dans les finales de tours, une tour active vaut souvent un pion. Une tour réduite à défendre perd à petit feu.",
+   "Place ta tour derrière les pions passés, les tiens comme ceux de l'adversaire. Sinon, installe-la sur la septième rangée ou coupe le roi adverse.",
+   "Ton roi compte autant : approche-le du centre dès que les dames ont disparu."
+  ],
+  "demonstration": {
+   "fen": "8/1p3pk1/p5p1/8/8/1P4P1/r4PKP/3R4 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "d1d7",
+     "texte": "Au lieu de défendre passivement, la tour attaque b7."
+    },
+    {
+     "coup": "b7b5",
+     "texte": "Le pion s'échappe."
+    },
+    {
+     "coup": "d7a7",
+     "texte": "La tour passe derrière les pions et les surveille tous les deux."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "coup",
+    "fen": "8/8/6R1/1p2kp2/2p4r/P1P3K1/1P6/8 b - - 1 49",
+    "consigne": "Trait aux Noirs : rends ta tour active.",
+    "solution": [
+     "h4g4",
+     "g6g4",
+     "f5g4",
+     "g3g4",
+     "e5e4"
+    ],
+    "source": "a6gVK",
+    "explication": "49… Tg4+ 50. Txg4 fxg4 51. Rxg4 Re4."
+   },
+   {
+    "type": "coup",
+    "fen": "4r3/7R/4k2p/Pp6/1P4R1/1r6/6K1/8 w - - 2 45",
+    "consigne": "Trait aux Blancs : rends ta tour active.",
+    "solution": [
+     "g4e4",
+     "e6f5",
+     "e4e8"
+    ],
+    "source": "REi15",
+    "explication": "45. Te4+ Rf5 46. Txe8."
+   },
+   {
+    "type": "coup",
+    "fen": "8/2p1P3/3p2k1/4p2R/2P2pP1/2K2P2/5r2/8 b - - 0 45",
+    "consigne": "Trait aux Noirs : rends ta tour active.",
+    "solution": [
+     "f2f3",
+     "c3d2",
+     "g6f7",
+     "h5h7",
+     "f7e8"
+    ],
+    "source": "0Pia8",
+    "explication": "45… Txf3+ 46. Rd2 Rf7 47. Th7+ Re8."
+   },
+   {
+    "type": "coup",
+    "fen": "2k5/pp4R1/1r2P3/8/8/3K4/P7/8 w - - 2 52",
+    "consigne": "Trait aux Blancs : rends ta tour active.",
+    "solution": [
+     "g7g8",
+     "c8c7",
+     "e6e7"
+    ],
+    "source": "cgkRU",
+    "explication": "52. Tg8+ Rc7 53. e7."
+   },
+   {
+    "type": "coup",
+    "fen": "8/7p/4k3/3p1ppP/2pP2P1/p1P2P2/Pr1R4/3K4 w - - 0 39",
+    "consigne": "Trait aux Blancs : rends ta tour active.",
+    "solution": [
+     "d2b2",
+     "a3b2",
+     "d1c2",
+     "b2b1q",
+     "c2b1"
+    ],
+    "source": "rMQ3P",
+    "explication": "39. Txb2 axb2 40. Rc2 b1=D+ 41. Rxb1."
+   },
+   {
+    "type": "coup",
+    "fen": "8/1R5P/2p5/6P1/7r/8/1pk1KP2/8 b - - 0 45",
+    "consigne": "Trait aux Noirs : rends ta tour active.",
+    "solution": [
+     "h4h7",
+     "b7h7",
+     "b2b1q"
+    ],
+    "source": "beLme",
+    "explication": "45… Txh7 46. Txh7 b1=D."
+   }
+  ],
+  "erreurFrequente": "Défendre un pion de côté, avec une tour qui ne fait plus rien d'autre.",
+  "recapitulatif": [
+   "Activité avant matériel.",
+   "Tour derrière les pions passés.",
+   "Coupe le roi adverse."
+  ],
+  "termes": [
+   "Tour active",
+   "Finale de tours",
+   "Septième rangée"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/1r5p/6p1/1R3p2/Pp1k3P/5KP1/P7/8 b - - 3 36",
+    "consigne": "Trait aux Noirs : rends ta tour active.",
+    "solution": [
+     "b7b5",
+     "a4b5",
+     "d4c5"
+    ],
+    "source": "dViE0",
+    "explication": "36… Txb5 37. axb5 Rc5."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/3k4/1R4P1/P3p3/1P3p2/1r3P2/6K1 b - - 0 45",
+    "consigne": "Trait aux Noirs : rends ta tour active.",
+    "solution": [
+     "b2b1",
+     "g1h2",
+     "e4e3",
+     "h2g3",
+     "e3e2"
+    ],
+    "source": "MY3XA",
+    "explication": "45… Tb1+ 46. Rh2 e3 47. Rg3 e2."
+   },
+   {
+    "type": "coup",
+    "fen": "3k4/5P2/6K1/5R2/8/6p1/8/5r2 b - - 1 64",
+    "consigne": "Trait aux Noirs : rends ta tour active.",
+    "solution": [
+     "f1f5",
+     "g6f5",
+     "d8e7",
+     "f7f8q",
+     "e7f8",
+     "f5f4",
+     "g3g2"
+    ],
+    "source": "vj1Zn",
+    "explication": "64… Txf5 65. Rxf5 Re7 66. f8=D+ Rxf8 67. Rf4 g2."
+   }
   ]
  },
  {
@@ -6596,6 +11961,56 @@
    "Calcul",
    "Variante",
    "Visualisation"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "6rk/5R2/5R2/pB2p1rP/Pp2P1PK/1P1Pb3/2P5/8 b - - 8 49",
+    "consigne": "Trait aux Noirs : mat en quatre. Calcule jusqu'au bout avant de jouer.",
+    "solution": [
+     "g5g4",
+     "h4h3",
+     "g4g3",
+     "h3h2",
+     "e3g1",
+     "h2h1",
+     "g3h3"
+    ],
+    "source": "hHhAy",
+    "explication": "49… Txg4+ 50. Rh3 Tg3+ 51. Rh2 Fg1+ 52. Rh1 Th3#."
+   },
+   {
+    "type": "coup",
+    "fen": "8/6pk/8/1P1P3p/1B6/2P1R1PP/3nR1K1/2q2B2 b - - 0 45",
+    "consigne": "Trait aux Noirs : calcule la variante entière.",
+    "solution": [
+     "c1f1",
+     "g2h2",
+     "d2f3",
+     "e3f3",
+     "f1e2",
+     "h2g1",
+     "e2f3"
+    ],
+    "source": "QmYKn",
+    "explication": "45… Dxf1+ 46. Rh2 Cf3+ 47. Txf3 Dxe2+ 48. Rg1 Dxf3."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b2rk1/1p1p2b1/p4q2/5B1Q/8/8/PP3P1P/R5K1 w - - 0 25",
+    "consigne": "Trait aux Blancs : mat en quatre. Calcule jusqu'au bout avant de jouer.",
+    "solution": [
+     "f5h7",
+     "g8h8",
+     "h7g6",
+     "g7h6",
+     "h5h6",
+     "h8g8",
+     "h6h7"
+    ],
+    "source": "BDsN4",
+    "explication": "25. Fh7+ Rh8 26. Fg6+ Fh6 27. Dxh6+ Rg8 28. Dh7#."
+   }
   ]
  },
  {
@@ -6728,6 +12143,50 @@
   "termes": [
    "Coup candidat",
    "Calcul"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "4r1k1/p4pp1/1p1Q1P1p/8/2q5/P1P3PP/1P1R1R1K/4r3 b - - 0 27",
+    "consigne": "Trait aux Noirs : le coup juste n'est pas le plus voyant.",
+    "solution": [
+     "c4e4",
+     "f2g2",
+     "e4b1",
+     "g2g1",
+     "e1g1"
+    ],
+    "source": "Y6Uyr",
+    "explication": "27… De4 28. Tg2 Db1 29. Tg1 Txg1."
+   },
+   {
+    "type": "coup",
+    "fen": "1N2b3/7p/6p1/1p2P3/3K4/5P2/2k3PP/8 b - - 1 38",
+    "consigne": "Trait aux Noirs : le coup juste n'est pas le plus voyant.",
+    "solution": [
+     "b5b4",
+     "b8a6",
+     "b4b3",
+     "a6b4",
+     "c2d2"
+    ],
+    "source": "hcmAg",
+    "explication": "38… b4 39. Ca6 b3 40. Cb4+ Rd2."
+   },
+   {
+    "type": "coup",
+    "fen": "2kr4/ppp3p1/2qp4/P4p2/3P3r/2P2Q2/3N1PP1/R4RK1 b - - 1 21",
+    "consigne": "Trait aux Noirs : le coup juste n'est pas le plus voyant.",
+    "solution": [
+     "d8h8",
+     "f3f5",
+     "c8b8",
+     "f2f3",
+     "c6c3"
+    ],
+    "source": "7Pmt9",
+    "explication": "21… Tdh8 22. Dxf5+ Rb8 23. f3 Dxc3."
+   }
   ]
  },
  {
@@ -6851,6 +12310,46 @@
    "Déséquilibre",
    "Espace",
    "Plan"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "3r1rk1/5pp1/p1p4p/2Q5/4P3/P5qb/2P2RPN/1R4K1 w - - 2 24",
+    "consigne": "Trait aux Blancs : tire parti de tes atouts.",
+    "solution": [
+     "b1b3",
+     "g3g6",
+     "b3h3"
+    ],
+    "source": "UohVQ",
+    "explication": "24. Tb3 Dg6 25. Txh3."
+   },
+   {
+    "type": "coup",
+    "fen": "1r1q4/pN2bpkp/6p1/1Q2n3/3p4/P7/1PP2PPP/R2R2K1 b - - 2 23",
+    "consigne": "Trait aux Noirs : tire parti de tes atouts.",
+    "solution": [
+     "d8c7",
+     "b5a5",
+     "b8b7",
+     "a5c7",
+     "b7c7"
+    ],
+    "source": "xZZY6",
+    "explication": "23… Dc7 24. Da5 Txb7 25. Dxc7 Txc7."
+   },
+   {
+    "type": "coup",
+    "fen": "6k1/pp3p1p/2p3p1/2P2r2/5q1r/1P2RB1P/P7/4RQ1K b - - 2 34",
+    "consigne": "Trait aux Noirs : tire parti de tes atouts.",
+    "solution": [
+     "f4g3",
+     "f3g2",
+     "f5f1"
+    ],
+    "source": "McoDh",
+    "explication": "34… Dg3 35. Fg2 Txf1+."
+   }
   ]
  },
  {
@@ -7241,6 +12740,52 @@
    "Zugzwang",
    "Triangulation",
    "Temps de réserve"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/8/2p5/2Pk3p/1K2p2p/4P1P1/8/8 w - - 0 40",
+    "consigne": "Trait aux Blancs : prive l'adversaire de bons coups.",
+    "solution": [
+     "g3h4",
+     "d5e6",
+     "b4a5",
+     "e6f5",
+     "a5b6",
+     "f5g4",
+     "b6c6"
+    ],
+    "source": "W70YZ",
+    "explication": "40. gxh4 Re6 41. Ra5 Rf5 42. Rb6 Rg4 43. Rxc6."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/5kp1/5p1p/7P/5KP1/5P2/8 w - - 2 39",
+    "consigne": "Trait aux Blancs : prive l'adversaire de bons coups.",
+    "solution": [
+     "f3f4",
+     "f6e6",
+     "f4g5",
+     "e6f7",
+     "g5h6"
+    ],
+    "source": "E4WUC",
+    "explication": "39. Rf4 Re6 40. Rg5 Rf7 41. Rh6."
+   },
+   {
+    "type": "coup",
+    "fen": "8/5k1p/p5pP/P5K1/5P2/8/8/8 w - - 2 40",
+    "consigne": "Trait aux Blancs : prive l'adversaire de bons coups.",
+    "solution": [
+     "f4f5",
+     "g6f5",
+     "g5f5",
+     "f7e7",
+     "f5e5"
+    ],
+    "source": "tnZzv",
+    "explication": "40. f5 gxf5 41. Rxf5 Re7 42. Re5."
+   }
   ]
  },
  {
@@ -7840,6 +13385,48 @@
    "Fous de couleurs opposées",
    "Blocage",
    "Forteresse"
+  ],
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/6p1/3P1k1p/p1K2P2/b4PPP/P7/8/8 b - - 1 49",
+    "consigne": "Trait aux Noirs : finale de fous, sois précis.",
+    "solution": [
+     "h6h5",
+     "g4h5",
+     "f6f5",
+     "h5h6",
+     "g7h6"
+    ],
+    "source": "LnNG7",
+    "explication": "49… h5 50. gxh5 Rxf5 51. h6 gxh6."
+   },
+   {
+    "type": "coup",
+    "fen": "8/3Pk3/2K5/8/8/P1P4p/8/5b1B b - - 2 44",
+    "consigne": "Trait aux Noirs : finale de fous, sois précis.",
+    "solution": [
+     "e7d8",
+     "c6d6",
+     "f1g2",
+     "d6e5",
+     "g2h1"
+    ],
+    "source": "vy2am",
+    "explication": "44… Rd8 45. Rd6 Fg2 46. Re5 Fxh1."
+   },
+   {
+    "type": "coup",
+    "fen": "8/p7/2k5/1p1bK3/1P1p4/8/2B3P1/8 w - - 2 62",
+    "consigne": "Trait aux Blancs : finale de fous, sois précis.",
+    "solution": [
+     "c2e4",
+     "d5e4",
+     "e5e4"
+    ],
+    "source": "3Nnpt",
+    "explication": "62. Fe4 Fxe4 63. Rxe4."
+   }
   ]
  },
  {
@@ -7946,6 +13533,1165 @@
    "Répertoire",
    "Transposition",
    "Théorie"
+  ]
+ },
+ {
+  "id": "carlsbad",
+  "niveau": 6,
+  "titre": "Carlsbad et l'attaque de minorité",
+  "objectif": "Attaquer trois pions avec deux.",
+  "explication": [
+   "La structure Carlsbad vient du gambit dame refusé, variante d'échange : pions blancs en d4 et e3, noirs en c6 et d5. Les Blancs ont une colonne c semi-ouverte, les Noirs la colonne e.",
+   "Le plan blanc classique est l'attaque de minorité : b4 puis b5, pour laisser un pion faible en c6 ou en d5.",
+   "Les Noirs répondent à l'aile roi, avec un cavalier en e4, ou placent un cavalier en c4 ou d6 pour freiner b5."
+  ],
+  "demonstration": {
+   "fen": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 0 10",
+   "etapes": [
+    {
+     "coup": "f8e8",
+     "texte": "Les Noirs prennent la colonne e."
+    },
+    {
+     "coup": "a1b1",
+     "texte": "Les Blancs préparent b4."
+    },
+    {
+     "coup": "a7a5",
+     "texte": "Les Noirs freinent."
+    },
+    {
+     "coup": "a2a3",
+     "texte": "Les Blancs insistent : b4 viendra quand même."
+    },
+    {
+     "coup": "d7f8",
+     "texte": "Le cavalier défend h7 et prépare le jeu à l'aile roi."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Que cherchent les Blancs avec b4-b5 ?",
+    "choix": [
+     "Un pion passé",
+     "Une faiblesse en c6 ou d5"
+    ],
+    "bonne": 1,
+    "explication": "Après l'échange en c6, le pion noir reste seul face à la colonne c."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Où les Noirs cherchent-ils leur contre-jeu ?",
+    "choix": [
+     "À l'aile roi",
+     "En a7"
+    ],
+    "bonne": 0,
+    "explication": "La colonne e et la case e4 orientent leurs pièces vers le roi blanc."
+   },
+   {
+    "type": "cases",
+    "fen": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 0 10",
+    "consigne": "Touche la case d'appui du cavalier noir dans le camp blanc.",
+    "cases": [
+     "e4"
+    ],
+    "controle": "case:e4",
+    "explication": "Soutenu par d5, un cavalier en e4 gêne les Blancs."
+   },
+   {
+    "type": "coup",
+    "fen": "r3k2r/pp3pb1/2pp3p/4nqpQ/8/2N5/PPP2PPP/R1B1R1K1 w kq - 2 16",
+    "consigne": "Trait aux Blancs : un coup de structure bien calculé.",
+    "solution": [
+     "f2f4",
+     "e8g8",
+     "f4e5"
+    ],
+    "source": "N3I7O",
+    "explication": "16. f4 O-O 17. fxe5."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b1k2r/1ppq1p2/pbn4p/3pPnp1/3P4/3BQN1P/PP3PP1/RNB1R1K1 w kq - 2 14",
+    "consigne": "Trait aux Blancs : un coup de structure bien calculé.",
+    "solution": [
+     "e5e6",
+     "f7e6",
+     "d3f5"
+    ],
+    "source": "TSZIY",
+    "explication": "14. e6 fxe6 15. Fxf5."
+   },
+   {
+    "type": "coup",
+    "fen": "r3k2r/pp1b1p1p/3R2n1/1B2ppq1/Q7/8/PPP2PPP/2K3NR w kq - 1 15",
+    "consigne": "Trait aux Blancs : un coup de structure bien calculé.",
+    "solution": [
+     "f2f4",
+     "g5f4",
+     "a4f4"
+    ],
+    "source": "bD56p",
+    "explication": "15. f4 Dxf4+ 16. Dxf4."
+   }
+  ],
+  "erreurFrequente": "Pousser b5 trop tôt, quand les Noirs peuvent répondre c5 en bonne version.",
+  "recapitulatif": [
+   "b4-b5 crée une faiblesse.",
+   "Les Noirs jouent e4 et l'aile roi.",
+   "Compte bien les temps."
+  ],
+  "termes": [
+   "Attaque de minorité",
+   "Structure de pions",
+   "Colonne semi-ouverte"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "3r2k1/6bp/3q2p1/p2rpp2/2Qp4/1P3PP1/PB2P2P/2RR3K w - - 2 29",
+    "consigne": "Trait aux Blancs : un coup de structure bien calculé.",
+    "solution": [
+     "e2e4",
+     "d4e3",
+     "d1d5",
+     "d6d5",
+     "c1d1",
+     "d5c4",
+     "d1d8",
+     "g8f7",
+     "b3c4"
+    ],
+    "source": "DOtY9",
+    "explication": "29. e4 dxe3 30. Txd5 Dxd5 31. Td1 Dxc4 32. Txd8+ Rf7 33. bxc4."
+   },
+   {
+    "type": "coup",
+    "fen": "3r2k1/p5pp/8/5p1q/8/B2PRbP1/P2r1P1P/R4QK1 b - - 4 23",
+    "consigne": "Trait aux Noirs : un coup de structure bien calculé.",
+    "solution": [
+     "f5f4",
+     "e3f3",
+     "h5f3"
+    ],
+    "source": "a7FgY",
+    "explication": "23… f4 24. Txf3 Dxf3."
+   },
+   {
+    "type": "coup",
+    "fen": "5r1k/p1r3pp/1p4n1/2pB4/3P2p1/1PQ1P3/PB2Pq1P/R3R2K b - - 0 30",
+    "consigne": "Trait aux Noirs : un coup de structure bien calculé.",
+    "solution": [
+     "g4g3",
+     "d5g2",
+     "g6h4",
+     "e1g1",
+     "g3h2"
+    ],
+    "source": "zSdyh",
+    "explication": "30… g3 31. Fg2 Ch4 32. Tg1 gxh2."
+   }
+  ]
+ },
+ {
+  "id": "maroczy-herisson",
+  "niveau": 6,
+  "titre": "Maroczy et hérisson",
+  "objectif": "Comprendre deux structures d'espace.",
+  "explication": [
+   "Dans l'étau de Maroczy, les pions blancs en c4 et e4 empêchent …d5. Les Blancs ont plus d'espace et évitent les échanges.",
+   "Le hérisson est la réponse patiente : pions noirs en a6, b6, d6, e6. Tout est défendu, et le ressort se détend par …b5 ou …d5.",
+   "La règle est la même des deux côtés : tout tourne autour de la rupture …d5. Si elle passe sans dommage, les Noirs vont bien."
+  ],
+  "demonstration": {
+   "fen": "r1bqk2r/1p1p1ppp/p1n1pn2/8/1bPNP3/2N5/PP2BPPP/R1BQK2R w KQkq - 0 8",
+   "etapes": [
+    {
+     "coup": "e1g1",
+     "texte": "Les Blancs roquent derrière leur étau."
+    },
+    {
+     "coup": "e8g8",
+     "texte": "Les Noirs aussi."
+    },
+    {
+     "coup": "d4c2",
+     "texte": "Le cavalier évite l'échange, utile aux Noirs."
+    },
+    {
+     "coup": "b4e7",
+     "texte": "Le fou revient : le hérisson se met en place."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "cases",
+    "fen": "r1bqk2r/1p1p1ppp/p1n1pn2/8/1bPNP3/2N5/PP2BPPP/R1BQK2R w KQkq - 0 8",
+    "consigne": "Touche la case que l'étau blanc interdit aux pions noirs.",
+    "cases": [
+     "d5"
+    ],
+    "controle": "case:d5",
+    "explication": "Contrôlée par c4 et e4 : toute la partie tourne autour d'elle."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Les Noirs, à l'étroit, réussissent …d5 sans perdre de pion. Qui est content ?",
+    "choix": [
+     "Les Noirs",
+     "Les Blancs"
+    ],
+    "bonne": 0,
+    "explication": "La rupture libère toutes leurs pièces."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Avec l'étau de Maroczy, faut-il échanger les cavaliers ?",
+    "choix": [
+     "Oui",
+     "Plutôt non"
+    ],
+    "bonne": 1,
+    "explication": "Les Noirs manquent de place : les échanges les soulagent."
+   },
+   {
+    "type": "coup",
+    "fen": "r3k2r/p1qbpp2/7p/1ppPb1pP/4Q3/1PN5/P1P1N3/2KR3R w kq - 2 22",
+    "consigne": "Trait aux Blancs : la rupture centrale au bon instant.",
+    "solution": [
+     "d5d6",
+     "e7d6",
+     "e4a8"
+    ],
+    "source": "wbOu1",
+    "explication": "22. d6 exd6 23. Dxa8+."
+   },
+   {
+    "type": "coup",
+    "fen": "r4rk1/3b2pp/4pb2/q1np4/pppN1P2/2P1PR2/PPB3PP/1R1QB1K1 b - - 1 21",
+    "consigne": "Trait aux Noirs : la rupture centrale au bon instant.",
+    "solution": [
+     "b4b3",
+     "c2h7",
+     "g8h7",
+     "f3h3",
+     "h7g8"
+    ],
+    "source": "gWuEf",
+    "explication": "21… b3 22. Fxh7+ Rxh7 23. Th3+ Rg8."
+   },
+   {
+    "type": "coup",
+    "fen": "3r2r1/1pk5/2pbpp2/p1n1p2p/4P3/P1N2N1P/1PPR1PP1/3R1K2 w - - 0 18",
+    "consigne": "Trait aux Blancs : la rupture centrale au bon instant.",
+    "solution": [
+     "b2b4",
+     "a5b4",
+     "a3b4",
+     "c5a6",
+     "b4b5",
+     "a6c5",
+     "b5b6",
+     "c7b6",
+     "d2d6",
+     "d8d6",
+     "d1d6"
+    ],
+    "source": "pTSnl",
+    "explication": "18. b4 axb4 19. axb4 Ca6 20. b5 Cc5 21. b6+ Rxb6 22. Txd6 Txd6 23. Txd6."
+   }
+  ],
+  "erreurFrequente": "Croire que le hérisson est passif : il attend le moment de piquer.",
+  "recapitulatif": [
+   "c4 et e4 : ils empêchent …d5.",
+   "Hérisson : …b5 ou …d5 au bon moment.",
+   "Plus d'espace : pas d'échanges."
+  ],
+  "termes": [
+   "Espace",
+   "Structure de pions",
+   "Rupture"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r1bq1rk1/pp2npbp/2npp1p1/8/2B1P3/2NPBN2/PPPQ1PPP/R3K2R b KQ - 3 9",
+    "consigne": "Trait aux Noirs : la rupture centrale au bon instant.",
+    "solution": [
+     "d6d5",
+     "c4b3",
+     "d5d4",
+     "e3h6",
+     "d4c3"
+    ],
+    "source": "gdWZN",
+    "explication": "9… d5 10. Fb3 d4 11. Fh6 dxc3."
+   },
+   {
+    "type": "coup",
+    "fen": "r3k2r/ppqbbppp/1nn1p3/1Bp1P3/2PP4/1P3N2/PB4PP/RN1Q1RK1 w kq - 1 12",
+    "consigne": "Trait aux Blancs : la rupture centrale au bon instant.",
+    "solution": [
+     "d4d5",
+     "e6d5",
+     "c4d5",
+     "b6d5",
+     "d1d5"
+    ],
+    "source": "r3yVq",
+    "explication": "12. d5 exd5 13. cxd5 Cxd5 14. Dxd5."
+   },
+   {
+    "type": "coup",
+    "fen": "r1b3k1/ppp1qp1p/6p1/2nP4/2PQ2P1/1PN1rN1P/P5K1/3B3R w - - 4 24",
+    "consigne": "Trait aux Blancs : la rupture centrale au bon instant.",
+    "solution": [
+     "d5d6",
+     "e7d6",
+     "d4e3"
+    ],
+    "source": "JGsLd",
+    "explication": "24. d6 Dxd6 25. Dxe3."
+   }
+  ]
+ },
+ {
+  "id": "deux-faiblesses",
+  "niveau": 6,
+  "titre": "La règle des deux faiblesses",
+  "objectif": "Étirer la défense jusqu'à la rupture.",
+  "explication": [
+   "Une seule faiblesse se défend souvent. Avec deux cibles éloignées, les pièces adverses ne peuvent plus être partout.",
+   "La méthode : fixe la première faiblesse, attaque-la, puis ouvre un second front sur l'autre aile. Ton avantage d'espace te rend plus rapide.",
+   "Rien ne presse. Améliore tout ce qui peut l'être avant d'agir, et fais attendre l'adversaire."
+  ],
+  "demonstration": {
+   "fen": "8/5pk1/p5p1/P2r3p/7P/4K1P1/5P2/R7 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "e3e4",
+     "texte": "Le roi se centralise avec gain de temps."
+    },
+    {
+     "coup": "d5b5",
+     "texte": "La tour noire surveille a5."
+    },
+    {
+     "coup": "e4d4",
+     "texte": "Le roi va chasser la tour."
+    },
+    {
+     "coup": "g7f6",
+     "texte": "Les Noirs approchent."
+    },
+    {
+     "coup": "a1a2",
+     "texte": "Un coup d'attente : rien ne presse."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Une faiblesse adverse est bien défendue. Que faire ?",
+    "choix": [
+     "Ajouter des attaquants sans fin",
+     "Créer une seconde cible au loin"
+    ],
+    "bonne": 1,
+    "explication": "Les défenseurs ne peuvent pas suivre deux fronts éloignés."
+   },
+   {
+    "type": "coup",
+    "fen": "8/1pr2pk1/q5pp/1p1pP3/3P1Q2/1P5P/P4RP1/6K1 w - - 2 35",
+    "consigne": "Trait aux Blancs : étire la défense.",
+    "solution": [
+     "e5e6",
+     "a6e6",
+     "f4c7"
+    ],
+    "source": "UTe34",
+    "explication": "35. e6 Dxe6 36. Dxc7."
+   },
+   {
+    "type": "coup",
+    "fen": "8/1Q4pk/4p2p/p5r1/1pPP4/1P4R1/2q2pPP/5R1K b - - 3 44",
+    "consigne": "Trait aux Noirs : étire la défense.",
+    "solution": [
+     "c2e2",
+     "b7e4",
+     "e2e4"
+    ],
+    "source": "jqE1D",
+    "explication": "44… De2 45. De4+ Dxe4."
+   },
+   {
+    "type": "coup",
+    "fen": "7k/4q2p/p2p2p1/1pnPp3/8/PP4P1/2PB4/5Q1K w - - 1 35",
+    "consigne": "Trait aux Blancs : étire la défense.",
+    "solution": [
+     "d2g5",
+     "e7g7",
+     "g5f6",
+     "c5d7",
+     "f6g7"
+    ],
+    "source": "oGoqu",
+    "explication": "35. Fg5 Dg7 36. Ff6 Cd7 37. Fxg7+."
+   },
+   {
+    "type": "coup",
+    "fen": "r2b2k1/5ppp/8/1qp2PPQ/3p4/pP1P4/2PB3P/4R1K1 w - - 2 27",
+    "consigne": "Trait aux Blancs : étire la défense.",
+    "solution": [
+     "g5g6",
+     "h7g6",
+     "f5g6",
+     "f7g6",
+     "h5d5"
+    ],
+    "source": "eNa20",
+    "explication": "27. g6 hxg6 28. fxg6 fxg6 29. Dd5+."
+   },
+   {
+    "type": "coup",
+    "fen": "8/6p1/8/1b6/6PP/1pk5/3R4/3K4 b - - 6 43",
+    "consigne": "Trait aux Noirs : étire la défense.",
+    "solution": [
+     "b3b2",
+     "d2b2",
+     "c3b2",
+     "d1d2",
+     "b5d7"
+    ],
+    "source": "CUhi5",
+    "explication": "43… b2 44. Txb2 Rxb2 45. Rd2 Fd7."
+   }
+  ],
+  "erreurFrequente": "Forcer trop tôt, sur la seule faiblesse que l'adversaire défend bien.",
+  "recapitulatif": [
+   "Fixe la première.",
+   "Ouvre un second front.",
+   "Améliore d'abord, frappe ensuite."
+  ],
+  "termes": [
+   "Règle des deux faiblesses",
+   "Manœuvre",
+   "Conversion"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "6k1/7p/3qN1p1/p2Pn3/5Q1P/6PK/1p6/8 w - - 0 50",
+    "consigne": "Trait aux Blancs : étire la défense.",
+    "solution": [
+     "f4f6",
+     "d6e6",
+     "f6e6"
+    ],
+    "source": "NYheR",
+    "explication": "50. Df6 Dxe6+ 51. Dxe6+."
+   },
+   {
+    "type": "coup",
+    "fen": "R7/2Q3pk/1p5p/7n/4p3/7P/5qPK/8 b - - 2 47",
+    "consigne": "Trait aux Noirs : étire la défense.",
+    "solution": [
+     "h5f4",
+     "a8h8",
+     "h7h8"
+    ],
+    "source": "TSl8Q",
+    "explication": "47… Cf4 48. Th8+ Rxh8."
+   },
+   {
+    "type": "coup",
+    "fen": "8/2k5/p7/1p2nPB1/4p3/4P1P1/8/6K1 w - - 1 42",
+    "consigne": "Trait aux Blancs : étire la défense.",
+    "solution": [
+     "g5f4",
+     "c7d6",
+     "f5f6",
+     "d6e6",
+     "f4e5"
+    ],
+    "source": "t8Npl",
+    "explication": "42. Ff4 Rd6 43. f6 Re6 44. Fxe5."
+   }
+  ]
+ },
+ {
+  "id": "forteresse",
+  "niveau": 6,
+  "titre": "Les ressources défensives",
+  "objectif": "Sauver des positions perdues.",
+  "explication": [
+   "Avec du matériel en moins, trois idées sauvent encore des demi-points : la forteresse, l'échec perpétuel et le pat.",
+   "Une forteresse est une position fermée où l'adversaire ne peut plus progresser. Avec des fous de couleurs opposées, elle apparaît souvent.",
+   "Cherche ces ressources avant d'être perdu : quand il ne reste que quelques coups, il est trop tard pour construire."
+  ],
+  "demonstration": {
+   "fen": "7k/8/8/7P/6K1/8/8/5B2 b - - 0 1",
+   "etapes": [
+    {
+     "coup": "h8g8",
+     "texte": "Un fou et un pion de moins, et pourtant c'est nulle : le roi tient le coin."
+    },
+    {
+     "coup": "g4g5",
+     "texte": "Le roi blanc approche."
+    },
+    {
+     "coup": "g8h8",
+     "texte": "Rester près de h8 suffit : le fou de cases claires ne contrôle pas cette case."
+    },
+    {
+     "coup": "g5g6",
+     "texte": "Le pion ne pourra jamais passer."
+    },
+    {
+     "coup": "h8g8",
+     "texte": "Le roi va et vient."
+    },
+    {
+     "coup": "h5h6",
+     "texte": "Dernière tentative."
+    },
+    {
+     "coup": "g8h8",
+     "texte": "Si le pion avance encore, il n'y a plus de mat, seulement un pat."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "jouer",
+    "fen": "7k/8/8/7P/6K1/8/8/5B2 b - - 0 1",
+    "consigne": "Aux Noirs : un fou et un pion de moins. Tiens la nulle.",
+    "objectif": "nulle",
+    "coupsMax": 20,
+    "explication": "Le fou ne contrôle pas h8 : garde ton roi dans le coin."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Ton roi n'a plus aucun coup et il te reste une dame. Comment provoquer le pat ?",
+    "choix": [
+     "Donner la dame avec échec",
+     "La cacher"
+    ],
+    "bonne": 0,
+    "explication": "Si l'adversaire est obligé de la prendre, tu n'as plus de coup : c'est nulle."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Dans quelle finale la forteresse est-elle la plus fréquente ?",
+    "choix": [
+     "Fous de couleurs opposées",
+     "Deux dames"
+    ],
+    "bonne": 0,
+    "explication": "Chaque fou règne sur sa couleur : l'attaquant ne peut pas chasser le défenseur."
+   },
+   {
+    "type": "coup",
+    "fen": "7k/6p1/4P2p/5Q2/1q1p4/p1p5/6P1/2B3K1 b - - 1 44",
+    "consigne": "Trait aux Noirs : trouve la ressource qui tient.",
+    "solution": [
+     "a3a2",
+     "e6e7",
+     "b4e7",
+     "f5c8",
+     "h8h7"
+    ],
+    "source": "Vhwo4",
+    "explication": "44… a2 45. e7 Dxe7 46. Dc8+ Rh7."
+   },
+   {
+    "type": "coup",
+    "fen": "r3r1k1/1q3pp1/8/5QP1/4P3/p4P2/2R3K1/2R5 w - - 0 36",
+    "consigne": "Trait aux Blancs : trouve la ressource qui tient.",
+    "solution": [
+     "c2c7",
+     "b7b2",
+     "c1c2",
+     "b2c2",
+     "c7c2"
+    ],
+    "source": "Gh9xO",
+    "explication": "36. Tc7 Db2+ 37. T1c2 Dxc2+ 38. Txc2."
+   },
+   {
+    "type": "coup",
+    "fen": "R7/1R3k2/3b2p1/6Pp/P3p2P/4Pp1K/5r2/8 b - - 3 49",
+    "consigne": "Trait aux Noirs : trouve la ressource qui tient.",
+    "solution": [
+     "f7e6",
+     "a8e8",
+     "e6d5",
+     "b7b5",
+     "d5c6"
+    ],
+    "source": "M7V1A",
+    "explication": "49… Re6 50. Te8+ Rd5 51. Tb5+ Rc6."
+   },
+   {
+    "type": "coup",
+    "fen": "3r3k/p1pN2pp/1p5b/8/8/8/PP1q2PP/3Q1R1K w - - 5 28",
+    "consigne": "Trait aux Blancs : trouve la ressource qui tient.",
+    "solution": [
+     "d1f3",
+     "d2f4",
+     "f3f4",
+     "h6f4",
+     "f1f4",
+     "h8g8",
+     "f4d4"
+    ],
+    "source": "sXVps",
+    "explication": "28. Df3 Df4 29. Dxf4 Fxf4 30. Txf4 Rg8 31. Td4."
+   }
+  ],
+  "erreurFrequente": "Abandonner trop vite, ou jouer vite parce que « c'est perdu ».",
+  "recapitulatif": [
+   "Forteresse : rien ne passe.",
+   "Perpétuel : le roi ne s'échappe pas.",
+   "Pat : la dernière ressource."
+  ],
+  "termes": [
+   "Forteresse",
+   "Échec perpétuel",
+   "Pat"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/8/8/4Rp2/r1p2P1P/3k2PK/8/8 b - - 4 44",
+    "consigne": "Trait aux Noirs : trouve la ressource qui tient.",
+    "solution": [
+     "c4c3",
+     "e5d5",
+     "a4d4",
+     "d5f5",
+     "c3c2"
+    ],
+    "source": "DxT5x",
+    "explication": "44… c3 45. Td5+ Td4 46. Txf5 c2."
+   },
+   {
+    "type": "coup",
+    "fen": "8/p1p5/2p5/1P6/P1PP1k2/8/6Kp/8 w - - 2 35",
+    "consigne": "Trait aux Blancs : trouve la ressource qui tient.",
+    "solution": [
+     "b5c6",
+     "f4e3",
+     "d4d5"
+    ],
+    "source": "K1rbF",
+    "explication": "35. bxc6 Re3 36. d5."
+   },
+   {
+    "type": "coup",
+    "fen": "8/2p5/1Pk5/p1P4p/4p1pP/1P2K1P1/8/8 w - - 1 41",
+    "consigne": "Trait aux Blancs : trouve la ressource qui tient.",
+    "solution": [
+     "b6c7",
+     "c6c7",
+     "e3e4",
+     "c7c6",
+     "e4d4"
+    ],
+    "source": "bm3Hc",
+    "explication": "41. bxc7 Rxc7 42. Rxe4 Rc6 43. Rd4."
+   }
+  ]
+ },
+ {
+  "id": "analyser-seul",
+  "niveau": 6,
+  "titre": "Analyser ses parties seul",
+  "objectif": "Apprendre de ses propres décisions.",
+  "explication": [
+   "Le moteur dit quel coup était bon, pas pourquoi tu ne l'as pas vu. Analyse d'abord seul, puis compare.",
+   "Méthode : note tes pensées pendant la partie ou juste après, repère les moments où tu hésitais, écris tes variantes, et seulement ensuite ouvre l'analyse.",
+   "Classe tes erreurs : calcul, évaluation, connaissance, temps, émotion. La réponse à chacune est différente. Garde une seule leçon par partie."
+  ],
+  "demonstration": {
+   "fen": "rnbqkb1r/pp2pppp/3p1n2/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+   "etapes": [
+    {
+     "coup": "b1c3",
+     "texte": "La théorie."
+    },
+    {
+     "coup": "c5d4",
+     "texte": "Échange habituel."
+    },
+    {
+     "coup": "f3d4",
+     "texte": "Le cavalier est au centre. Question à noter : quel est le plan des Noirs ?"
+    },
+    {
+     "coup": "a7a6",
+     "texte": "La Najdorf : les Noirs prennent b5 et préparent …e5 ou …b5."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Dans quel ordre analyser une partie ?",
+    "choix": [
+     "Moteur, puis réflexion",
+     "Réflexion, puis moteur"
+    ],
+    "bonne": 1,
+    "explication": "Le moteur donne la réponse trop tôt : tu n'apprendrais rien sur ta façon de penser."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Tu as vu le bon coup, mais mal jugé la position finale. Quel type d'erreur ?",
+    "choix": [
+     "Calcul",
+     "Évaluation",
+     "Ouverture"
+    ],
+    "bonne": 1,
+    "explication": "Le calcul était juste : c'est le jugement qui a manqué. Travaille les positions types."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Combien de leçons retenir d'une partie ?",
+    "choix": [
+     "Une, claire",
+     "Toutes les remarques du moteur"
+    ],
+    "bonne": 0,
+    "explication": "Une idée précise se retient et s'applique dès la partie suivante."
+   },
+   {
+    "type": "coup",
+    "fen": "1q2rr2/pp4kp/3bR1n1/3p4/P2Pp1Q1/1P4PB/1B3P2/2R3K1 b - - 1 25",
+    "consigne": "Trait aux Noirs : calcule, évalue, puis joue.",
+    "solution": [
+     "e8e6",
+     "g4e6",
+     "d6g3",
+     "e6d7",
+     "f8f7"
+    ],
+    "source": "51fD0",
+    "explication": "25… Txe6 26. Dxe6 Fxg3 27. Dd7+ Tf7."
+   },
+   {
+    "type": "coup",
+    "fen": "r2qk2r/1Q1b1pp1/3pp2p/pB6/3P4/4P1P1/PP3PP1/2KR3R b kq - 1 19",
+    "consigne": "Trait aux Noirs : calcule, évalue, puis joue.",
+    "solution": [
+     "d8c8",
+     "b7c8",
+     "a8c8",
+     "c1d2",
+     "d7b5"
+    ],
+    "source": "u8V6L",
+    "explication": "19… Dc8+ 20. Dxc8+ Txc8+ 21. Rd2 Fxb5."
+   },
+   {
+    "type": "coup",
+    "fen": "r2r2k1/bb4pp/p4p2/1pn1p3/6N1/4BB2/PPP1K1PP/R2R4 w - - 2 24",
+    "consigne": "Trait aux Blancs : calcule, évalue, puis joue.",
+    "solution": [
+     "d1d8",
+     "a8d8",
+     "f3b7",
+     "c5b7",
+     "e3a7"
+    ],
+    "source": "Onrwp",
+    "explication": "24. Txd8+ Txd8 25. Fxb7 Cxb7 26. Fxa7."
+   }
+  ],
+  "erreurFrequente": "Regarder la barre du moteur avant d'avoir réfléchi.",
+  "recapitulatif": [
+   "Seul d'abord, moteur ensuite.",
+   "Classe tes erreurs.",
+   "Une leçon par partie."
+  ],
+  "termes": [
+   "Analyse",
+   "Évaluation",
+   "Calcul"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "5Q1b/pp6/4b1kP/8/4P1q1/8/PP1P1KP1/R1B4R b - - 2 29",
+    "consigne": "Trait aux Noirs : calcule, évalue, puis joue.",
+    "solution": [
+     "h8d4",
+     "f2e1",
+     "g4e4",
+     "e1d1",
+     "e6g4",
+     "f8f3",
+     "g4f3",
+     "g2f3",
+     "e4f3"
+    ],
+    "source": "etpuy",
+    "explication": "29… Fd4+ 30. Re1 Dxe4+ 31. Rd1 Fg4+ 32. Df3 Fxf3+ 33. gxf3 Dxf3+."
+   },
+   {
+    "type": "coup",
+    "fen": "4r1k1/4rp1p/R5p1/Pp1P4/4B3/q1B2QPP/7K/8 b - - 0 37",
+    "consigne": "Trait aux Noirs : calcule, évalue, puis joue.",
+    "solution": [
+     "e7e4",
+     "f3e4",
+     "e8e4",
+     "a6a8",
+     "a3f8"
+    ],
+    "source": "KJb84",
+    "explication": "37… Txe4 38. Dxe4 Txe4 39. Ta8+ Df8."
+   },
+   {
+    "type": "coup",
+    "fen": "rnN2r1k/1q3pb1/2p1p1p1/4n1Np/p4P1P/4B3/BPPQ2P1/1K1R3R b - - 0 21",
+    "consigne": "Trait aux Noirs : calcule, évalue, puis joue.",
+    "solution": [
+     "e5c4",
+     "d2c1",
+     "g7b2",
+     "a2c4",
+     "b2c1"
+    ],
+    "source": "YAg0x",
+    "explication": "21… Cc4 22. Dc1 Fxb2 23. Fxc4 Fxc1+."
+   }
+  ]
+ },
+ {
+  "id": "preparer-ouverture",
+  "niveau": 6,
+  "titre": "Préparer une ouverture",
+  "objectif": "Construire un répertoire qui dure.",
+  "explication": [
+   "Un bon répertoire est petit et cohérent : une réponse à 1. e4, une à 1. d4, une arme avec les Blancs. Choisis des ouvertures qui mènent à des structures que tu comprends.",
+   "Apprends dans cet ordre : la structure et les plans, les parties modèles, puis les coups. Les variantes oubliées se retrouvent si l'idée est là.",
+   "Après chaque partie, regarde où tu as quitté ta préparation et ajoute un seul coup. Révise peu, mais souvent."
+  ],
+  "demonstration": {
+   "fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+   "etapes": [
+    {
+     "coup": "d7d5",
+     "texte": "La Caro-Kann : une structure solide, un plan simple."
+    },
+    {
+     "coup": "b1c3",
+     "texte": "Les Blancs défendent."
+    },
+    {
+     "coup": "d5e4",
+     "texte": "Les Noirs échangent."
+    },
+    {
+     "coup": "c3e4",
+     "texte": "Le cavalier reprend."
+    },
+    {
+     "coup": "c8f5",
+     "texte": "Le fou sort avant …e6 : voilà l'idée à retenir."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Que faut-il apprendre en premier dans une ouverture ?",
+    "choix": [
+     "Vingt coups de théorie",
+     "La structure et les plans"
+    ],
+    "bonne": 1,
+    "explication": "Les coups sans les idées s'oublient, et l'adversaire en sort toujours."
+   },
+   {
+    "type": "qcm",
+    "consigne": "Tu perds trois fois dans la même ouverture. Que regardes-tu d'abord ?",
+    "choix": [
+     "Si la perte vient vraiment de l'ouverture",
+     "Une nouvelle ouverture"
+    ],
+    "bonne": 0,
+    "explication": "Souvent, la faute vient plus tard : changer d'ouverture ne réglerait rien."
+   },
+   {
+    "type": "qcm",
+    "consigne": "À quel rythme réviser son répertoire ?",
+    "choix": [
+     "Un peu, souvent",
+     "Tout, une fois par an"
+    ],
+    "bonne": 0,
+    "explication": "La révision espacée demande quelques minutes et tient des années."
+   },
+   {
+    "type": "coup",
+    "fen": "r3kb1r/pp1bpppp/5n2/4N3/QnPq4/2N5/PP3PPP/R1B1KB1R w KQkq - 2 10",
+    "consigne": "Trait aux Blancs : l'adversaire a quitté la théorie. Punis-le.",
+    "solution": [
+     "e5d7",
+     "d4d7",
+     "a4b4"
+    ],
+    "source": "DGAg6",
+    "explication": "10. Cxd7 Dxd7 11. Dxb4."
+   },
+   {
+    "type": "coup",
+    "fen": "r1bq1rk1/pp1n2pp/2Nbp3/3p1p2/3PnB2/2PBP3/PP1N1PPP/R2Q1RK1 b - - 0 10",
+    "consigne": "Trait aux Noirs : l'adversaire a quitté la théorie. Punis-le.",
+    "solution": [
+     "b7c6",
+     "f4d6",
+     "e4d6"
+    ],
+    "source": "s022z",
+    "explication": "10… bxc6 11. Fxd6 Cxd6."
+   },
+   {
+    "type": "coup",
+    "fen": "rn1qk1nr/p2b1ppp/8/1B1p4/1b6/8/PB1N1PPP/R2QK1NR w KQkq - 2 11",
+    "consigne": "Trait aux Blancs : l'adversaire a quitté la théorie. Punis-le.",
+    "solution": [
+     "b5d7",
+     "b8d7",
+     "b2g7"
+    ],
+    "source": "Ih0sR",
+    "explication": "11. Fxd7+ Cxd7 12. Fxg7."
+   }
+  ],
+  "erreurFrequente": "Apprendre des variantes sans connaître le plan du coup suivant.",
+  "recapitulatif": [
+   "Petit et cohérent.",
+   "Structure, plans, puis coups.",
+   "Un coup ajouté par partie."
+  ],
+  "termes": [
+   "Répertoire",
+   "Théorie",
+   "Structure de pions"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "r1bqkb1r/pppp2pp/4pp2/4P3/1n1n4/2NB4/PPP2PPP/R1BQK1NR w KQkq - 0 8",
+    "consigne": "Trait aux Blancs : l'adversaire a quitté la théorie. Punis-le.",
+    "solution": [
+     "d1h5",
+     "e8e7",
+     "e5f6",
+     "g7f6",
+     "h5c5"
+    ],
+    "source": "dGCWO",
+    "explication": "8. Dh5+ Re7 9. exf6+ gxf6 10. Dc5+."
+   },
+   {
+    "type": "coup",
+    "fen": "r2q1rk1/1b1nbpp1/p2p3p/1ppn4/7B/1BN1PN2/PP3PPP/R2QR1K1 w - - 0 15",
+    "consigne": "Trait aux Blancs : l'adversaire a quitté la théorie. Punis-le.",
+    "solution": [
+     "b3d5",
+     "e7h4",
+     "d5b7"
+    ],
+    "source": "g3ctv",
+    "explication": "15. Fxd5 Fxh4 16. Fxb7."
+   },
+   {
+    "type": "coup",
+    "fen": "2kr1bnr/pppb2pp/5p2/2qp4/3Q4/2N1B3/PPP1PPPP/R3KB1R b KQ - 2 12",
+    "consigne": "Trait aux Noirs : l'adversaire a quitté la théorie. Punis-le.",
+    "solution": [
+     "c5d4",
+     "e3d4",
+     "c7c5",
+     "d4c5",
+     "f8c5"
+    ],
+    "source": "b8emx",
+    "explication": "12… Dxd4 13. Fxd4 c5 14. Fxc5 Fxc5."
+   }
+  ]
+ },
+ {
+  "id": "triangulation",
+  "niveau": 6,
+  "titre": "La triangulation",
+  "objectif": "Perdre un temps exprès.",
+  "explication": [
+   "En finale de pions, avoir le trait est parfois un handicap. Le roi qui peut faire un détour de trois coups au lieu de deux rend le trait à l'adversaire.",
+   "Il faut trois cases disponibles pour ton roi, alors que le roi adverse n'en a que deux. Le résultat : même position, mais à l'autre de jouer.",
+   "C'est une arme contre l'opposition et le zugzwang réciproque."
+  ],
+  "demonstration": {
+   "fen": "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1",
+   "etapes": [
+    {
+     "coup": "d5c4",
+     "texte": "Avancer tout de suite en d6 ne mène qu'au pat. Le roi commence donc un détour."
+    },
+    {
+     "coup": "c8d8",
+     "texte": "Le roi noir doit rester près de c7."
+    },
+    {
+     "coup": "c4d4",
+     "texte": "Deuxième côté du triangle."
+    },
+    {
+     "coup": "d8c8",
+     "texte": "Les Noirs n'ont que deux cases : ils ne peuvent pas suivre."
+    },
+    {
+     "coup": "d4d5",
+     "texte": "Le triangle est fermé : même position qu'au départ, mais c'est aux Noirs de jouer."
+    },
+    {
+     "coup": "c8c7",
+     "texte": "Le roi noir doit choisir un côté."
+    },
+    {
+     "coup": "d5c5",
+     "texte": "Le roi blanc passe de l'autre : b6 et le pion a6 vont tomber."
+    }
+   ]
+  },
+  "exercices": [
+   {
+    "type": "qcm",
+    "consigne": "Que gagne-t-on en triangulant ?",
+    "choix": [
+     "Un pion",
+     "Le trait passe à l'adversaire"
+    ],
+    "bonne": 1,
+    "explication": "La position est la même : c'est le zugzwang qui fait le reste."
+   },
+   {
+    "type": "jouer",
+    "fen": "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1",
+    "consigne": "Triangule, puis fais passer un pion.",
+    "objectif": "promotion",
+    "coupsMax": 30,
+    "explication": "Kc4, Kd4 puis Kd5 : la même position revient, et les Noirs doivent céder."
+   },
+   {
+    "type": "coup",
+    "fen": "8/p5k1/1p1P4/2p2K1p/2P5/1P6/P7/8 b - - 0 43",
+    "consigne": "Trait aux Noirs : finale de pions, chaque temps compte.",
+    "solution": [
+     "g7f7",
+     "f5g5",
+     "f7e6",
+     "d6d7",
+     "e6d7"
+    ],
+    "source": "D9T1d",
+    "explication": "43… Rf7 44. Rg5 Re6 45. d7 Rxd7."
+   },
+   {
+    "type": "coup",
+    "fen": "8/6K1/8/1p1k4/1P3P2/8/8/8 b - - 4 76",
+    "consigne": "Trait aux Noirs : finale de pions, chaque temps compte.",
+    "solution": [
+     "d5e4",
+     "f4f5",
+     "e4f5"
+    ],
+    "source": "pF2L9",
+    "explication": "76… Re4 77. f5 Rxf5."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/4p3/3k1p1p/1p1P1p1P/2K2P2/1P4P1/8 w - - 0 35",
+    "consigne": "Trait aux Blancs : finale de pions, chaque temps compte.",
+    "solution": [
+     "c3d3",
+     "e6e5",
+     "d4e5"
+    ],
+    "source": "w9VgR",
+    "explication": "35. Rd3 e5 36. dxe5."
+   }
+  ],
+  "erreurFrequente": "Foncer vers le pion au lieu de perdre un temps au bon endroit.",
+  "recapitulatif": [
+   "Trois coups au lieu de deux.",
+   "Même position, trait inversé.",
+   "Utile en zugzwang réciproque."
+  ],
+  "termes": [
+   "Triangulation",
+   "Zugzwang",
+   "Opposition"
+  ],
+  "complement": true,
+  "test": [
+   {
+    "type": "coup",
+    "fen": "8/1k6/6p1/4p3/1p1K2PP/2P5/8/8 w - - 0 67",
+    "consigne": "Trait aux Blancs : finale de pions, chaque temps compte.",
+    "solution": [
+     "d4c4",
+     "b4b3",
+     "c4b3"
+    ],
+    "source": "dzG0b",
+    "explication": "67. Rc4 b3 68. Rxb3."
+   },
+   {
+    "type": "coup",
+    "fen": "8/6p1/5k1p/5P1P/4K3/8/8/8 b - - 0 44",
+    "consigne": "Trait aux Noirs : finale de pions, chaque temps compte.",
+    "solution": [
+     "f6g5",
+     "e4e5",
+     "g5h5",
+     "e5f4",
+     "h5h4",
+     "f5f6",
+     "g7f6"
+    ],
+    "source": "bIDNk",
+    "explication": "44… Rg5 45. Re5 Rxh5 46. Rf4 Rh4 47. f6 gxf6."
+   },
+   {
+    "type": "coup",
+    "fen": "8/8/4K2k/3p1pp1/1p1P1P2/1P6/P7/8 w - - 0 55",
+    "consigne": "Trait aux Blancs : finale de pions, chaque temps compte.",
+    "solution": [
+     "e6f5",
+     "g5f4",
+     "f5f4"
+    ],
+    "source": "jx7Zc",
+    "explication": "55. Rxf5 gxf4 56. Rxf4."
+   }
   ]
  }
 ]

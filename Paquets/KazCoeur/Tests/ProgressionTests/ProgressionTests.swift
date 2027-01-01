@@ -71,6 +71,12 @@ struct SeanceTests {
         #expect(n == [l[0], .lecon(id: "fourchette"), l[1]] && Planificateur.adapter(n, apres: 0, reussis: 1, rates: 4, lecon: "fourchette") == n)
         #expect(Planificateur.adapter(l, apres: 0, reussis: 4, rates: 1, lecon: "fourchette") == l && Planificateur.adapter(l, apres: 1, reussis: 0, rates: 5, lecon: "x") == l)
     }
+    @Test func leconsARevoir() {
+        var e = EtatJoueur(); e.leconsDues = ["a", "b", "c", "d"]; e.prochaineLecon = "x"
+        func n(_ m: Int) -> Int { Planificateur.composer(minutes: m, etat: e).count { if case .revoirLecon = $0 { true } else { false } } }
+        #expect(n(5) == 0 && n(10) == 1 && n(45) == 3)
+        #expect(Planificateur.composer(minutes: 20, etat: e).contains(.lecon(id: "x")))
+    }
     @Test func debutant() {
         var e = EtatJoueur(); e.prochaineLecon = "echiquier"
         let s = Planificateur.composer(minutes: 10, etat: e)

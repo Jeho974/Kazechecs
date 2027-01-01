@@ -52,7 +52,7 @@ private struct Chrono<Jeu: View>: View {
             }
             Spacer()
         }
-        .padding(.top, 10).fondIle().toolbar(.hidden, for: .tabBar)
+        .padding(.top, 10).fondIle().compterLeTemps().toolbar(.hidden, for: .tabBar)
         .task(id: fin) {
             guard fin != nil else { return }
             try? await Task.sleep(for: .seconds(30))
@@ -135,7 +135,7 @@ struct CavalierVue: View {
             }
             Spacer()
         }
-        .padding(.top, 12).fondIle().navigationTitle("Trajet du cavalier").navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
+        .padding(.top, 12).fondIle().compterLeTemps().navigationTitle("Trajet du cavalier").navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
         .onAppear { if minimum == 0 { nouveau() } }
     }
     private var position: Position {

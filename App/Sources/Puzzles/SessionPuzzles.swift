@@ -125,8 +125,8 @@ final class SessionPuzzles {
                 themes = ((try? await b.themes(de: p)) ?? []).filter { ThemesPuzzles.noms[$0] != nil }
                 presenter(p)
             }
-        // Les erreurs de partie et les ouvertures ont leur propre écran.
-        case .erreur, .ouverture: suivanteRevision()
+        // Les erreurs de partie, les ouvertures et les leçons ont leur propre écran.
+        case .erreur, .ouverture, .lecon: suivanteRevision()
         }
     }
     private func presenter(_ p: Puzzle) {

@@ -72,7 +72,6 @@ final class SessionPartie: Identifiable {
     /// Change à chaque contrôle lancé ou abandonné : une réponse tardive ne concerne plus la partie.
     private var controle = 0
     private var avertiTemps = false
-    private var debutActivite = Date.now
     /// Horloge monotone, remplacée dans les tests.
     @ObservationIgnored var horloge: () -> Double = { Pendule.maintenant }
 
@@ -118,7 +117,6 @@ final class SessionPartie: Identifiable {
     /// (Re)lance la pendule et l'adversaire : au début, à la reprise ou au retour au premier plan.
     func activer() {
         guard fin == nil else { return }
-        debutActivite = .now
         if partie.coups.isEmpty { Retours.commun.jouer(.debut) }
         // La pendule part au premier coup, sauf reprise.
         if pendule != nil, !partie.coups.isEmpty, alerte == nil, !verifie { pendule!.demarrer(partie.position.trait, a: horloge()) }
@@ -130,13 +128,7 @@ final class SessionPartie: Identifiable {
         tache?.cancel(); tacheCoach?.cancel(); battement?.cancel()
         reflechit = false; arreterControle()
         pendule?.suspendre(a: horloge())
-        noterDuree()
         sauvegarder()
-    }
-    private func noterDuree() {
-        let m = min(180, Date.now.timeIntervalSince(debutActivite) / 60)
-        if m > 0.1 { Magasin.commun.noter { $0.minutes += m } }
-        debutActivite = .now
     }
 
     func jouer(_ c: Coup) {
@@ -282,7 +274,6 @@ final class SessionPartie: Identifiable {
         pendule?.suspendre(a: horloge())
         fin = f
         effacerMaSauvegarde()
-        noterDuree()
         Task { await Regie.commune.stockfish.arreter() }
         Retours.commun.jouer(f.resultat == .nulle ? .nulle : aDeux || f.resultat.vainqueur == config.camp ? .victoire : .defaite)
         guard partie.coups.count >= 2 else { return }

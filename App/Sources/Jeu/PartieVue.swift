@@ -44,7 +44,7 @@ struct PartieVue: View {
             actions
         }
         .onGeometryChange(for: Bool.self) { $0.size.height < 660 } action: { petit = $0 }
-        .fondIle()
+        .fondIle().compterLeTemps()
         .navigationTitle(session.adversaire?.nom ?? String(localized: "Partie à deux"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)

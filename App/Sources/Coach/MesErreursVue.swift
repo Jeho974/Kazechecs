@@ -59,7 +59,7 @@ struct ErreursVue: View {
 
     var body: some View {
         Group { if let s = session { contenu(s) } else { Color.clear } }
-            .fondIle().navigationTitle("Mes erreurs").navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
+            .fondIle().compterLeTemps().navigationTitle("Mes erreurs").navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .tabBar)
             .task { if session == nil { let s = SessionErreurs(filtre, objectif: objectif); session = s; await s.demarrer() } }
             .onDisappear { session?.arreter() }
     }

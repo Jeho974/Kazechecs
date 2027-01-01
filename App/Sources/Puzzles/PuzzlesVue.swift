@@ -99,7 +99,7 @@ struct HotePuzzles: View {
     @State private var session: SessionPuzzles?
     var body: some View {
         Group { if let session { PuzzleVue(s: session, recommencer: { self.session = SessionPuzzles(mode, objectif: objectif) }, surFin: surFin).id(ObjectIdentifier(session)) } else { Color.clear } }
-            .fondIle()
+            .fondIle().compterLeTemps()
             .toolbar(.hidden, for: .tabBar)
             .onAppear { if session == nil { session = SessionPuzzles(mode, objectif: objectif) } }
             .onDisappear { session?.arreter() }

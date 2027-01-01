@@ -50,3 +50,9 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 
 - Commit `f33cefc` : CI entièrement verte, dont le petit iPhone. Captures relues sur les deux tailles.
 - IPA 1.1.0 (6) contrôlée : 141 Mo, non signée, SHA-256 `8c09b513…21e3`. Fusionnée dans `main` par la PR n° 2.
+
+## 1er janvier 2027 — Version 1.2.0 (7), coach personnalisé
+
+- Commit `5ba6753` : 33 tests de l'app et 14 parcours réussis (**simulateur**), CI entièrement verte. Fusionnée par la PR n° 3.
+- Captures relues. Deux défauts corrigés en 1.3.0 : marge trop optimiste quand tout le test est raté, et « Avantage non converti », devenu « Avantage laissé échapper » car la partie pouvait être gagnée quand même.
+- Lancement à 5,3 s en moyenne sur cette exécution, contre 2,8 s affichés par l'app elle-même. Écart dû au Mac partagé ou à la version : à surveiller, puis à mesurer sur l'**iPhone**.

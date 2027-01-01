@@ -1,0 +1,143 @@
+{
+ "botvinnik-capablanca": [
+  35,
+  47,
+  61,
+  63,
+  65,
+  75
+ ],
+ "byrne-fischer": [
+  22,
+  24,
+  26,
+  34,
+  36,
+  38
+ ],
+ "capablanca-marshall": [
+  13,
+  31
+ ],
+ "deepblue-kasparov": [
+  15,
+  17,
+  19,
+  27,
+  35
+ ],
+ "edlasker-thomas": [
+  21,
+  23,
+  25
+ ],
+ "fegatello": [
+  13,
+  15
+ ],
+ "fischer-spassky": [
+  41
+ ],
+ "greco": [
+  15
+ ],
+ "immortelle": [
+  23,
+  25,
+  27,
+  31,
+  45
+ ],
+ "kasparov-topalov": [
+  49,
+  61,
+  67,
+  69,
+  71,
+  75
+ ],
+ "lasker-bauer": [
+  27,
+  29,
+  31,
+  33,
+  35
+ ],
+ "legal": [
+  13
+ ],
+ "levitsky-marshall": [
+  40
+ ],
+ "morphy-anderssen": [
+  15,
+  17,
+  19,
+  25
+ ],
+ "morphy-paulsen": [
+  36,
+  38
+ ],
+ "nimzo-zugzwang": [
+  34
+ ],
+ "opera": [
+  33
+ ],
+ "philidor-bruhl": [
+  36,
+  78,
+  80,
+  94
+ ],
+ "pillsbury-lasker": [
+  36,
+  40,
+  52,
+  56,
+  60,
+  62
+ ],
+ "reti-alekhine": [
+  54,
+  60,
+  62,
+  64,
+  68,
+  80
+ ],
+ "reti-tartakover": [
+  13,
+  15,
+  17,
+  19,
+  21
+ ],
+ "rubinstein-immortelle": [
+  46,
+  48
+ ],
+ "short-timman": [
+  35,
+  39,
+  43,
+  45
+ ],
+ "steinitz-bardeleben": [
+  17,
+  25,
+  27,
+  33,
+  37,
+  41
+ ],
+ "toujours-jeune": [
+  25,
+  39,
+  41,
+  43,
+  45,
+  47
+ ]
+}

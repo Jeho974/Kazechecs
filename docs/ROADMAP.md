@@ -27,16 +27,20 @@ Seul l'utilisateur peut valider sur un iPhone : voir `TEST_IPHONE.md`.
 - [x] Rubrique « Confidentialité »
 
 ## 1.2.0 — Coach personnalisé
-- [ ] *(écrit, à valider en CI)* Test de niveau adaptatif (10 à 25 exercices) avec indice de confiance
-- [ ] *(écrit, à valider en CI)* Profil de 17 compétences, tiré de données réelles
-- [ ] *(écrit, à valider en CI)* Erreurs récurrentes et rubrique « Mes erreurs »
-- [ ] *(écrit, à valider en CI)* Explications à trois niveaux
-- [ ] *(écrit, à valider en CI)* Séances de 5 à 60 minutes selon les faiblesses
+- [x] Test de niveau adaptatif (10 à 25 exercices) avec indice de confiance
+- [x] Profil de 17 compétences, tiré de données réelles
+- [x] Erreurs récurrentes et rubrique « Mes erreurs »
+- [x] Explications à trois niveaux
+- [x] Séances de 5 à 60 minutes selon les faiblesses
 
 ## 1.3.0 — Université des échecs
-- [ ] Parcours en 6 niveaux ; contenus ajoutés par lots vérifiés par Stockfish
-- [ ] Répertoire, finales, parties célèbres enrichis
-- [ ] Statistiques avancées, rapport hebdomadaire et export PDF
+- [ ] *(écrit, à valider en CI)* 97 leçons, dont 77 avec test de validation, et révision des leçons
+- [ ] *(écrit, à valider en CI)* 30 ouvertures avec fiche, arbre, répertoire et réponses variées
+- [ ] *(écrit, à valider en CI)* 28 finales : indices, positions variées, maîtrise
+- [ ] *(écrit, à valider en CI)* 25 parties célèbres et « Trouve le coup »
+- [ ] *(écrit, à valider en CI)* Statistiques avancées, rapport hebdomadaire et export PDF
+- [ ] Quantités visées à terme (250 leçons, 1 500 exercices, 100 finales, 60 ouvertures, 100 parties, 400 termes) : par lots, sans remplissage
+- Tables Syzygy : **reporté**, voir `SYZYGY.md`
 
 ## 1.4.0 — Écosystème Apple
 - [ ] Notifications locales, widgets, activités en direct : seulement si l'IPA non signée reste installable
