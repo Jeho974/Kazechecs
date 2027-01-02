@@ -77,6 +77,9 @@ Trois niveaux de vérification sont distingués : **CI** (macOS), **simulateur**
 - Captures relues, « Mon Coach » compris, sur grand iPhone et sur iPad. Ses captures sur petit iPhone sont ajoutées après la livraison.
 - Après la livraison, l'iPad s'est figé 30 s dans deux exécutions, pendant que l'outil de test lisait l'écran par l'accessibilité. Les piles relevées ensuite montrent le fil principal en attente de fichiers du système (descriptions d'icônes, images), pas dans le code de l'app. Cause probable : la machine de CI, déjà chargée par une demi-heure de tests iPhone. Le gel lui-même n'a pas été capturé.
 - L'iPad a maintenant sa propre machine et trois passages par exécution. `FluiditeTests` mesure les blocages du fil principal sans cet outil. À confirmer sur un **iPad**, avec VoiceOver.
+- Release v2.0.0 publiée le 2 janvier 2027. L'IPA publiée a été téléchargée et contrôlée : empreinte exacte, version 2.0.0 (10), non signée.
+- Premier passage de sa CI en échec : deux tâches sans Mac disponible, et `testPlacement` bloqué à la question 2. « Suivant » s'est assombri au toucher sans déclencher son action. Aucune cause trouvée dans l'app, 14 passages réussis avant et un après, test inchangé. À traiter comme un bug s'il revient.
+- La veille, sur `main` : `testEcransCharges` en échec parce qu'une notification d'iOS (« Ready for Apple Intelligence ») couvrait le bouton retour.
 
 ### Critères de validation finale
 
